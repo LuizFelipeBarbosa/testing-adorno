@@ -1,0 +1,719 @@
+# Lexicons that define the high-prior sampling band (see sampling.py).
+#
+# These lists define strata, not results: a comment that matches is only more
+# likely to be drawn, and every drawn comment is weighted back by its stratum
+# size. They are fixed before labelling and versioned in git as that record.
+#
+# Matching rules (implemented in sampling.py):
+#   - Text and terms are NFKC-normalised and case-folded. URLs and @mentions
+#     are removed from the comment before matching.
+#   - A term containing Hangul, Han, Hiragana, Katakana or Thai characters is
+#     matched as a plain substring: these scripts either do not separate words
+#     with spaces or attach particles directly to the noun (Korean).
+#   - Every other term must match whole words: it may not be preceded or
+#     followed by a letter, digit or combining mark. A word ending in `*` is a
+#     stem and matches any continuation of letters (used for inflected
+#     languages, mainly Russian). Words of a multi-word term may be separated
+#     by any run of whitespace.
+#   - Accented and unaccented spellings are listed separately on purpose
+#     (commenters often drop accents); no accent folding is done.
+#
+# Judgement calls in music_vocabulary:
+#   - "bridge" is included: on music videos it overwhelmingly names the song
+#     section, and none of the 15 song titles contain it. Its Romance-language
+#     equivalents (puente, ponte, pont) are excluded because they are common
+#     non-musical words (bank-holiday weekends, physical bridges).
+#   - Bare "key", "mix", "drop", "flow", "tone", "range", "breakdown" and
+#     "voice" are excluded as mostly non-musical or too generic; the specific
+#     phrases ("key change", "vocal range", "beat drop") are included.
+#     "voice" in particular is the most common generic praise word and would
+#     swamp the stratum.
+#   - "beat" and "sample" are included despite verb uses ("beat the record"),
+#     because on music videos the noun sense dominates.
+#   - Excluded as ambiguous across languages or senses: es "bajo", "batería",
+#     "base", "tono"; pt "baixo", "bateria", "tom"; fr "accord(s)" (d'accord),
+#     "batterie", "voix"; id "nada" (Spanish "nothing"), "bait", "suara";
+#     ko "기타" (also "etc."), "랩"/"훅" as single syllables; ja bare "コード"
+#     (code/cord); hi "बोल" (also "speak"); th bare "ท่อน" (also "log").
+#   - Thai "จังหวะ" (rhythm) is kept although it also means "timing" in
+#     everyday speech. Russian bare "текст" is kept because on music videos
+#     it almost always means the lyrics. Hindi "ताल" can also mean "pond".
+#   - Generic "sound" terms (ko 사운드, ja ミックス for "mix") are left out
+#     for the same reason as English "mix" and "voice".
+#
+# Judgement calls in criticism (only used on the PARENT of a reply):
+#   - English "same" and "copy" are kept as specified even though "same" is
+#     also a common agreement reply; it is matched only in parent comments.
+#   - Indonesian "bosan" is excluded: "gak bosan" ("never get tired of it")
+#     is a common positive phrase; "membosankan" (boring) is kept.
+#   - Chinese "烂" and Thai "แย่"/"ลอก" are excluded as single syllables that
+#     occur inside positive or unrelated words (灿烂 "brilliant", หลอก
+#     "deceive"); longer forms are listed instead.
+
+music_vocabulary:
+  en:
+    - chorus
+    - choruses
+    - pre-chorus
+    - prechorus
+    - verse
+    - verses
+    - bridge
+    - hook
+    - hooks
+    - intro
+    - outro
+    - interlude
+    - refrain
+    - beat
+    - beats
+    - beat drop
+    - bpm
+    - melody
+    - melodies
+    - melodic
+    - harmony
+    - harmonies
+    - harmonizing
+    - harmonising
+    - chord
+    - chords
+    - chord progression
+    - key change
+    - major key
+    - minor key
+    - modulation
+    - tempo
+    - rhythm
+    - rhythms
+    - rhythmic
+    - bass
+    - bassline
+    - bass line
+    - "808"
+    - "808s"
+    - drum
+    - drums
+    - snare
+    - hi-hat
+    - guitar
+    - guitars
+    - piano
+    - violin
+    - strings section
+    - saxophone
+    - sax
+    - synth
+    - synths
+    - synthesizer
+    - synthesiser
+    - vocal
+    - vocals
+    - vocal range
+    - falsetto
+    - head voice
+    - high note
+    - high notes
+    - belting
+    - pitch
+    - pitchy
+    - off key
+    - off-key
+    - acapella
+    - a cappella
+    - production
+    - producer
+    - produced
+    - mixing
+    - mastering
+    - reverb
+    - autotune
+    - auto-tune
+    - auto tune
+    - sample
+    - sampled
+    - sampling
+    - riff
+    - riffs
+    - instrumental
+    - instrumentation
+    - arrangement
+    - composition
+    - songwriting
+    - lyrics
+    - lyric
+    - lyricist
+    - rhyme
+    - rhymes
+    - rhyming
+    - timbre
+  es:
+    - coro
+    - estribillo
+    - estrofa
+    - estrofas
+    - precoro
+    - intro
+    - outro
+    - melodía
+    - melodia
+    - melodías
+    - melodias
+    - armonía
+    - armonia
+    - armonías
+    - armonias
+    - acorde
+    - acordes
+    - ritmo
+    - ritmos
+    - tempo
+    - compás
+    - compas
+    - guitarra
+    - guitarras
+    - piano
+    - sintetizador
+    - sintetizadores
+    - falsete
+    - nota alta
+    - notas altas
+    - agudos
+    - cambio de tono
+    - tonalidad
+    - producción
+    - produccion
+    - productor
+    - arreglo musical
+    - arreglos
+    - autotune
+    - letra
+    - letras
+    - rima
+    - rimas
+    - instrumental
+    - beat
+    - riff
+  pt:
+    - refrão
+    - refrao
+    - verso
+    - versos
+    - pré-refrão
+    - melodia
+    - melodias
+    - harmonia
+    - harmonias
+    - acorde
+    - acordes
+    - ritmo
+    - batida
+    - guitarra
+    - violão
+    - violao
+    - piano
+    - sintetizador
+    - vocal
+    - vocais
+    - falsete
+    - nota alta
+    - notas altas
+    - agudo
+    - agudos
+    - mudança de tom
+    - produção
+    - producao
+    - produtor
+    - mixagem
+    - arranjo
+    - autotune
+    - letra
+    - letras
+    - rima
+    - rimas
+    - instrumental
+    - timbre
+  fr:
+    - refrain
+    - couplet
+    - couplets
+    - mélodie
+    - melodie
+    - harmonie
+    - harmonies
+    - rythme
+    - tempo
+    - basse
+    - guitare
+    - piano
+    - synthé
+    - synthe
+    - fausset
+    - note aiguë
+    - notes aiguës
+    - changement de tonalité
+    - production
+    - mixage
+    - paroles
+    - rimes
+    - instrumentale
+  id:
+    - reff
+    - reffnya
+    - reff-nya
+    - chorusnya
+    - lirik
+    - liriknya
+    - melodi
+    - melodinya
+    - nada tinggi
+    - irama
+    - iramanya
+    - ritme
+    - ritmenya
+    - ketukan
+    - beatnya
+    - gitar
+    - gitarnya
+    - drumnya
+    - bassnya
+    - vokal
+    - vokalnya
+    - aransemen
+    - aransemennya
+    - falseto
+  ru:
+    - припев*
+    - куплет*
+    - бридж
+    - интро
+    - аутро
+    - мелоди*
+    - гармони*
+    - аккорд*
+    - ритм*
+    - темп
+    - бас
+    - басы
+    - бит
+    - барабан*
+    - гитар*
+    - пианино
+    - фортепиано
+    - синтезатор*
+    - вокал*
+    - фальцет*
+    - высок* нот*
+    - продакшн
+    - аранжировк*
+    - автотюн*
+    - сэмпл*
+    - семпл*
+    - текст
+    - текста
+    - текст песни
+    - рифм*
+  ko:
+    - 후렴
+    - 벌스
+    - 브릿지
+    - 인트로
+    - 아웃트로
+    - 킬링파트
+    - 코러스
+    - 멜로디
+    - 화음
+    - 하모니
+    - 코드 진행
+    - 코드진행
+    - 전조
+    - 템포
+    - 리듬
+    - 박자
+    - 비트
+    - 베이스
+    - 드럼
+    - 기타 소리
+    - 피아노
+    - 신스
+    - 보컬
+    - 음색
+    - 고음
+    - 저음
+    - 가성
+    - 음정
+    - 편곡
+    - 작곡
+    - 프로듀싱
+    - 믹싱
+    - 오토튠
+    - 샘플링
+    - 가사
+    - 라임
+    - 반주
+  ja:
+    - サビ
+    - Aメロ
+    - Bメロ
+    - イントロ
+    - アウトロ
+    - 間奏
+    - メロディ
+    - 旋律
+    - ハモリ
+    - ハーモニー
+    - 和音
+    - コード進行
+    - 転調
+    - テンポ
+    - リズム
+    - ビート
+    - ベース
+    - ドラム
+    - ギター
+    - ピアノ
+    - シンセ
+    - ボーカル
+    - 歌声
+    - 高音
+    - 低音
+    - 裏声
+    - ファルセット
+    - 音程
+    - 編曲
+    - アレンジ
+    - 作曲
+    - オートチューン
+    - サンプリング
+    - 歌詞
+    - 伴奏
+    - ラップパート
+  zh:
+    - 副歌
+    - 主歌
+    - 前奏
+    - 间奏
+    - 間奏
+    - 旋律
+    - 和声
+    - 和聲
+    - 和弦
+    - 转调
+    - 轉調
+    - 节奏
+    - 節奏
+    - 鼓点
+    - 鼓點
+    - 贝斯
+    - 貝斯
+    - 吉他
+    - 钢琴
+    - 鋼琴
+    - 合成器
+    - 唱腔
+    - 音色
+    - 高音
+    - 假音
+    - 编曲
+    - 編曲
+    - 作曲
+    - 混音
+    - 修音
+    - 歌词
+    - 歌詞
+    - 押韵
+    - 押韻
+  th:
+    - ท่อนฮุก
+    - ท่อนฮุค
+    - ท่อนแร็พ
+    - ท่อนคอรัส
+    - คอรัส
+    - อินโทร
+    - ทำนอง
+    - เมโลดี้
+    - จังหวะ
+    - บีท
+    - เบส
+    - กลอง
+    - กีตาร์
+    - เปียโน
+    - เสียงสูง
+    - โน้ตสูง
+    - ฟอลเซ็ตโต้
+    - การเรียบเรียง
+    - เนื้อเพลง
+    - เนื้อร้อง
+  ar:
+    - لحن
+    - اللحن
+    - الالحان
+    - الألحان
+    - كلمات الاغنية
+    - كلمات الأغنية
+    - ايقاع
+    - إيقاع
+    - الايقاع
+    - الإيقاع
+    - توزيع موسيقي
+    - التوزيع الموسيقي
+    - الكورس
+    - المقدمة الموسيقية
+    - جيتار
+    - غيتار
+    - الجيتار
+    - الغيتار
+    - بيانو
+    - البيانو
+    - طبول
+    - الطبول
+    - الباس
+    - الراب
+    - نغمة
+    - النغمة
+    - طبقة صوت
+    - الأوتوتيون
+  hi:
+    - धुन
+    - लय
+    - ताल
+    - सुर
+    - गीत के बोल
+    - गाने के बोल
+    - कोरस
+    - बीट
+    - गिटार
+    - पियानो
+    - ढोल
+    - तबला
+    - मेलोडी
+    - रैप
+    - हाई नोट
+    - संगीत संयोजन
+
+criticism:
+  en:
+    - generic
+    - boring
+    - bland
+    - overrated
+    - trash
+    - garbage
+    - mid
+    - rip off
+    - ripoff
+    - rip-off
+    - copy
+    - copied
+    - copying
+    - plagiarism
+    - plagiarized
+    - plagiarised
+    - stolen
+    - same
+    - all sound the same
+    - repetitive
+    - formulaic
+    - unoriginal
+    - soulless
+    - lazy
+    - basic
+    - forgettable
+    - nothing special
+    - nothing new
+    - industry plant
+    - manufactured
+    - autotune
+    - auto-tune
+    - cringe
+    - cringey
+    - cringy
+    - terrible
+    - awful
+    - worst
+    - sucks
+    - meh
+    - flop
+    - annoying
+  es:
+    - basura
+    - aburrida
+    - aburrido
+    - sobrevalorada
+    - sobrevalorado
+    - copia
+    - copió
+    - plagio
+    - genérica
+    - generica
+    - genérico
+    - generico
+    - repetitiva
+    - repetitivo
+    - lo mismo
+    - sin alma
+    - horrible
+    - malísima
+    - malisima
+    - pésima
+    - pesima
+    - decepcionante
+    - no me gusta
+  pt:
+    - lixo
+    - chata
+    - chato
+    - superestimada
+    - superestimado
+    - cópia
+    - plágio
+    - genérica
+    - genérico
+    - repetitiva
+    - repetitivo
+    - mesma coisa
+    - sem graça
+    - sem graca
+    - sem alma
+    - ruim
+    - horrível
+    - horrivel
+    - péssima
+    - flopou
+  fr:
+    - nul
+    - nulle
+    - ennuyeux
+    - ennuyeuse
+    - surcoté
+    - surcotée
+    - surestimé
+    - copie
+    - plagiat
+    - générique
+    - répétitif
+    - repetitif
+    - pareil
+    - sans âme
+    - bof
+  id:
+    - jelek
+    - membosankan
+    - bosenin
+    - sampah
+    - pasaran
+    - plagiat
+    - jiplak
+    - njiplak
+    - sama aja
+    - monoton
+    - alay
+    - biasa aja
+    - biasa saja
+  ru:
+    - скучн*
+    - банальн*
+    - попса
+    - мусор
+    - отстой
+    - шлак
+    - переоценен*
+    - копия
+    - скопировал*
+    - плагиат*
+    - однообразн*
+    - одинаков*
+    - кринж*
+    - ужасн*
+    - бездарн*
+    - фигня
+    - ни о чем
+    - ни о чём
+  ko:
+    - 노잼
+    - 지루
+    - 별로
+    - 표절
+    - 식상
+    - 뻔한
+    - 진부
+    - 쓰레기
+    - 과대평가
+    - 똑같
+    - 양산형
+    - 오토튠
+    - 구려
+    - 구림
+    - 실망
+    - 오글
+  ja:
+    - つまらない
+    - つまらん
+    - 退屈
+    - ありきたり
+    - 量産型
+    - パクリ
+    - 盗作
+    - 過大評価
+    - ゴミ
+    - クソ曲
+    - 微妙
+    - 同じような
+    - 飽きた
+    - ダサい
+  zh:
+    - 无聊
+    - 無聊
+    - 难听
+    - 難聽
+    - 抄袭
+    - 抄襲
+    - 垃圾
+    - 口水歌
+    - 千篇一律
+    - 过誉
+    - 過譽
+    - 被高估
+    - 套路
+    - 尴尬
+    - 尷尬
+    - 平庸
+    - 俗气
+    - 俗氣
+    - 失望
+  th:
+    - น่าเบื่อ
+    - ขยะ
+    - ลอกเลียน
+    - ก๊อป
+    - เหมือนเดิม
+    - ซ้ำซาก
+    - ไม่เพราะ
+    - แย่มาก
+    - เลี่ยน
+  ar:
+    - ممل
+    - مملة
+    - سيء
+    - سيئة
+    - زبالة
+    - تافه
+    - تافهة
+    - مسروق
+    - مسروقة
+    - تقليد
+    - مكرر
+    - مكررة
+    - مبالغ فيه
+    - مقرف
+  hi:
+    - बकवास
+    - बेकार
+    - बोरिंग
+    - घटिया
+    - नकल
+    - bakwas
+    - bakwaas
+    - bekar
+    - bekaar
+    - ghatiya

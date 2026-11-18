@@ -1,0 +1,251 @@
+{
+  "seed": 20261118,
+  "seed_streams": {
+    "sample": 0,
+    "pilot": 1,
+    "item_ids": 2,
+    "pilot_ids": 3,
+    "pass_a": 4,
+    "pass_b": 5
+  },
+  "dataset": {
+    "file": "comments_merged.json",
+    "sha256": "5791c24f8f7c0d99fb15777f1aceb4275f0f4b23e6104bea954ab73a90aeb2bf",
+    "rows": 84816,
+    "top_level_rows": 18050,
+    "reply_rows": 66766
+  },
+  "lexicons": {
+    "file": "strata_lexicons.yaml",
+    "sha256": "bf8ed889e7b8f62c1c943a46fb513e097d5b56adc88ad0fad4fd8c0275f09979"
+  },
+  "sample_size": 1999,
+  "weight_total": 84816,
+  "strata": [
+    {
+      "stratum": "R",
+      "N_h": 269,
+      "allocation": 269,
+      "n_h": 269,
+      "weight": 1.0,
+      "weight_exact": "1/1",
+      "census": true
+    },
+    {
+      "stratum": "top_trivial",
+      "N_h": 1659,
+      "allocation": 50,
+      "n_h": 50,
+      "weight": 33.18,
+      "weight_exact": "1659/50",
+      "census": false
+    },
+    {
+      "stratum": "top_ordinary",
+      "N_h": 14875,
+      "allocation": 500,
+      "n_h": 500,
+      "weight": 29.75,
+      "weight_exact": "119/4",
+      "census": false
+    },
+    {
+      "stratum": "top_high_prior",
+      "N_h": 1383,
+      "allocation": 300,
+      "n_h": 300,
+      "weight": 4.61,
+      "weight_exact": "461/100",
+      "census": false
+    },
+    {
+      "stratum": "reply_trivial",
+      "N_h": 6183,
+      "allocation": 50,
+      "n_h": 50,
+      "weight": 123.66,
+      "weight_exact": "6183/50",
+      "census": false
+    },
+    {
+      "stratum": "reply_ordinary",
+      "N_h": 56492,
+      "allocation": 530,
+      "n_h": 530,
+      "weight": 106.58867924528302,
+      "weight_exact": "28246/265",
+      "census": false
+    },
+    {
+      "stratum": "reply_high_prior",
+      "N_h": 3955,
+      "allocation": 300,
+      "n_h": 300,
+      "weight": 13.183333333333334,
+      "weight_exact": "791/60",
+      "census": false
+    }
+  ],
+  "length_cutoffs": {
+    "definition": "95th percentile (numpy linear interpolation) of character length after removing URLs and @mentions and trimming, over non-trivial rows outside stratum R, per level and script group; a row qualifies at or above the cut-off",
+    "by_level": {
+      "top": {
+        "arabic": {
+          "cutoff": 42.099999999999994,
+          "rows": 30
+        },
+        "cjk_kana": {
+          "cutoff": 78.0,
+          "rows": 114
+        },
+        "cyrillic": {
+          "cutoff": 138.59999999999965,
+          "rows": 49
+        },
+        "hangul": {
+          "cutoff": 162.5,
+          "rows": 126
+        },
+        "latin": {
+          "cutoff": 193.0,
+          "rows": 15911
+        },
+        "other": {
+          "cutoff": 94.0,
+          "rows": 21
+        },
+        "thai": {
+          "cutoff": 38.499999999999986,
+          "rows": 7
+        }
+      },
+      "reply": {
+        "arabic": {
+          "cutoff": 91.39999999999975,
+          "rows": 97
+        },
+        "cjk_kana": {
+          "cutoff": 38.5,
+          "rows": 166
+        },
+        "cyrillic": {
+          "cutoff": 64.79999999999995,
+          "rows": 177
+        },
+        "devanagari": {
+          "cutoff": 3.0,
+          "rows": 2
+        },
+        "hangul": {
+          "cutoff": 118.25,
+          "rows": 1056
+        },
+        "latin": {
+          "cutoff": 127.0,
+          "rows": 58834
+        },
+        "other": {
+          "cutoff": 62.0,
+          "rows": 100
+        },
+        "thai": {
+          "cutoff": 37.199999999999996,
+          "rows": 15
+        }
+      }
+    }
+  },
+  "high_prior_criteria": {
+    "top": {
+      "eligible_rows": 16258,
+      "long": 821,
+      "music": 722,
+      "parent_criticism": 0,
+      "combinations": {
+        "long": 661,
+        "long+music": 160,
+        "music": 562,
+        "none": 14875
+      }
+    },
+    "reply": {
+      "eligible_rows": 60447,
+      "long": 3032,
+      "music": 932,
+      "parent_criticism": 376,
+      "combinations": {
+        "long": 2661,
+        "long+music": 325,
+        "long+music+parent_criticism": 6,
+        "long+parent_criticism": 40,
+        "music": 593,
+        "music+parent_criticism": 8,
+        "none": 56492,
+        "parent_criticism": 322
+      }
+    }
+  },
+  "script_groups": {
+    "population": {
+      "latin": 75014,
+      "hangul": 1182,
+      "cjk_kana": 280,
+      "cyrillic": 226,
+      "arabic": 127,
+      "thai": 22,
+      "devanagari": 2,
+      "other": 121,
+      "none": 7842
+    },
+    "sample": {
+      "latin": 1859,
+      "hangul": 23,
+      "cjk_kana": 8,
+      "cyrillic": 7,
+      "arabic": 1,
+      "thai": 0,
+      "devanagari": 0,
+      "other": 1,
+      "none": 100
+    }
+  },
+  "pilot": {
+    "per_cell": 10,
+    "cells": {
+      "top_trivial": {
+        "available": 1609,
+        "n": 10
+      },
+      "top_ordinary": {
+        "available": 14375,
+        "n": 10
+      },
+      "top_high_prior": {
+        "available": 1083,
+        "n": 10
+      },
+      "reply_trivial": {
+        "available": 6133,
+        "n": 10
+      },
+      "reply_ordinary": {
+        "available": 55962,
+        "n": 10
+      },
+      "reply_high_prior": {
+        "available": 3655,
+        "n": 10
+      }
+    }
+  },
+  "batches": {
+    "batch_size": 100,
+    "pass_a": 20,
+    "pass_b": 20
+  },
+  "warnings": [
+    "length cut-off for top/thai rests on only 7 rows",
+    "length cut-off for reply/devanagari rests on only 2 rows",
+    "length cut-off for reply/thai rests on only 15 rows"
+  ]
+}
