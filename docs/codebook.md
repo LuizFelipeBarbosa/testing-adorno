@@ -1,6 +1,6 @@
 # Comment coding guide
 
-Version: draft (frozen as `codebook-v1` after the pilot; any later change requires re-coding everything).
+Version: `codebook-v1`, frozen after a 60-comment pilot. Any later change requires re-coding everything.
 
 You are coding YouTube comments posted under official music videos. Each item gives you:
 
@@ -13,24 +13,30 @@ You are describing what each comment says. You are not judging whether it is goo
 ## General rules
 
 1. Code what the text asserts. Do not infer irony, sincerity or automation.
-2. Code the comment in whatever language it is written in. If you cannot understand it well enough to code it, set `unsure` to true and code as much as you can.
-3. STANCE is always about **this video's song or artist**, not about other music, the film, or other people.
-4. For replies, use `parent_text` only to resolve what words like "it", "same", "this" or "you" refer to. A bare agreement ("fr", "same", "exactly") takes the parent's stance, but never its MUSIC level.
+2. Code the comment in whatever language it is written in. Set `unsure` to true whenever you could not code the comment with confidence, for any reason (language, garbled text, unclear purpose), and code as much as you can.
+3. STANCE is always about **this video's song or artist**. That includes this music video, its visuals and the artist's performance in it. It does not include other music, other people, or a film or show the song comes from (unless the comment ties its judgement to the music).
+4. For replies, use `parent_text` only to resolve what words like "it", "same", "this" or "you" refer to. A reply that is nothing but agreement ("fr", "same", "exactly") takes the parent's stance, but never its MUSIC level. A reply that agrees and then says more is coded on what it says.
 5. When torn between two MUSIC levels, take the lower. When stance is unclear, use NONE.
-6. A comment with no words (only emoji, punctuation, digits): OBJECT = N, MODE = REACT, MUSIC = 0, and a stance only if the emoji are unambiguous (hearts, fire → POS; vomiting, thumbs down → NEG).
+6. A comment with no words (only emoji, punctuation, digits): OBJECT = N, MUSIC = 0, and:
+   - MODE = SOCIAL if it consists of country flags; MODE = QUOTE if it contains a timestamp; otherwise MODE = REACT.
+   - Stance from the emoji only. POS: any heart, 🔥, 😍, 🥰, 🤩, 😘, 👏, 🙌, 💯, 👑. NEG: 🤮, 🤢, 👎, 💩, 😴, 🗑️. Every other emoji (including 😭, 😊, 😅, 😮, 🥵, 🎉, 💪, flags) carries no stance. A string with POS emoji and no NEG emoji is POS; with NEG and no POS it is NEG; with both or neither it is NONE.
+   - In a reply, a wordless comment with POS emoji is treated as a bare agreement: it takes the parent's stance (rule 4) and `relation` AGREE. Any other wordless reply has stance NONE and `relation` OTHER.
+   - Emoji attached to a word that is not about the music (a city, a person's name) carry stance only if they clearly target the song or artist.
+7. A comment that is only a user tag (`@name`): OBJECT = C, MODE = TALK, `language` "und".
+8. Questions are coded by what they are about, with TALK as the secondary mode at most.
 
 ## A. OBJECT: what most of the words are about
 
-Choose one. If two are equally present, take the one mentioned first.
+Choose one: what the comment's point is about. A clause that only introduces the speaker before making a point about something else does not count ("I'm a metal guy, but this song is fantastic" is about the song). If two objects are equally the point, take the one mentioned first.
 
 | Code | Meaning |
 |---|---|
 | M | The song itself: its sound, lyrics, vocal performance |
 | V | The video, a film or show it belongs to, visuals, choreography, fashion |
-| A | The artist as a person, star or career |
-| S | The commenter's own life, memories, mood |
+| A | The artist as a person, star or career, including their other songs. Producers, writers and featured musicians of this song count here when the comment is about them as people; what they made is M. |
+| S | The commenter's own life, memories, mood, where they are from. Answers to a roll-call ("me", "here", a city name) are S. |
 | C | Other commenters, the fandom, the comment section |
-| I | The industry, platform, charts, view counts, other artists or genres |
+| I | The wider world: industry, platform, charts, view counts, streaming or radio campaigns, other artists or genres, countries, politics |
 | N | No determinable object; spam; off-topic |
 
 ## B. MODE: what the comment is doing
@@ -39,26 +45,26 @@ Choose one primary mode: the one that covers most of the text. You may add one s
 
 | Code | Definition |
 |---|---|
-| ARGUE | Gives a reason, an analysis or an interpretation, about anything. There must be a "because", an explanation, or a comparison that is spelled out. |
-| EMO | Reports an emotional effect or personal meaning: crying, healing, memories, dedications, what the song got them through. |
+| ARGUE | Gives a reason for a judgement, an analysis, an interpretation, or a description of how the music or lyrics work. There must be a "because", an explanation, a description, or a comparison that is spelled out. A stock phrase ("real music", "no talent") is not a reason. Trading facts about non-musical matters (who owns the film, when the tour starts) is TALK. |
+| EMO | Reports an emotional effect or personal meaning: crying, chills, being moved, healing, memories, dedications, what the song got them through, "this song says what I feel". |
 | BODY | Reports a physical response: dancing, cannot sit still, gym, driving with it loud. |
-| SOCIAL | Roll-calls ("who's here in 2026"), greetings from a country or generation, fandom identity, calls to stream or vote, counting views. |
-| FAN | Devotion to, or defence of, the artist as a person ("she deserves the world", "leave him alone"). |
+| SOCIAL | Roll-calls ("who's here in 2026") and answers to them, greetings from a country or generation, fandom identity, calls to stream, vote or request the song on radio, counting views. |
+| FAN | Devotion to, or defence of, the artist as a person ("she deserves the world", "leave him alone", "gotta support him"). A call that names streams, votes or views is SOCIAL. |
 | RESEMBLE | Says the song sounds like, reminds them of, or was heard in something else, without further analysis. |
 | QUOTE | Quotes a lyric or gives a timestamp, with no comment beyond emphasis. |
 | REACT | An evaluation with no reason given, including stock praise or blame ("timeless", "real music", "underrated", "breath of fresh air", "trash", "mid"). |
 | JOKE | A joke, meme or parody. |
 | TALK | Conversation between users: questions, answers, banter, thanks. |
-| OTHER | Promotion, spam, unintelligible. |
+| OTHER | Promotion (including pleas to support or subscribe to the commenter), spam, bare lists, unintelligible. |
 
 ## C. MUSIC: how specifically the comment talks about the music
 
 | Level | Definition |
 |---|---|
-| 0 | Nothing about the music beyond a global evaluation or reaction. |
-| 1 | Names an element of the music (voice, beat, chorus, production, a particular line) but only evaluates it. Also: says the song resembles another without saying how. |
+| 0 | Nothing about the music beyond a global evaluation or reaction. Also: an element named with nothing said about it, and the bare words "music" or "sound". |
+| 1 | Names an element of the music (voice, beat, chorus, production, a particular line) but only evaluates it. Also: says the song resembles another without saying how, or says only which element is alike ("similar vocals to X"). |
 | 1L | Paraphrases or interprets what the lyrics mean. |
-| 2 | Says something specific and checkable about how an element sounds or is built ("the bass drops out before the last chorus", "she flips into head voice on the hook"), or names what exactly is shared with another song ("same piano riff and the same breathy delivery"). |
+| 2 | Says something specific about how an element sounds or is built, which another listener could check by listening: a named technique, pattern, rhythm type or instrument role, or what happens at a particular moment ("the bass drops out before the last chorus", "she flips into head voice on the hook", "that's a plena rhythm on the hand drum"). Also: names what exactly is shared with another song ("same piano riff and the same breathy delivery", "that line is lifted from X's chorus"). |
 | 3 | Relates parts to the whole or follows the song through time: sections and their order, how something develops or returns, what the structure sets up and whether it delivers. |
 
 MUSIC is independent of stance: a hostile comment can be level 3 and a loving one level 0.
@@ -85,7 +91,13 @@ Mentioning "the chorus" only as a place ("the chorus is so good") counts as FORM
 
 POS / NEG / MIXED / NONE.
 
-If NEG or MIXED, add FORM (the main ground of the negative part):
+Further stance rules:
+
+- Reporting that the song moved you (tears, chills, comfort) is POS unless the comment says otherwise.
+- Calls to stream, vote or request the song are POS.
+- A blanket negative claim about current music or artists, posted under this video, is NEG toward this song unless the comment exempts it.
+
+If NEG or MIXED, add FORM (the ground of the negative part; if several grounds are given, the first one stated):
 
 | Code | Meaning |
 |---|---|
@@ -99,7 +111,7 @@ If NEG or MIXED, add FORM (the main ground of the negative part):
 
 ## E. Other commenters
 
-`attacks_person` (true / false), for every item: the comment insults, mocks or polices another commenter or a group of commenters ("haters", "you have no taste", "why are you even here", "stans are delusional"). Disagreeing with a claim is not an attack.
+`attacks_person` (true / false), for every item: the comment insults, mocks or polices another commenter or a group of commenters or listeners ("haters", "you have no taste", "why are you even here", "stans are delusional"). Disagreeing with a claim is not an attack. Mocking people outside the audience (politicians, a company) is not coded here.
 
 For replies only:
 
@@ -108,11 +120,11 @@ For replies only:
 
 | Code | Meaning |
 |---|---|
-| AGREE | Agrees with or extends the parent |
+| AGREE | Endorses a claim or evaluation the parent makes, or adds to it in the same direction |
 | COUNTER | Disagrees and addresses the claim, giving a reason or counter-example |
 | DISMISS | Disagrees by going after the person, not the claim |
 | BOTH | Does both |
-| OTHER | Neither agrees nor disagrees, or is clearly addressed to someone else in the thread |
+| OTHER | Neither agrees nor disagrees: answers a question or roll-call, complies with a request, thanks, echoes without evaluating, changes the subject, or is clearly addressed to someone else in the thread |
 
 ## Worked examples
 
@@ -140,6 +152,13 @@ These are invented, modelled on real cases.
 | "0:58 sounds like the menu music from [a video game]" | M, RESEMBLE, 1, NONE |
 | "Her last single was better than this one. That one I had on repeat." | Stance toward this song: NEG, BARE. Praise of the other song is not coded. |
 | "😭😭😭" | N, REACT, 0, NONE (crying emoji are ambiguous) |
+| "🇧🇷🇧🇷" | N, SOCIAL, 0, NONE |
+| "2:14 🔥" | N, QUOTE, 0, POS |
+| (reply to "who's listening in 2026?") "me" | S, SOCIAL, 0, NONE, `relation` OTHER |
+| "This song made me cry, it says everything I couldn't." | M, EMO, 0, POS |
+| "I'm a metalhead but this is fantastic." | M, REACT, 0, POS |
+| "You can hear [producer]'s touch all over this." | M, REACT, 1, POS, elements INSTR |
+| "Everyone sings the same now, zero talent." | I, REACT, 0, NEG, COPY |
 | "❤️🔥" | N, REACT, 0, POS |
 
 ## Output format
