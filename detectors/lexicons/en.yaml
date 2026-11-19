@@ -18,6 +18,9 @@ negators:
   - "hardly"
   - "barely"
 
+# Negators that are prepositions, negating only the noun phrase right after them (see es.yaml).
+preposition_negators: []
+
 # Contrastive conjunctions: a clause ends before them (as it does at . ! ? ; : and newlines).
 clause_breaks:
   - "but"

@@ -16,6 +16,9 @@ negators:
   - "nada"
   - "zero"
 
+# Negators that are prepositions, negating only the noun phrase right after them (see es.yaml).
+preposition_negators: []
+
 clause_breaks:
   - "mas"
   - "porém"
@@ -27,6 +30,7 @@ clause_breaks:
   - "exceto"
 
 idioms:
+  - "rock n roll"  # "n" is "and" here, not the short "não"
   - "não canso de"
   - "não consigo parar de"
   - "não para de"

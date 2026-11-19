@@ -12,17 +12,21 @@ negators:
   - "ninguna"
   - "ninguno"
   - "nadie"
-  - "sin"
   - "nel"
   - "nop"
   - "nunka?"
 
+# Negators that are prepositions: they negate only the noun phrase right after them
+# ("sin autotune", "sin el autotune"), not a later word ("sin palabras, la mejor").
+preposition_negators:
+  - "sin( (el|la|los|las|un|una|su|sus|mi|mis|tu|tus))?"
+
+# Not "salvo" ("except"): folded, it is also "salvó" ("saved"), and comments drop the accent.
 clause_breaks:
   - "pe+ro"
   - "sino"
   - "aunque"
   - "excepto"
-  - "salvo"
   - "embargo"
   - "obstante"
 

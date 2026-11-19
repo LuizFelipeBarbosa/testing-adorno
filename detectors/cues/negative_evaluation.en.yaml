@@ -1,7 +1,8 @@
 # Dislike. "more powerful than hate is love" is a widely quoted line, not dislike.
-- pattern: 'hate(?! is love)|hated|hates|hating|dislike[sd]?|can''?t stand|(can|could)not stand|despise[sd]?|loathe'
+# Spanish comments use "hate" as a noun for what others throw at the artist ("le tiran hate").
+- pattern: '(?<!(el|del|al|de|por|le|les|tanto|mucho|puro|tira|tiran|tiraba|tiraban|tiraron|tirar|tirando|echan|recibe|reciben) )hate(?! is love)|hated|hates|hating|dislike[sd]?|can''?t stand|(can|could)not stand|despise[sd]?|loathe'
   match: ["I hate this song", "can't stand her voice"]
-  no_match: ["haters gonna hate is love", "the only thing more powerful than hate is love", "haters"]
+  no_match: ["haters gonna hate is love", "the only thing more powerful than hate is love", "haters", "y le tiran hate", "tanto hate pa nada"]
 # Stock blame and contempt words.
 - pattern: 'trash(y)?|garbage|rubbish|mid(?![- ]?(\d|twenties|thirties|forties|fifties|sixties|seventies|eighties|nineties|night|day|dle))|meh|boring|bored|overrated|over ?hyped|over ?played|over ?produced|cringe|cringy|cringey|annoying|awful|terrible|horrible|horrendous|worst|ugly|disgusting|gross|lame|bland|generic|forgettable|flop(ped|s|ping)?|sucks?|sucked|bad(?! (bunny|ass|bitch|girl|guy))|weak(?! in)|disappoint(ing|ed|ment)?|crap(py)?|nonsense|unlistenable|unoriginal|derivative|formulaic|repetitive|cheap|pathetic|stupid|dumb|ridiculous|waste of|brain ?rot|slop|wack|corny|cheesy|tacky|basic|lazy|soulless|tone ?deaf|off ?key|out of tune|painful|irritating|tired of|sick of|enough already'
   match: ["this is trash", "so mid", "overrated af", "boring", "what a flop", "bad song"]

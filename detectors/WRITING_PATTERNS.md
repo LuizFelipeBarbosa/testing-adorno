@@ -1,8 +1,9 @@
 # Writing detector patterns
 
 How to add cue patterns and concept detectors. The machinery is in `detectors/`:
-`normalize.py` (text to views), `cues.py` (pattern store and loader), `context.py`
-(negation, frames, address, threads), `composites.py` (the concept registry),
+`normalize.py` (text to views), `language.py` (the comment's language), `cues.py`
+(pattern store and loader), `context.py` (negation, frames, address, threads),
+`composites.py` (the concept registry),
 `concepts_part1.py` and `concepts_part2.py` (the concept detectors). Read
 `docs/concepts.md` for what each concept counts and does not count.
 
@@ -22,7 +23,7 @@ original:
 | Token | Replaces |
 |---|---|
 | `<laugh>`, `<cry>` | Korean ㅋㅋ / ㅎㅎ and ㅠㅠ / ㅜㅜ runs |
-| `<emoji_pos>` | any heart, 🔥 😍 🥰 🤩 😘 👏 🙌 💯 👑 (codebook rule 6) |
+| `<emoji_pos>` | any heart (also ♡ and `<3`), 🔥 😍 🥰 🤩 😘 👏 🙌 💯 👑 (codebook rule 6) |
 | `<emoji_neg>` | 🤮 🤢 👎 💩 😴 🗑️ |
 | `<emoji_cry>` | 😭 😢 🥹 😿 🥲 |
 | `<emoji_laugh>` | 😂 🤣 😹 😆 💀 ☠️ |
@@ -34,7 +35,34 @@ original:
 
 A reply's leading @handle is removed (and remembered as `comment.addressed`).
 Title masking means `golden` in a comment on "Golden" reads `<title>`; on any
-other song it stays `golden`.
+other song it stays `golden`. Hangul spellings are masked too (골든, 헌트릭스,
+돈세이유럽미); a one-syllable Hangul name is masked only standing alone or with
+one particle (진, 진이, not 진짜). A few aliases are masked only in comments not
+written in English (see the next section): "Bad" for Bad Bunny ("Bad es el
+mejor"), which in English is the adjective.
+
+## The language of the comment
+
+`normalize` decides once which language a comment is written in
+(`comment.language`, rule in `detectors/language.py`):
+
+1. `ko` if the comment has Hangul syllables and at least as many of them as Latin
+   letters (placeholders not counted);
+2. otherwise `en`, `es` or `pt`, whichever has the most function words from short
+   lists of words frequent in that language and rare in the other two ("the",
+   "is", "you"; "el", "es", "pero"; "o", "não", "muito"), if one has strictly more;
+3. otherwise `None` (undetermined: short comments, emoji, names, other languages).
+
+This language, not the language a pattern is filed under, decides the negators
+and clause breaks that judge every hit in the comment
+(`context.judging_language`): a Korean pattern's hit is always judged as Korean;
+any other hit is judged in the comment's language when it is known, else in its
+own language. So a Portuguese pattern firing on a Spanish comment ("no es
+bonita") meets Spanish negators, and an emoji in a Portuguese comment ("tô no
+clima ❤") never meets the Spanish and English "no". A language-independent hit
+(an emoji class) in a comment of undetermined language is never negated; in a
+Korean comment, Latin-script and emoji hits are never negated. Hits are still
+attributed to the language their pattern is filed under.
 
 ## The YAML format
 
@@ -153,15 +181,30 @@ def emotional_release(comment, hits, parent=None, parent_hits=()):
 
 Helpers in `detectors/context.py`:
 
-- `is_negated(comment, hit)`: en/es/pt, a negator at most three tokens before the
-  hit in the same clause (a clause ends at `. ! ? ; :`, a newline, or before
-  "but / pero / mas / porém"); Korean, `지 않` / `지 못` after the stem or `안` /
-  `못` before the predicate. Positive idioms (`never gets old`, `can't stop`,
-  `no me canso de`, `não canso de`) are masked first.
+- `is_negated(comment, hit)`, judged in `judging_language(comment, hit)`:
+  - en/es/pt: a negator at most three tokens before the hit in the same clause,
+    or a negating preposition directly before it (Spanish `sin`, which negates
+    only the noun phrase it governs: "sin autotune", "sin el autotune", not "sin
+    palabras, la mejor"; lexicon key `preposition_negators`);
+  - Korean: `안` / `못` before the predicate (its own token, or glued to the front
+    of the hit's word, also in unspaced text: "이노래안좋아"); `지 않` / `지 못` /
+    `아니다` after the stem; and, only after a noun (the hit plus at most a case
+    particle, or a bare word not ending like a predicate), a separate `안` / `못`
+    or a word of absence (`없다`, lexicon key `absence`): "눈물이 안 나", "감동이
+    하나도 없다", "감동없음". After a predicate a following `안` belongs to the
+    next verb ("노래 좋은데 안 들어봤어").
+  Positive idioms (`never gets old`, `can't stop`, `no me canso de`, `não canso
+  de`, `눈물 없이 못`) are masked first.
 - `attribution_spans(comment)`, `exemption_spans(comment)` and `inside(hit, spans)`:
   is the cue inside "people who call this …" / "los que dicen …" / "…라는 사람",
   or inside "unlike …" / "a diferencia de …" / "…와 달리"?
-- `same_clause(comment, hit, other)`, `clause_bounds(...)`.
+- `same_clause(comment, hit, other)`, `clause_bounds(comment, index, language)`: a
+  clause ends at `. ! ? ; :`, a newline, or before a contrastive conjunction of
+  the language ("but / pero / mas / porém / 하지만"); in Korean also after a word
+  ending in `-지만`, or in `-ㄴ데` before a word with a topic particle ("노래는
+  좋은데 | 영화는 별로"; "개봉했는데 반응 좋았음" stays one clause). Pass
+  `judging_language(comment, hit)` as the language.
+- `has_negator(comment)`: any negator of the comment's language in the comment.
 - `addresses_second_person(comment)`: you / tú / você / 너…, or a reply's leading mention.
 - `parent_cid(cid)`, `is_short_reply(comment)` for thread structure.
 
@@ -174,11 +217,14 @@ function, keeping the key; the runner skips stubs.
 
 ```
 .venv/bin/python -m detectors.cues            # loader checks and opt-out list
-.venv/bin/python run_detectors.py             # whole corpus, ~10 s
+.venv/bin/python run_detectors.py             # whole corpus, ~35 s on 10 cores
 .venv/bin/python -m pytest nlp_pipeline/tests/test_detectors.py -q
 ```
 
-`run_detectors.py` writes `reports/generated/detectors/pattern_counts.csv` (one
+`run_detectors.py` spreads the corpus over worker processes (`--jobs`, default
+one per CPU; the output does not depend on the number). Each pattern runs on its
+own; a pattern whose every match contains a Hangul syllable is skipped on text
+without one. It writes `reports/generated/detectors/pattern_counts.csv` (one
 row per pattern with its corpus hit count; dead patterns show 0),
 `comment_concepts.csv` and `summary.json`. Read your dead patterns: a pattern
 that never fires is either wrong or not how people write.
@@ -211,6 +257,7 @@ What it cannot do for you:
   is not. Concessions and irony are not modelled.
 - **Spam and templates** (§1) are counted as what they say; repetition is
   measured separately (concept 2).
-- **Language of the comment** is not detected: a pattern runs on every comment,
-  and Spanish and Portuguese share words. The hit's language is the language
-  the pattern is filed under.
+- **Language of the comment** decides negation and clause breaks (see above), but
+  not which patterns run: every pattern runs on every comment, and Spanish and
+  Portuguese share words. A word that means something else in another language
+  ("outro", "corpo", "Bad") needs its own exclusion in the pattern or a mask.

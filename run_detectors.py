@@ -12,7 +12,9 @@ Writes under reports/generated/detectors/ (deterministic; run time is printed on
 
 Each comment is normalised once and its cues matched once. Comments are handled
 one thread at a time so a reply's parent is at hand without keeping the whole
-normalised corpus in memory.
+normalised corpus in memory; threads are spread over worker processes (``--jobs``)
+and their results collected in order, so the output does not depend on the number
+of workers.
 """
 
 from __future__ import annotations
@@ -21,6 +23,8 @@ import argparse
 import csv
 import hashlib
 import json
+import multiprocessing
+import os
 import time
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -39,42 +43,32 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--dataset", type=Path, default=ROOT / "data/comments_merged.json")
     parser.add_argument("--cues", type=Path, default=CUES_DIR)
     parser.add_argument("--output", type=Path, default=ROOT / "reports/generated/detectors")
+    parser.add_argument(
+        "--jobs", type=int, default=os.cpu_count() or 1, help="worker processes (1: run in this process)"
+    )
     args = parser.parse_args(argv)
     started = time.perf_counter()
 
     records = json.loads(args.dataset.read_text(encoding="utf-8"))
     cues = load_cues(args.cues)
     concepts, skipped = _written_concepts()
+    threads = list(_threads(records).values())
+    records_by_thread = [record for members in threads for record in members]
 
     flags = {}  # cid -> {concept: bool}
     pattern_hits = Counter()  # (cue, language, index, scope) -> comments matched
     masked_terms = Counter()  # (song, "kind:term") -> comments masked
     masked_kinds = Counter()  # (song, "title" | "artist") -> comments with any such mask
-    for members in _threads(records).values():
-        handles = {record["author"] for record in members}
-        normalized = {
-            record["cid"]: normalize(
-                record["text"], record["song_title"], record["artists"], record["reply"], handles
-            )
-            for record in members
-        }
-        hits = {cid: find_hits(comment, cues) for cid, comment in normalized.items()}
-        for record in members:
-            cid = record["cid"]
-            parent = parent_cid(cid)
-            scope = "reply" if record["reply"] else "top_level"
-            for key in {(hit.cue, hit.language, hit.index) for hit in hits[cid]}:
-                pattern_hits[(*key, scope)] += 1
-            for term in normalized[cid].masked:
-                masked_terms[(record["song_title"], term)] += 1
-            for kind in {term.split(":", 1)[0] for term in normalized[cid].masked}:
-                masked_kinds[(record["song_title"], kind)] += 1
-            flags[cid] = {
-                key: bool(
-                    detector(normalized[cid], hits[cid], normalized.get(parent), hits.get(parent, ()))
-                )
-                for key, detector in concepts.items()
-            }
+    for record, result in zip(records_by_thread, _detect_all(threads, args.cues, args.jobs)):
+        cid, comment_flags, pattern_keys, masked = result
+        scope = "reply" if record["reply"] else "top_level"
+        for key in pattern_keys:
+            pattern_hits[(*key, scope)] += 1
+        for term in masked:
+            masked_terms[(record["song_title"], term)] += 1
+        for kind in {term.split(":", 1)[0] for term in masked}:
+            masked_kinds[(record["song_title"], kind)] += 1
+        flags[cid] = comment_flags
 
     args.output.mkdir(parents=True, exist_ok=True)
     _write_concepts(args.output / "comment_concepts.csv", records, flags, list(concepts))
@@ -119,6 +113,53 @@ def main(argv: list[str] | None = None) -> None:
         print(f"  {key}: {counts['all']} (top-level {counts['top_level']}, replies {counts['reply']})")
     print(f"skipped {len(skipped)} concepts without detectors; {len(summary['boundary_opt_outs'])} boundary opt-outs")
     print(f"wrote {args.output}; finished in {time.perf_counter() - started:.1f}s")
+
+
+def _detect_all(threads: list[list[dict]], cues_dir: Path, jobs: int):
+    """Detection results for every record, thread by thread, in the order of ``threads``.
+
+    Threads are independent, so they are spread over ``jobs`` worker processes; the
+    results come back in order, so the output does not depend on ``jobs``.
+    """
+    if jobs <= 1:
+        _start_worker(cues_dir)
+        for members in threads:
+            yield from _detect_thread(members)
+        return
+    with multiprocessing.Pool(jobs, initializer=_start_worker, initargs=(cues_dir,)) as pool:
+        for results in pool.imap(_detect_thread, threads, chunksize=64):
+            yield from results
+
+
+_worker: dict = {}  # the cues and concept detectors of this process, set by _start_worker
+
+
+def _start_worker(cues_dir: Path) -> None:
+    _worker["cues"] = load_cues(cues_dir)
+    _worker["concepts"], _ = _written_concepts()
+
+
+def _detect_thread(members: list[dict]) -> list[tuple[str, dict, set, tuple]]:
+    """(cid, concept flags, cue patterns that matched, masked terms) for each record of
+    one thread. Each comment is normalised and matched once; a reply sees its parent."""
+    cues, concepts = _worker["cues"], _worker["concepts"]
+    handles = {record["author"] for record in members}
+    normalized = {
+        record["cid"]: normalize(record["text"], record["song_title"], record["artists"], record["reply"], handles)
+        for record in members
+    }
+    hits = {cid: find_hits(comment, cues) for cid, comment in normalized.items()}
+    results = []
+    for record in members:
+        cid = record["cid"]
+        parent = parent_cid(cid)
+        comment_flags = {
+            key: bool(detector(normalized[cid], hits[cid], normalized.get(parent), hits.get(parent, ())))
+            for key, detector in concepts.items()
+        }
+        pattern_keys = {(hit.cue, hit.language, hit.index) for hit in hits[cid]}
+        results.append((cid, comment_flags, pattern_keys, normalized[cid].masked))
+    return results
 
 
 def _written_concepts() -> tuple[dict, dict]:

@@ -1,3 +1,3 @@
-- pattern: (the |music |record |entertainment |kpop |k-pop |pop |recording )?industry|record labels?|(the|her|his|their|big|major|music) labels?|record (company|companies|execs?|executives)|corporate|corporations?|corpos?|(music |label |record )?executives|boardroom|marketing|marketed|pr (team|machine|campaign|stunt|agency)|publicity|promo(tion|ted|ting|tes)?|hollywood|algorithms?|playlists? (placement|push)|radio (rotation|play|stations)
+- pattern: (the |music |record |entertainment |kpop |k-pop |pop |recording )?industry|record labels?|(the|her|his|their|big|major|music) labels?|record (company|companies|execs?|executives)|corporate|corporations?|(music |label |record )?executives|boardroom|marketing|marketed|pr (team|machine|campaign|stunt|agency)|publicity|promo(tion|ted|ting|tes)?|hollywood|algorithms?|playlists? (placement|push)|radio (rotation|play|stations)
   match: ["the industry that generated entire s", "K-pop is one of the most corporate music genres", "a marketing team", "Hollywood and the music industry"]
-  no_match: ["a label on the jar", "industrious"]
+  no_match: ["a label on the jar", "industrious", "o misterio do corpo"]

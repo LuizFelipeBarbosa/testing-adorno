@@ -18,25 +18,39 @@ from typing import Sequence
 
 import regex
 
-from detectors.composites import ELEMENT_CODES, cue_hits, register
-from detectors.context import attribution_spans, clause_bounds, exemption_spans, inside, is_negated
+from detectors.composites import ELEMENT_CODES, cue_hits, reads_as_prose, register
+from detectors.context import (
+    attribution_spans,
+    clause_bounds,
+    exemption_spans,
+    inside,
+    is_negated,
+    judging_language,
+)
 from detectors.cues import CueHit
 from detectors.normalize import Comment
 
-COMMENT_TARGET_WINDOW = 3  # tokens after a cue in which a comment word makes it about a comment
+COMMENT_TARGET_WINDOW = 3  # tokens on either side of a cue in which a comment word makes it about a comment
 SECTION_RELATION_WINDOW = 6  # tokens between a section word and a word relating parts
 
 # --- Shared helpers ------------------------------------------------------------------------
 
 # Pasted lyrics name verses, choruses and words without saying anything about them.
-_SECTION_LABEL = regex.compile(r"\[\s*(verse|chorus|pre.?chorus|intro|outro|bridge|hook|coro|verso|estribillo)")
-_LYRICS_HEADING = regex.compile(r"^(lyrics|letra|letras|letra de la cancion)\s*[:(\n]")
+# Section labels as lyric sites write them in English, Spanish, Portuguese and Korean.
+_SECTION_LABEL = regex.compile(
+    r"\[\s*(verse|chorus|pre.?chorus|post.?chorus|intro|outro|bridge|hook|interlude|refrain"
+    r"|coro|pre.?coro|verso|estrofa|estribillo|puente|interludio"
+    r"|refrao|pre.?refrao|estrofe|ponte"
+    r"|후렴|벌스|브릿지|브리지|인트로|아웃트로|훅|코러스|프리 ?코러스|\d\s*절)"
+)
+_LYRICS_HEADING = regex.compile(r"^(lyrics|letra|letras|letra de la cancion|가사)\s*[:(\n]")
 _PASTED_LYRICS_MIN_LINES = 8
 _PASTED_LYRICS_MAX_LINE_LENGTH = 45  # median characters per line; lyric lines are short
 
 
 def _is_pasted_lyrics(comment: Comment) -> bool:
-    """Section labels ("[Verse 1]"), a "Lyrics:" heading, or many short lines."""
+    """Section labels ("[Verse 1]", "[Refrão]", "[후렴]"), a "Lyrics:" heading, or many
+    short lines that do not read as prose."""
     text = comment.folded
     if _SECTION_LABEL.search(text) or _LYRICS_HEADING.match(text):
         return True
@@ -44,6 +58,7 @@ def _is_pasted_lyrics(comment: Comment) -> bool:
     return (
         len(lines) >= _PASTED_LYRICS_MIN_LINES
         and median(len(line) for line in lines) <= _PASTED_LYRICS_MAX_LINE_LENGTH
+        and not reads_as_prose(lines)
     )
 
 
@@ -52,13 +67,15 @@ def _overlaps(hit: CueHit, others: Sequence[CueHit]) -> bool:
 
 
 def _aimed_at_comment(comment: Comment, hit: CueHit, comment_targets: Sequence[CueHit]) -> bool:
-    """Is a word for a comment or commenter (cue ``comment_target``) right after the
-    hit in its clause? ("a generic comment", "copy-paste replies")"""
-    _, clause_end = clause_bounds(comment, hit.token_start, "en")
-    return any(
-        hit.token_end <= target.token_start < min(clause_end, hit.token_end + COMMENT_TARGET_WINDOW)
-        for target in comment_targets
-    )
+    """Is a word for a comment or commenter (cue ``comment_target``) next to the hit in
+    its clause, within a few tokens on either side? The noun comes after the
+    adjective in English ("a generic comment", "copy-paste replies") and before it in
+    Spanish, Portuguese and Korean ("un comentario genérico", "comentário genérico",
+    "댓글 진짜 뻔하다")."""
+    clause_start, clause_end = clause_bounds(comment, hit.token_start, judging_language(comment, hit))
+    after = range(hit.token_end, min(clause_end, hit.token_end + COMMENT_TARGET_WINDOW))
+    before = range(max(clause_start, hit.token_start - COMMENT_TARGET_WINDOW), hit.token_start)
+    return any(target.token_start in after or target.token_end - 1 in before for target in comment_targets)
 
 
 def _asserted_hits(
@@ -158,14 +175,24 @@ def voicing_commodity_critique(
 def _relates_sections(hits: Sequence[CueHit]) -> bool:
     """A section word (cue ``element_form``) near a word relating parts (cue
     ``form_relation``: before, comes back, repeats, never returns, ...). A section merely
-    named and praised ("the bridge is everything") has no such word."""
+    named and praised ("the bridge is everything") has no such word. A relation word
+    that is the section word itself ("structure" is both) does not count; one in the
+    same token does, which is how Korean writes it ("후렴전에", "브릿지없이")."""
     relations = cue_hits(hits, "form_relation")
     return any(
-        not inside(relation, [(section.token_start, section.token_end)])  # "structure" is both
+        not _same_text(relation, section)
         and abs(relation.token_start - section.token_start) <= SECTION_RELATION_WINDOW
         for section in cue_hits(hits, "element_form")
         for relation in relations
     )
+
+
+def _same_text(hit: CueHit, other: CueHit) -> bool:
+    """Do two hits cover the same characters? Offsets are per view, so hits on different
+    views are compared by token."""
+    if hit.view == other.view:
+        return hit.start < other.end and other.start < hit.end
+    return hit.token_start < other.token_end and other.token_start < hit.token_end
 
 
 def harmony_or_form_talk(

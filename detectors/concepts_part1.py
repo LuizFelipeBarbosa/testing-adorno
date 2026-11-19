@@ -13,15 +13,19 @@ from __future__ import annotations
 
 from typing import Sequence
 
-from detectors.composites import ELEMENT_CODES, cue_hits, not_written, register
+import regex
+
+from detectors.composites import ELEMENT_CODES, cue_hits, not_written, reads_as_prose, register
 from detectors.context import (
     TokenSpan,
     addresses_second_person,
     attribution_spans,
     clause_bounds,
     exemption_spans,
+    has_negator,
     inside,
     is_negated,
+    judging_language,
     same_clause,
     second_person_tokens,
 )
@@ -47,6 +51,9 @@ LYRIC_SHEET_MIN_LINES = 5
 LYRIC_SHEET_MAX_LINE_WORDS = 12
 LYRIC_SHEET_SHORT_SHARE = 0.8  # share of lines that must be short for a block of lines to read as lyrics
 QUOTED_SHARE = 0.5  # share of the comment's words inside quotation marks for a quote to be the point
+# Word limits count a Korean word as 1.5: it carries the particles and endings that
+# English, Spanish and Portuguese write as separate words ("여기 있어요", "I am here").
+KOREAN_WORD_WEIGHT = 1.5
 
 
 # --- Concept 1: enthusiasm that names no musical item ------------------------------
@@ -144,26 +151,33 @@ def _criticises_song(comment: Comment, hits: Sequence[CueHit]) -> bool:
 def _aimed_elsewhere(comment: Comment, hits: Sequence[CueHit], hit: CueHit) -> bool:
     """Is an evaluation about something other than this song (codebook general rule 3)?
 
-    It is when its clause names a comment ("underrated comment"), a greeting's
-    place ("hello from Bucharest, an underrated city"), or another object such as
-    the film the song comes from ("great movie") with no word for the song; or, in
-    a reply, addresses "you" (the other commenter) or offers them a courtesy
-    ("congrats!", "happy for you") without naming the song or artist.
+    It is when its clause names a comment ("underrated comment"); when it follows a
+    greeting's place in its clause with no word for the song ("hello from Bucharest,
+    an underrated city", but not "Muito bom, um salve do Brasil" or "love from Brazil,
+    amazing song"); when its clause names another object such as the film the song
+    comes from ("great movie") with no word for the song; or, in a reply, when it
+    addresses "you" (the other commenter) or offers them a courtesy ("congrats!",
+    "happy for you") without naming the song or artist.
     """
     def in_clause(name: str) -> bool:
         return any(same_clause(comment, hit, other) for other in cue_hits(hits, name))
 
-    if in_clause("comment_target") or any(
-        same_clause(comment, hit, origin) and not _is_placeholder(comment, origin)
+    if in_clause("comment_target"):
+        return True
+    names_song = in_clause("song_reference")
+    if not names_song and any(
+        origin.token_start < hit.token_start
+        and same_clause(comment, hit, origin)
+        and not _is_placeholder(comment, origin)
         for origin in cue_hits(hits, "origin_statement")
     ):
         return True
-    if in_clause("non_song_target") and not in_clause("song_reference"):
+    if in_clause("non_song_target") and not names_song:
         return True
-    if comment.is_reply and not in_clause("song_reference"):
+    if comment.is_reply and not names_song:
         if in_clause("commenter_courtesy"):
             return True
-        start, end = clause_bounds(comment, hit.token_start, "en")
+        start, end = clause_bounds(comment, hit.token_start, judging_language(comment, hit))
         return any(start <= index < end for index in second_person_tokens(comment))
     return False
 
@@ -300,7 +314,7 @@ def _is_date_stamp(comment: Comment, hits: Sequence[CueHit]) -> bool:
         return False
     dated = {index for hit in dates for index in range(hit.token_start, hit.token_end)}
     other_words = [index for index in _words(comment) if index not in dated]
-    return len(other_words) <= DATE_STAMP_MAX_WORDS
+    return _word_count(comment, other_words) <= DATE_STAMP_MAX_WORDS
 
 
 def _states_origin(comment: Comment, hits: Sequence[CueHit]) -> bool:
@@ -309,18 +323,29 @@ def _states_origin(comment: Comment, hits: Sequence[CueHit]) -> bool:
     origins = _asserted(comment, hits, "origin_statement")
     if any(not _is_placeholder(comment, hit) for hit in origins):
         return True
-    return bool(origins) and len(_words(comment)) <= FLAG_COMMENT_MAX_WORDS
+    return bool(origins) and _word_count(comment, _words(comment)) <= FLAG_COMMENT_MAX_WORDS
 
 
 def _answers_rollcall(comment: Comment, hits: Sequence[CueHit]) -> bool:
-    """Declares the replier's presence, date or place: a short reply ("me", "here",
-    "Bulgaria 🇧🇬") that is not a verdict on the song ("mid song"), or any reply
-    stating an origin. Emoji alone are a reaction, not an answer (codebook rule 6),
-    unless they are flags."""
+    """Answers the prompt for the replier, declaring presence, date or place
+    (supplement, ROLLCALL_ANSWER): any reply stating an origin, or a short reply ("me",
+    "yo", "here", "Bulgaria 🇧🇬", "13 jan") that does none of what an answer does not do:
+
+    * give a verdict on the song, praise or blame ("mid song", "me encanta muchísimo",
+      "a versão brasileira ficou melhor"): that is a reaction;
+    * address the other commenter ("@ tu madre"): that is chat;
+    * deny or negate ("no todos...", "não"): that answers nobody's presence.
+
+    Emoji alone are a reaction, not an answer (codebook rule 6), unless they are flags.
+    """
     if cue_hits(hits, "origin_statement"):
         return True
     words = _words(comment)
-    return 0 < len(words) <= ROLLCALL_ANSWER_MAX_WORDS and not _asserted(comment, hits, "negative_evaluation")
+    if not words or _word_count(comment, words) > ROLLCALL_ANSWER_MAX_WORDS:
+        return False
+    praise = [hit for hit in _asserted(comment, hits, "positive_evaluation") if not _is_placeholder(comment, hit)]
+    blame = _asserted(comment, hits, "negative_evaluation")
+    return not (praise or blame or second_person_tokens(comment) or has_negator(comment))
 
 
 # --- Concept 7: fans doing the promotion -------------------------------------------------
@@ -379,11 +404,12 @@ def _quote_body(comment: Comment, hit: CueHit) -> str:
 
 
 def _is_lyric_sheet(comment: Comment, hits: Sequence[CueHit]) -> bool:
-    """A lyric header ("[Verse 1]", "Lyrics:"), or many short lines in a row."""
+    """A lyric header ("[Verse 1]", "Lyrics:"), or many short lines in a row that do
+    not read as prose (a story told one sentence per line is not a lyric sheet)."""
     if cue_hits(hits, "lyrics_header"):
         return True
     lines = [line for line in comment.plain.split("\n") if line.strip()]
-    if len(lines) < LYRIC_SHEET_MIN_LINES:
+    if len(lines) < LYRIC_SHEET_MIN_LINES or reads_as_prose(lines):
         return False
     short = sum(len(line.split()) <= LYRIC_SHEET_MAX_LINE_WORDS for line in lines)
     return short >= LYRIC_SHEET_SHORT_SHARE * len(lines)
@@ -495,6 +521,14 @@ def _is_placeholder(comment: Comment, hit: CueHit) -> bool:
 def _words(comment: Comment) -> list[int]:
     """Indices of word tokens (placeholders such as <emoji_pos> are not words)."""
     return [index for index, token in enumerate(comment.tokens) if token.text not in PLACEHOLDERS]
+
+
+_HANGUL_SYLLABLE = regex.compile(r"[가-힣]")
+
+
+def _word_count(comment: Comment, indices: Sequence[int]) -> float:
+    """The number of words at these token indices, a Korean word counting KOREAN_WORD_WEIGHT."""
+    return sum(KOREAN_WORD_WEIGHT if _HANGUL_SYLLABLE.search(comment.tokens[index].text) else 1 for index in indices)
 
 
 def _only_affirms(comment: Comment, hits: Sequence[CueHit]) -> bool:

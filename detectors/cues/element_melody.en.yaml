@@ -1,6 +1,6 @@
-- pattern: melod(y|ies|ic|ically|ious|iously)
+- pattern: melod(y|ies|ic(?! (house|techno|trance|dubstep))|ically|ious|iously)
   match: ["soulfull melodies", "none of the melody or production", "melodically it's simple"]
-  no_match: ["a melodrama"]
+  no_match: ["a melodrama", "EDM melodic house remix"]
 - pattern: (the|enough|no|simple|main) tunes?(?! in(?!\p{L}))
   match: ["the tune is so catchy", "not enough tune and overproduced"]
   no_match: ["stay tuned", "Luny Tunes", "Love this tune!!", "tune in tonight"]

@@ -24,6 +24,8 @@ from __future__ import annotations
 
 from typing import Callable, Sequence
 
+import regex
+
 from detectors.cues import CueHit
 from detectors.normalize import Comment
 
@@ -61,6 +63,19 @@ def not_written(key: str, detection: str) -> Detector:
 def cue_hits(hits: Sequence[CueHit], name: str) -> list[CueHit]:
     """The hits of one cue."""
     return [hit for hit in hits if hit.cue == name]
+
+
+PROSE_LINE_SHARE = 0.25  # share of lines ending a sentence from which a block of lines reads as prose
+_SENTENCE_END = regex.compile(r"[.!?…]\s*(?:<[a-z_]+>\s*)*$")  # trailing emoji tokens ignored
+
+
+def reads_as_prose(lines: Sequence[str]) -> bool:
+    """Do a quarter or more of the non-empty lines end a sentence (. ! ? …)? Lyric
+    lines almost never do; a story or an argument written one sentence per line does,
+    so a block of short lines that reads as prose is not a pasted lyric sheet."""
+    lines = [line for line in lines if line.strip()]
+    ended = sum(bool(_SENTENCE_END.search(line)) for line in lines)
+    return bool(lines) and ended >= PROSE_LINE_SHARE * len(lines)
 
 
 # The parts register their detectors when imported. They import the names above,

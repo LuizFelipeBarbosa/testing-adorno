@@ -74,6 +74,7 @@ class CuePattern:
     no_boundary: str | None  # the written reason, if the boundary was dropped
     context: str | None  # the written reason, for a short Korean pattern
     file: str  # the file the entry is written in
+    needs_hangul: bool  # every match contains a Hangul syllable, so text without one is skipped
 
 
 @dataclass(frozen=True)
@@ -84,7 +85,7 @@ class Cue:
     file: str  # the base file, <cue>.yaml
     paths: tuple[Path, ...]  # the base file and any <cue>.<lang>.yaml files
     patterns: tuple[CuePattern, ...]
-    prefilters: dict  # view -> one alternation of all the cue's patterns on that view
+    by_view: tuple[tuple[str, tuple[CuePattern, ...]], ...]  # the patterns grouped by view, in VIEWS order
 
 
 @dataclass(frozen=True)
@@ -113,15 +114,20 @@ def load_cues(directory: Path = CUES_DIR) -> dict[str, Cue]:
 
 
 def find_hits(comment: Comment, cues: dict[str, Cue]) -> list[CueHit]:
-    """Every match of every cue pattern in the comment, in cue and pattern order."""
+    """Every match of every cue pattern in the comment, in cue order, then view
+    order (folded before plain), then pattern order.
+
+    Each pattern runs on its own: one alternation of a cue's patterns is slower
+    in the regex engine than its parts. A pattern whose every match contains a
+    Hangul syllable is skipped on text that has none (most of the corpus).
+    """
+    has_hangul = {view: bool(_HANGUL_SYLLABLE.search(comment.view(view))) for view in VIEWS}
     hits = []
     for cue in cues.values():
-        for view, prefilter in cue.prefilters.items():
+        for view, patterns in cue.by_view:
             text = comment.view(view)
-            if not prefilter.search(text):
-                continue
-            for pattern in cue.patterns:
-                if pattern.view != view:
+            for pattern in patterns:
+                if pattern.needs_hangul and not has_hangul[view]:
                     continue
                 for match in pattern.regex.finditer(text):
                     token_start, token_end = comment.token_span(view, *match.span())
@@ -186,6 +192,7 @@ def compile_pattern(source: str, language: str, view: str = "folded", bounded: b
 # --- Loading -------------------------------------------------------------------
 
 _HANGUL = regex.compile(r"\p{Hangul}")
+_HANGUL_SYLLABLE = regex.compile(r"[가-힣]")
 _TRIPLE_LETTER = regex.compile(r"(\p{L})\1{2,}")
 _STEM = regex.compile(r"(?<![\\\p{L}])(\p{L}+)\*(?=$|[\s|)])")
 _STEM_TAIL = r"[\p{L}\p{M}\p{N}]*"
@@ -297,7 +304,7 @@ def _load_cue(name: str, base: Path, language_files: dict[str, Path]) -> Cue:
         file=where,
         paths=(base, *(path for _, path in sorted(language_files.items()))),
         patterns=tuple(patterns),
-        prefilters=_prefilters(patterns),
+        by_view=_by_view(patterns),
     )
 
 
@@ -331,7 +338,8 @@ def _load_entry(entry, cue: str, language: str, index: int, file: str) -> CuePat
     except ValueError as error:
         raise CueError(f"{label}: {error}") from None
     _check_examples(compiled, view, entry, label)
-    return CuePattern(cue, language, index, source, view, compiled, no_boundary, context, file)
+    needs_hangul = _min_syllables(_parse(source)) >= 1
+    return CuePattern(cue, language, index, source, view, compiled, no_boundary, context, file, needs_hangul)
 
 
 def _reason(entry: dict, key: str, label: str) -> str | None:
@@ -357,13 +365,9 @@ def _check_examples(compiled: regex.Pattern, view: str, entry: dict, label: str)
                 raise CueError(f"{label}: no_match example {example!r} matches ({found.group()!r})")
 
 
-def _prefilters(patterns: list[CuePattern]) -> dict:
-    prefilters = {}
-    for view in VIEWS:
-        on_view = [pattern.regex.pattern for pattern in patterns if pattern.view == view]
-        if on_view:
-            prefilters[view] = regex.compile("|".join(f"(?:{p})" for p in on_view))
-    return prefilters
+def _by_view(patterns: list[CuePattern]) -> tuple[tuple[str, tuple[CuePattern, ...]], ...]:
+    grouped = ((view, tuple(pattern for pattern in patterns if pattern.view == view)) for view in VIEWS)
+    return tuple((view, on_view) for view, on_view in grouped if on_view)
 
 
 def _display(path: Path) -> str:
@@ -375,15 +379,20 @@ def _display(path: Path) -> str:
 
 def _require_two_syllables(source: str) -> None:
     """Every match of a Korean pattern must contain at least two Hangul syllables."""
-    try:
-        parsed = re._parser.parse(regex.sub(r"\\[pP]\{[^}]*\}", ".", source))
-    except re.error:
-        parsed = []
-    if _min_syllables(parsed) < MIN_KOREAN_SYLLABLES:
+    if _min_syllables(_parse(source)) < MIN_KOREAN_SYLLABLES:
         raise ValueError(
             f"Korean patterns match as substrings, so every match needs at least "
             f"{MIN_KOREAN_SYLLABLES} syllables; lengthen it or add 'context: <reason>'"
         )
+
+
+def _parse(source: str):
+    """The pattern parsed by the standard library, with \\p{...} classes read as any
+    character (so the syllable count below is a lower bound); [] if it cannot parse."""
+    try:
+        return re._parser.parse(regex.sub(r"\\[pP]\{[^}]*\}", ".", source))
+    except re.error:
+        return []
 
 
 def _min_syllables(items) -> int:
