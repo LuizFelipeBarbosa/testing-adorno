@@ -1,0 +1,60 @@
+{
+  "seed": 20261118,
+  "max_replies_per_thread": 150,
+  "critical_parents": 160,
+  "strict_critical_parents": 15,
+  "set_aside_critical_in_a_only": 3,
+  "set_aside_item_ids": [
+    "C00443",
+    "C00808",
+    "C00899"
+  ],
+  "control_parents": 320,
+  "control_shortfalls": [],
+  "threads": 480,
+  "reply_items": 1534,
+  "replies_dropped_by_cap": 2073,
+  "capped_threads": 3,
+  "stored_replies_per_thread": {
+    "all": {
+      "count": 480,
+      "min": 1,
+      "median": 1.0,
+      "p90": 3.0,
+      "p99": 79.1,
+      "max": 987,
+      "total": 3607
+    },
+    "critical": {
+      "count": 160,
+      "min": 1,
+      "median": 1.0,
+      "p90": 3.0,
+      "p99": 55.73,
+      "max": 617,
+      "total": 979
+    },
+    "control": {
+      "count": 320,
+      "min": 1,
+      "median": 1.0,
+      "p90": 3.0,
+      "p99": 69.02,
+      "max": 987,
+      "total": 2628
+    }
+  },
+  "reply_items_per_thread": {
+    "count": 480,
+    "min": 1,
+    "median": 1.0,
+    "p90": 3.0,
+    "p99": 79.1,
+    "max": 150,
+    "total": 1534
+  },
+  "batches": {
+    "replies_a": 13,
+    "replies_b": 12
+  }
+}
