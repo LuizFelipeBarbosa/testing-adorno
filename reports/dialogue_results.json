@@ -1,0 +1,1992 @@
+{
+  "meta": {
+    "dataset_sha256": "5791c24f8f7c0d99fb15777f1aceb4275f0f4b23e6104bea954ab73a90aeb2bf",
+    "seed": 20261118,
+    "draws": 20000,
+    "bootstrap_replicates": 2000,
+    "sampled_threads": 200,
+    "labels_read": {
+      "pass_a": {
+        "files": 17,
+        "records_read": 200,
+        "valid_records": 200
+      },
+      "pass_b": {
+        "files": 17,
+        "records_read": 200,
+        "valid_records": 200
+      }
+    },
+    "inputs_present": {
+      "threads_frame": true,
+      "strata": true,
+      "labels_pass_a": true,
+      "labels_pass_b": true
+    },
+    "rules_sha256": "81521f31ab6e75e00a218b292a4b824501ed629a642259338e5ef99d42a0a51f",
+    "codebook_sha256": "01e3e80c4d8c1e1e11d2e334fe2a4379560f0b6fb6a9d86eb8a7a0e85e1ecf11",
+    "interpretations": [
+      "Consensus is per field; thread_critique and single_critique are decided code by code. A field the passes code differently is unresolved, and a thread missing from a pass is unresolved on every field.",
+      "Unresolved counted both ways, taking only the two values its raters gave (docs/dialogue_rules.md): for each estimate, each thread takes, over those two values of each unresolved field the estimate reads, the state that makes the share smallest (unresolved_as_false) or largest (unresolved_as_true). Combinations the codebook forbids (a thread-level code below its single-comment code, MUSIC 1 and 1L ranking equally; manner other than NONE without disagreement) are not considered. The interval is the envelope of the two scenarios, and the verdict is read from it.",
+      "A thread missing from a pass (labels still incomplete, or an invalid record dropped with --allow-invalid) has no pair of rater values: its fields range over every allowed value.",
+      "Weighted shares: estimates._Estimator over the thread strata (Dirichlet posterior with Jeffreys prior per sampled stratum; a stratum taken whole contributes its counts exactly). Its private _strata_in and _scenario methods are called directly so that the unresolved states can respect the codebook's constraints.",
+      "Decision rule: 'If only emergent argument clears the bar' is read as: the emergent share is consistent with the hypothesis while the share leaving out emergent argument is not. The finding is then 'conversations debate'.",
+      "'Critical only through a single comment': among critical threads, the share not emergent (every critical feature of the thread is reached by one comment alone).",
+      "Sensitivity without truncated threads: the population becomes the conversation threads with at most 25 stored replies; each stratum is re-weighted with N_h and n_h counted within that subpopulation (the 30+ band drops out).",
+      "Agreement is unweighted over the sampled threads coded in both passes; the derived indicators are also compared pass against pass. 'unsure' is reported, not used."
+    ]
+  },
+  "validation": {
+    "violations": 0,
+    "messages": []
+  },
+  "available": true,
+  "coverage": {
+    "sampled_threads": 200,
+    "coded_in_pass_a": 200,
+    "coded_in_pass_b": 200,
+    "coded_in_both": 200,
+    "not_coded_in_both": []
+  },
+  "agreement": {
+    "threads": 200,
+    "fields": {
+      "exchange": {
+        "n_items": 200,
+        "excluded_unresolved": 0,
+        "raw_agreement": {
+          "estimate": 0.93,
+          "lower": 0.89,
+          "upper": 0.96
+        },
+        "cohen_kappa": {
+          "estimate": 0.774448,
+          "lower": 0.648188,
+          "upper": 0.873888
+        },
+        "gwet_ac1": {
+          "estimate": 0.917152,
+          "lower": 0.870187,
+          "upper": 0.954933
+        },
+        "confusion_matrix": {
+          "PARALLEL": {
+            "PARALLEL": 23,
+            "RESPONSIVE": 0,
+            "SUSTAINED": 0
+          },
+          "RESPONSIVE": {
+            "PARALLEL": 0,
+            "RESPONSIVE": 157,
+            "SUSTAINED": 5
+          },
+          "SUSTAINED": {
+            "PARALLEL": 0,
+            "RESPONSIVE": 9,
+            "SUSTAINED": 6
+          }
+        }
+      },
+      "topic": {
+        "n_items": 200,
+        "excluded_unresolved": 0,
+        "raw_agreement": {
+          "estimate": 0.93,
+          "lower": 0.89,
+          "upper": 0.965
+        },
+        "cohen_kappa": {
+          "estimate": 0.9025,
+          "lower": 0.848785,
+          "upper": 0.950523
+        },
+        "gwet_ac1": {
+          "estimate": 0.918265,
+          "lower": 0.872618,
+          "upper": 0.959038
+        },
+        "confusion_matrix": {
+          "SONG": {
+            "SONG": 42,
+            "ARTIST": 1,
+            "VIDEO": 1,
+            "FANS": 0,
+            "INDUSTRY": 0,
+            "OTHER": 0
+          },
+          "ARTIST": {
+            "SONG": 0,
+            "ARTIST": 24,
+            "VIDEO": 0,
+            "FANS": 4,
+            "INDUSTRY": 0,
+            "OTHER": 0
+          },
+          "VIDEO": {
+            "SONG": 0,
+            "ARTIST": 0,
+            "VIDEO": 27,
+            "FANS": 1,
+            "INDUSTRY": 0,
+            "OTHER": 0
+          },
+          "FANS": {
+            "SONG": 2,
+            "ARTIST": 1,
+            "VIDEO": 2,
+            "FANS": 82,
+            "INDUSTRY": 0,
+            "OTHER": 0
+          },
+          "INDUSTRY": {
+            "SONG": 0,
+            "ARTIST": 0,
+            "VIDEO": 0,
+            "FANS": 0,
+            "INDUSTRY": 1,
+            "OTHER": 0
+          },
+          "OTHER": {
+            "SONG": 0,
+            "ARTIST": 0,
+            "VIDEO": 0,
+            "FANS": 1,
+            "INDUSTRY": 1,
+            "OTHER": 10
+          }
+        }
+      },
+      "manner": {
+        "n_items": 200,
+        "excluded_unresolved": 0,
+        "raw_agreement": {
+          "estimate": 0.96,
+          "lower": 0.93,
+          "upper": 0.985
+        },
+        "cohen_kappa": {
+          "estimate": 0.85108,
+          "lower": 0.747964,
+          "upper": 0.936038
+        },
+        "gwet_ac1": {
+          "estimate": 0.956069,
+          "lower": 0.92157,
+          "upper": 0.983514
+        },
+        "confusion_matrix": {
+          "REASONS": {
+            "REASONS": 4,
+            "PERSONAL": 0,
+            "BOTH": 1,
+            "NONE": 0
+          },
+          "PERSONAL": {
+            "REASONS": 0,
+            "PERSONAL": 13,
+            "BOTH": 1,
+            "NONE": 0
+          },
+          "BOTH": {
+            "REASONS": 1,
+            "PERSONAL": 3,
+            "BOTH": 6,
+            "NONE": 0
+          },
+          "NONE": {
+            "REASONS": 0,
+            "PERSONAL": 2,
+            "BOTH": 0,
+            "NONE": 169
+          }
+        }
+      },
+      "thread_reasons": {
+        "n_items": 200,
+        "excluded_unresolved": 0,
+        "raw_agreement": {
+          "estimate": 0.975,
+          "lower": 0.95,
+          "upper": 0.995
+        },
+        "cohen_kappa": {
+          "estimate": 0.86769,
+          "lower": 0.731086,
+          "upper": 0.965794
+        },
+        "gwet_ac1": {
+          "estimate": 0.972393,
+          "lower": 0.944655,
+          "upper": 0.994507
+        },
+        "confusion_matrix": {
+          "NONE": {
+            "NONE": 177,
+            "ONE_SIDE": 3,
+            "BOTH_SIDES": 1
+          },
+          "ONE_SIDE": {
+            "NONE": 1,
+            "ONE_SIDE": 11,
+            "BOTH_SIDES": 0
+          },
+          "BOTH_SIDES": {
+            "NONE": 0,
+            "ONE_SIDE": 0,
+            "BOTH_SIDES": 7
+          }
+        }
+      },
+      "single_reasons": {
+        "n_items": 200,
+        "excluded_unresolved": 0,
+        "raw_agreement": {
+          "estimate": 0.975,
+          "lower": 0.95,
+          "upper": 0.995
+        },
+        "cohen_kappa": {
+          "estimate": 0.858035,
+          "lower": 0.711707,
+          "upper": 0.966975
+        },
+        "gwet_ac1": {
+          "estimate": 0.972588,
+          "lower": 0.944568,
+          "upper": 0.994566
+        },
+        "confusion_matrix": {
+          "NONE": {
+            "NONE": 178,
+            "ONE_SIDE": 4,
+            "BOTH_SIDES": 0
+          },
+          "ONE_SIDE": {
+            "NONE": 1,
+            "ONE_SIDE": 17,
+            "BOTH_SIDES": 0
+          },
+          "BOTH_SIDES": {
+            "NONE": 0,
+            "ONE_SIDE": 0,
+            "BOTH_SIDES": 0
+          }
+        }
+      },
+      "thread_music": {
+        "n_items": 200,
+        "excluded_unresolved": 0,
+        "raw_agreement": {
+          "estimate": 0.96,
+          "lower": 0.93,
+          "upper": 0.985
+        },
+        "cohen_kappa": {
+          "estimate": 0.909276,
+          "lower": 0.847098,
+          "upper": 0.96542
+        },
+        "gwet_ac1": {
+          "estimate": 0.955048,
+          "lower": 0.921258,
+          "upper": 0.983274
+        },
+        "quadratic_weighted_kappa": {
+          "estimate": 0.944222,
+          "lower": 0.893237,
+          "upper": 0.982519
+        },
+        "confusion_matrix": {
+          "0": {
+            "0": 141,
+            "1": 0,
+            "1L": 1,
+            "2": 0,
+            "3": 0
+          },
+          "1": {
+            "0": 4,
+            "1": 37,
+            "1L": 1,
+            "2": 1,
+            "3": 0
+          },
+          "1L": {
+            "0": 0,
+            "1": 1,
+            "1L": 9,
+            "2": 0,
+            "3": 0
+          },
+          "2": {
+            "0": 0,
+            "1": 0,
+            "1L": 0,
+            "2": 5,
+            "3": 0
+          },
+          "3": {
+            "0": 0,
+            "1": 0,
+            "1L": 0,
+            "2": 0,
+            "3": 0
+          }
+        }
+      },
+      "single_music": {
+        "n_items": 200,
+        "excluded_unresolved": 0,
+        "raw_agreement": {
+          "estimate": 0.955,
+          "lower": 0.925,
+          "upper": 0.98
+        },
+        "cohen_kappa": {
+          "estimate": 0.897745,
+          "lower": 0.829639,
+          "upper": 0.956689
+        },
+        "gwet_ac1": {
+          "estimate": 0.949439,
+          "lower": 0.915089,
+          "upper": 0.977863
+        },
+        "quadratic_weighted_kappa": {
+          "estimate": 0.944222,
+          "lower": 0.893678,
+          "upper": 0.982106
+        },
+        "confusion_matrix": {
+          "0": {
+            "0": 141,
+            "1": 0,
+            "1L": 1,
+            "2": 0,
+            "3": 0
+          },
+          "1": {
+            "0": 4,
+            "1": 37,
+            "1L": 1,
+            "2": 1,
+            "3": 0
+          },
+          "1L": {
+            "0": 0,
+            "1": 2,
+            "1L": 8,
+            "2": 0,
+            "3": 0
+          },
+          "2": {
+            "0": 0,
+            "1": 0,
+            "1L": 0,
+            "2": 5,
+            "3": 0
+          },
+          "3": {
+            "0": 0,
+            "1": 0,
+            "1L": 0,
+            "2": 0,
+            "3": 0
+          }
+        }
+      },
+      "unsure": {
+        "n_items": 200,
+        "excluded_unresolved": 0,
+        "raw_agreement": {
+          "estimate": 0.83,
+          "lower": 0.775,
+          "upper": 0.88
+        },
+        "cohen_kappa": {
+          "estimate": 0.584707,
+          "lower": 0.448519,
+          "upper": 0.704881
+        },
+        "gwet_ac1": {
+          "estimate": 0.713056,
+          "lower": 0.612983,
+          "upper": 0.803424
+        },
+        "positive_specific_agreement": {
+          "estimate": 0.701754,
+          "lower": 0.596101,
+          "upper": 0.791071
+        },
+        "negative_specific_agreement": {
+          "estimate": 0.881119,
+          "lower": 0.838026,
+          "upper": 0.917738
+        },
+        "confusion_matrix": {
+          "false": {
+            "false": 126,
+            "true": 11
+          },
+          "true": {
+            "false": 23,
+            "true": 40
+          }
+        }
+      },
+      "disagreement": {
+        "n_items": 200,
+        "excluded_unresolved": 0,
+        "raw_agreement": {
+          "estimate": 0.98,
+          "lower": 0.955,
+          "upper": 0.995
+        },
+        "cohen_kappa": {
+          "estimate": 0.938641,
+          "lower": 0.86486,
+          "upper": 0.987087
+        },
+        "gwet_ac1": {
+          "estimate": 0.970329,
+          "lower": 0.935848,
+          "upper": 0.993259
+        },
+        "positive_specific_agreement": {
+          "estimate": 0.95122,
+          "lower": 0.891566,
+          "upper": 0.990476
+        },
+        "negative_specific_agreement": {
+          "estimate": 0.987421,
+          "lower": 0.972477,
+          "upper": 0.997051
+        },
+        "confusion_matrix": {
+          "false": {
+            "false": 157,
+            "true": 2
+          },
+          "true": {
+            "false": 2,
+            "true": 39
+          }
+        }
+      },
+      "thread_critique.SAMENESS": {
+        "n_items": 200,
+        "excluded_unresolved": 0,
+        "raw_agreement": {
+          "estimate": 1.0,
+          "lower": 1.0,
+          "upper": 1.0
+        },
+        "cohen_kappa": {
+          "estimate": 1.0,
+          "lower": 1.0,
+          "upper": 1.0
+        },
+        "gwet_ac1": {
+          "estimate": 1.0,
+          "lower": 1.0,
+          "upper": 1.0
+        },
+        "positive_specific_agreement": {
+          "estimate": 1.0,
+          "lower": 1.0,
+          "upper": 1.0
+        },
+        "negative_specific_agreement": {
+          "estimate": 1.0,
+          "lower": 1.0,
+          "upper": 1.0
+        },
+        "confusion_matrix": {
+          "false": {
+            "false": 192,
+            "true": 0
+          },
+          "true": {
+            "false": 0,
+            "true": 8
+          }
+        }
+      },
+      "thread_critique.FALSE_DIFFERENCE": {
+        "n_items": 200,
+        "excluded_unresolved": 0,
+        "raw_agreement": {
+          "estimate": 1.0,
+          "lower": 1.0,
+          "upper": 1.0
+        },
+        "cohen_kappa": {
+          "estimate": null,
+          "lower": null,
+          "upper": null
+        },
+        "gwet_ac1": {
+          "estimate": 1.0,
+          "lower": 1.0,
+          "upper": 1.0
+        },
+        "positive_specific_agreement": {
+          "estimate": null,
+          "lower": null,
+          "upper": null
+        },
+        "negative_specific_agreement": {
+          "estimate": 1.0,
+          "lower": 1.0,
+          "upper": 1.0
+        },
+        "confusion_matrix": {
+          "false": {
+            "false": 200,
+            "true": 0
+          },
+          "true": {
+            "false": 0,
+            "true": 0
+          }
+        }
+      },
+      "thread_critique.PROMOTION": {
+        "n_items": 200,
+        "excluded_unresolved": 0,
+        "raw_agreement": {
+          "estimate": 1.0,
+          "lower": 1.0,
+          "upper": 1.0
+        },
+        "cohen_kappa": {
+          "estimate": 1.0,
+          "lower": 1.0,
+          "upper": 1.0
+        },
+        "gwet_ac1": {
+          "estimate": 1.0,
+          "lower": 1.0,
+          "upper": 1.0
+        },
+        "positive_specific_agreement": {
+          "estimate": 1.0,
+          "lower": 1.0,
+          "upper": 1.0
+        },
+        "negative_specific_agreement": {
+          "estimate": 1.0,
+          "lower": 1.0,
+          "upper": 1.0
+        },
+        "confusion_matrix": {
+          "false": {
+            "false": 195,
+            "true": 0
+          },
+          "true": {
+            "false": 0,
+            "true": 5
+          }
+        }
+      },
+      "single_critique.SAMENESS": {
+        "n_items": 200,
+        "excluded_unresolved": 0,
+        "raw_agreement": {
+          "estimate": 1.0,
+          "lower": 1.0,
+          "upper": 1.0
+        },
+        "cohen_kappa": {
+          "estimate": 1.0,
+          "lower": 1.0,
+          "upper": 1.0
+        },
+        "gwet_ac1": {
+          "estimate": 1.0,
+          "lower": 1.0,
+          "upper": 1.0
+        },
+        "positive_specific_agreement": {
+          "estimate": 1.0,
+          "lower": 1.0,
+          "upper": 1.0
+        },
+        "negative_specific_agreement": {
+          "estimate": 1.0,
+          "lower": 1.0,
+          "upper": 1.0
+        },
+        "confusion_matrix": {
+          "false": {
+            "false": 192,
+            "true": 0
+          },
+          "true": {
+            "false": 0,
+            "true": 8
+          }
+        }
+      },
+      "single_critique.FALSE_DIFFERENCE": {
+        "n_items": 200,
+        "excluded_unresolved": 0,
+        "raw_agreement": {
+          "estimate": 1.0,
+          "lower": 1.0,
+          "upper": 1.0
+        },
+        "cohen_kappa": {
+          "estimate": null,
+          "lower": null,
+          "upper": null
+        },
+        "gwet_ac1": {
+          "estimate": 1.0,
+          "lower": 1.0,
+          "upper": 1.0
+        },
+        "positive_specific_agreement": {
+          "estimate": null,
+          "lower": null,
+          "upper": null
+        },
+        "negative_specific_agreement": {
+          "estimate": 1.0,
+          "lower": 1.0,
+          "upper": 1.0
+        },
+        "confusion_matrix": {
+          "false": {
+            "false": 200,
+            "true": 0
+          },
+          "true": {
+            "false": 0,
+            "true": 0
+          }
+        }
+      },
+      "single_critique.PROMOTION": {
+        "n_items": 200,
+        "excluded_unresolved": 0,
+        "raw_agreement": {
+          "estimate": 1.0,
+          "lower": 1.0,
+          "upper": 1.0
+        },
+        "cohen_kappa": {
+          "estimate": 1.0,
+          "lower": 1.0,
+          "upper": 1.0
+        },
+        "gwet_ac1": {
+          "estimate": 1.0,
+          "lower": 1.0,
+          "upper": 1.0
+        },
+        "positive_specific_agreement": {
+          "estimate": 1.0,
+          "lower": 1.0,
+          "upper": 1.0
+        },
+        "negative_specific_agreement": {
+          "estimate": 1.0,
+          "lower": 1.0,
+          "upper": 1.0
+        },
+        "confusion_matrix": {
+          "false": {
+            "false": 195,
+            "true": 0
+          },
+          "true": {
+            "false": 0,
+            "true": 5
+          }
+        }
+      }
+    },
+    "derived": {
+      "critical_thread": {
+        "n_items": 200,
+        "excluded_unresolved": 0,
+        "raw_agreement": {
+          "estimate": 0.99,
+          "lower": 0.975,
+          "upper": 1.0
+        },
+        "cohen_kappa": {
+          "estimate": 0.94446,
+          "lower": 0.846626,
+          "upper": 1.0
+        },
+        "gwet_ac1": {
+          "estimate": 0.987805,
+          "lower": 0.968459,
+          "upper": 1.0
+        },
+        "positive_specific_agreement": {
+          "estimate": 0.95,
+          "lower": 0.862605,
+          "upper": 1.0
+        },
+        "negative_specific_agreement": {
+          "estimate": 0.994444,
+          "lower": 0.985836,
+          "upper": 1.0
+        },
+        "confusion_matrix": {
+          "false": {
+            "false": 179,
+            "true": 2
+          },
+          "true": {
+            "false": 0,
+            "true": 19
+          }
+        }
+      },
+      "emergent_critique": {
+        "n_items": 200,
+        "excluded_unresolved": 0,
+        "raw_agreement": {
+          "estimate": 1.0,
+          "lower": 1.0,
+          "upper": 1.0
+        },
+        "cohen_kappa": {
+          "estimate": null,
+          "lower": null,
+          "upper": null
+        },
+        "gwet_ac1": {
+          "estimate": 1.0,
+          "lower": 1.0,
+          "upper": 1.0
+        },
+        "positive_specific_agreement": {
+          "estimate": null,
+          "lower": null,
+          "upper": null
+        },
+        "negative_specific_agreement": {
+          "estimate": 1.0,
+          "lower": 1.0,
+          "upper": 1.0
+        },
+        "confusion_matrix": {
+          "false": {
+            "false": 200,
+            "true": 0
+          },
+          "true": {
+            "false": 0,
+            "true": 0
+          }
+        }
+      },
+      "emergent_specificity": {
+        "n_items": 200,
+        "excluded_unresolved": 0,
+        "raw_agreement": {
+          "estimate": 1.0,
+          "lower": 1.0,
+          "upper": 1.0
+        },
+        "cohen_kappa": {
+          "estimate": null,
+          "lower": null,
+          "upper": null
+        },
+        "gwet_ac1": {
+          "estimate": 1.0,
+          "lower": 1.0,
+          "upper": 1.0
+        },
+        "positive_specific_agreement": {
+          "estimate": null,
+          "lower": null,
+          "upper": null
+        },
+        "negative_specific_agreement": {
+          "estimate": 1.0,
+          "lower": 1.0,
+          "upper": 1.0
+        },
+        "confusion_matrix": {
+          "false": {
+            "false": 200,
+            "true": 0
+          },
+          "true": {
+            "false": 0,
+            "true": 0
+          }
+        }
+      },
+      "emergent_argument": {
+        "n_items": 200,
+        "excluded_unresolved": 0,
+        "raw_agreement": {
+          "estimate": 0.995,
+          "lower": 0.985,
+          "upper": 1.0
+        },
+        "cohen_kappa": {
+          "estimate": 0.930748,
+          "lower": 0.720149,
+          "upper": 1.0
+        },
+        "gwet_ac1": {
+          "estimate": 0.994611,
+          "lower": 0.983343,
+          "upper": 1.0
+        },
+        "positive_specific_agreement": {
+          "estimate": 0.933333,
+          "lower": 0.727273,
+          "upper": 1.0
+        },
+        "negative_specific_agreement": {
+          "estimate": 0.997403,
+          "lower": 0.992084,
+          "upper": 1.0
+        },
+        "confusion_matrix": {
+          "false": {
+            "false": 192,
+            "true": 1
+          },
+          "true": {
+            "false": 0,
+            "true": 7
+          }
+        }
+      },
+      "emergent": {
+        "n_items": 200,
+        "excluded_unresolved": 0,
+        "raw_agreement": {
+          "estimate": 0.995,
+          "lower": 0.985,
+          "upper": 1.0
+        },
+        "cohen_kappa": {
+          "estimate": 0.930748,
+          "lower": 0.745223,
+          "upper": 1.0
+        },
+        "gwet_ac1": {
+          "estimate": 0.994611,
+          "lower": 0.983343,
+          "upper": 1.0
+        },
+        "positive_specific_agreement": {
+          "estimate": 0.933333,
+          "lower": 0.75,
+          "upper": 1.0
+        },
+        "negative_specific_agreement": {
+          "estimate": 0.997403,
+          "lower": 0.992084,
+          "upper": 1.0
+        },
+        "confusion_matrix": {
+          "false": {
+            "false": 192,
+            "true": 1
+          },
+          "true": {
+            "false": 0,
+            "true": 7
+          }
+        }
+      },
+      "emergent_excluding_argument": {
+        "n_items": 200,
+        "excluded_unresolved": 0,
+        "raw_agreement": {
+          "estimate": 1.0,
+          "lower": 1.0,
+          "upper": 1.0
+        },
+        "cohen_kappa": {
+          "estimate": null,
+          "lower": null,
+          "upper": null
+        },
+        "gwet_ac1": {
+          "estimate": 1.0,
+          "lower": 1.0,
+          "upper": 1.0
+        },
+        "positive_specific_agreement": {
+          "estimate": null,
+          "lower": null,
+          "upper": null
+        },
+        "negative_specific_agreement": {
+          "estimate": 1.0,
+          "lower": 1.0,
+          "upper": 1.0
+        },
+        "confusion_matrix": {
+          "false": {
+            "false": 200,
+            "true": 0
+          },
+          "true": {
+            "false": 0,
+            "true": 0
+          }
+        }
+      }
+    }
+  },
+  "consensus": {
+    "exchange": {
+      "agreed": 186,
+      "unresolved": 14
+    },
+    "topic": {
+      "agreed": 186,
+      "unresolved": 14
+    },
+    "manner": {
+      "agreed": 192,
+      "unresolved": 8
+    },
+    "thread_reasons": {
+      "agreed": 195,
+      "unresolved": 5
+    },
+    "thread_music": {
+      "agreed": 192,
+      "unresolved": 8
+    },
+    "single_reasons": {
+      "agreed": 195,
+      "unresolved": 5
+    },
+    "single_music": {
+      "agreed": 191,
+      "unresolved": 9
+    },
+    "disagreement": {
+      "agreed": 196,
+      "unresolved": 4
+    },
+    "thread_critique.SAMENESS": {
+      "agreed": 200,
+      "unresolved": 0
+    },
+    "thread_critique.FALSE_DIFFERENCE": {
+      "agreed": 200,
+      "unresolved": 0
+    },
+    "thread_critique.PROMOTION": {
+      "agreed": 200,
+      "unresolved": 0
+    },
+    "single_critique.SAMENESS": {
+      "agreed": 200,
+      "unresolved": 0
+    },
+    "single_critique.FALSE_DIFFERENCE": {
+      "agreed": 200,
+      "unresolved": 0
+    },
+    "single_critique.PROMOTION": {
+      "agreed": 200,
+      "unresolved": 0
+    }
+  },
+  "unsure": {
+    "pass_a": 63,
+    "pass_b": 51
+  },
+  "headline": {
+    "estimates": {
+      "critical_thread": {
+        "definition": "Share of conversation threads: thread_critique not empty, or thread_music 2 or 3, or thread_reasons BOTH_SIDES",
+        "interval": {
+          "lower": 0.06476,
+          "upper": 0.164548
+        },
+        "unresolved_as_false": {
+          "ht_estimate": 0.097833,
+          "mean_of_draws": 0.104224,
+          "lower": 0.06476,
+          "upper": 0.15175,
+          "numerator": 19,
+          "denominator": 200
+        },
+        "unresolved_as_true": {
+          "ht_estimate": 0.109007,
+          "mean_of_draws": 0.115216,
+          "lower": 0.073708,
+          "upper": 0.164548,
+          "numerator": 21,
+          "denominator": 200
+        },
+        "uncertain_threads": 2,
+        "denominator_certain": 200
+      },
+      "emergent_critique": {
+        "definition": "Share of conversation threads: thread_critique contains a code that single_critique does not",
+        "interval": {
+          "lower": 0.000561,
+          "upper": 0.024349
+        },
+        "unresolved_as_false": {
+          "ht_estimate": 0.0,
+          "mean_of_draws": 0.007925,
+          "lower": 0.000561,
+          "upper": 0.024349,
+          "numerator": 0,
+          "denominator": 200
+        },
+        "unresolved_as_true": {
+          "ht_estimate": 0.0,
+          "mean_of_draws": 0.007925,
+          "lower": 0.000561,
+          "upper": 0.024349,
+          "numerator": 0,
+          "denominator": 200
+        },
+        "uncertain_threads": 0,
+        "denominator_certain": 200
+      },
+      "emergent_specificity": {
+        "definition": "Share of conversation threads: thread_music 2 or 3 and single_music below 2",
+        "interval": {
+          "lower": 0.000597,
+          "upper": 0.034508
+        },
+        "unresolved_as_false": {
+          "ht_estimate": 0.0,
+          "mean_of_draws": 0.007945,
+          "lower": 0.000597,
+          "upper": 0.024471,
+          "numerator": 0,
+          "denominator": 200
+        },
+        "unresolved_as_true": {
+          "ht_estimate": 0.005988,
+          "mean_of_draws": 0.013826,
+          "lower": 0.002347,
+          "upper": 0.034508,
+          "numerator": 1,
+          "denominator": 200
+        },
+        "uncertain_threads": 1,
+        "denominator_certain": 200
+      },
+      "emergent_argument": {
+        "definition": "Share of conversation threads: thread_reasons BOTH_SIDES and single_reasons not BOTH_SIDES",
+        "interval": {
+          "lower": 0.017836,
+          "upper": 0.079142
+        },
+        "unresolved_as_false": {
+          "ht_estimate": 0.033584,
+          "mean_of_draws": 0.040876,
+          "lower": 0.017836,
+          "upper": 0.073089,
+          "numerator": 7,
+          "denominator": 200
+        },
+        "unresolved_as_true": {
+          "ht_estimate": 0.03877,
+          "mean_of_draws": 0.045994,
+          "lower": 0.021293,
+          "upper": 0.079142,
+          "numerator": 8,
+          "denominator": 200
+        },
+        "uncertain_threads": 1,
+        "denominator_certain": 200
+      },
+      "emergent": {
+        "definition": "Share of conversation threads: emergent critique, specificity or argument",
+        "interval": {
+          "lower": 0.018072,
+          "upper": 0.087059
+        },
+        "unresolved_as_false": {
+          "ht_estimate": 0.033584,
+          "mean_of_draws": 0.040955,
+          "lower": 0.018072,
+          "upper": 0.07276,
+          "numerator": 7,
+          "denominator": 200
+        },
+        "unresolved_as_true": {
+          "ht_estimate": 0.044758,
+          "mean_of_draws": 0.051962,
+          "lower": 0.025307,
+          "upper": 0.087059,
+          "numerator": 9,
+          "denominator": 200
+        },
+        "uncertain_threads": 2,
+        "denominator_certain": 200
+      },
+      "emergent_excluding_argument": {
+        "definition": "Share of conversation threads: emergent critique or specificity",
+        "interval": {
+          "lower": 0.000559,
+          "upper": 0.035729
+        },
+        "unresolved_as_false": {
+          "ht_estimate": 0.0,
+          "mean_of_draws": 0.007938,
+          "lower": 0.000559,
+          "upper": 0.024562,
+          "numerator": 0,
+          "denominator": 200
+        },
+        "unresolved_as_true": {
+          "ht_estimate": 0.005988,
+          "mean_of_draws": 0.013936,
+          "lower": 0.002305,
+          "upper": 0.035729,
+          "numerator": 1,
+          "denominator": 200
+        },
+        "uncertain_threads": 1,
+        "denominator_certain": 200
+      }
+    },
+    "decision": {
+      "emergent": "indeterminate",
+      "emergent_excluding_argument": "indeterminate",
+      "finding": "indeterminate"
+    }
+  },
+  "descriptive": {
+    "exchange": {
+      "PARALLEL": {
+        "definition": "Share of conversation threads with exchange PARALLEL",
+        "interval": {
+          "lower": 0.085531,
+          "upper": 0.17795
+        },
+        "unresolved_as_false": {
+          "ht_estimate": 0.122299,
+          "mean_of_draws": 0.12826,
+          "lower": 0.085531,
+          "upper": 0.17795,
+          "numerator": 23,
+          "denominator": 200
+        },
+        "unresolved_as_true": {
+          "ht_estimate": 0.122299,
+          "mean_of_draws": 0.12826,
+          "lower": 0.085531,
+          "upper": 0.17795,
+          "numerator": 23,
+          "denominator": 200
+        },
+        "uncertain_threads": 0,
+        "denominator_certain": 200
+      },
+      "RESPONSIVE": {
+        "definition": "Share of conversation threads with exchange RESPONSIVE",
+        "interval": {
+          "lower": 0.709484,
+          "upper": 0.892039
+        },
+        "unresolved_as_false": {
+          "ht_estimate": 0.774498,
+          "mean_of_draws": 0.770468,
+          "lower": 0.709484,
+          "upper": 0.826228,
+          "numerator": 157,
+          "denominator": 200
+        },
+        "unresolved_as_true": {
+          "ht_estimate": 0.849907,
+          "mean_of_draws": 0.84465,
+          "lower": 0.790014,
+          "upper": 0.892039,
+          "numerator": 171,
+          "denominator": 200
+        },
+        "uncertain_threads": 14,
+        "denominator_certain": 200
+      },
+      "SUSTAINED": {
+        "definition": "Share of conversation threads with exchange SUSTAINED",
+        "interval": {
+          "lower": 0.014508,
+          "upper": 0.155825
+        },
+        "unresolved_as_false": {
+          "ht_estimate": 0.027794,
+          "mean_of_draws": 0.035296,
+          "lower": 0.014508,
+          "upper": 0.064676,
+          "numerator": 6,
+          "denominator": 200
+        },
+        "unresolved_as_true": {
+          "ht_estimate": 0.103203,
+          "mean_of_draws": 0.109387,
+          "lower": 0.07024,
+          "upper": 0.155825,
+          "numerator": 20,
+          "denominator": 200
+        },
+        "uncertain_threads": 14,
+        "denominator_certain": 200
+      }
+    },
+    "manner_among_disagreement": {
+      "REASONS": {
+        "definition": "Among conversation threads with disagreement: share with manner REASONS",
+        "interval": {
+          "lower": 0.059067,
+          "upper": 0.390842
+        },
+        "unresolved_as_false": {
+          "ht_estimate": 0.125546,
+          "mean_of_draws": 0.156658,
+          "lower": 0.059067,
+          "upper": 0.290328,
+          "numerator": 4,
+          "denominator": 43
+        },
+        "unresolved_as_true": {
+          "ht_estimate": 0.210418,
+          "mean_of_draws": 0.23645,
+          "lower": 0.110147,
+          "upper": 0.390842,
+          "numerator": 6,
+          "denominator": 39
+        },
+        "uncertain_threads": 6,
+        "denominator_certain": 39
+      },
+      "PERSONAL": {
+        "definition": "Among conversation threads with disagreement: share with manner PERSONAL",
+        "interval": {
+          "lower": 0.133448,
+          "upper": 0.544495
+        },
+        "unresolved_as_false": {
+          "ht_estimate": 0.218306,
+          "mean_of_draws": 0.244125,
+          "lower": 0.133448,
+          "upper": 0.381891,
+          "numerator": 13,
+          "denominator": 43
+        },
+        "unresolved_as_true": {
+          "ht_estimate": 0.376639,
+          "mean_of_draws": 0.389584,
+          "lower": 0.247052,
+          "upper": 0.544495,
+          "numerator": 19,
+          "denominator": 41
+        },
+        "uncertain_threads": 8,
+        "denominator_certain": 39
+      },
+      "BOTH": {
+        "definition": "Among conversation threads with disagreement: share with manner BOTH",
+        "interval": {
+          "lower": 0.070082,
+          "upper": 0.506948
+        },
+        "unresolved_as_false": {
+          "ht_estimate": 0.134265,
+          "mean_of_draws": 0.166115,
+          "lower": 0.070082,
+          "upper": 0.297045,
+          "numerator": 6,
+          "denominator": 43
+        },
+        "unresolved_as_true": {
+          "ht_estimate": 0.329524,
+          "mean_of_draws": 0.345621,
+          "lower": 0.200488,
+          "upper": 0.506948,
+          "numerator": 12,
+          "denominator": 39
+        },
+        "uncertain_threads": 10,
+        "denominator_certain": 39
+      },
+      "NONE": {
+        "definition": "Among conversation threads with disagreement: share with manner NONE",
+        "interval": {
+          "lower": 0.162175,
+          "upper": 0.527895
+        },
+        "unresolved_as_false": {
+          "ht_estimate": 0.277548,
+          "mean_of_draws": 0.29785,
+          "lower": 0.162175,
+          "upper": 0.455998,
+          "numerator": 10,
+          "denominator": 41
+        },
+        "unresolved_as_true": {
+          "ht_estimate": 0.35946,
+          "mean_of_draws": 0.371126,
+          "lower": 0.227226,
+          "upper": 0.527895,
+          "numerator": 14,
+          "denominator": 43
+        },
+        "uncertain_threads": 4,
+        "denominator_certain": 39
+      }
+    },
+    "critical_only_through_single_comment": {
+      "definition": "Among critical threads: share not emergent (critical only through a single comment)",
+      "interval": {
+        "lower": 0.3776,
+        "upper": 0.825514
+      },
+      "unresolved_as_false": {
+        "ht_estimate": 0.589402,
+        "mean_of_draws": 0.576831,
+        "lower": 0.3776,
+        "upper": 0.764496,
+        "numerator": 12,
+        "denominator": 21
+      },
+      "unresolved_as_true": {
+        "ht_estimate": 0.676517,
+        "mean_of_draws": 0.65101,
+        "lower": 0.448691,
+        "upper": 0.825514,
+        "numerator": 13,
+        "denominator": 20
+      },
+      "uncertain_threads": 2,
+      "denominator_certain": 19
+    },
+    "by_critical_parent": {
+      "critical_parent": {
+        "critical_thread": {
+          "definition": "Among conversation threads under a critical parent: thread_critique not empty, or thread_music 2 or 3, or thread_reasons BOTH_SIDES",
+          "interval": {
+            "lower": 0.055556,
+            "upper": 0.055556
+          },
+          "unresolved_as_false": {
+            "ht_estimate": 0.055556,
+            "mean_of_draws": 0.055556,
+            "lower": 0.055556,
+            "upper": 0.055556,
+            "numerator": 1,
+            "denominator": 18
+          },
+          "unresolved_as_true": {
+            "ht_estimate": 0.055556,
+            "mean_of_draws": 0.055556,
+            "lower": 0.055556,
+            "upper": 0.055556,
+            "numerator": 1,
+            "denominator": 18
+          },
+          "uncertain_threads": 0,
+          "denominator_certain": 18
+        },
+        "emergent_critique": {
+          "definition": "Among conversation threads under a critical parent: thread_critique contains a code that single_critique does not",
+          "interval": {
+            "lower": 0.0,
+            "upper": 0.0
+          },
+          "unresolved_as_false": {
+            "ht_estimate": 0.0,
+            "mean_of_draws": 0.0,
+            "lower": 0.0,
+            "upper": 0.0,
+            "numerator": 0,
+            "denominator": 18
+          },
+          "unresolved_as_true": {
+            "ht_estimate": 0.0,
+            "mean_of_draws": 0.0,
+            "lower": 0.0,
+            "upper": 0.0,
+            "numerator": 0,
+            "denominator": 18
+          },
+          "uncertain_threads": 0,
+          "denominator_certain": 18
+        },
+        "emergent_specificity": {
+          "definition": "Among conversation threads under a critical parent: thread_music 2 or 3 and single_music below 2",
+          "interval": {
+            "lower": 0.0,
+            "upper": 0.0
+          },
+          "unresolved_as_false": {
+            "ht_estimate": 0.0,
+            "mean_of_draws": 0.0,
+            "lower": 0.0,
+            "upper": 0.0,
+            "numerator": 0,
+            "denominator": 18
+          },
+          "unresolved_as_true": {
+            "ht_estimate": 0.0,
+            "mean_of_draws": 0.0,
+            "lower": 0.0,
+            "upper": 0.0,
+            "numerator": 0,
+            "denominator": 18
+          },
+          "uncertain_threads": 0,
+          "denominator_certain": 18
+        },
+        "emergent_argument": {
+          "definition": "Among conversation threads under a critical parent: thread_reasons BOTH_SIDES and single_reasons not BOTH_SIDES",
+          "interval": {
+            "lower": 0.055556,
+            "upper": 0.055556
+          },
+          "unresolved_as_false": {
+            "ht_estimate": 0.055556,
+            "mean_of_draws": 0.055556,
+            "lower": 0.055556,
+            "upper": 0.055556,
+            "numerator": 1,
+            "denominator": 18
+          },
+          "unresolved_as_true": {
+            "ht_estimate": 0.055556,
+            "mean_of_draws": 0.055556,
+            "lower": 0.055556,
+            "upper": 0.055556,
+            "numerator": 1,
+            "denominator": 18
+          },
+          "uncertain_threads": 0,
+          "denominator_certain": 18
+        },
+        "emergent": {
+          "definition": "Among conversation threads under a critical parent: emergent critique, specificity or argument",
+          "interval": {
+            "lower": 0.055556,
+            "upper": 0.055556
+          },
+          "unresolved_as_false": {
+            "ht_estimate": 0.055556,
+            "mean_of_draws": 0.055556,
+            "lower": 0.055556,
+            "upper": 0.055556,
+            "numerator": 1,
+            "denominator": 18
+          },
+          "unresolved_as_true": {
+            "ht_estimate": 0.055556,
+            "mean_of_draws": 0.055556,
+            "lower": 0.055556,
+            "upper": 0.055556,
+            "numerator": 1,
+            "denominator": 18
+          },
+          "uncertain_threads": 0,
+          "denominator_certain": 18
+        },
+        "emergent_excluding_argument": {
+          "definition": "Among conversation threads under a critical parent: emergent critique or specificity",
+          "interval": {
+            "lower": 0.0,
+            "upper": 0.0
+          },
+          "unresolved_as_false": {
+            "ht_estimate": 0.0,
+            "mean_of_draws": 0.0,
+            "lower": 0.0,
+            "upper": 0.0,
+            "numerator": 0,
+            "denominator": 18
+          },
+          "unresolved_as_true": {
+            "ht_estimate": 0.0,
+            "mean_of_draws": 0.0,
+            "lower": 0.0,
+            "upper": 0.0,
+            "numerator": 0,
+            "denominator": 18
+          },
+          "uncertain_threads": 0,
+          "denominator_certain": 18
+        }
+      },
+      "non_critical_parent": {
+        "critical_thread": {
+          "definition": "Among conversation threads under a non critical parent: thread_critique not empty, or thread_music 2 or 3, or thread_reasons BOTH_SIDES",
+          "interval": {
+            "lower": 0.065276,
+            "upper": 0.165796
+          },
+          "unresolved_as_false": {
+            "ht_estimate": 0.098659,
+            "mean_of_draws": 0.105135,
+            "lower": 0.065276,
+            "upper": 0.152647,
+            "numerator": 18,
+            "denominator": 182
+          },
+          "unresolved_as_true": {
+            "ht_estimate": 0.110051,
+            "mean_of_draws": 0.116344,
+            "lower": 0.074185,
+            "upper": 0.165796,
+            "numerator": 20,
+            "denominator": 182
+          },
+          "uncertain_threads": 2,
+          "denominator_certain": 182
+        },
+        "emergent_critique": {
+          "definition": "Among conversation threads under a non critical parent: thread_critique contains a code that single_critique does not",
+          "interval": {
+            "lower": 0.000599,
+            "upper": 0.025078
+          },
+          "unresolved_as_false": {
+            "ht_estimate": 0.0,
+            "mean_of_draws": 0.008126,
+            "lower": 0.000599,
+            "upper": 0.025078,
+            "numerator": 0,
+            "denominator": 182
+          },
+          "unresolved_as_true": {
+            "ht_estimate": 0.0,
+            "mean_of_draws": 0.008126,
+            "lower": 0.000599,
+            "upper": 0.025078,
+            "numerator": 0,
+            "denominator": 182
+          },
+          "uncertain_threads": 0,
+          "denominator_certain": 182
+        },
+        "emergent_specificity": {
+          "definition": "Among conversation threads under a non critical parent: thread_music 2 or 3 and single_music below 2",
+          "interval": {
+            "lower": 0.00063,
+            "upper": 0.035757
+          },
+          "unresolved_as_false": {
+            "ht_estimate": 0.0,
+            "mean_of_draws": 0.007972,
+            "lower": 0.00063,
+            "upper": 0.024438,
+            "numerator": 0,
+            "denominator": 182
+          },
+          "unresolved_as_true": {
+            "ht_estimate": 0.006105,
+            "mean_of_draws": 0.014065,
+            "lower": 0.002353,
+            "upper": 0.035757,
+            "numerator": 1,
+            "denominator": 182
+          },
+          "uncertain_threads": 1,
+          "denominator_certain": 182
+        },
+        "emergent_argument": {
+          "definition": "Among conversation threads under a non critical parent: thread_reasons BOTH_SIDES and single_reasons not BOTH_SIDES",
+          "interval": {
+            "lower": 0.017127,
+            "upper": 0.079709
+          },
+          "unresolved_as_false": {
+            "ht_estimate": 0.033155,
+            "mean_of_draws": 0.04074,
+            "lower": 0.017127,
+            "upper": 0.07361,
+            "numerator": 6,
+            "denominator": 182
+          },
+          "unresolved_as_true": {
+            "ht_estimate": 0.038442,
+            "mean_of_draws": 0.04591,
+            "lower": 0.020893,
+            "upper": 0.079709,
+            "numerator": 7,
+            "denominator": 182
+          },
+          "uncertain_threads": 1,
+          "denominator_certain": 182
+        },
+        "emergent": {
+          "definition": "Among conversation threads under a non critical parent: emergent critique, specificity or argument",
+          "interval": {
+            "lower": 0.017261,
+            "upper": 0.087626
+          },
+          "unresolved_as_false": {
+            "ht_estimate": 0.033155,
+            "mean_of_draws": 0.040736,
+            "lower": 0.017261,
+            "upper": 0.073176,
+            "numerator": 6,
+            "denominator": 182
+          },
+          "unresolved_as_true": {
+            "ht_estimate": 0.044547,
+            "mean_of_draws": 0.051946,
+            "lower": 0.024785,
+            "upper": 0.087626,
+            "numerator": 8,
+            "denominator": 182
+          },
+          "uncertain_threads": 2,
+          "denominator_certain": 182
+        },
+        "emergent_excluding_argument": {
+          "definition": "Among conversation threads under a non critical parent: emergent critique or specificity",
+          "interval": {
+            "lower": 0.000594,
+            "upper": 0.03579
+          },
+          "unresolved_as_false": {
+            "ht_estimate": 0.0,
+            "mean_of_draws": 0.008194,
+            "lower": 0.000594,
+            "upper": 0.025098,
+            "numerator": 0,
+            "denominator": 182
+          },
+          "unresolved_as_true": {
+            "ht_estimate": 0.006105,
+            "mean_of_draws": 0.014091,
+            "lower": 0.002361,
+            "upper": 0.03579,
+            "numerator": 1,
+            "denominator": 182
+          },
+          "uncertain_threads": 1,
+          "denominator_certain": 182
+        }
+      }
+    },
+    "topic": {
+      "SONG": {
+        "definition": "Share of conversation threads with topic SONG",
+        "interval": {
+          "lower": 0.143684,
+          "upper": 0.272348
+        },
+        "unresolved_as_false": {
+          "ht_estimate": 0.19008,
+          "mean_of_draws": 0.195355,
+          "lower": 0.143684,
+          "upper": 0.253517,
+          "numerator": 42,
+          "denominator": 200
+        },
+        "unresolved_as_true": {
+          "ht_estimate": 0.207503,
+          "mean_of_draws": 0.212535,
+          "lower": 0.15842,
+          "upper": 0.272348,
+          "numerator": 46,
+          "denominator": 200
+        },
+        "uncertain_threads": 4,
+        "denominator_certain": 200
+      },
+      "ARTIST": {
+        "definition": "Share of conversation threads with topic ARTIST",
+        "interval": {
+          "lower": 0.07935,
+          "upper": 0.199985
+        },
+        "unresolved_as_false": {
+          "ht_estimate": 0.114518,
+          "mean_of_draws": 0.120204,
+          "lower": 0.07935,
+          "upper": 0.168395,
+          "numerator": 24,
+          "denominator": 200
+        },
+        "unresolved_as_true": {
+          "ht_estimate": 0.14272,
+          "mean_of_draws": 0.147891,
+          "lower": 0.102136,
+          "upper": 0.199985,
+          "numerator": 30,
+          "denominator": 200
+        },
+        "uncertain_threads": 6,
+        "denominator_certain": 200
+      },
+      "VIDEO": {
+        "definition": "Share of conversation threads with topic VIDEO",
+        "interval": {
+          "lower": 0.098483,
+          "upper": 0.2139
+        },
+        "unresolved_as_false": {
+          "ht_estimate": 0.138116,
+          "mean_of_draws": 0.143795,
+          "lower": 0.098483,
+          "upper": 0.195945,
+          "numerator": 27,
+          "denominator": 200
+        },
+        "unresolved_as_true": {
+          "ht_estimate": 0.155342,
+          "mean_of_draws": 0.160748,
+          "lower": 0.113085,
+          "upper": 0.2139,
+          "numerator": 31,
+          "denominator": 200
+        },
+        "uncertain_threads": 4,
+        "denominator_certain": 200
+      },
+      "FANS": {
+        "definition": "Share of conversation threads with topic FANS",
+        "interval": {
+          "lower": 0.371355,
+          "upper": 0.552798
+        },
+        "unresolved_as_false": {
+          "ht_estimate": 0.437979,
+          "mean_of_draws": 0.438924,
+          "lower": 0.371355,
+          "upper": 0.507019,
+          "numerator": 82,
+          "denominator": 200
+        },
+        "unresolved_as_true": {
+          "ht_estimate": 0.483471,
+          "mean_of_draws": 0.483741,
+          "lower": 0.415185,
+          "upper": 0.552798,
+          "numerator": 93,
+          "denominator": 200
+        },
+        "uncertain_threads": 11,
+        "denominator_certain": 200
+      },
+      "INDUSTRY": {
+        "definition": "Share of conversation threads with topic INDUSTRY",
+        "interval": {
+          "lower": 0.002153,
+          "upper": 0.039932
+        },
+        "unresolved_as_false": {
+          "ht_estimate": 0.004988,
+          "mean_of_draws": 0.012883,
+          "lower": 0.002153,
+          "upper": 0.032712,
+          "numerator": 1,
+          "denominator": 200
+        },
+        "unresolved_as_true": {
+          "ht_estimate": 0.009975,
+          "mean_of_draws": 0.017757,
+          "lower": 0.004379,
+          "upper": 0.039932,
+          "numerator": 2,
+          "denominator": 200
+        },
+        "uncertain_threads": 1,
+        "denominator_certain": 200
+      },
+      "OTHER": {
+        "definition": "Share of conversation threads with topic OTHER",
+        "interval": {
+          "lower": 0.030695,
+          "upper": 0.108565
+        },
+        "unresolved_as_false": {
+          "ht_estimate": 0.052667,
+          "mean_of_draws": 0.059659,
+          "lower": 0.030695,
+          "upper": 0.096751,
+          "numerator": 10,
+          "denominator": 200
+        },
+        "unresolved_as_true": {
+          "ht_estimate": 0.062643,
+          "mean_of_draws": 0.069477,
+          "lower": 0.038037,
+          "upper": 0.108565,
+          "numerator": 12,
+          "denominator": 200
+        },
+        "uncertain_threads": 2,
+        "denominator_certain": 200
+      }
+    }
+  },
+  "sensitivity_excluding_truncated": {
+    "estimates": {
+      "critical_thread": {
+        "definition": "Share of conversation threads: thread_critique not empty, or thread_music 2 or 3, or thread_reasons BOTH_SIDES",
+        "interval": {
+          "lower": 0.06015,
+          "upper": 0.180824
+        },
+        "unresolved_as_false": {
+          "ht_estimate": 0.103047,
+          "mean_of_draws": 0.109725,
+          "lower": 0.06015,
+          "upper": 0.17025,
+          "numerator": 12,
+          "denominator": 128
+        },
+        "unresolved_as_true": {
+          "ht_estimate": 0.111906,
+          "mean_of_draws": 0.118441,
+          "lower": 0.06709,
+          "upper": 0.180824,
+          "numerator": 13,
+          "denominator": 128
+        },
+        "uncertain_threads": 1,
+        "denominator_certain": 128
+      },
+      "emergent_critique": {
+        "definition": "Share of conversation threads: thread_critique contains a code that single_critique does not",
+        "interval": {
+          "lower": 0.000224,
+          "upper": 0.031081
+        },
+        "unresolved_as_false": {
+          "ht_estimate": 0.0,
+          "mean_of_draws": 0.00844,
+          "lower": 0.000224,
+          "upper": 0.031081,
+          "numerator": 0,
+          "denominator": 128
+        },
+        "unresolved_as_true": {
+          "ht_estimate": 0.0,
+          "mean_of_draws": 0.00844,
+          "lower": 0.000224,
+          "upper": 0.031081,
+          "numerator": 0,
+          "denominator": 128
+        },
+        "uncertain_threads": 0,
+        "denominator_certain": 128
+      },
+      "emergent_specificity": {
+        "definition": "Share of conversation threads: thread_music 2 or 3 and single_music below 2",
+        "interval": {
+          "lower": 0.000226,
+          "upper": 0.031391
+        },
+        "unresolved_as_false": {
+          "ht_estimate": 0.0,
+          "mean_of_draws": 0.008527,
+          "lower": 0.000226,
+          "upper": 0.031391,
+          "numerator": 0,
+          "denominator": 128
+        },
+        "unresolved_as_true": {
+          "ht_estimate": 0.0,
+          "mean_of_draws": 0.008527,
+          "lower": 0.000226,
+          "upper": 0.031391,
+          "numerator": 0,
+          "denominator": 128
+        },
+        "uncertain_threads": 0,
+        "denominator_certain": 128
+      },
+      "emergent_argument": {
+        "definition": "Share of conversation threads: thread_reasons BOTH_SIDES and single_reasons not BOTH_SIDES",
+        "interval": {
+          "lower": 0.01429,
+          "upper": 0.096944
+        },
+        "unresolved_as_false": {
+          "ht_estimate": 0.03497,
+          "mean_of_draws": 0.042889,
+          "lower": 0.01429,
+          "upper": 0.085538,
+          "numerator": 4,
+          "denominator": 128
+        },
+        "unresolved_as_true": {
+          "ht_estimate": 0.04383,
+          "mean_of_draws": 0.051611,
+          "lower": 0.019584,
+          "upper": 0.096944,
+          "numerator": 5,
+          "denominator": 128
+        },
+        "uncertain_threads": 1,
+        "denominator_certain": 128
+      },
+      "emergent": {
+        "definition": "Share of conversation threads: emergent critique, specificity or argument",
+        "interval": {
+          "lower": 0.014374,
+          "upper": 0.09805
+        },
+        "unresolved_as_false": {
+          "ht_estimate": 0.03497,
+          "mean_of_draws": 0.042763,
+          "lower": 0.014374,
+          "upper": 0.086259,
+          "numerator": 4,
+          "denominator": 128
+        },
+        "unresolved_as_true": {
+          "ht_estimate": 0.04383,
+          "mean_of_draws": 0.051422,
+          "lower": 0.019493,
+          "upper": 0.09805,
+          "numerator": 5,
+          "denominator": 128
+        },
+        "uncertain_threads": 1,
+        "denominator_certain": 128
+      },
+      "emergent_excluding_argument": {
+        "definition": "Share of conversation threads: emergent critique or specificity",
+        "interval": {
+          "lower": 0.000219,
+          "upper": 0.030508
+        },
+        "unresolved_as_false": {
+          "ht_estimate": 0.0,
+          "mean_of_draws": 0.008422,
+          "lower": 0.000219,
+          "upper": 0.030508,
+          "numerator": 0,
+          "denominator": 128
+        },
+        "unresolved_as_true": {
+          "ht_estimate": 0.0,
+          "mean_of_draws": 0.008422,
+          "lower": 0.000219,
+          "upper": 0.030508,
+          "numerator": 0,
+          "denominator": 128
+        },
+        "uncertain_threads": 0,
+        "denominator_certain": 128
+      }
+    },
+    "decision": {
+      "emergent": "indeterminate",
+      "emergent_excluding_argument": "indeterminate",
+      "finding": "indeterminate"
+    }
+  }
+}
