@@ -67,6 +67,7 @@ from annotation_data import (
     PassLabels,
     allowed_values,
     consensus,
+    consensus_candidates,
     disagreement_items,
     flatten,
     label_errors,
@@ -74,6 +75,7 @@ from annotation_data import (
     load_pass,
     load_strata,
     load_supplement_pass,
+    supplement_candidates,
     supplement_codes,
     supplement_consensus,
     supplement_disagreement_items,
@@ -441,6 +443,7 @@ _OUT, _FALSE, _TRUE = 0, 1, 2
 _LOWEST_FIRST = (_FALSE, _OUT, _TRUE)
 _HIGHEST_FIRST = (_TRUE, _OUT, _FALSE)
 Predicate = Callable[[dict], bool]
+ValuesOf = Callable[[str, dict], tuple]  # (field, item) -> values an unresolved field may take
 
 
 class _Estimator:
@@ -461,6 +464,7 @@ class _Estimator:
     def share(
         self, key: str, definition: str, frame: Predicate, domain: Predicate,
         indicator: Predicate, indicator_is_frame: bool = False,
+        unresolved_values: ValuesOf | None = None,
     ) -> dict:
         """Estimate P(indicator | frame and domain) over the corpus.
 
@@ -468,9 +472,13 @@ class _Estimator:
         read consensus labels. ``key`` names the estimate and seeds its draws.
         With ``indicator_is_frame`` the indicator is a frame variable too (e.g.
         "in stratum R"), so in a sampled stratum the cell it rules out gets no
-        prior mass.
+        prior mass. ``unresolved_values(field, item)`` gives the values an
+        unresolved field may take; by default, every allowed value.
         """
-        possible = [_possible_states(item, frame, domain, indicator) for item in self._items]
+        values_of = unresolved_values or _any_allowed_value
+        possible = [
+            _possible_states(item, frame, domain, indicator, values_of) for item in self._items
+        ]
         strata = self._strata_in(frame, indicator if indicator_is_frame else None)
         scenarios = {
             name: self._scenario(key, [next(s for s in order if s in p) for p in possible], strata)
@@ -566,8 +574,15 @@ class _Strict(dict):
         return value
 
 
-def _possible_states(item: dict, frame: Predicate, domain: Predicate, indicator: Predicate) -> set:
-    """Every state the item could be in, over all allowed values of the unresolved fields it uses.
+def _any_allowed_value(field: str, item: dict) -> tuple:
+    return allowed_values(field, item["is_reply"])
+
+
+def _possible_states(
+    item: dict, frame: Predicate, domain: Predicate, indicator: Predicate,
+    values_of: ValuesOf = _any_allowed_value,
+) -> set:
+    """Every state the item could be in, over the values ``values_of`` lets its unresolved fields take.
 
     Fields are filled in only when the predicates actually read them, so an
     unresolved field the estimate does not depend on never widens it.
@@ -581,7 +596,7 @@ def _possible_states(item: dict, frame: Predicate, domain: Predicate, indicator:
         try:
             states.add((_TRUE if indicator(view) else _FALSE) if domain(view) else _OUT)
         except _NeedsValue as need:
-            values = allowed_values(need.field, item["is_reply"])
+            values = values_of(need.field, item)
             pending += [{**filled, need.field: v} for v in values]
     return states
 
@@ -1432,7 +1447,10 @@ def _supplement_section(
     codes, sources = supplement_consensus(
         item_ids, records["pass_a"], records["pass_b"], records["pass_c"]
     )
-    combined = {item: {**labels[item], **codes[item]} for item in item_ids}
+    candidates = _yardstick_candidates(inputs, item_ids, records)
+    combined = {
+        item: {**labels[item], **codes[item], "candidates": candidates[item]} for item in item_ids
+    }
     estimator = _Estimator(
         _item_table(inputs.frame, combined), inputs.design, args.seed, args.draws
     )
@@ -1446,6 +1464,24 @@ def _supplement_section(
         ),
         "concept_yardsticks": _concept_yardsticks(estimator),
     }
+
+
+def _yardstick_candidates(
+    inputs: _Inputs, item_ids: list, supplement_records: dict[str, dict]
+) -> dict[str, dict]:
+    """Per item, the values the raters gave on each unresolved v1 or supplement field."""
+    v1_records = {
+        name: pass_labels.records if pass_labels else {}
+        for name, pass_labels in inputs.passes.items()
+    }
+    v1 = consensus_candidates(
+        item_ids, v1_records["pass_a"], v1_records["pass_b"], v1_records["pass_c"]
+    )
+    supplement = supplement_candidates(
+        item_ids, supplement_records["pass_a"], supplement_records["pass_b"],
+        supplement_records["pass_c"],
+    )
+    return {item: {**v1[item], **supplement[item]} for item in item_ids}
 
 
 def _load_supplement(annotation_dir: Path, frame: pd.DataFrame) -> _SupplementInputs | None:
@@ -1568,7 +1604,10 @@ def _supplement_agreement(
 
 
 def _concept_yardsticks(estimator: _Estimator) -> dict:
-    """Weighted prevalence of each concept's yardstick (yardstick.py) in each domain."""
+    """Weighted prevalence of each concept's yardstick (yardstick.py) in each domain.
+
+    An unresolved field takes only the values its raters gave (yardstick.candidate_values).
+    """
     concepts = {}
     for concept, predicate in yardstick.PREDICATES.items():
         concepts[concept] = {"yardstick": yardstick.DEFINITIONS[concept]}
@@ -1577,8 +1616,20 @@ def _concept_yardsticks(estimator: _Estimator) -> dict:
                 f"supplement.concept_yardsticks.{concept}.{name}",
                 f"Share of {name} meeting the yardstick of concept {concept}",
                 frame, _everything, predicate,
+                unresolved_values=yardstick.candidate_values,
             )
-    return {"concepts": concepts, "not_expressible": dict(yardstick.NOT_EXPRESSIBLE)}
+    return {
+        "unresolved_rule": _YARDSTICK_UNRESOLVED_RULE,
+        "concepts": concepts,
+        "not_expressible": dict(yardstick.NOT_EXPRESSIBLE),
+    }
+
+
+_YARDSTICK_UNRESOLVED_RULE = (
+    "An unresolved field takes only the values its raters gave (passes A, B and, if present, C); "
+    "an item is uncertain for a concept only if those values give different answers "
+    "(docs/detector_rules_addendum.md, 'Unresolved codes in yardsticks')."
+)
 
 
 # --- Summaries and output ---------------------------------------------------

@@ -280,7 +280,20 @@ def consensus(
     with A or B gives that value ("third_pass"). Otherwise the field is
     ``UNRESOLVED``. A pass missing for an item never agrees with anything.
     """
-    return _consensus(item_ids, (pass_a, pass_b, pass_c), flatten, FLAT_FIELDS)
+    values, sources, _ = _consensus(item_ids, (pass_a, pass_b, pass_c), flatten, FLAT_FIELDS)
+    return values, sources
+
+
+def consensus_candidates(item_ids, pass_a: dict, pass_b: dict, pass_c: dict) -> dict[str, dict]:
+    """The values the passes gave on each field ``consensus`` leaves unresolved.
+
+    ``{item_id: {field: (value, ...)}}``: the distinct values of passes A, B and
+    (if it coded the item) C, in that order. Only fields that are unresolved
+    appear, and only for items both A and B coded; for an item a pass is missing
+    from, nothing is recorded (``yardstick.candidate_values`` then allows every
+    value).
+    """
+    return _consensus(item_ids, (pass_a, pass_b, pass_c), flatten, FLAT_FIELDS)[2]
 
 
 def supplement_codes(record: dict) -> dict:
@@ -292,7 +305,15 @@ def supplement_consensus(
     item_ids, pass_a: dict, pass_b: dict, pass_c: dict
 ) -> tuple[dict[str, dict], dict[str, dict]]:
     """``consensus`` for the supplement fields, by the same rule."""
-    return _consensus(item_ids, (pass_a, pass_b, pass_c), supplement_codes, SUPPLEMENT_FIELDS)
+    passes = (pass_a, pass_b, pass_c)
+    values, sources, _ = _consensus(item_ids, passes, supplement_codes, SUPPLEMENT_FIELDS)
+    return values, sources
+
+
+def supplement_candidates(item_ids, pass_a: dict, pass_b: dict, pass_c: dict) -> dict[str, dict]:
+    """``consensus_candidates`` for the supplement fields."""
+    passes = (pass_a, pass_b, pass_c)
+    return _consensus(item_ids, passes, supplement_codes, SUPPLEMENT_FIELDS)[2]
 
 
 def supplement_disagreement_items(pass_a: dict, pass_b: dict, item_ids) -> set[str]:
@@ -308,11 +329,12 @@ def supplement_disagreement_items(pass_a: dict, pass_b: dict, item_ids) -> set[s
 
 def _consensus(
     item_ids, passes: tuple[dict, dict, dict], codes_of: Callable[[dict], dict], fields: tuple
-) -> tuple[dict[str, dict], dict[str, dict]]:
-    values, sources = {}, {}
+) -> tuple[dict[str, dict], dict[str, dict], dict[str, dict]]:
+    """Consensus values, their sources, and the candidate values of unresolved fields."""
+    values, sources, candidates = {}, {}, {}
     for item_id in item_ids:
         codings = [codes_of(p[item_id]) if item_id in p else None for p in passes]
-        item_values, item_sources = {}, {}
+        item_values, item_sources, item_candidates = {}, {}, {}
         for name in fields:
             a, b, c = (coding[name] if coding else _MISSING for coding in codings)
             if a is not _MISSING and a == b:
@@ -321,8 +343,20 @@ def _consensus(
                 item_values[name], item_sources[name] = c, "third_pass"
             else:
                 item_values[name], item_sources[name] = UNRESOLVED, "unresolved"
+                if a is not _MISSING and b is not _MISSING:
+                    item_candidates[name] = _distinct_given(a, b, c)
         values[item_id], sources[item_id] = item_values, item_sources
-    return values, sources
+        candidates[item_id] = item_candidates
+    return values, sources, candidates
+
+
+def _distinct_given(*given) -> tuple:
+    """The distinct values among the passes' codings, in pass order (a missing pass gave none)."""
+    distinct = []
+    for value in given:
+        if value is not _MISSING and value not in distinct:
+            distinct.append(value)
+    return tuple(distinct)
 
 
 def disagreement_items(pass_a: dict, pass_b: dict, item_ids) -> set[str]:

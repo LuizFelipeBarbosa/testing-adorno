@@ -4,13 +4,19 @@
 (unresolved). ``item`` is a mapping holding the item's consensus codes, v1
 (``annotation_data.consensus``: ``object`` ... ``relation``, ``mode2``,
 ``el_VOICE`` ...) and supplement (``annotation_data.supplement_consensus``),
-plus ``is_reply``. A field may be ``UNRESOLVED``.
+plus ``is_reply`` and ``candidates``. A field may be ``UNRESOLVED``;
+``candidates`` maps each unresolved field to the values its raters gave
+(``annotation_data.consensus_candidates`` and ``supplement_candidates``, merged).
 
 An item is unresolved for a concept only when its answer depends on an
-unresolved field: the yardstick is evaluated for every allowed value of the
-unresolved fields it reads, and gives None unless all of them agree. This is the
-rule ``estimates.py`` applies to every share, so prevalence and detector scores
-leave out the same items.
+unresolved field: the yardstick is evaluated for every candidate value of the
+unresolved fields it reads (the values pass A, pass B and, if present, pass C
+gave), and gives None unless all of them agree. A field with no recorded
+candidates (a pass did not code the item) may take any allowed value.
+``estimates.py`` applies the same rule to the concept-yardstick prevalences (and
+only to those; its decision-rule shares still let an unresolved field take any
+allowed value), so prevalence and detector scores leave out the same items. See
+docs/detector_rules_addendum.md, "Unresolved codes in yardsticks".
 
 ``PREDICATES[concept]`` is the same test as a plain True/False function of a
 fully resolved item; ``estimates.py`` passes it to its estimator.
@@ -176,6 +182,15 @@ NOT_EXPRESSIBLE: dict[str, str] = {
 }
 
 
+def candidate_values(field: str, item: Mapping) -> tuple:
+    """The values an unresolved field of ``item`` may take in a yardstick.
+
+    Those its raters gave, or every allowed value when none were recorded.
+    """
+    given = item["candidates"].get(field)
+    return given if given is not None else allowed_values(field, item["is_reply"])
+
+
 class _NeedsValue(Exception):
     def __init__(self, field: str):
         self.field = field
@@ -199,7 +214,7 @@ def _three_valued(predicate: Predicate) -> Callable[[Mapping], bool | None]:
             try:
                 outcomes.add(bool(predicate(_Filled({**item, **filled}))))
             except _NeedsValue as need:
-                values = allowed_values(need.field, item["is_reply"])
+                values = candidate_values(need.field, item)
                 pending += [{**filled, need.field: value} for value in values]
             if len(outcomes) > 1:
                 return None

@@ -2,9 +2,11 @@
 
 It holds only what docs/detector_rules.md lets writers see: the unlabelled
 corpus, the concept definitions, the two coding guides, the pattern-writing
-guide, the title/artist mask table, and a README with the rules. Nothing is read
-from reports/, article/ or annotation/. The development items with their codes
-are added later by the scoring step (see ``add_development_items``).
+guide, the title/artist mask table, the development items with their codes, and
+a README with the rules. This script reads nothing from reports/, article/ or
+annotation/ itself: the development items come from the scoring step
+(``evaluate_detectors.development_workspace_items``), which returns development
+items only.
 """
 
 from __future__ import annotations
@@ -17,6 +19,7 @@ from pathlib import Path
 
 from detectors.context import parent_cid
 from detectors.normalize import listed_songs, mask_table
+from evaluate_detectors import development_workspace_items
 
 ROOT = Path(__file__).resolve().parent
 WORKSPACE = ROOT / "detector_workspace"
@@ -46,8 +49,30 @@ Write patterns in `detectors/cues/*.yaml` in the repository, following
   yardstick codes detectors are scored against.
 - `title_artist_masks.csv`: the song titles and artist names that normalisation
   replaces with `<title>` and `<artist>` in each song's own comments.
-- `development_items.jsonl`: the development items with their codes. Not here
-  yet: the scoring step adds it.
+- `development_items.jsonl`: the {main_items} development items of the coded
+  sample, one JSON object per line: `item_id`, `cid`, `song_title`, `artists`,
+  `text`, `is_reply`, `parent_text`, `language` (the raters' consensus
+  language code), `codes` (the consensus v1 and supplement codes; an unresolved
+  code shows `{{"unresolved_between": [...]}}`, the values the raters gave) and
+  `yardsticks` (per concept: `true`, `false` or `"unresolved"`; unresolved
+  items are left out of that concept's scores).
+- `supplement_development_items.jsonl`: the same for the {supplement_items}
+  development items of the Portuguese and Korean sample, with `language_frame`
+  (`pt` or `ko`). Only items whose `language` matches the frame are scored.
+
+## What you may read and run
+
+- Read: this workspace, `detectors/` (where you write), `docs/concepts.md`,
+  `docs/codebook.md`, `docs/codebook_v2_supplement.md` and `run_detectors.py`.
+- Run: `run_detectors.py`, `python -m detectors.cues`, the detector tests, and
+  `python evaluate_detectors.py --half development`. Read its two outputs:
+  `reports/generated/detector_eval_development.json` (development scores per
+  concept, by level, language and tier condition) and
+  `reports/generated/detector_errors_development/<concept>.jsonl` (your false
+  positives and false negatives on development items, with the yardstick codes).
+- Do not open `annotation/`, `article/` or anything in `reports/` other than
+  those two development outputs. Do not run held-out scoring
+  (`--half held_out`); it is sealed and run once by the author.
 
 ## Rules for pattern writers (from docs/detector_rules.md)
 
@@ -94,19 +119,34 @@ def main(argv: list[str] | None = None) -> None:
         _check_allowed(source)
         shutil.copyfile(ROOT / source, args.output / Path(source).name)
     _write_mask_table(args.output / "title_artist_masks.csv")
-    (args.output / "README.md").write_text(README.format(rows=len(records)), encoding="utf-8")
-    add_development_items(args.output)
+    main_items, supplement_items = add_development_items(args.output, records)
+    readme = README.format(
+        rows=len(records), main_items=main_items, supplement_items=supplement_items
+    )
+    (args.output / "README.md").write_text(readme, encoding="utf-8")
     print(f"wrote {args.output} ({len(records)} comments)")
 
 
-def add_development_items(workspace: Path) -> None:
-    """HOOK FOR THE SCORING STEP: write ``workspace / "development_items.jsonl"`` here.
+def add_development_items(
+    workspace: Path, records: list[dict], root: Path = ROOT
+) -> tuple[int, int]:
+    """Write the development items of the main sample and of the supplement, with their codes.
 
-    The scoring step will add the development items (the development half of
-    annotation/split.csv) with their consensus codes, one JSON object per line.
-    This script must not read annotation/ itself, so until then nothing is written.
+    ``development_items.jsonl`` and ``supplement_development_items.jsonl``; the rows
+    come from the scoring step (reading ``root``/annotation) and hold development
+    items only, with their texts from ``records``. Returns how many items each
+    file holds.
     """
-    print("development items: not added (left for the scoring step)")
+    main_rows, supplement_rows = development_workspace_items(records, root)
+    for name, rows in (
+        ("development_items.jsonl", main_rows),
+        ("supplement_development_items.jsonl", supplement_rows),
+    ):
+        with (workspace / name).open("w", encoding="utf-8") as handle:
+            for row in rows:
+                handle.write(json.dumps(row, ensure_ascii=False) + "\n")
+    print(f"development items: {len(main_rows)} (main sample), {len(supplement_rows)} (supplement)")
+    return len(main_rows), len(supplement_rows)
 
 
 def _write_corpus(path: Path, records: list[dict]) -> None:

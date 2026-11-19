@@ -173,7 +173,7 @@ def _codes(is_reply: bool = False, **overrides) -> dict:
     item.update({f"el_{code}": False for code in ELEMENT_CODES})
     item.update(object="M", mode="REACT", music="0", stance="NONE", attacks_person=False,
                 distinct=False, social_kind="NONE", industry_talk="NONE", form_talk="NONE",
-                voices_pseudo=False, is_reply=is_reply)
+                voices_pseudo=False, is_reply=is_reply, candidates={})
     if is_reply:
         item.update(parent_stance="POS", relation="AGREE")
     item.update(overrides)
