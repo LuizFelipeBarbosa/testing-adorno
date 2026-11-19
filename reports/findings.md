@@ -2,7 +2,7 @@
 
 Status: **provisional**. Every estimate below comes from the model raters' consensus on the 1,999-comment sample. The author's 150 blind codes are not in yet, so no verdict has passed its agreement gate. Numbers are from `reports/results.json`; rules are from `docs/decision_rules.md` and `docs/decision_rules_addendum.md`.
 
-"TLNT" means top-level comments with at least one letter (an estimated 16,391 of the 18,050 top-level comments). Ranges such as "0.5–0.6%" give the estimate with unresolved rater disagreements counted out and in; intervals are 95%.
+"TLNT" means top-level comments with at least one letter (an estimated 16,391 of the 18,050 top-level comments, the sum of the sample weights in that domain). Ranges such as "0.5–0.6%" give the estimate with unresolved rater disagreements counted out and in; intervals are 95%.
 
 ## The short version
 
@@ -46,7 +46,7 @@ Top-level comments with words (primary mode, by family):
 | Immediate reaction (unreasoned evaluation, resemblance, lyric quote or timestamp) | 49.1–49.9% | 45.1–53.9% |
 | Belonging (roll-calls, greetings, fandom, devotion to the artist) | 26.3–27.1% | 22.8–30.9% |
 | Other (jokes, chat, spam) | 14.9–15.7% | 12.2–18.8% |
-| Release (emotional or bodily response) | 7.3–8.1% | 5.6–10.4% |
+| Release (emotional or bodily response) | 7.3–8.1% | 5.5–10.4% |
 | Argument (reasons, analysis, interpretation) | 1.7–2.5% | 1.1–3.8% |
 
 Replies are a different kind of text: 42% Belonging (mostly answers to roll-calls), 37% conversation and other, 2–3% Argument. Only 9–10% of replies are about the song at all.
@@ -57,8 +57,8 @@ Specificity about the music among TLNT: 90.6% nothing; 7.9% name an element and 
 
 ## How standardized the comments are (`standardization.py`, full corpus)
 
-- Without a length floor, 28.4% of rows share their exact text with another row. The largest groups are "me" (2,414 rows), "yo", "❤", "yes", "same"; 98–100% of those are replies.
-- Those replies answer a few posts: 20 parent threads hold 23.4% of all replies.
+- Without a length floor, 28.4% of rows share their exact text with another row. The largest groups are "me", "yo", "❤", "yes" and "same" (sizes in `reports/generated/top_clusters.json`), almost all of them replies.
+- Those replies answer a few posts: 20 parent threads hold 23.3% of all replies (15,587 of 66,766).
 - Among texts of 30 or more characters, 4.35% are exact repeats, but only 1.00% repeat a different author. Most long repeats are one account reposting.
 - Near-duplicates across authors: 1.44% of eligible rows. Shared templates across authors (dates and numbers masked): 4.89%.
 - Emoji-only: 7.87% of rows.
@@ -89,7 +89,7 @@ So the published "0.32%" was neither a floor nor a ceiling on anything: about ha
 1. **Comments are not listening.** Commenters are a self-selected minority writing public text after the fact, the kind of evidence Adorno said to distrust. A low share of analytical comments fits inattentive listening and fits attentive listeners who do not write analysis under music videos.
 2. **The corpus is a truncated convenience scrape.** Popularity-sorted, about 1,000–1,250 top-level comments per video, 15 songs, one snapshot; deleted and moderated comments are missing. Estimates describe these 84,816 stored rows and nothing wider.
 3. **No comparison corpus.** Nothing here can be attributed to pop music as opposed to YouTube comment sections in general.
-4. **The instrument is a language model, and validation is thin.** Two passes by the same model agree closely (κ 0.88–0.95), which shows consistency, not correctness. Validation rests on one human coder who knows the hypotheses, and it is not done yet.
+4. **The instrument is a language model, and validation is thin.** Two passes by the same model agree closely (κ 0.88–0.95 on the main dimensions, lower on some single elements such as melody at 0.70), which shows consistency, not correctness. Validation rests on one human coder who knows the hypotheses, and it is not done yet.
 5. **Rare categories.** The main estimate rests on 9 sampled comments. It supports "well under 5%" and does not support a precise rate.
 6. **Consistency is cheap.** Adorno hedges ("most", "largely"), and his essay explains acceptance, enthusiasm, mockery and resistance alike. The ledger in `docs/adorno_claims.md` found two statements comments could contradict. Rule 6 was one and its measurement failed; the other (acceptance is not unilateral) is met.
 7. **Some rules were clarified after labelling.** See the addendum for what had been seen at that point.

@@ -1,0 +1,903 @@
+{
+  "numbers": [
+    {
+      "text": "150",
+      "source": "reports/findings.md",
+      "line": 3,
+      "value": "150",
+      "note": "blind human codes pending"
+    },
+    {
+      "text": "84,816",
+      "source": "reports/results.json",
+      "key": "meta.corpus_rows",
+      "note": "comments in corpus",
+      "value": 84816
+    },
+    {
+      "text": "15",
+      "source": "reports/generated/standardization.json",
+      "key": "dataset.songs",
+      "note": "songs",
+      "value": 15
+    },
+    {
+      "text": "1,999",
+      "source": "reports/results.json",
+      "key": "meta.sample_items",
+      "note": "sample size",
+      "value": 1999
+    },
+    {
+      "text": "95%",
+      "source": "docs/decision_rules.md",
+      "line": 15,
+      "value": "95%",
+      "note": "interval level"
+    },
+    {
+      "text": "0.5",
+      "source": "reports/results.json",
+      "key": "rules.rule_1.estimates.music_ge2.unresolved_as_false.ht_estimate",
+      "scale": 100,
+      "decimals": 1,
+      "note": "specific about music, disagreements out",
+      "value": 0.005158
+    },
+    {
+      "text": "0.6%",
+      "source": "reports/results.json",
+      "key": "rules.rule_1.estimates.music_ge2.unresolved_as_true.ht_estimate",
+      "scale": 100,
+      "decimals": 1,
+      "note": "specific about music, disagreements in",
+      "value": 0.005721
+    },
+    {
+      "text": "9",
+      "source": "reports/results.json",
+      "key": "rules.rule_1.estimates.music_ge2.unresolved_as_false.numerator",
+      "note": "sampled TLNT with MUSIC>=2",
+      "value": 9
+    },
+    {
+      "text": "933",
+      "source": "reports/results.json",
+      "key": "rules.rule_1.estimates.music_ge2.unresolved_as_false.denominator",
+      "note": "sampled TLNT",
+      "value": 933
+    },
+    {
+      "text": "0.2",
+      "source": "reports/results.json",
+      "key": "rules.rule_1.estimates.music_ge2.interval.lower",
+      "scale": 100,
+      "decimals": 1,
+      "value": 0.002125
+    },
+    {
+      "text": "1.4%",
+      "source": "reports/results.json",
+      "key": "rules.rule_1.estimates.music_ge2.interval.upper",
+      "scale": 100,
+      "decimals": 1,
+      "value": 0.014046
+    },
+    {
+      "text": "2.8%",
+      "source": "reports/results.json",
+      "key": "descriptive.top_level_non_trivial.elements.VOICE.unresolved_as_false.ht_estimate",
+      "scale": 100,
+      "decimals": 1,
+      "value": 0.02845
+    },
+    {
+      "text": "2.7%",
+      "source": "reports/results.json",
+      "key": "descriptive.top_level_non_trivial.elements.LYRICS.unresolved_as_false.ht_estimate",
+      "scale": 100,
+      "decimals": 1,
+      "value": 0.026914
+    },
+    {
+      "text": "1.0%",
+      "source": "reports/results.json",
+      "key": "descriptive.top_level_non_trivial.elements.RHYTHM.unresolved_as_false.ht_estimate",
+      "scale": 100,
+      "decimals": 1,
+      "note": "rhythm",
+      "value": 0.010375
+    },
+    {
+      "text": "0.1%",
+      "source": "reports/results.json",
+      "key": "descriptive.top_level_non_trivial.elements.MELODY.unresolved_as_false.ht_estimate",
+      "scale": 100,
+      "decimals": 1,
+      "value": 0.001186
+    },
+    {
+      "text": "55.5%",
+      "source": "reports/results.json",
+      "key": "descriptive.top_level_non_trivial.stance.POS.unresolved_as_false.ht_estimate",
+      "scale": 100,
+      "decimals": 1,
+      "value": 0.555209
+    },
+    {
+      "text": "88.6%",
+      "source": "reports/results.json",
+      "key": "rules.rule_5a.estimates.music_0_among_pos.unresolved_as_false.ht_estimate",
+      "scale": 100,
+      "decimals": 1,
+      "value": 0.885706
+    },
+    {
+      "text": "85.3",
+      "source": "reports/results.json",
+      "key": "rules.rule_5a.estimates.music_0_among_pos.interval.lower",
+      "scale": 100,
+      "decimals": 1,
+      "value": 0.853127
+    },
+    {
+      "text": "91.1%",
+      "source": "reports/results.json",
+      "key": "rules.rule_5a.estimates.music_0_among_pos.interval.upper",
+      "scale": 100,
+      "decimals": 1,
+      "value": 0.91117
+    },
+    {
+      "text": "80%",
+      "source": "docs/decision_rules.md",
+      "line": 35,
+      "value": "80%",
+      "note": "rule 5a threshold"
+    },
+    {
+      "text": "49.1",
+      "source": "reports/results.json",
+      "key": "descriptive.top_level_non_trivial.mode_family.Immediate.unresolved_as_false.ht_estimate",
+      "scale": 100,
+      "decimals": 1,
+      "note": "Immediate (table)",
+      "value": 0.490546
+    },
+    {
+      "text": "49.9%",
+      "source": "reports/results.json",
+      "key": "descriptive.top_level_non_trivial.mode_family.Immediate.unresolved_as_true.ht_estimate",
+      "scale": 100,
+      "decimals": 1,
+      "note": "Immediate (table)",
+      "value": 0.498992
+    },
+    {
+      "text": "45.1",
+      "source": "reports/results.json",
+      "key": "descriptive.top_level_non_trivial.mode_family.Immediate.interval.lower",
+      "scale": 100,
+      "decimals": 1,
+      "note": "Immediate (table)",
+      "value": 0.450613
+    },
+    {
+      "text": "53.9%",
+      "source": "reports/results.json",
+      "key": "descriptive.top_level_non_trivial.mode_family.Immediate.interval.upper",
+      "scale": 100,
+      "decimals": 1,
+      "note": "Immediate (table)",
+      "value": 0.53912
+    },
+    {
+      "text": "26.3",
+      "source": "reports/results.json",
+      "key": "descriptive.top_level_non_trivial.mode_family.Belonging.unresolved_as_false.ht_estimate",
+      "scale": 100,
+      "decimals": 1,
+      "note": "Belonging (table)",
+      "value": 0.262811
+    },
+    {
+      "text": "27.1%",
+      "source": "reports/results.json",
+      "key": "descriptive.top_level_non_trivial.mode_family.Belonging.unresolved_as_true.ht_estimate",
+      "scale": 100,
+      "decimals": 1,
+      "note": "Belonging (table)",
+      "value": 0.271257
+    },
+    {
+      "text": "22.8",
+      "source": "reports/results.json",
+      "key": "descriptive.top_level_non_trivial.mode_family.Belonging.interval.lower",
+      "scale": 100,
+      "decimals": 1,
+      "note": "Belonging (table)",
+      "value": 0.228007
+    },
+    {
+      "text": "30.9%",
+      "source": "reports/results.json",
+      "key": "descriptive.top_level_non_trivial.mode_family.Belonging.interval.upper",
+      "scale": 100,
+      "decimals": 1,
+      "note": "Belonging (table)",
+      "value": 0.30873
+    },
+    {
+      "text": "14.9",
+      "source": "reports/results.json",
+      "key": "descriptive.top_level_non_trivial.mode_family.Other.unresolved_as_false.ht_estimate",
+      "scale": 100,
+      "decimals": 1,
+      "note": "Other (table)",
+      "value": 0.148719
+    },
+    {
+      "text": "15.7%",
+      "source": "reports/results.json",
+      "key": "descriptive.top_level_non_trivial.mode_family.Other.unresolved_as_true.ht_estimate",
+      "scale": 100,
+      "decimals": 1,
+      "note": "Other (table)",
+      "value": 0.157166
+    },
+    {
+      "text": "12.2",
+      "source": "reports/results.json",
+      "key": "descriptive.top_level_non_trivial.mode_family.Other.interval.lower",
+      "scale": 100,
+      "decimals": 1,
+      "note": "Other (table)",
+      "value": 0.121562
+    },
+    {
+      "text": "18.8%",
+      "source": "reports/results.json",
+      "key": "descriptive.top_level_non_trivial.mode_family.Other.interval.upper",
+      "scale": 100,
+      "decimals": 1,
+      "note": "Other (table)",
+      "value": 0.187922
+    },
+    {
+      "text": "7.3",
+      "source": "reports/results.json",
+      "key": "descriptive.top_level_non_trivial.mode_family.Release.unresolved_as_false.ht_estimate",
+      "scale": 100,
+      "decimals": 1,
+      "note": "Release (table)",
+      "value": 0.072791
+    },
+    {
+      "text": "8.1%",
+      "source": "reports/results.json",
+      "key": "descriptive.top_level_non_trivial.mode_family.Release.unresolved_as_true.ht_estimate",
+      "scale": 100,
+      "decimals": 1,
+      "note": "Release (table)",
+      "value": 0.081237
+    },
+    {
+      "text": "5.5",
+      "source": "reports/results.json",
+      "key": "descriptive.top_level_non_trivial.mode_family.Release.interval.lower",
+      "scale": 100,
+      "decimals": 1,
+      "note": "Release (table)",
+      "value": 0.055458
+    },
+    {
+      "text": "10.4%",
+      "source": "reports/results.json",
+      "key": "descriptive.top_level_non_trivial.mode_family.Release.interval.upper",
+      "scale": 100,
+      "decimals": 1,
+      "note": "Release (table)",
+      "value": 0.104311
+    },
+    {
+      "text": "1.7",
+      "source": "reports/results.json",
+      "key": "descriptive.top_level_non_trivial.mode_family.Argument.unresolved_as_false.ht_estimate",
+      "scale": 100,
+      "decimals": 1,
+      "note": "Argument (table)",
+      "value": 0.016687
+    },
+    {
+      "text": "2.5%",
+      "source": "reports/results.json",
+      "key": "descriptive.top_level_non_trivial.mode_family.Argument.unresolved_as_true.ht_estimate",
+      "scale": 100,
+      "decimals": 1,
+      "note": "Argument (table)",
+      "value": 0.025133
+    },
+    {
+      "text": "1.1",
+      "source": "reports/results.json",
+      "key": "descriptive.top_level_non_trivial.mode_family.Argument.interval.lower",
+      "scale": 100,
+      "decimals": 1,
+      "note": "Argument (table)",
+      "value": 0.011139
+    },
+    {
+      "text": "3.8%",
+      "source": "reports/results.json",
+      "key": "descriptive.top_level_non_trivial.mode_family.Argument.interval.upper",
+      "scale": 100,
+      "decimals": 1,
+      "note": "Argument (table)",
+      "value": 0.03831
+    },
+    {
+      "text": "33.6",
+      "source": "reports/results.json",
+      "key": "rules.rule_2.estimates.release_belonging.unresolved_as_false.ht_estimate",
+      "scale": 100,
+      "decimals": 1,
+      "value": 0.335601
+    },
+    {
+      "text": "34.4%",
+      "source": "reports/results.json",
+      "key": "rules.rule_2.estimates.release_belonging.unresolved_as_true.ht_estimate",
+      "scale": 100,
+      "decimals": 1,
+      "value": 0.344047
+    },
+    {
+      "text": "29.9",
+      "source": "reports/results.json",
+      "key": "rules.rule_2.estimates.release_belonging.interval.lower",
+      "scale": 100,
+      "decimals": 1,
+      "value": 0.299024
+    },
+    {
+      "text": "38.3%",
+      "source": "reports/results.json",
+      "key": "rules.rule_2.estimates.release_belonging.interval.upper",
+      "scale": 100,
+      "decimals": 1,
+      "value": 0.38272
+    },
+    {
+      "text": "3.6%",
+      "source": "reports/results.json",
+      "key": "rules.rule_4c.estimates.neg_or_mixed.unresolved_as_false.ht_estimate",
+      "scale": 100,
+      "decimals": 1,
+      "note": "negative or mixed TLNT",
+      "value": 0.036114
+    },
+    {
+      "text": "2.5",
+      "source": "reports/results.json",
+      "key": "rules.rule_4c.estimates.neg_or_mixed.interval.lower",
+      "scale": 100,
+      "decimals": 1,
+      "note": "negative or mixed, lower bound",
+      "value": 0.024758
+    },
+    {
+      "text": "5.3%",
+      "source": "reports/results.json",
+      "key": "rules.rule_4c.estimates.neg_or_mixed.interval.upper",
+      "scale": 100,
+      "decimals": 1,
+      "value": 0.052703
+    },
+    {
+      "text": "51%",
+      "source": "reports/results.json",
+      "key": "descriptive.top_level_non_trivial.form_among_neg_or_mixed.BARE.unresolved_as_false.ht_estimate",
+      "scale": 100,
+      "decimals": 0,
+      "value": 0.513599
+    },
+    {
+      "text": "2%",
+      "source": "docs/decision_rules.md",
+      "line": 36,
+      "value": "2%",
+      "note": "rule 5b consistent threshold"
+    },
+    {
+      "text": "10%",
+      "source": "docs/decision_rules.md",
+      "line": 36,
+      "value": "10%",
+      "note": "rule 5b tension threshold"
+    },
+    {
+      "text": "28.4%",
+      "source": "reports/generated/standardization.json",
+      "key": "exact_duplicates.all.all_texts.repeated.share",
+      "scale": 100,
+      "decimals": 1,
+      "value": 0.2842
+    },
+    {
+      "text": "23%",
+      "source": "reports/generated/standardization.json",
+      "key": "concentration.replies.replies_under_most_replied_parents.share",
+      "scale": 100,
+      "decimals": 0,
+      "note": "rows 15587 / 66766",
+      "value": 0.2335
+    },
+    {
+      "text": "20",
+      "source": "reports/findings.md",
+      "line": 61,
+      "value": "20",
+      "note": "most-replied parent threads"
+    },
+    {
+      "text": "30",
+      "source": "reports/generated/standardization.json",
+      "key": "parameters.min_chars",
+      "note": "length floor",
+      "value": 30
+    },
+    {
+      "text": "4.35%",
+      "source": "reports/generated/standardization.json",
+      "key": "headline.0.all.share",
+      "scale": 100,
+      "decimals": 2,
+      "value": 0.0435
+    },
+    {
+      "text": "1.0%",
+      "source": "reports/generated/standardization.json",
+      "key": "headline.1.all.share",
+      "scale": 100,
+      "decimals": 1,
+      "note": "repeat by other author",
+      "value": 0.01
+    },
+    {
+      "text": "19",
+      "source": "reports/results.json",
+      "key": "rules.rule_4a.estimates.attacks_critical_parents.unresolved_as_false.denominator",
+      "note": "replies under critical parents",
+      "value": 19
+    },
+    {
+      "text": "8",
+      "source": "reports/results.json",
+      "key": "rules.rule_4a.estimates.attacks_critical_parents.unresolved_as_false.numerator",
+      "value": 8
+    },
+    {
+      "text": "48%",
+      "source": "reports/results.json",
+      "key": "rules.rule_4a.estimates.attacks_critical_parents.unresolved_as_false.ht_estimate",
+      "scale": 100,
+      "decimals": 0,
+      "value": 0.481756
+    },
+    {
+      "text": "21",
+      "source": "reports/results.json",
+      "key": "rules.rule_4a.estimates.attacks_critical_parents.interval.lower",
+      "scale": 100,
+      "decimals": 0,
+      "note": "4a interval lower",
+      "value": 0.206054
+    },
+    {
+      "text": "76%",
+      "source": "reports/results.json",
+      "key": "rules.rule_4a.estimates.attacks_critical_parents.interval.upper",
+      "scale": 100,
+      "decimals": 0,
+      "value": 0.761283
+    },
+    {
+      "text": "3.5%",
+      "source": "reports/results.json",
+      "key": "rules.rule_4a.estimates.attacks_baseline.unresolved_as_false.ht_estimate",
+      "scale": 100,
+      "decimals": 1,
+      "value": 0.034606
+    },
+    {
+      "text": "2.4",
+      "source": "reports/results.json",
+      "key": "rules.rule_4a.estimates.attacks_baseline.interval.lower",
+      "scale": 100,
+      "decimals": 1,
+      "value": 0.023966
+    },
+    {
+      "text": "5.2%",
+      "source": "reports/results.json",
+      "key": "rules.rule_4a.estimates.attacks_baseline.interval.upper",
+      "scale": 100,
+      "decimals": 1,
+      "value": 0.0515
+    },
+    {
+      "text": "50",
+      "source": "docs/decision_rules.md",
+      "line": 31,
+      "value": "50",
+      "note": "rule 4a sample-size guard"
+    },
+    {
+      "text": "11",
+      "source": "reports/results.json",
+      "key": "rules.rule_4a.sample_replies_in_domain",
+      "value": 11
+    },
+    {
+      "text": "269",
+      "source": "reports/generated/summary.json",
+      "key": "any_label",
+      "value": 269
+    },
+    {
+      "text": "0.32%",
+      "source": "reports/generated/summary.json",
+      "key": "match_rate_percent",
+      "scale": 1,
+      "decimals": 2,
+      "value": 0.31715714016223356
+    },
+    {
+      "text": "166",
+      "source": "reports/generated/summary.json",
+      "key": "per_label.FORMAL_RESISTANCE",
+      "value": 166
+    },
+    {
+      "text": "30",
+      "source": "reports/pipeline_defects.md",
+      "line": 67,
+      "value": "30",
+      "note": "spam template matches / accounts"
+    },
+    {
+      "text": "55%",
+      "source": "reports/results.json",
+      "key": "regex_baseline.precision.critique_pooled.unresolved_as_false.ht_estimate",
+      "scale": 100,
+      "decimals": 0,
+      "value": 0.548077
+    },
+    {
+      "text": "4.9%",
+      "source": "reports/results.json",
+      "key": "regex_baseline.recall.critique_pooled.unresolved_as_false.ht_estimate",
+      "scale": 100,
+      "decimals": 1,
+      "value": 0.048919
+    },
+    {
+      "text": "3.0",
+      "source": "reports/results.json",
+      "key": "regex_baseline.recall.critique_pooled.interval.lower",
+      "scale": 100,
+      "decimals": 1,
+      "value": 0.030265
+    },
+    {
+      "text": "6.3%",
+      "source": "reports/results.json",
+      "key": "regex_baseline.recall.critique_pooled.interval.upper",
+      "scale": 100,
+      "decimals": 1,
+      "value": 0.062897
+    },
+    {
+      "text": "20",
+      "source": "reports/generated/standardization.json",
+      "key": "dataset.videos",
+      "value": 20
+    },
+    {
+      "text": "18,050",
+      "source": "reports/generated/standardization.json",
+      "key": "dataset.top_level_rows",
+      "value": 18050
+    },
+    {
+      "text": "66,766",
+      "source": "reports/generated/standardization.json",
+      "key": "dataset.reply_rows",
+      "value": 66766
+    },
+    {
+      "text": "0.88",
+      "source": "reports/results.json",
+      "key": "agreement.a_vs_b.music_ge2.cohen_kappa.estimate",
+      "scale": 1,
+      "decimals": 2,
+      "value": 0.881358
+    },
+    {
+      "text": "0.95",
+      "source": "reports/results.json",
+      "key": "agreement.a_vs_b.stance.cohen_kappa.estimate",
+      "scale": 1,
+      "decimals": 2,
+      "value": 0.951581
+    },
+    {
+      "text": "15",
+      "source": "reports/claims_ledger.md",
+      "line": 26,
+      "value": "15",
+      "note": "primary video URLs"
+    },
+    {
+      "text": "977",
+      "source": "reports/claims_ledger.md",
+      "line": 26,
+      "value": "977"
+    },
+    {
+      "text": "1,258",
+      "source": "reports/claims_ledger.md",
+      "line": 26,
+      "value": "1,258"
+    },
+    {
+      "text": "5%",
+      "source": "reports/findings.md",
+      "line": 93,
+      "value": "5%",
+      "note": "'well under 5%'"
+    },
+    {
+      "text": "15",
+      "source": "docs/decision_rules_addendum.md",
+      "line": 7,
+      "value": "15",
+      "note": "pass A MUSIC 2-3 count"
+    },
+    {
+      "text": "19",
+      "source": "docs/decision_rules_addendum.md",
+      "line": 7,
+      "value": "19",
+      "note": "pass B MUSIC 2-3 count"
+    },
+    {
+      "text": "1,999",
+      "source": "docs/decision_rules_addendum.md",
+      "line": 7,
+      "value": "1,999"
+    },
+    {
+      "text": "45%",
+      "source": "reports/results.json",
+      "key": "rules.rule_6.estimates.harmony_or_form.unresolved_as_false.ht_estimate",
+      "scale": 100,
+      "decimals": 0,
+      "value": 0.451297
+    },
+    {
+      "text": "29",
+      "source": "reports/results.json",
+      "key": "rules.rule_6.estimates.harmony_or_form.interval.lower",
+      "scale": 100,
+      "decimals": 0,
+      "value": 0.289403
+    },
+    {
+      "text": "61%",
+      "source": "reports/results.json",
+      "key": "rules.rule_6.estimates.harmony_or_form.interval.upper",
+      "scale": 100,
+      "decimals": 0,
+      "value": 0.61405
+    },
+    {
+      "text": "22",
+      "source": "reports/results.json",
+      "key": "rules.rule_6.estimates.harmony_or_form.unresolved_as_false.numerator",
+      "value": 22
+    },
+    {
+      "text": "73",
+      "source": "reports/results.json",
+      "key": "rules.rule_6.estimates.harmony_or_form.unresolved_as_false.denominator",
+      "value": 73
+    },
+    {
+      "text": "21",
+      "source": "reports/findings.md",
+      "line": 32,
+      "value": "21",
+      "note": "section-name comments among the 22"
+    }
+  ],
+  "quotes": [
+    {
+      "text": "façade",
+      "ledger": "docs/adorno_claims.md",
+      "location": "T1 / section 4 table (OPM p. 47)"
+    },
+    {
+      "text": "The composition hears for the listener.",
+      "ledger": "docs/adorno_claims.md",
+      "location": "T1; section 4(c) (OPM p. 22)"
+    },
+    {
+      "text": "becomes prone to evince stronger reactions to the part than to the whole",
+      "ledger": "docs/adorno_claims.md",
+      "location": "L3 (OPM p. 18)"
+    },
+    {
+      "text": "One may go so far as to suggest that most listeners of popular music do not understand music as a language in itself",
+      "ledger": "docs/adorno_claims.md",
+      "location": "L5 (OPM p. 39)"
+    },
+    {
+      "text": "Music today is largely a social cement.",
+      "ledger": "docs/adorno_claims.md",
+      "location": "L5 (OPM p. 39)"
+    },
+    {
+      "text": "most",
+      "ledger": "docs/adorno_claims.md",
+      "location": "L5 strength note (OPM p. 39)"
+    },
+    {
+      "text": "largely",
+      "ledger": "docs/adorno_claims.md",
+      "location": "L5 strength note (OPM p. 39)"
+    },
+    {
+      "text": "This of course does not imply absolute elimination of resistance. But it is driven into deeper and deeper strata of the psychological structure.",
+      "ledger": "docs/adorno_claims.md",
+      "location": "L13; T2 (OPM p. 44)"
+    },
+    {
+      "text": "Its commodity-character, its domineering standardization, is not so hidden as to be imperceptible altogether. It calls for psychological action on the part of the listener. Passivity alone is not enough.",
+      "ledger": "docs/adorno_claims.md",
+      "location": "L13 (OPM p. 45)"
+    },
+    {
+      "text": "Even the belief that people today react like insects and are degenerating into mere centers of socially conditioned reflexes, still belongs to the façade.",
+      "ledger": "docs/adorno_claims.md",
+      "location": "T1 (OPM p. 47)"
+    },
+    {
+      "text": "Hence, they turn their hatred rather on those who point to their dependence than on those who tie their bonds.",
+      "ledger": "docs/adorno_claims.md",
+      "location": "L12(d) (OPM p. 44)"
+    },
+    {
+      "text": "His bad taste, his fury, his hidden resistance, his insincerity, his latent contempt for himself, everything is cloaked by \"humor\" and therewith neutralized.",
+      "ledger": "docs/adorno_claims.md",
+      "location": "L12(g); T3 (OPM p. 46)"
+    },
+    {
+      "text": "It is what might be called standardized enthusiasm.",
+      "ledger": "docs/adorno_claims.md",
+      "location": "L15 (RADIO ¶16) [check against print]"
+    },
+    {
+      "text": "No musical item was mentioned, no specific reference to any particular feature was made",
+      "ledger": "docs/adorno_claims.md",
+      "location": "L15 note (RADIO ¶16) [check against print]"
+    },
+    {
+      "text": "no criticism was offered, although the programs were amateurish and planless.",
+      "ledger": "docs/adorno_claims.md",
+      "location": "L15 (RADIO ¶16) [check against print]"
+    },
+    {
+      "text": "took refuge in repeating, often literally, the announcer's speeches in behalf of culture.",
+      "ledger": "docs/adorno_claims.md",
+      "location": "L15 (RADIO ¶17) [check against print]"
+    },
+    {
+      "text": "It is this veil which enforces upon us scepticism with regard to any first-hand information from listeners.",
+      "ledger": "docs/adorno_claims.md",
+      "location": "L14; T10 (RADIO ¶19) [check against print]"
+    },
+    {
+      "text": "We must try to understand them better than they understand themselves.",
+      "ledger": "docs/adorno_claims.md",
+      "location": "L14 (RADIO ¶19) [check against print]"
+    },
+    {
+      "text": "social cement",
+      "ledger": "docs/adorno_claims.md",
+      "location": "L5 (OPM p. 39)"
+    },
+    {
+      "text": "passionately defend their own attitude since it allows them to be voluntarily cheated",
+      "ledger": "docs/adorno_claims.md",
+      "location": "T5 (OPM p. 45)"
+    },
+    {
+      "text": "neither the material itself nor observation of the listeners supports the assumption of such unilateral acceptance",
+      "ledger": "docs/adorno_claims.md",
+      "location": "section 3 item 1; T10 (OPM p. 45)"
+    },
+    {
+      "text": "rarely or never about harmony and form",
+      "ledger": "docs/adorno_claims.md",
+      "location": "L14; section 3 item 3 (OPM p. 28 n. 1)"
+    },
+    {
+      "text": "deeper and deeper strata",
+      "ledger": "docs/adorno_claims.md",
+      "location": "L13 (OPM p. 44)"
+    },
+    {
+      "text": "One who weeps does not resist any more than one who marches.",
+      "ledger": "docs/adorno_claims.md",
+      "location": "L8 (OPM p. 42)"
+    },
+    {
+      "text": "corny",
+      "ledger": "docs/adorno_claims.md",
+      "location": "L12(b); T4 (OPM p. 43)"
+    },
+    {
+      "text": "flatter the fans by apparently allowing them to peep behind the curtain and get the inside story",
+      "ledger": "docs/adorno_claims.md",
+      "location": "L10 (OPM p. 25)"
+    },
+    {
+      "text": "to the part than to the whole",
+      "ledger": "docs/adorno_claims.md",
+      "location": "L3 (OPM p. 18)"
+    }
+  ],
+  "comments": [
+    {
+      "cid": "UgxFBPWv92EB_J6JRRV4AaABAg",
+      "text": "Pero porque le paro el ritmo del primer minutoooo :(",
+      "note": "EoO, top-level; MUSIC 2, both passes"
+    },
+    {
+      "cid": "UgzDSNftVE-1cXPHDKZ4AaABAg",
+      "text": "Someone listening LIKE NOW????",
+      "note": "The Fate of Ophelia, top-level; SOCIAL"
+    },
+    {
+      "cid": "Ugxzb_b0TRpvasYhjkB4AaABAg.AIGpDO-pg1dAJZhf7PtdYf",
+      "text": "me",
+      "note": "one of many replies with this exact text"
+    },
+    {
+      "cid": "Ugykrm_UVYXgVEb2p9d4AaABAg.ATBuX-hFZWAATIcD3b9XCG",
+      "text": "Too much gaming gave you brainrot.",
+      "note": "NUEVAYoL, reply to a NEG parent; attacks_person; regex REGRESSIVE_LISTENING"
+    },
+    {
+      "cid": "UgxOL5moRBW5xUXbdYp4AaABAg",
+      "text": "This song is underrated, ngl",
+      "note": "Sports car, top-level; regex FORMAL_RESISTANCE"
+    },
+    {
+      "cid": "UgydUyYLbeM3RJm59wt4AaABAg",
+      "text": "The production quality is underrated I really appreciate the effort.",
+      "note": "BAILE INoLVIDABLE; same text also at Ugwaq65re0fVfokVjPl4AaABAg (other account)"
+    },
+    {
+      "cid": "UgzR98uOJUrQS441IHR4AaABAg",
+      "text": "The intro goes really hard!",
+      "note": "NUEVAYoL, top-level; FORM element"
+    },
+    {
+      "cid": "UgzmmHtG_yI348aGusd4AaABAg",
+      "text": "El outro wow...",
+      "note": "VeLDÁ, top-level; FORM element"
+    }
+  ]
+}
