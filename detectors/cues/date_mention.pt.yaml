@@ -1,0 +1,5 @@
+# Month abbreviations collide with words ("mar" sea, "set", "out", "ago"), so they
+# count only beside a number. "quarta" and "quinta" alone are ordinals.
+- pattern: 'janeiro|fevereiro|mar(ç|c)o|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro|\d+ (de )?(jan|fev|mar|abr|mai|jun|jul|ago|set|out|nov|dez)|(jan|fev|mar|abr|mai|jun|jul|ago|set|out|nov|dez)[/ .-]?\d+|(segunda|ter(ç|c)a|quarta|quinta|sexta)[- ]feira|segunda|ter(ç|c)a|sexta|sabado|domingo|hoje|hj|esta noite|natal|vespera de natal|ano novo|reveillon|carnaval|dia \d+'
+  match: ["17 de fevereiro", "Segunda, dia 16", "hoje", "sexta-feira 20"]
+  no_match: ["marçal", "quinta vez"]

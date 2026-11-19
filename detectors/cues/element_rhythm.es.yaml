@@ -1,0 +1,20 @@
+- pattern: '(?<!(a este|a ese|al mismo) )ritmos?(?! de vida(?!\p{L}))|ritmic(o|a|os|as|amente)'
+  match: ["el ritmo es un fenómeno", "probando ritmos nuevos", "muy rítmica"]
+  no_match: ["a este ritmo llega al billón", "con el ritmo de vida que llevo"]
+- pattern: '(el|ese|este|buen|tremendo|que|del|al|su|los|esos|estos) bits?|beat(sito|cito|azo|sazo)'
+  note: '"bit" is a common spelling of "beat"; English "a bit" has no Spanish determiner'
+  match: ["el bit de biza sigue por lo alto", "que bit tan brutal", "tremendo beatazo"]
+  no_match: ["sounds a bit silly", "a little bit better"]
+- pattern: '(la|esa|esta|que|buena|tremenda|su|una) base(?! (militar|naval|aerea|de datos|de fans|de seguidores|de operaciones)(?!\p{L}))'
+  note: in reggaeton "la base" is the beat
+  match: ["cuando cambia la base se pasó", "a esa base de Tainy", "la base es incomparable"]
+  no_match: ["le importa es la base militar", "en base a lo que dijo"]
+- pattern: 'percusi(on|ones|vo|va|vos|vas)|(la|esa|su|con|una|de|y) bateria(?! (del?|al) (celular|telefono|cel|movil|carro|auto)|baja(?!\p{L}))|tambor(es)?|tumbao|tumbaito|redoblante'
+  match: ["el ritmo, los coros, la percusión, el piano", "suenan los tambores", "tremendo tumbao"]
+  no_match: ["se me acabó la batería del celular"]
+- pattern: '(el|al|a|del|su|ese) compas|contratiempo|sincopa(do|da|dos|das|s)?|cadencia|(el|su|del|al|ese|este|mismo) tempo'
+  match: ["el cencerro dictaba la cadencia del ritmo", "bailando al compás", "el tempo de esta canción"]
+  no_match: ["con sus compas de la cuadra", "daqui um tempo essa vai ser nostalgica"]
+- pattern: '(tremendo|que|ese|buen|mucho|su|el|con) swing'
+  match: ["la muchacha en el bajo está brutal, tremendo swing"]
+  no_match: ["swing state"]

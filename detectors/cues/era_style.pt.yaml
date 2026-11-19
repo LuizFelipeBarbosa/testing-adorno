@@ -1,0 +1,5 @@
+# Words that make a named era a sound or style. "dos anos 80" alone is not here:
+# "sou dos anos 80" states a generation, not a style.
+- pattern: 'vaibe|som|sons|sonoridade|estilo|pegada|levada|cara de|clima|atmosfera|musicas?|can(ç|c)(ao|oes)|balada|batida|ritmo|energia|estetica|(esta|ta|estao|tao) de volta|voltou|voltaram|(traz|trouxe|trazendo|trazer) (de volta|(a|o|as|os) (vibe|som|estilo|musica|epoca))|resgat(a|ou|ando|e)|(poderia|podia) ter (sido|saido) (lan(ç|c)ad[oa] )?(n[oa]s?|em)|(saiu|lan(ç|c)ad[oa]) (n[oa]s?|em) (anos|decada)|flashback'
+  match: ["um som anos 80", "pop anos 90 está de volta", "essa vibe retrô, estilo anos 2000", "podia ter sido lançada nos anos 80"]
+  no_match: ["sou dos anos 80"]

@@ -1,0 +1,30 @@
+- pattern: voz(es|inha|eirao|ao)?(?! (alta|ativa|do povo|da razao)(?!\p{L}))
+  match: ["Ela tem uma voz linda", "que vozeirão", "as vozes juntas ficaram perfeitas", "a vozinha dela"]
+  no_match: ["leia em voz alta", "a voz do povo"]
+- pattern: (o|os|um|esse|este|que|nesse|neste|do|no|seu|teu|melhor|mesmo) vocal|vocal (dela|dele|ta|ficou|foi|perfeito|lindo|incrivel|impecavel|absurdo|insano)|vocais|vocalistas?
+  match: ["o vocal dela é absurdo", "os vocais tão perfeitos", "que vocal", "melhor vocalista"]
+  no_match: ["a vocal minority"]
+- pattern: (sabe|sabem|consegue|conseguem|aprender a|aprende a|aprendeu a) cantar(?! junto(?!\p{L}))
+  match: ["ela sabe cantar demais", "não sabe cantar", "vai aprender a cantar"]
+  no_match: ["quero cantar junto", "consegue cantar junto"]
+- pattern: cant(a|am|ou|ava|ando|ar) (muito |mt |mto |tao |bem |super |pra )?(bem|mal|lindo|lindamente|demais|muito|mt|mto|pra caramba|pra caralho|pra crl|afinad[oa]|desafinad[oa]|ao vivo|igual (a |um |uma )?\p{L}+|como (a |um |uma )?\p{L}+|que nem (a |um |uma )?\p{L}+)
+  match: ["ela canta muito", "canta bem demais", "cantou desafinado no show", "canta como um anjo", "ele cantando ao vivo"]
+  no_match: ["ela canta sobre o ex", "cantando essa música no carro"]
+- pattern: (jeito|forma|maneira|modo) (dela |dele |d[ao] <artist> |de )?cantar|(o |seu |teu )?canto (dela|dele|d[ao] <artist>)
+  match: ["amo o jeito dela cantar", "a forma de cantar dele", "o canto dela me arrepia"]
+  no_match: ["no canto da sala"]
+- pattern: (o|esse|seu|nesse|no|do|a parte do|parte do|parte de) rap (dela|dele|d[ao] <artist>|em portugues|em espanhol)|rap (dela|dele|d[ao] <artist>)|(essa|a|na|da|nessa) parte (do|de) rap|(a|o) <artist> (rimando|rimou|rima)
+  match: ["o rap dela em português", "a parte do rap ficou boa", "nessa parte de rap"]
+  no_match: ["o rap nacional tá morto"]
+- pattern: (o|esse|que|seu|teu|nesse|no|do|um) flow (dela|dele|d[aoe] <artist>|absurdo|insano|brabo|pesado|surreal|incrivel|perfeito|diferente)|flow (dela|dele)
+  match: ["o flow dela é absurdo", "que flow insano", "amei o flow dele"]
+  no_match: ["con este flow de la old school"]
+- pattern: timbre|afina[çc]ao|afinad[oa]s?|desafinad[oa]s?|desafin(a|ou|ando|ar|am)|agudos?|agudinhos?|agudao|falsete|vibrato|rasgad[oa]|sussurr(o|ando|ado|ada)|gritinhos?|(potencia|alcance|extensao|tecnica) vocal|cordas vocais|notas? (alta|altas|aguda|agudas|longa|longas)|(essa|aquela|cada|a) nota(?! (fiscal|baixa|dez|10|mil)(?!\p{L}))
+  match: ["que timbre lindo", "a afinação dela é perfeita", "aquele agudo no final", "ela solta um falsete", "alcance vocal absurdo", "aquela nota no final"]
+  no_match: ["timbres postais", "a nota fiscal"]
+- pattern: (a|sua|tua|essa|que) (pronuncia|dic[çc]ao)|pronuncia (dela|dele|em portugues|em ingles|em espanhol)
+  match: ["a pronúncia dela em português é linda", "que dicção"]
+  no_match: ["la pronuncia mal"]
+- pattern: (soa|soou|soando|fica|ficou|parece) (muito |mt |meio |tao |bem )?(robotic[ao]|anasalad[ao]|esganiçad[ao]|esganicad[ao]|desafinad[oa]|angelical)
+  match: ["a voz soa meio robótica", "ficou esganiçado ao vivo"]
+  no_match: ["ficou muito bom"]

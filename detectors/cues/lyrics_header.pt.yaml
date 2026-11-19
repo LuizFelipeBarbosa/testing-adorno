@@ -1,0 +1,3 @@
+- pattern: 'letras?\s*:|tradu(ç|c)ao\s*:|\[\s*(refrao|pre-?refrao|verso|estrofe|ponte|introdu(ç|c)ao|parte \d|final)[^\]\n]{0,30}\]'
+  match: ["Letra:\nEu te vi", "Tradução:\nNinguém", "[Refrão]\nOh"]
+  no_match: ["a letra é linda", "[editado]"]

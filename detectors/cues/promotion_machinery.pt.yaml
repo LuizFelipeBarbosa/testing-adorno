@@ -1,0 +1,21 @@
+- pattern: plant(a|inha) da (industria|gravadora)|nepotismo|filh(o|a|inho|inha)s? de (papai|famos[ao]|ric[ao])|ca[çc]a.?niqueis|ca[çc]a.?niquel
+  match: ["planta da indústria", "mais uma filhinha de papai", "puro caça-níquel"]
+  no_match: ["planta de casa"]
+- pattern: (so|soh|apenas|somente|tudo) (pelo|por|pela|pra|para|por causa do) (dinheiro|grana|money|fama|views|visualiza[çc]oes|engajamento|hype|lacre|lucro)|(feit[ao]|fez|fizeram|produzid[ao]|lan[çc]ad[ao]|lan[çc]ou|lan[çc]aram) (so |apenas |somente )?(pra|para|por) (ganhar |fazer )?(dinheiro|grana|vender|views|viralizar|bombar|engajamento|lacrar|lucrar)|(e|eh|uma|um|virou|totalmente|mais um|mais uma) vendid[ao]|se vendeu|vendeu a alma
+  match: ["só pelo dinheiro", "feita pra viralizar", "lançaram só pra vender", "virou vendida", "se vendeu pra indústria"]
+  no_match: ["comprei com meu dinheiro", "os ingressos vendidos"]
+- pattern: goela abaixo|empurr(a|am|ando|aram|ou|ad[ao]) (\p{L}+ ){0,2}(na nossa cara|na cara|pra gente|pra nos|pro povo|pra todo mundo|em todo lugar)|enfiad[ao] na (nossa )?cara|for[çc]a[çc]ao de barra|for[çc]ando (a barra|demais)|hype for[çc]ado|(muito|super|mega|mt|mto|tao|demais) (divulgad[ao]|promovid[ao]|hypad[ao]|for[çc]ad[ao])|(divulgad[ao]|promovid[ao]|hypad[ao]|for[çc]ad[ao]) (demais|pra caramba|pela midia|pela gravadora|pela industria|pela globo)
+  match: ["enfiaram goela abaixo", "empurrando essa música na nossa cara", "hype forçado", "forçada demais pela gravadora"]
+  no_match: ["empurrou a porta"]
+- pattern: feit[ao]s? (pro|pra|para o|para|pra o) (tiktok|algoritmo|reels|shorts|radio|trend|viral|viralizar)|(musica|hit|som|audio|refrao) (de|do|pro) tiktok|(trend|trendzinha|dancinha) (do|de) tiktok
+  match: ["feita pro TikTok", "mais uma música de tiktok", "dancinha do tiktok"]
+  no_match: ["vi no tiktok"]
+- pattern: (so|soh|apenas) (e |eh |ta |esta |ficou |fez |faz )?(famos[ao]|conhecid[ao]|sucesso|estourou|bombou|viralizou|em alta|top|no topo|popular) (por causa|pq|porque|por conta|gra[çc]as|devido) (d[aoe]s? |a |o |ao |a )?(gravadora|marketing|dinheiro|jaba|tiktok|pai|mae|familia|midia|industria|hype|algoritmo|bots?|globo|disney|netflix|empresa|filme|novela|copa|polemica)
+  match: ["só é famosa por causa do tiktok", "só fez sucesso graças à gravadora"]
+  no_match: ["é famosa porque é talentosa"]
+- pattern: (a gravadora|as gravadoras|a industria|a midia|a globo|eles) (decide|decidem|escolhe|escolhem|dita|ditam|manda|mandam|impoe|impoem) o que (a gente|nos|o povo|as pessoas|voce|vc|todo mundo) (\p{L}+ )?(ouve|ouvimos|escuta|escutamos|ouvir|escutar|consome|consumimos)|(lan[çc]a|lan[çc]am|despeja|despejam|cospe|cospem|solta|soltam) (\p{L}+ )?(lixo|porcaria|hits?|musicas) (atras de|toda semana|todo mes|em serie|sem parar)
+  match: ["a indústria decide o que a gente ouve", "lançam lixo toda semana"]
+  no_match: ["eu decido o que ouvir"]
+- pattern: saturad[ao]s?|toc(ou|ando|a|ada|ado) (ate (cansar|enjoar)|demais|em todo lugar|toda hora|sem parar|direto|em tudo que e lugar)|(ta|esta|tá) em todo (lugar|canto)|(nao|n) (aguento|aguenta|aguentamos) mais (ouvir|escutar)|ninguem aguenta mais
+  match: ["essa música já tá saturada", "tocou até cansar", "tá em todo lugar", "não aguento mais ouvir essa música"]
+  no_match: ["tocou meu coração"]

@@ -1,0 +1,9 @@
+- pattern: mesm[ao]s? (\p{L}+ )?(batida|beat|melodia|acordes?|progressao|riff|baixo|linha de baixo|bateria|flow|refrao|ponte|intro|ritmo|base|instrumental|estrutura|tom|notas|sample|arranjo|letra|levada|timbre)( \p{L}+){0,3} (que|q|de|da|do|dessa|desse|igual)
+  match: ["a mesma batida da música da Anitta", "usou os mesmos acordes que Buttons", "o mesmo refrão de outra"]
+  no_match: ["a mesma coisa aqui"]
+- pattern: (us(a|ou|aram|ando)|peg(a|ou|aram)|copi(a|ou|aram|ando)|roub(a|ou|aram)|sample(ou|aram|ia|ando)|chup(ou|aram)|tir(ou|aram)|reaproveit(a|ou|aram)) (\p{L}+ ){0,3}(batida|beat|melodia|acordes?|progressao|riff|baixo|refrao|ponte|intro|ritmo|base|instrumental|flow|sample|trecho|levada|letra)
+  match: ["pegou a melodia de outra música", "usou o beat de", "copiaram o refrão inteiro"]
+  no_match: ["usou um vestido lindo"]
+- pattern: (batida|beat|melodia|acordes|refrao|ritmo|base|instrumental|riff|flow|intro|ponte|levada) (e|eh|sao|ficou|parece|soa|lembra) (\p{L}+ ){0,2}(igual|igualzinh[ao]|identic[ao]|copiad[ao]|tirad[ao]|roubad[ao]|chupad[ao]|a mesma|o mesmo|parecid[ao]|muito (a|o))|(me )?(lembr(a|ou|ando|am)|parece|parecido com|igual) (muito )?(a |o |ao )?(batida|beat|melodia|refrao|ritmo|base|instrumental|riff|flow|intro|ponte|acordes|levada) (d[aoe]|daquela|dessa)
+  match: ["a melodia é igual a de outra", "me lembrou o refrão da música da anitta", "o beat é idêntico"]
+  no_match: ["a melodia é linda"]

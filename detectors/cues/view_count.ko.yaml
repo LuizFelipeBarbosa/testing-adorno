@@ -1,0 +1,10 @@
+# View, stream and like figures written with Korean units: 1억뷰, 2천만, 5.5억,
+# 11억 8000만, 천오백만, and the words for the counts themselves (조회수, 스밍 수).
+- pattern: '(?<![\d.,])\d+(?:[.,]\d+)? ?(?:억|천만|백만|만)(?! ?(?:원|명|관객|달러|불|살|년))'
+  context: A digit before 억 or 만 is a number written in Korean units ("1억뷰", "8천만"); money, ages and audience counts are excluded.
+  match: ["1억뷰 축하", "조회수 2천만", "5.5억;;", "11억 8000만 달성", "올해안에 8억찍겠는데"]
+  no_match: ["2억 원", "천만 관객"]
+
+- pattern: '(?:[일이삼사오육칠팔구십백천]+)(?:억|천만|백만) ?(?:뷰|회|스밍|조회)|천오백만|억 ?뷰|만 ?뷰|조회 ?수|재생 ?수|스밍 ?수|스트리밍 ?수|좋아요 ?수|뷰 ?수'
+  match: ["천오백만도 안남았어", "이 영상만 봐도 조회수가 엄청남", "좋아요수를 봐"]
+  no_match: ["천만에요", "조회해 보니"]

@@ -1,0 +1,12 @@
+- pattern: '(busqu\p{L}*|busc(o|ar|ando|aron|a)|le(i|o|er|yendo)|traduc\p{L}*|traduj\p{L}*|aprend\p{L}*|memoriz\p{L}*|me se|necesito|quiero|(?<!que )ver|vi|mire|mirar|googl\p{L}*) (\p{L}+ )?(la |las |toda la |esta |esa |su )?(letras?|traduccion)'
+  match: ["busqué la letra en internet", "cuando leí la letra me puse a llorar", "necesito aprenderme toda la letra"]
+  no_match: ["la letra es preciosa", "no tiene nada que ver con la letra"]
+- pattern: '(video|videos|version) con letras?|letras? (por favor|porfa|porfavor|pls|plis|plz|abajo|completa)|letras? en (español|espanol|ingles)(?! (es|son|esta|me|tiene)(?!\p{L}))|letra en pantalla'
+  match: ["hagan un video con letra", "letra por favor", "la letra en español"]
+  no_match: ["la letra en español es más bonita que en inglés"]
+- pattern: '(cantar|cantando|cante|cantamos|cantarla|gritar|gritando|grite|gritamos|corear|coreando|me se|saberme) (\p{L}+ )?(toda |todas )?(la|las) (letras?|cancion)'
+  match: ["gritando toda la letra en el concierto", "ya me sé toda la letra"]
+  no_match: ["la letra me hace llorar"]
+- pattern: '(no|ni) (\p{L}+ )?(entiendo|entendi|entiende|entienden|se entiende|se le entiende|comprendo|se|conozco) (\p{L}+ )?(la |las |toda la |nada de la )?letras?'
+  match: ["no entiendo la letra pero me encanta", "ni me sé la letra"]
+  no_match: ["entendí la letra y me dolió"]

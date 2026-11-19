@@ -1,0 +1,4 @@
+# Endings are listed so that Spanish "arrepiento" (repent) stays out.
+- pattern: 'ar?repi(o|os|ei|ou|a|am|ad[oa]s?|adissim[oa]|adinh[oa]|ante|ar|aram|ando|ava)|calafrios?|(pelos?|cabelos?|pele) (\S+ ){0,2}(em pe|eri(ç|c)ad\w*)'
+  match: ["me arrepio toda vez", "Arrepiei", "fiquei toda arrepiada", "que calafrio", "os pelos do braço em pé"]
+  no_match: ["me arrepiento de todo", "cabelo lindo"]

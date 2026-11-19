@@ -1,0 +1,3 @@
+- pattern: '(sin|cero|nada de|libre de|ni una|ni un|ninguna|ningun) (\S+ ){0,2}(vulgar\w*|groser\w*|malas palabras|palabrotas|cochinad\w*|morbo\w*|obscen\w*|sexualiz\w*|desnud\w*|encuerad\w*|twerk\w*|perreo intenso|denigr\w*|explicit\w*|chabacan\w*|indecen\w*|machism\w*|nalgas|culos)|(no es|no son|nada) (vulgar|grosera?|obscen[oa]|explicit[oa]|cochin[oa]|denigrante|chabacan[oa])|sin (decir|hablar de|mencionar|enseñar|mostrar) (\S+ ){0,2}(culo|nalgas|sexo|drogas|groserias|cochinadas|malas palabras|el cuerpo|piel)'
+  match: ["sin cochinadas", "cero vulgaridad", "sin malas palabras", "sin decir groserías", "nada vulgar"]
+  no_match: ["letras vulgares", "puras groserías"]

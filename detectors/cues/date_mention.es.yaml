@@ -1,0 +1,4 @@
+# Months, weekdays, "hoy", holidays and full dates ("14 de diciembre de 2025", "31 de dic").
+- pattern: '\d{1,2} (de )?(enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|setiembre|octubre|noviembre|diciembre|ene|feb|abr|jun|jul|ago|sept?|oct|nov|dic)( (de|del) \d{4})?|(enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|setiembre|octubre|noviembre|diciembre)|(lunes|martes|miercoles|jueves|viernes|sabado|domingo)|hoy|esta noche|navidad|nochebuena|noche ?vieja|año nuevo|fin de año|ultimo dia del año|san valentin|dia de (reyes|las madres|los muertos|accion de gracias|san valentin)|dia \d+'
+  match: ["Domingo 14 de diciembre de 2025", "31 de dic", "hoy", "Navidad", "año nuevo"]
+  no_match: ["mayoría", "hoyo"]

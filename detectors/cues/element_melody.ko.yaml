@@ -1,0 +1,12 @@
+# Korean: melody and tune words. 훅 (hook) is one syllable and needs a particle or a
+# section word after it.
+- pattern: '멜로디|선율|곡조|음률|후크송|흥얼'
+  match: ["멜로디가 너무 좋아", "선율이 아름다워", "계속 흥얼거리게 됨"]
+  no_match: ["노래 너무 좋아"]
+- pattern: '(?<!\p{Hangul})훅(이|은|도|을|\s?(부분|파트|구간|멜로디|라인))'
+  context: 훅 at the start of a word with a particle or a section word is the loanword "hook", not the adverb 훅 (suddenly)
+  match: ["훅 부분 중독성 미쳤다", "훅이 너무 좋아"]
+  no_match: ["훅 들어와서 놀람", "페이스북"]
+- pattern: '(?<!\p{Hangul})가락(?!국수|지)'
+  match: ["가락이 구성지다"]
+  no_match: ["손가락 아파", "가락국수 먹자", "젓가락"]

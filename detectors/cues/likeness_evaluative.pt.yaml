@@ -1,0 +1,3 @@
+- pattern: '(parece|parecia|soa|soando|tem cara de)( como)? (um |uma |o |a )?(hit|hino|sucesso|sonho|c[eé]u|paraiso|magia|filme|cinema|abra(ç|c)o|terapia|verao|primavera|liberdade|felicidade|amor|arte|obra de arte|perfei(ç|c)ao|casa|lar|poesia|ora(ç|c)ao|carinho|vibe|cena de filme)'
+  match: ["parece um sonho", "Isso parece hit", "soa como um abraço", "tem cara de hit"]
+  no_match: ["parece com Beyoncé"]

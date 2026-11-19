@@ -1,0 +1,22 @@
+- pattern: '(?<!a )coro(?! (de (iglesia|la iglesia|angeles|niños|ninos)|celestial|gregoriano)(?!\p{L}))|pre.?coro|precoro|estribillos?|estrofas?|versos?'
+  note: '"cantar a coro" is singing together; "versos" is a verse or a featured part ("el verso de Bad")'
+  match: ["LO MEJOR FUE EL CORO AL FINAL", "qué bonito estribillo", "es su verso más flojo"]
+  no_match: ["cantamos todos a coro", "un coro de ángeles"]
+- pattern: '(el|ese|este|del|al) puente(?! (entre|de (brooklyn|plata|la amistad))(?!\p{L}))'
+  match: ["el puente es lo mejor de la canción"]
+  no_match: ["su música es un puente entre la tradición y la modernidad", "cruzando el puente de Brooklyn"]
+- pattern: '(el|la|ese|esa|este|esta|su|del|al|un|una) (outros?|drop|break|breakdown|build.?up)|interludios?'
+  match: ["esa outro me mató", "cuando llega el drop", "el interludio de salsa"]
+  no_match: ["outro nivel", "Tudo é para outros públicos"]
+- pattern: '(el|al|del|en el) (final|inicio|comienzo|principio)( mismo)? (de (la|esta|esa) (cancion|rola|musica|pista)|del (tema|track|temazo|beat))|(la|esta|esa) (cancion|rola) (empieza|comienza|arranca|inicia|termina|acaba)|(empieza|comienza|arranca|inicia|termina|acaba) (la|esta|esa) (cancion|rola)|(pista|parte|beat|base|musica|melodia|guitarra|piano) (de|del) (inicio|principio|final|comienzo)'
+  match: ["El final de la canción es hermoso", "Cada vez que empieza esta canción", "esa pista de inicio", "la canción termina muy rápido"]
+  no_match: ["al final del día", "el final del video"]
+- pattern: '(la|esa|esta) parte (donde|cuando|en que|en la que|en donde|que dice|que canta|del (coro|piano|final|inicio|rap|beat|medio|baile|perreo|reggaeton|salsa))|partes? (de|del) (la cancion|el tema|la rola)|la (primera|segunda|ultima|tercera|1ra|2da|3ra|1a|2a) parte(?! (del?|de la) (video|pelicula|corto|serie)(?!\p{L}))|(mi|la) parte favorita'
+  match: ["La parte del piano y el final", "la parte donde dice que lo extraña", "la segunda parte de la canción", "mi parte favorita"]
+  no_match: ["la segunda parte del video", "parte de mi vida"]
+- pattern: 'estructura|estructurad[oa]'
+  match: ["la estructura de la canción es rara"]
+  no_match: ["la estrella del show"]
+- pattern: '(muy|demasiado|tan|super|re|bien) cort[oa](?! (de|pero)(?!\p{L}))|dura (muy |tan |bien )?poco|version (extendida|larga|completa)|se acaba (muy |tan |bien )?(rapido|pronto)'
+  match: ["la canción es muy corta", "quiero la versión extendida", "dura muy poco"]
+  no_match: ["la cortaron", "es corta de vista"]

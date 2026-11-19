@@ -1,0 +1,3 @@
+- pattern: '(la )?gente (que|de aqui|en los comentarios|como tu|como ustedes|asi)|(los|las|aquellos|quienes) que (dicen|critican|odian|hablan|tiran hate|comentan|no entienden|no saben|piensan|lo critican|lo odian)|(estos|esos|esas|estas|unos|algunos|muchos|todos|tantos) (comentarios|comentaristas|niñ[oa]s|chav[oa]s|tipos|señores|personas|fans|fanaticos|seguidores|haters|criticos|morros|weyes|vatos|ardidos|envidiosos)|(sus|los|las|tus) (fans|fanatic[oa]s|seguidores)|fanaticada|(los|las) haters|ustedes|vosotros|uds|criticones|(los|sus) oyentes'
+  match: ["la gente que dice que es mala", "los que critican", "sus fans", "ustedes no entienden"]
+  no_match: ["gentes del mundo hola", "fanática"]

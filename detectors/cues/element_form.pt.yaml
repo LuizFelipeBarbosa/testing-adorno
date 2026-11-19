@@ -1,0 +1,24 @@
+- pattern: (pre.?)?refr(ao|oes|aozinho|aum)|estrofes?
+  match: ["Adoro o refrão desta música", "o pré-refrão", "a segunda estrofe", "refrao viciante"]
+  no_match: ["refresco"]
+- pattern: (primeir[oa]|segund[oa]|terceir[oa]|ultim[oa]|1º|2º|1o|2o) (verso|estrofe|refrao|parte)|verso (d[ao] (rap|<artist>)|dela|dele)
+  match: ["o segundo verso é melhor", "a última parte", "o verso da <artist>"]
+  no_match: ["primeira vez"]
+- pattern: (a|na|da|essa|nessa|dessa) ponte(?! (aerea|rio|estaiada)(?!\p{L}))
+  match: ["a ponte dessa música é tudo", "na ponte ela canta"]
+  no_match: ["ponte a trabajar", "a ponte aérea"]
+- pattern: introdu[çc](ao|aozinha)|intro (e|ate|ao|com) (o )?outro|o outro (da|dessa|desta) (musica|cancao|faixa)
+  match: ["a introdução é perfeita", "da intro até o outro", "o outro da música"]
+  no_match: ["é outro nível", "Tudo é para outros públicos", "o outro dia"]
+- pattern: (o|esse|que|no|nesse|do|um) drop(?! (de|do|da) (clipe|video|roupa|cole[çc]ao)(?!\p{L}))|(a|essa|que|na|nessa) virada(?! (do|de) ano| cultural(?!\p{L}))|(a|essa|que|na|nessa) quebrada (da|na) (batida|musica)
+  match: ["o drop é surreal", "que virada", "a quebrada na batida"]
+  no_match: ["a virada do ano", "a virada cultural"]
+- pattern: (come[çc]o|comecinho|inicio|inicinho|final|finalzinho|fim|meio) (da|dessa|desta|de|do) (musica|cancao|faixa|som|<title>)|(a )?(musica|cancao|faixa) (come[çc]a|termina|acaba|inicia)
+  match: ["no começo da música", "o finalzinho dessa música", "a música termina do nada"]
+  no_match: ["no fim do dia", "o final do clipe"]
+- pattern: estrutura|estruturad[ao]|(a|essa|nessa|dessa|na|aquela|naquela|melhor|minha|primeira|segunda|ultima) parte (em que|que|onde|quando|q|qnd|qd|do|da|com|dela|dele|em|final|lenta|instrumental|favorita|preferida)|(essa|a|melhor) parte(?= ?(<emoji|<time>|!|\.|$))|parte (favorita|preferida)|trechos?|trechinho
+  match: ["a estrutura da música", "a parte que ela fala", "minha parte favorita", "o trecho que viralizou", "essa parte ❤️"]
+  no_match: ["faz parte da vida", "por outra parte"]
+- pattern: (?<!vida (e|eh) )(muito|mt|mto|tao|super|bem) curt(a|inha)|curt(a|inha) demais|(acaba|acabou|termina|terminou) (muito |tao |mt )?(rapido|do nada|cedo)|versao (estendida|extendida|completa|longa)|dura[çc]ao
+  match: ["muito curtinha", "acaba muito rápido", "quero a versão estendida"]
+  no_match: ["a vida é muito curta"]

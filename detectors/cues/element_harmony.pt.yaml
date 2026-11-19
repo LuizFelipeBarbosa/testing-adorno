@@ -1,0 +1,12 @@
+- pattern: harmoni(a|as|za[çc]ao|za[çc]oes|zar|zando|zam|zou|zad[ao]s?|co|cos|camente)
+  match: ["que harmonia linda", "as harmonias no refrão", "elas harmonizando"]
+  no_match: ["harmônica"]
+- pattern: acordes|(?<!(que|quando|me|se|eu|ele|ela|voce|vc|amanha|cedo) )acorde(?! (com|con|a|al|o|para|pra|cedo|logo)(?!\p{L}))
+  match: ["os mesmos quatro acordes", "um acorde menor"]
+  no_match: ["acorde com o que você quer", "quando eu acorde", "acorde a lo que dice"]
+- pattern: (mudan[çc]a|troca|subida|descida) de tom|(mud(a|ou|ando|ar)|sob(e|ir)|subiu|subindo|baix(a|ou|ando|ar)) (o |de )?tom|tom (maior|menor|acima|abaixo|mais (alto|baixo|agudo|grave))|tonalidades?|(escala|acorde|modo) (maior|menor)|em (do|re|mi|fa|sol|la|si)( sustenido| bemol)? (maior|menor)|modula[çc](ao|oes)|modul(a|ou|ando)|disson(ante|antes|ancia)|progress(ao|oes) (de acordes|harmonica)
+  match: ["a mudança de tom no final", "ela sobe o tom", "em ré menor", "essa modulação", "um tom mais grave"]
+  no_match: ["mudança de vida", "Tom Holland"]
+- pattern: (backing|segunda|segundas) vo(z|zes|cal|cals)|back ?vocals?|vozes (de fundo|ao fundo|dobradas|sobrepostas|em camadas)|abertura de vozes|cora(l|is)|corinho
+  match: ["a segunda voz é linda", "o backvocal", "as vozes de fundo", "o coral no final"]
+  no_match: ["a voz dela"]

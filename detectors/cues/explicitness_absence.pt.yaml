@@ -1,0 +1,3 @@
+- pattern: '(sem|zero|nada de|livre de|nenhum[a]?) (\S+ ){0,2}(palavrao|palavroes|vulgar\p{L}*|baixaria|putaria|apela(ç|c)ao|apelar|apelo sexual|sexualiza\p{L}*|pelad[oa]s?|nudez|explicit\p{L}*|rebolad\p{L}*|rebolar|bunda|ostenta(ç|c)ao|xingamentos?|autotune|auto-tune|indecen\p{L}*|obscen\p{L}*)|(nao|nunca) (e|foi|tem|precisou|precisa) (\S+ ){0,1}(vulgar|apelativ[oa]|baixaria|putaria|sexualizad[oa]|indecente|obscen[oa]|explicit[oa])|ningu[eé]m (\S+ )?(rebolando|xingando|pelad[oa]|seminu[a]?)|sem precisar (\S+ ){0,2}(rebolar|ficar pelad[oa]|mostrar (o corpo|a bunda|nada)|apelar|xingar)'
+  match: ["sem palavrão nenhum", "zero vulgaridade", "não é vulgar", "sem precisar ficar pelada"]
+  no_match: ["letra vulgar"]

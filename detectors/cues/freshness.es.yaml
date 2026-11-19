@@ -1,0 +1,3 @@
+- pattern: 'refrescante|(un )?(soplo|bocanada|respiro) de aire fresco|aire fresco|(tan|muy|mas|que|super|bien|algo|sonido|propuesta|estilo|toque) fresc[oa]|frescura|algo (nuevo|diferente|distinto|fresco|innovador) (en|para|a|dentro de)|innovador[a]?|novedos[oa]'
+  match: ["Tan refrescante", "un soplo de aire fresco", "algo diferente en el reggaetón", "propuesta fresca"]
+  no_match: ["agua fresca para el calor", "algo nuevo hoy"]

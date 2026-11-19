@@ -1,0 +1,12 @@
+- pattern: (soa|soam|parece|parecem|ficou|ficam|e|eh|sao|tudo|todas|todos|sempre)( (todas|todos|tudo|sempre|meio|muito|bem|mt|mto|exatamente|praticamente|literalmente|basicamente))* (iguais|igualzinh[ao]s|identic[ao]s|a mesma coisa|o mesmo som|a mesma musica|tudo igual|tudo a mesma coisa)|tudo igual|todas iguais|todos iguais|tudo a mesma coisa|(o mesmo|a mesma coisa|a mesma merda|a mesma porcaria) de sempre
+  match: ["as músicas dela são todas iguais", "é tudo a mesma coisa", "parecem iguais", "tudo igual", "o mesmo de sempre"]
+  no_match: ["pensei a mesma coisa", "igual a mim"]
+- pattern: mesm[ao]s? (\p{L}+ )?(batida|batidas|melodia|formula|beat|ritmo|som|refrao|letra|estrutura|acordes|base|instrumental|flow|pegada|vibe|tema)(?! (que eu|aqui)(?!\p{L}))|sempre a mesma (coisa|musica|merda|porcaria|batida|melodia|formula|letra)
+  match: ["a mesma batida de sempre", "o mesmo beat", "sempre a mesma fórmula", "a mesma velha fórmula"]
+  no_match: ["mesmo assim amei", "a mesma coisa aqui"]
+- pattern: (soa|soam|parece|parecem|igual|lembra) (a |com |como |que nem )?(qualquer|toda|todas as) (outra|outras|musica|cancao|musicas)|poderia ser qualquer (outra )?musica|igual (a |as )?(todas|todo) (as|o) (outras|resto)
+  match: ["soa como qualquer outra", "parece qualquer música de rádio", "poderia ser qualquer música", "igual a todas as outras"]
+  no_match: ["melhor que qualquer outra"]
+- pattern: ja (ouvi|escutei|vi) (isso|essa|isso aqui|essa musica) (\p{L}+ )?(mil|um milhao de|cem|milhoes de|varias|um monte de) vezes|ja (foi|vi isso) feito|isso ja foi feito|(repetindo|repete|repetem) (a mesma|o mesmo|sempre)|mais do mesmo
+  match: ["já ouvi isso mil vezes", "isso já foi feito", "repetindo a mesma fórmula", "mais do mesmo"]
+  no_match: ["já ouvi essa no rádio"]

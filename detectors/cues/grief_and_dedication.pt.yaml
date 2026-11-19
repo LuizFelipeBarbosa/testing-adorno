@@ -1,0 +1,6 @@
+- pattern: 'falec(eu|ido|ida|imento|eram|idos)|partiu (desse|deste|dessa|pro|para o|para|pra) (mundo|vida|c[eé]u|plano|outro)|perdi (minha|meu|o meu|a minha|um|uma) (\S+ )?(mae|pai|filh[oa]|avo|vovo|irma|irmao|espos[oa]|marido|amig[oa]|namorad[oa]|noiv[oa]|cachorr\w*|gat[oa]|tia|tio|prim[oa]|bebe|amor|familia|melhor amig[oa])|descans(e|a) em paz|deus (o|a|os) tenha|in memoriam|em memoria (de|do|da)|(morreu|faleceu|se foi) (\S+ ){0,3}(minha|meu|ano|mes|semana)|(minha|meu) (\S+ )?(morreu|faleceu|se foi)|(virou|e) (uma )?estrela|(esta|ta|estao|la) no c[eé]u|foi morar com deus|(sinto|sentimos) (\S+ )?falta (dela|dele|de voce|de vc|da minha|do meu|de ti)|saudades? (eterna|dela|dele|de voce|de vc|da minha|do meu|de ti|imensa)|de luto|(meu|o|em) luto|morte (d[oa]|de) (minha|meu)'
+  match: ["meu pai faleceu ano passado", "alguém que partiu desse mundo", "descanse em paz Manoel", "perdi minha mãe em maio", "saudade eterna"]
+  no_match: ["partiu praia", "perdi meu celular"]
+- pattern: 'dedic(o|ada|ado|ando|ar|amos|ei|ou)|dedica(ç|c)ao|(essa|esta) (musica |can(ç|c)ao )?(e|vai) (pra|para) (minha|meu|voce|vc|ti|voces|vcs)|(pra|para) (minha|meu) (mae|pai|filh[oa]|espos[oa]|marido|namorad[oa]|amor|irma|irmao|avo|vovo|melhor amig[oa]|princesa|pequen[oa]|bebe)'
+  match: ["Dedico essa música à minha mãe", "essa é pra minha filha"]
+  no_match: ["Essa é pra acabar com tudo"]

@@ -1,0 +1,9 @@
+- pattern: melodi(a|as|ca|cas|co|cos|camente|osa|osas|oso|osos)|melodiazinha
+  match: ["que melodia linda", "as melodias dela", "melódico demais", "uma melodia impecável"]
+  no_match: ["melodrama"]
+- pattern: cantarol(a|ar|ando|ei|avel|aveis)|(facil|gostoso|gostosa|bom|boa) de cantar|(da|dá) (pra|para) cantar( junto)?
+  match: ["fico cantarolando o dia todo", "música fácil de cantar", "dá pra cantar junto"]
+  no_match: ["vou cantar no karaokê"]
+- pattern: (melodia|refrao|musica|batida) (chiclete|grudent[ao]|que gruda|que nao sai da cabe[çc]a)|(o|esse|que) (gancho|hook)(?! (de|da|do) (direita|esquerda)(?!\p{L}))
+  match: ["que refrão chiclete", "melodia grudenta", "esse gancho é viciante"]
+  no_match: ["um gancho de direita", "musica boa"]

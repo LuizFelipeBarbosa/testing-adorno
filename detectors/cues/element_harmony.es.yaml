@@ -1,0 +1,14 @@
+- pattern: 'armon(ia|ias|ico|icos|icas|icamente|iza|izan|izar|izando|izacion)|(?<!(la|una|su|tocar|toca|tocando|con|de) )armonica'
+  note: '"la armónica" is the harmonica'
+  match: ["las armonías del coro", "armonizan muy bonito"]
+  no_match: ["la armónica de Bob Dylan"]
+- pattern: '(?<!(me|te|se|nos|le|les|ya|no) )acordes?(?! (a|al|con)(?!\p{L}))'
+  match: ["los mismos cuatro acordes de siempre"]
+  no_match: ["acorde a lo que dijo", "acorde con su estilo", "me acordé de mi abuela"]
+- pattern: 'tonalidad(es)?|cambio de (tono|tonalidad)|cambi(a|o|an) (de )?(tono|tonalidad)|(tono|tonos|escala|escalas|acorde|acordes|modo) (menor|mayor|menores|mayores)|modula(cion|ciones|r|ndo)|disonan(te|tes|cia|cias)|progresi(on|ones) (armonica|armonicas|de acordes)'
+  match: ["ese cambio de tono antes del último coro", "pasa a tono menor", "la progresión de acordes"]
+  no_match: ["mi hermano mayor"]
+- pattern: 'coros|coristas?|(coros?|voces) de fondo|segundas? voz|segundas voces|voces en armonia'
+  note: plural "coros" is mostly the backing vocals; singular "coro" (the chorus) is element_form
+  match: ["el ritmo, los coros, la percusión", "las voces de fondo", "la segunda voz"]
+  no_match: ["el coro es lo mejor"]

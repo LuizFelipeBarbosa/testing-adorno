@@ -1,0 +1,9 @@
+- pattern: (compr(ou|aram|ando|ad[ao]s?|a|am|ar|ou)|pag(ou|aram|ando|a|am|ar) (por|pra ter|pelos|pelas|pelo|pela)|fake|falsas?|falsos?|infla(da|das|do|dos|ram|ndo|r)|artificia(l|is)) (\p{L}+ ){0,2}(views|visualiza[çc]oes|visus|streams|likes|curtidas|plays|numeros|fas|seguidores|inscritos|comentarios|premios|grammys?|charts?|posi[çc]oes|primeiro lugar|sucesso|hype|votos)
+  match: ["comprou views", "pagou pelos prêmios", "comprou o grammy"]
+  no_match: ["comprei o álbum", "comprei os ingressos"]
+- pattern: (views|visualiza[çc]oes|streams|likes|numeros|premios|grammys?|charts?|comentarios|seguidores|votos)( \p{L}+){0,2} (comprad[ao]s|pag[ao]s|fake|falsos|falsas|de bots?|de robos?|manipulad[ao]s|inflad[ao]s|armad[ao]s?)
+  match: ["essas views são compradas", "views falsas", "números inflados", "views de bot", "grammy armado"]
+  no_match: ["as views estão lindas"]
+- pattern: (cheio de|cheia de|so|tudo|um monte de|monte de|usa|usou|usando|compra|comprou|pagou|sao|e|eh|de|com|isso e) (bots|bot|robos|robo)(?! (de (musica|discord))(?!\p{L}))|botad[ao]s?|(fazenda|farm) de (views|cliques|bots|streams)|jaba|marmelada|(premio|grammy|premia[çc]ao|vota[çc]ao|chart|eleicao)s? (\p{L}+ )?(comprad[ao]|manipulad[ao]|armad[ao]|e marmelada)
+  match: ["cheio de bots", "views de robô", "puro jabá", "o grammy foi comprado", "é tudo marmelada"]
+  no_match: ["robotica", "o grammy foi roubado"]

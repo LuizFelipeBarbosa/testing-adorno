@@ -1,0 +1,4 @@
+# Spanish names decades without the "s" ("los 90", "los noventa", "los dosmil").
+- pattern: '(los|las|de los|años|anos|decada de los|epoca de los|en los|del) (19|20)?[0-9]0''?s?(?! (años|anos|mil|millones|likes|segundos|minutos|dias|pesos|dolares|personas|veces|y))|(los |las )?(sesentas?|setentas?|ochentas?|noventas?|dosmiles|2000s|dos mil)(?! (años|millones))|(los|las) de antes|de antaño|(la )?vieja escuela|(el )?viejo school|(la )?vieja school|(los|aquellos|esos) (viejos )?tiempos|epoca de oro|(la )?(vieja|antigua) guardia|(reggaeton|regueton|perreo|dembow|salsa|musica) (viejo|vieja|clasico|clasica|de antes|antiguo|antigua|de la vieja)'
+  match: ["de los 90", "un reggaeton de los de antes", "música de los ochentas", "el flow de la vieja school", "flow muy vieja escuela"]
+  no_match: ["los 90 años de mi abuela", "de los 50 millones"]

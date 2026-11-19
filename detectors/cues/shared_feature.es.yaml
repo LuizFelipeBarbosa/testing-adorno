@@ -1,0 +1,12 @@
+- pattern: '(el|la|los|las) mism[oa]s? (\p{L}+ )?(beat|bit|base|bases|ritmo|ritmos|melodia|melodias|acordes?|progresion|riff|bajo|linea de bajo|bateria|flow|cadencia|coro|estribillo|instrumental|pista|estructura|patron|piano|guitarra|sintetizador|intro|tempo|tono|notas|tonada|sample|sampleo|produccion|arreglos?|letra|verso|puente)( \p{L}+){0,3} (que|de|del|en|a|al|como|pero|excepto|salvo)'
+  match: ["tiene el mismo beat que la de Daddy", "la misma melodía de otra canción", "los mismos acordes que Buttons"]
+  no_match: ["el mismo beat"]
+- pattern: '(uso|usa|usan|usaron|usando|tomo|tomaron|tomando|rob(o|a|aron|ando)|copi(o|a|aron|ando)|plagi(o|a|aron|ando)|sample(o|a|aron|ando)|interpol(o|a|aron)|sac(o|aron)|agarr(o|aron)|fusil(o|aron)) (\p{L}+ ){0,3}(beat|bit|base|ritmo|melodia|acordes|progresion|riff|bajo|linea de bajo|bateria|flow|cadencia|coro|estribillo|instrumental|pista|estructura|piano|guitarra|sintetizador|intro|tempo|notas|tonada|sample|letra|verso|puente)'
+  match: ["usaron el mismo ritmo de Gasolina", "le copió el coro a otra", "samplearon la melodía"]
+  no_match: ["usa demasiado autotune"]
+- pattern: '(beat|bit|base|ritmo|melodia|acordes|progresion|riff|bajo|flow|coro|estribillo|instrumental|pista|intro|piano|letra) (\p{L}+ ){0,2}(es|son|esta|suena|suenan|era) (\p{L}+ ){0,2}(igual(it[oa])? (a|al|que)|identic[oa] (a|al)|parecid[oa] (a|al)|similar (a|al)|sacad[oa] de|tomad[oa] de|copiad[oa] de|robad[oa] de|calcad[oa] (a|de)|un sample de|sample de|sampleo de)'
+  match: ["el coro es igualito al de otra", "la base es sacada de una de Tego", "el beat es un sample de Ojitos Achinaos"]
+  no_match: ["el coro es lo mejor"]
+- pattern: '(es|son|tiene|usa|lleva|trae) (un |el )?(sample|sampleo|pedazo|fragmento|cacho) de'
+  match: ["es un sample de la canción Ojitos Achinaos", "tiene un pedazo de Gasolina"]
+  no_match: ["un sample pack"]

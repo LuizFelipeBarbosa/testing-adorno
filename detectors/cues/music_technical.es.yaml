@@ -1,0 +1,15 @@
+- pattern: 'guitarras?|requinto|sintetizador(es)?|sintes|teclados?|(el|los|un|del|al) bajos?(?! (mundo|recursos|instintos)(?!\p{L}))|bajeo|linea de bajo|violines|violonchelo|trompetas?|trombon(es)?|saxofon|saxo|flautas?|acordeon|arpa|maracas|guira|cencerro|tambora|tambores|orquestaci(on|ones)|orquesta|arreglos (musicales|orquestales)|(los|sus|tremendos|esos) arreglos|seccion de (metales|vientos|cuerdas)|cuatro puertorriqueño'
+  match: ["la muchacha en el bajo está brutal", "las trompetas al final", "qué bien suena esa orquesta"]
+  no_match: ["el bajo mundo", "la arpía"]
+- pattern: 'percusi(on|ones)|(la|esa|su|con|una|de|y) bateria(?! (del?|al) (celular|telefono|cel|movil|carro|auto)|baja(?!\p{L}))|(el|al|a|del|su|ese) compas|contratiempo|sincopa(do|da|dos|das|s)?|(el|su|del|al) tempo|cambio de (ritmo|tempo|compas)|tumbao|polirritm*|redoblante|cadencia'
+  match: ["la percusión es otra cosa", "un cambio de ritmo a mitad", "el tempo baja en el puente"]
+  no_match: ["se me acabó la batería del celular"]
+- pattern: 'samplea*|sampleo|sampleos|interpola(cion|ciones|do|da|r)|vocoder|reverberacion|efecto de eco|distorsion|distorsionad[oa]s?|masteriza*|(calidad|ingenieria|diseño|diseno) de(l)? (sonido|audio|mezcla)|efectos de (sonido|voz)|acustic[oa]s?|a ?capel+a|(la|una) pista (instrumental|de fondo)|sobreproduc*|(con|sin|mucho|demasiado|puro) autotune'
+  match: ["samplearon una de Tito", "la versión acústica", "a capela suena mejor", "puro autotune"]
+  no_match: ["un ejemplo cualquiera"]
+- pattern: 'falsete|voz de (cabeza|pecho)|octavas?|registro (vocal|alto|bajo|agudo|grave)|(notas?|tonos?) (alt[oa]s|agud[oa]s|baj[oa]s|graves?|altisim[oa]s)|agudos|afinaci(on|ones)|afinad[oa]s?|desafin*|entonacion|tesitura|rango vocal|tecnica vocal|vocaliza*|susurr(a|an|ando|o|os)|rasposa|rasposo'
+  match: ["pasa a falsete en el coro", "nunca ha cantado afinado", "esas notas agudas"]
+  no_match: ["la entonces novia"]
+- pattern: 'armon(ia|ias|ico|icos|icas|icamente|izar|izacion)|(?<!(la|una|su|tocar|toca|tocando|con|de) )armonica|(?<!(me|te|se|nos|le|les|ya|no) )acordes?(?! (a|al|con)(?!\p{L}))|tonalidad(es)?|cambio de (tono|tonalidad)|(tono|escala|acorde|acordes|modo) (menor|mayor|menores|mayores)|modula(cion|ciones|r|ndo)|progresi(on|ones) (armonica|armonicas|de acordes)|disonan(te|tes|cia|cias)|contramelodia|crescendo|(linea|frase) melodica|escala (pentatonica|cromatica)'
+  match: ["los mismos acordes", "ese cambio de tono", "la línea melódica del piano"]
+  no_match: ["acorde a lo que dicen"]

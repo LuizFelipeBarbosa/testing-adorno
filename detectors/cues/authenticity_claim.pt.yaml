@@ -1,0 +1,3 @@
+- pattern: '(musicas?|artistas?|cantor[a]?|cantoras|cantores|arte|talento|musicos?|pop|compositor[a]?) (de verdade|de vdd|verdadeir[oa]s?|real|raiz|autentic[oa]s?|nat[oa])|(verdadeir[oa]s?|autentic[oa]s?) (musicas?|artistas?|cantor(es|as|a)?|arte|talento|musicos?|obra)|autentic[oa]|autenticidade|pur[oa] talento|talento (pur[oa]|nat[oa]|de verdade)|(musica|can(ç|c)ao|letra|som) com (alma|sentimento|significado|conteudo|essencia|verdade)'
+  match: ["Finalmente música de verdade", "uma verdadeira artista", "puro talento", "música com alma"]
+  no_match: ["verdade seja dita", "artista plástico"]

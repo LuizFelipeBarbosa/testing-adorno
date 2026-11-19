@@ -1,0 +1,4 @@
+# Speaking as one of the fans, or naming the fan group. "soy fan de" alone is devotion (FAN), not group talk.
+- pattern: '(somos|los|las|nosotros los|nosotras las|todos los) (verdaderos |fieles |reales |grandes )?(fans|fanaticos|fanaticas|seguidores|conejitos|conejitas)|(su|el|este|nuestro|del) fandom|fanaticada|(los|las) (verdaderos|fieles|reales) (\S+ )?(fans|fanatic[oa]s|seguidores)|bienvenid[oa]s? al (fandom|club|team|equipo)|team (conejo|benito|<artist>)|(los|nosotros los) que (lo |la |le )?(apoyamos|seguimos|escuchamos) desde (el principio|sus comienzos|el inicio|siempre|antes|el comienzo)|(desde|de) sus comienzos'
+  match: ["somos los verdaderos fans", "bienvenidos al fandom", "aquí los que apoyan al conejo desde sus comienzos"]
+  no_match: ["soy fan de Shakira", "fanático del fútbol"]

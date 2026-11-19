@@ -1,0 +1,18 @@
+# "parece" alone is "seems" ("parece que..."); it compares only with "com" or with
+# another piece of music named after it. "Parece um sonho" is evaluative (likeness_evaluative).
+- pattern: 'parec(e|eu|ia|em) (muito |mt |mto |bastante |um pouco |demais |tanto |ate |d+ )?com|parecid(o|a|os|as)|parece (\S+ )?(musica|can(ç|c)ao|abertura|trilha|tema|som|versao|remix|vinheta) d[aoe]s?|so(a|ando|ou) (muito )?(como|igual|parecid\w*)|semelhan(te|tes|ça|ças)|similar (a|com|ao)'
+  match: ["parece muito com aquela música", "muito parecida com a outra", "parece música de abertura de novela", "soa como os Beatles"]
+  no_match: ["parece que ela tá feliz", "parece um sonho"]
+# "me lembra" compares; "me lembro"/"me lembrei" is "I remember". A personal memory
+# after "me lembra" is excluded in the concept (personal_memory overlaps).
+- pattern: 'me lembr(a|ou|ava|aram|am|ando)|lembra (muito|mt|mto|bastante|um pouco|demais|tanto|d+)|confund\w* com|(achei|pensei|jurava|jurei) que (era|fosse) (a|o) (?!(melhor|pior|unic|ultim|primeir|mesm|fim))\p{L}+'
+  match: ["me lembra Lana Del Rey", "lembra muito Michael Jackson", "no começo da música confundi com Lana Del Rey", "jurava que era a Anitta"]
+  no_match: ["me lembro do show", "achei que era o fim"]
+# Copying and sampling.
+- pattern: 'copia (d[aoe]s?|descarada|barata|total|identica)|copi(ou|aram|ando|ad[oa]s?)|plagi*|chupinh*|roub(ou|aram|ad[oa]) (a|o|da|do) (melodia|batida|beat|ideia|refrao|musica|base)|sample(ou|aram|ad[oa]|ando|ia)|inspirad[oa] (em|n[ao]s?)|inspira(ç|c)ao (em|n[ao]s?|d[ao]s?|veio)|influencia(d[oa])? (de|d[ao]s?|por|pel[ao]s?)|homenagem (a|ao|as|aos|pra|para)|referencia (a|ao|as|aos|pra|para)|mistura de|remix de|(mesm[oa]|parecid[oa]|igual) (batida|melodia|ritmo|beat|refrao|base|acordes?|vibe|levada|pegada|instrumental) (de|d[ao]s?|daquel[ae]s?|que)'
+  match: ["plágio puro", "cópia descarada", "copiaram a melodia", "inspirada em Michael Jackson", "uma mistura de pop e samba", "mesma batida daquela música"]
+  no_match: ["copiar a letra pra cantar", "copyright"]
+# Heard in a film, a soap opera, a game or an ad.
+- pattern: '(ouvi|escutei|conheci|descobri|vi) (essa musica |essa can(ç|c)ao |essa |ela |isso |a musica )?(n[ao]|num|numa|em um|em uma|pel[ao]|atraves d[ao]|por causa d[ao]) (filme|novela|serie|jogo|propaganda|comercial|trailer|anime|desenho|abertura)'
+  match: ["ouvi essa música na novela", "conheci pelo filme"]
+  no_match: ["ouvi no rádio hoje"]

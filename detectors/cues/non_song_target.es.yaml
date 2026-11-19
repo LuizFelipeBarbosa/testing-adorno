@@ -1,0 +1,4 @@
+# Not "cine": "absoluto cine" is praise of the video.
+- pattern: 'peliculas?|pelis?|series?|telenovelas?|novelas?|caricaturas?|animacion|dibujos animados|secuela|precuela|trama|personajes?|el (show|programa)|(tu|su|este|el) canal|mercancia|(dios|jesus|cristo|el señor|jehova) (te |los |la |lo |nos )?(bendiga|bendice|ama|es|cuide)|oraciones|orando'
+  match: ["que buena pelicula", "me encanta tu canal", "Dios te bendiga"]
+  no_match: ["absoluto cine", "peliculero"]

@@ -1,0 +1,9 @@
+# Dislike. "o amor é mais forte que o ódio" is a widely quoted line, not dislike.
+- pattern: 'odeio|odiei|odiamos|odiava|(?<!que o )(?<!que el )(?<!que )odio(?! (e|é) (o )?amor)|detesto|detestei|detestava|nao (suporto|aguento) (mais )?(ouvir|essa|esse|ela|ele|isso)|insuportave(l|is)'
+  match: ["odeio essa música", "detestei", "não suporto ouvir isso"]
+  no_match: ["O amor é mais forte que o ódio", "odiosa sorte"]
+# Stock blame and contempt words. "que chato que" is "what a pity"; "tenho um fraco por"
+# is a weakness for something, i.e. liking it.
+- pattern: 'ruim|ruins|ruinzinh[oa]|horrive(l|is)|horros[oa]|pessim[oa]s?|lixo|porcaria|merda|bosta|(uma|que) droga|chat(o|a|os|as|ice|issim[oa])(?! que)|sem (gra(ç|c)a|sal|alma|criatividade|originalidade|talento|nexo|emo(ç|c)ao|sentimento|melodia)|enjoativ[oa]|enjoei|repetitiv[oa]s?|generic[oa]s?|superestimad[oa]s?|supervalorizad[oa]s?|decepcion(ante|ei|ou|ad[oa])|decep(ç|c)ao|vergonha alheia|que vergonha|vergonhos[oa]|brega|cafona|mediocre|nada (de )?(mais|demais|especial|de especial)|meia[- ]boca|fraquinh[oa]|fraca|fraco(?! (por|pra))|paia|zoad[oa]|tosc[oa]|irritante|nojent[oa]|que nojo|blasfem(ia|o|a)|(a|o|as|os) pior(es)?(?! (e|é|eh) que)|pior (musica|can(ç|c)ao|clipe|album|coisa|cantor[a]?|artista)|feio|feia|flop(ou|ada|ado|aram|ando)|ridicul[oa]|patetic[oa]|um saco|sacal|nao presta|desafin(ad[oa]|a|ou)|preguiços[oa]|apelativ[oa]|apela(ç|c)ao'
+  match: ["muito ruim", "Essa música é blasfêmia", "que lixo", "música chata demais", "sem graça", "nada demais essa música", "a pior música do ano", "flopou"]
+  no_match: ["que chato que eu perdi o show", "tenho um fraco por ela", "o pior é que eu gosto", "chatgpt", "feijoada"]

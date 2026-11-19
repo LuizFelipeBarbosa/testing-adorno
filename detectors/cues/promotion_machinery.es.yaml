@@ -1,0 +1,21 @@
+- pattern: 'planta de la industria|nepotismo|hij[oa] de papi|enchufad[oa]s?|(tiene|tuvo|con|por|tener) palancas?'
+  match: ["es una planta de la industria", "puro nepotismo", "tiene palanca en la disquera"]
+  no_match: ["la palanca de cambios"]
+- pattern: '(solo|nomas|puro|pura|todo|todo es|es) (por|para) (el |la )?(dinero|plata|lana|billete|varo|pisto|money|guita|feria|vender|facturar|ganar dinero|hacer dinero|sacar dinero|las vistas|los views|las views|las reproducciones|el hype|los numeros|el algoritmo|tiktok|la fama|los premios)|sacacuartos|saca ?(dinero|billete|plata)|(un|una|unos|unas|otro|otra) vendid[oa]s?|se (vendio|vendieron|vende) (al|a la|a los)'
+  match: ["todo es por la plata", "solo para vender", "es un vendido", "se vendió al sistema"]
+  no_match: ["se vendió en minutos", "lo hice solo por diversión"]
+- pattern: '(meten|metieron|imponen|impusieron|empujan|empujaron|forzaron|fuerzan|venden|vendieron) (\p{L}+ ){0,2}(por los ojos|a la fuerza|hasta en la sopa|por todos lados|en todos lados|hasta el cansancio|por las orejas|a huevo|a guevo)|hasta en la sopa|(la|lo|las|los) (pasan|ponen|tocan|repiten) (en todos lados|por todos lados|en todas partes|todo el dia|a cada rato|hasta el cansancio|en todas las radios)|(super|sobre|demasiado|tan|muy|re) ?(promocionad[oa]|publicitad[oa]|explotad[oa]|quemad[oa])|sobreexpuest[oa]|ya esta quemad[oa]|(la|lo|los|las) (estan|siguen) (forzando|empujando|imponiendo)'
+  match: ["nos la meten hasta en la sopa", "la ponen en todos lados", "ya está quemada esa canción", "sobrepromocionado"]
+  no_match: ["la busqué por todos lados"]
+- pattern: '(hech[oa]s?|pensad[oa]s?|cread[oa]s?|diseñad[oa]s?|disenad[oa]s?|compuest[oa]s?) (solo |solamente |nomas |unicamente |exclusivamente |especialmente )?(para|pa) (el |la |las |los )?(tiktok|tik tok|algoritmo|reels|shorts|redes|redes sociales|viral|hacerse viral|ser viral|trend|trends|discotecas|antros|vender|pegar|facturar)|(cancion|rola|tema|musica|sonido) (de|para) (tiktok|tik tok|reels|trends?)|trend de (tiktok|tik tok)'
+  match: ["una canción hecha solo para TikTok", "pensada para hacerse viral", "otra canción de tiktok"]
+  no_match: ["la encontré en TikTok"]
+- pattern: '(solo|nomas|solamente|unicamente|puro) (es |son |esta |fue )?(famos[oa]s?|conocid[oa]s?|popular(es)?|exitos[oa]s?|pegad[oa]s?|viral(es)?|sonando|numero (uno|1)|arriba|en el top) (por|gracias a|debido a|porque) (el |la |los |las |su |sus )?(disquera|disqueras|marketing|dinero|plata|promocion|publicidad|industria|contactos|palancas?|tiktok|algoritmo|papa|papi|mama|padre|hype|bots|payola|radio|disney|novi[oa]|pareja|nombre)|(gracias|debido) (a|al) (la |el )?(marketing|disquera|promocion|publicidad|algoritmo|payola|industria)|(solo|nomas|solamente) (pega|pegan|pego|pegaron|suena|suenan|sono) (en|por) (el |la |las )?(tiktok|tik tok|radio|redes|algoritmo|trends?)'
+  match: ["solo es famoso por la disquera", "nomás está pegada por tiktok", "gracias al marketing", "temas así solo pegan en tiktok"]
+  no_match: ["es famoso porque tiene talento"]
+- pattern: '(deciden|decide|decidieron|eligen|imponen|impone|dictan|dicta|controlan|controla|nos dicen|te dicen) (\p{L}+ ){0,2}(lo que|que|quien|quienes) (escuchamos|escuchar|oimos|oir|nos gusta|debe gustar|debemos escuchar|tenemos que escuchar|suena|pega|escucha la gente)|(escucha|escuchan|consume|consumen) lo que (le|les|nos|te) (ponen|venden|meten|dan|imponen)|nos (dan|venden|meten) (pura )?(basura|mierda|lo mismo|chatarra)'
+  match: ["Las disqueras deciden lo que escuchamos", "la gente escucha lo que le ponen", "nos venden pura basura"]
+  no_match: ["decidí escuchar el álbum"]
+- pattern: '(puro|pura|todo es|solo es|nomas es|es pur[oa]) (marketing|publicidad|mercadotecnia|promocion|hype|negocio|comercio|billete)|la musica (es|se volvio|se convirtio en) (un )?(negocio|producto|mercancia)|mercancia|(muy|demasiado|tan|super|puro|pura|bien) comercial(es)?'
+  match: ["es puro marketing", "la música se volvió un negocio", "demasiado comercial"]
+  no_match: ["un comercial de la tele"]

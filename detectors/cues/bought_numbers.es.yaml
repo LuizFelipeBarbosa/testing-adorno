@@ -1,0 +1,12 @@
+- pattern: '(compr(o|aron|a|an|ando|ar|ad[oa]s?)|pag(o|aron|a|an|ando|ar|ad[oa]s?)|fals[oa]s?|infl(o|aron|ad[oa]s?)|artificiales?|botead[oa]s?) (\p{L}+ ){0,2}(vistas|views|visitas|reproducciones|streams|likes|numeros|cifras|fans|seguidores|suscriptores|subs|comentarios|premios|grammys?|charts?|billboard|popularidad|puestos|votos)'
+  match: ["compró las vistas", "pagó por los premios", "reproducciones falsas no, falsas reproducciones"]
+  no_match: ["compré las entradas", "compró el álbum"]
+- pattern: '(vistas|views|visitas|reproducciones|streams|likes|numeros|premios|grammys?|seguidores|votos|comentarios) (\p{L}+ )?(comprad[oa]s|pagad[oa]s|falsas|falsos|fake|inflad[oa]s|botead[oa]s|arreglad[oa]s|amañad[oa]s|amanad[oa]s|de bots)'
+  match: ["puras vistas compradas", "los premios están arreglados", "views de bots"]
+  no_match: ["las vistas son increíbles"]
+- pattern: '(de|con|puros|puras|son|llenaron|lleno|llena|llenan|llenos|usa|usan|uso|usaron|compra|compro|compran|compraron|tiene|tienen|muchos|tantos|miles de) bots|granjas? de (bots|clicks|vistas|views|reproducciones)|botea(r|ndo|do|da|n)?|boteo'
+  match: ["Pa que seguir apoyando el tema si lo llenaron de bots??", "puros bots comentando", "granja de bots"]
+  no_match: ["un bot de Discord", "you sound like a bot"]
+- pattern: '(premios|grammys?|votacion|votaciones|votos|charts?|listas|billboard) (\p{L}+ )?(estan |estuvo |estuvieron |fue |fueron |son |es |esta )?(arreglad[oa]s?|comprad[oa]s?)|amañad[oa]s?|amanad[oa]s?|cucharead[oa]s?'
+  match: ["los Grammys están arreglados", "todo amañado", "la votación fue cuchareada"]
+  no_match: ["todo bien arreglado para la fiesta"]

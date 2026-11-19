@@ -1,0 +1,6 @@
+- pattern: fabricad[ao]s?|feit[ao]s? (em|num|no|na) (laboratorio|fabrica|serie|linha de produ[çc]ao)|produt(o|os|inho) (da|de|do|das|dos) (industria|gravadora|empresa|mercado|sistema|kpop|k-pop|tiktok|marketing|midia)|produt(o|os) (industria(l|is)|de mercado|de prateleira|enlatado)|fabrica de (idolos|hits|musicas?|artistas|cantoras|famosos|sucesso)|(musica|som|pop|artista|cantora|cantor) de plastico
+  match: ["artista fabricada", "feito em laboratório", "mais um produto da indústria", "fábrica de ídolos", "música de plástico"]
+  no_match: ["fabricação de carros", "produto de limpeza"]
+- pattern: (fantoche|fantoches|marionete|marionetes|bonec[ao]|bonequinh[ao]|robo|robozinho|robos) (da|de|do|das|dos) (industria|gravadora|empresa|elite|sistema|mercado|illuminati|hollywood|disney|globo|midia)|(e|eh|so|um|uma|apenas|nada mais que um|nada mais que uma) (fantoche|marionete)
+  match: ["fantoche da indústria", "é só uma marionete", "boneca da gravadora"]
+  no_match: ["um boneco de neve"]

@@ -1,0 +1,3 @@
+- pattern: '(musica|cancion(es)?|arte|artista|cantante|talento|letras?|salsa|reggaeton|perreo|musico|musicos|interprete|rap|artistas) (de verdad|real|reales|verdader[oa]s?|autentic[oa]s?|de calidad|genuin[oa]s?|de la buena|con (sentido|alma|esencia|mensaje|contenido|sentimiento)|de las de antes|de verdad verdad)|(verdader[oa]s?|autentic[oa]s?|genuin[oa]s?|puro|pura) (musica|arte|artista|artistas|talento|salsa|reggaeton|musico|cantante|artistazo)|autentic[oa]|autenticidad|puro talento|(esto|eso) es musica'
+  match: ["una música de verdad", "un verdadero artista", "puro talento", "música con sentido"]
+  no_match: ["la verdad no se", "real madrid"]

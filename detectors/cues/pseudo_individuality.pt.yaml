@@ -1,0 +1,15 @@
+- pattern: (fing(e|em|indo|iu)( ser)?|se ach(a|am|ando)|quer ser|querendo ser|tenta ser|tentando ser|for[çc]a(ndo)? (a barra (de|pra) )?ser|pag(a|ando|ar|ou) de|bancando( a| o)?) (a |o |muito |tao )?(unic[ao]|diferent(e|ona|ao|onas|oes)|original|alternativ[ao]|autentic[ao]|polemic[ao]|rebelde|cult|indie|profund[ao]|descolad[ao]|cool|exotic[ao]|edgy|maluquinh[ao]|esquisit(a|o|inha|inho)|estranh[ao]|sensual|sexy|empoderad[ao]|lacrador[ao]?)
+  match: ["se acha diferentona", "pagando de cult", "tentando ser diferente", "finge ser autêntica"]
+  no_match: ["ela é muito diferente"]
+- pattern: (e|eh|tudo|so|puro|pura|um|uma|mais um|mais uma|apenas) (personagem|fachada|teatrinho|encena[çc]ao|farsa|jogada de marketing|estrategia de marketing|mascara)|(persona|imagem|estilo|personagem|visual) (fabricad[ao]|criad[ao]|inventad[ao]|construid[ao]|montad[ao]|for[çc]ad[ao]|fake|falsa|falso)|(fake|falsa|falso|for[çc]ad[ao]|fabricad[ao]) (personalidade|persona|imagem|autenticidade|personagem|estilo|rebeldia|polemica)|personalidade (fake|falsa|for[çc]ada|fabricada|inventada)
+  match: ["é tudo personagem", "pura jogada de marketing", "imagem fabricada pela gravadora", "personalidade fake"]
+  no_match: ["meu personagem favorito do filme"]
+- pattern: (cara|rosto|roupa|cabelo|nome|cor de cabelo|visual|embalagem|idol|cantora|artista)s? diferentes?,? (mas |e |com )?(a |o )?mesm[ao] (musica|coisa|formula|merda|porcaria|produto|som|batida|lixo)|(tud[ao]|todas|todos) (com )?(a mesma cara|o mesmo rosto|o mesmo visual|o mesmo estilo|o mesmo conceito)|(se vestem|dan[çc]am|parecem) (tudo |todas |todos )?(igual|iguais)
+  match: ["cara diferente, mesma música", "todas com a mesma cara", "se vestem tudo igual"]
+  no_match: ["a mesma música no repeat"]
+- pattern: (clone|clones) (d[ao]|de) (<artist>|\p{L}+)|(copia|copias) (barata |descarada |mal feita )?d[ao] (?!(musica|cancao|batida|melodia|beat|letra|outra|outro|original)(?!\p{L}))(<artist>|\p{L}+)|(a nova|o novo|a proxima|o proximo|outra|outro) (britney|beyonce|rihanna|madonna|taylor|gaga|lady gaga|ariana|shakira|anitta|ivete|xuxa|billie|adele|michael jackson|mj|bieber|lana|olivia|sabrina|dua lipa|katy perry)|(quer|querendo|tenta|tentando|tentou) (muito |demais )?ser (a|o) (nova|novo|proxima|proximo|outra|outro) \p{L}+
+  match: ["clone da Lady Gaga", "a nova Britney", "quer ser a próxima Rihanna"]
+  no_match: ["a nova música da Shakira saiu", "cópia da música"]
+- pattern: (copi(a|ou|ando|aram)|roub(a|ou|ando|aram)|imit(a|ou|ando)) (o |a |os |as |todo o |toda a )?(estilo|visual|look|roupas?|cabelo|personalidade|imagem|figurino|dan[çc]as?|coreografia|jeito|identidade|est[eé]tica)|(roupa|visual|look|estilo|figurino|coreografia|cabelo|est[eé]tica) (igual|identic[ao]|copiad[ao]|roubad[ao]) (a|ao|à|da|do|de)
+  match: ["copiou o estilo da Gaga", "visual copiado da Rihanna", "imitando a coreografia"]
+  no_match: ["copiou a música"]

@@ -1,0 +1,12 @@
+# Korean: bought or faked numbers. 사재기 (bulk-buying to chart) and 조작 (rigging) are the
+# common words; 봇 is one syllable and also ends 로봇.
+- pattern: '사재기|주작|매크로|뻥튀기|(조회수|조회|뷰|차트|순위|음원|스밍|스트리밍|좋아요|댓글|여론|투표|수상|구독자)\s?(조작|주작|뻥튀기)|조작(된|한|질|돌|\s?의혹|\s?의심|이\s?의심|\s?아님|\s?아니)'
+  match: ["음원 사재기 의혹", "조회수 조작 아님?", "차트 주작"]
+  no_match: ["조작감이 좋은 게임"]
+- pattern: '(?<!\p{Hangul})봇(으로|이|들|계|돌리|돌린|돌려|돌림|팅|\s?(돌리|돌린|돌려|돌림|조회수|계정|트래픽))'
+  context: 봇 at the start of a word followed by a particle or a bot word is "bot"; 로봇 (robot) is excluded by the lookbehind
+  match: ["봇 돌린 조회수", "다 봇이야"]
+  no_match: ["로봇이 춤춤", "로봇들"]
+- pattern: '(가짜|허수|부풀린|부풀려진)\s?(조회수|뷰|스밍|스트리밍|순위|팬|구독자|좋아요|인기|댓글)|광고\s?(조회수|돌려|돌린|돌림|빨\s?조회수|뷰)|돈\s?(주고|으로|써서)\s?(산|샀|사|구매)|(조회수|뷰|순위|차트|상|트로피|1위|구독자|좋아요)(를|을)?\s?(돈\s?주고\s?)?(샀|산\s?거|사서|구매)'
+  match: ["광고 돌린 조회수", "가짜 조회수", "상 돈 주고 산 거"]
+  no_match: ["광고 보고 왔어요", "앨범 샀어요"]

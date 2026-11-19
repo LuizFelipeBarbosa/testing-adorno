@@ -1,0 +1,5 @@
+# A posted lyric sheet: a 가사 header, or bracketed Korean section labels.
+- pattern: '(?:^|\n)\s*(?:가사|노래 ?가사|가사 ?전문|한글 ?가사|해석)\s*[:：]|\[\s*(?:후렴|벌스|브릿지|브리지|인트로|아웃트로|도입|랩|훅|코러스|[1-3]절|프리 ?코러스)[^\]\n]{0,30}\]'
+  context: One-syllable section names (랩, 훅, 1절) count only inside square brackets, as a lyric-sheet label.
+  match: ["가사:\n어두워진 앞길속에", "[후렴]\n영원히 깨질 수 없는", "[1절] 첫 줄"]
+  no_match: ["가사 진짜 좋다", "가사가 너무 좋아요: 진심"]

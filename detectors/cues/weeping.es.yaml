@@ -1,0 +1,7 @@
+# "vete a llorar", "sigue llorando", "lloren haters" are taunts (concept 10); "llorando de la risa" is laughter.
+- pattern: '(?<!(vete a|ve a|anda a|andate a|vayan a|vayanse a|sigue|sigan|siga|deja de|dejen de|a llorar|pa) )llor(o|e|a|as|amos|an|ar|aba|abas|aban|abamos|ando|ado|ada|aron|aste|ara|aria|ase|e|ito|itos|osos?|osas?)(?! (de (la )?risa|mas|en la lomita|a otro lado|en el rincon))|lloradera|lloriqueando|chill(e|ando|aba|amos)|me hizo chillar|soll[oy]z\w*'
+  match: ["Lloré con esta canción", "llorando a mares", "me hizo llorar", "ay llore con tu comentario", "me puse a llorar", "ojos llorosos"]
+  no_match: ["vete a llorar a otro lado", "sigue llorando hater", "llorando de la risa", "la Llorona de Coyoacán"]
+- pattern: 'lagrim(a|as|ita|itas|ear|eando|eo|ee)|(se me|me) (salieron|salen|salio|sale|caen|cayeron|caian|caia|escaparon|escapo|aguaron|aguan|aguaban|aguo|llenaron|llenan) (las |unas |los )?(lagrim\w*|ojos)|(se me|me) aguar(on|an|o)|ojos (aguados|aguaditos|humedos|vidriosos|cristalizados|rojos de llorar)|nudo en la garganta|(lloro|llore) (como|cual) (niñ[oa]|bebe|magdalena)'
+  match: ["con lágrimas en los ojos", "se me salieron las lágrimas", "se me aguaron los ojos", "un nudo en la garganta"]
+  no_match: ["los ojos de ella son lindos", "lagrimal"]

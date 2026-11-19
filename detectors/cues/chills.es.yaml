@@ -1,0 +1,3 @@
+- pattern: 'escalofrios?|piel de gallina|carne de gallina|piel chinita|(se me|me) (puso|pone|ponen|pusieron|eriza|erizo|erizan|erizaron|enchina|enchino|enchinan|enchinaron|para|paro|paran|pararon) (la piel|el pelo|los pelos|los vellos|el vello|todo|todos los pelos|toda la piel|la piel de gallina|la piel chinita|chinita)|(me|se me|te) (eriz|enchin)\w*|erizad[oa]s?|enchinad[oa]s?|(los )?(pelos|vellos) de punta|me estremec\w*|estremecedor\w*|(me|se me) (puso|pone) (la piel )?chinita'
+  match: ["me dio escalofríos", "piel de gallina", "se me puso la piel chinita", "se me erizó la piel", "los pelos de punta"]
+  no_match: ["el erizo de mar", "frio en la piel"]

@@ -1,0 +1,8 @@
+# "chora mais" and "vai chorar" are taunts (concept 10); "chorei de rir" is laughter.
+# Endings are listed so that "chorus", "chore" and the genre "chorinho" stay out.
+- pattern: '(?<!vai )(?<!vai l[aá] )(ch|x)or(ar|ei+|o|ou|a|am|amos|ando+|ava|avam|aria|aram|ona|adeira)(?! (mais|de (tanto )?rir|rindo))'
+  match: ["Não tem como não chorar ouvindo essa música", "chorei muito", "to chorandoo", "choro toda vez que assisto", "xorei"]
+  no_match: ["chorei de rir", "chora mais", "vai chorar", "the chorus", "um chorinho"]
+- pattern: 'lagrimas?|lacrimej*|marej*|(olhos?|olhinhos) (\S+ )?(cheios? d|encheram|enchem|enche|molhad\w*)|no na garganta|(aos|em) prantos|debulh*'
+  match: ["lágrimas nos olhos", "meus olhos marejaram", "fiquei com um nó na garganta", "em prantos aqui"]
+  no_match: ["olhos lindos", "garganta inflamada"]

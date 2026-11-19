@@ -1,0 +1,21 @@
+- pattern: (?<!(pe|risca) da )letr(a|as|inha|ista|istas)(?! (maiuscula|minuscula|de forma|cursiva)(?!\p{L}))
+  match: ["essa letra me quebra", "as letras dela são profundas", "que letrista"]
+  no_match: ["levar ao pé da letra", "escreve com letra maiúscula"]
+- pattern: composi[çc](ao|oes) (d[aoe]|dessa|desta|linda|incrivel|perfeita|maravilhosa|impecavel|musical)|(que|essa|linda|bela|uma) composi[çc]ao|(bem|mal|lindamente|super bem|muito bem|mt bem) escrit[ao]s?|rim(a|as|ar|ando|ou|ad[ao]|adas)|poesia|poetic[ao]s?|poemas?|metafor(a|as|ic[ao])|trocadilhos?|duplo sentido
+  match: ["que composição", "muito bem escrita", "as rimas dela", "pura poesia", "cheia de metáforas"]
+  no_match: ["escrito por ela", "na composição americana tem centenas de etnias"]
+- pattern: (esse|essa|este|esta|nesse|neste|que|melhor|aquele|aquela|cada|o|um|primeiro|ultimo) versos?|versos? (dela|dele|que|q|onde|quando|qnd)|(essa|esta|que|aquela|melhor|cada) frase|frases? (dela|dele|da musica|dessa musica)
+  match: ["esse verso me pegou", "cada frase dessa música", "os versos que ela canta"]
+  no_match: ["verso e reverso"]
+- pattern: (o|um|que|esse|lindo|real|verdadeiro|profundo) significado|significado (da|dessa|desta|por tras)|(a|essa|que|uma) mensagem (da|dessa|desta|linda|forte|bonita|profunda|importante|incrivel)|mensagem (da|dessa|desta) (musica|cancao|letra)|(musica|cancao|letra) (nos |me )?(traz|trouxe|faz|passa|transmite|ensina|deixa) (uma |a |um |o )?(reflexao|mensagem|li[çc]ao|ensinamento|recado)|(que|essa|uma) reflexao
+  match: ["o significado dessa música", "que mensagem linda", "a mensagem da letra", "essa música nos traz a reflexão de que"]
+  no_match: ["essa música significa muito pra mim"]
+- pattern: (musica|cancao|letra|refrao|ela)( \p{L}+)? (fala|falam|trata|retrata|conta|narra|e|eh)( basicamente| literalmente| realmente| tipo)? sobre|(musica|cancao|letra) (que )?(fala|falando|retrata|conta|narra) (de|da|do|sobre|que|a historia)
+  match: ["essa música fala sobre perda", "a letra é sobre amor", "música que fala da vida"]
+  no_match: ["todo mundo fala sobre ela"]
+- pattern: quando (ela|ele|<artist>) (fala|diz|canta|falou|disse|cantou)|(ela|ele|<artist>) (fala|diz|canta|falou|disse|cantou)(?=:? ?['"“])
+  match: ["quando ela fala que vai embora", "ela canta \"eu vou\""]
+  no_match: ["ela disse que amou"]
+- pattern: (essas|cada|suas|tuas|que|as) palavras (dela|dele|da musica|dessa musica|que ela|que ele)|cada palavra
+  match: ["cada palavra dessa música", "as palavras dela"]
+  no_match: ["sem palavras"]

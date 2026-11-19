@@ -1,0 +1,10 @@
+# The song, its music and video. <title>/<artist> are matched by the English entry; the
+# Hangul spellings of titles and of Jin are not masked, so the common ones are listed.
+- pattern: '노래|음악|음원|앨범|뮤비|뮤직 ?비디오|싱글|사운드 ?트랙|원곡|무대|(?:명|띵|갓|신|이|전|타이틀|수록|인생|최애|선공개|후속|데뷔|등장)곡|곡(?:이|은|을|도|들|의|에|임|입니다|이에요|인|이네|이다)|골든|헌트릭스|돈세이유'
+  match: ["노래 너무 좋아", "이 곡은 미쳤다", "타이틀곡에 한국어", "골든 무한재생", "뮤비 퀄 미쳤다"]
+  no_match: ["극장 개봉해줘", "곡선이 예쁘다"]
+
+- pattern: '(?<!\p{Hangul})진(?:아|이|형|오빠|씨|의|님|은|이가|도|이는|이랑|이를)?(?!\p{Hangul})'
+  context: Jin's name is not masked as a lone syllable because it begins 진짜 and 진심; here it must be a whole word, alone or with a particle or title.
+  match: ["진 목소리 좋다", "진아, 노래 참 좋아요", "진형 응원해요"]
+  no_match: ["진짜 좋다", "진심 최고", "사진은 별로", "진우 살려줘"]

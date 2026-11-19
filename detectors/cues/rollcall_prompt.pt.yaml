@@ -1,0 +1,19 @@
+# "quem" with presence or listening ("quem está aqui", "quem veio depois do VMA");
+# not "quem diz", "quem gosta" (attribution and preference).
+- pattern: 'quem (mais |ainda |tambem |tbm |tb )*(esta |ta |to |tao |estao |continua |segue )?(aqui|ouvindo|escutando|assistindo|vendo|curtindo|ainda ouve|ainda escuta|veio|vem|chegou|voltou|caiu)(?! (dizer|falar|perguntar|aqui pra (dizer|falar)))'
+  match: ["Quem está aqui?", "Quem veio depois do VMA?", "quem ainda escuta em 2026?", "quem tá ouvindo em 2026"]
+  no_match: ["quem diz que é ruim", "quem gosta de funk"]
+# "alguém" with a date, presence or listening, or alone closing the comment; "mais
+# alguém" unless it introduces an opinion ("mais alguém acha que...").
+- pattern: 'algu[eé]m (ainda |mais |a[ií] |aqui |por aqui )*(ouvindo|escutando|assistindo|vendo|em (20\d\d|\d+|jan|fev|mar|abr|mai|jun|jul|ago|set|out|nov|dez)\p{L}*|no dia|hoje|depois|apos|antes)|algu[eé]m (aqui|a[ií]|por aqui)?\s*[?!.]*$|mais (algu[eé]m|algum (brasileir[oa]|br|portugu[eê]s))( (ainda|aqui|a[ií]|por aqui|ouvindo|escutando|assistindo|hoje|no dia))?\s*[,?!.]*$|mais algu[eé]m\s*[,?!.]+ *(hoje|dia|em|no|na|\d)|tem (algu[eé]m|gente|algum (brasileir[oa]|br)|brasileir[oa]s?|br) (\S+ )?(aqui|a[ií]|ouvindo|escutando|assistindo|em \d+|no dia|hoje)|tem (\S+ )?em 2\d\d\d (ouvi|escut)\w*'
+  match: ["Segunda, dia 16, alguém por aqui?", "Mais alguém, hoje dia 22 de fevereiro?", "alguém ouvindo em 2026?", "Tem em 2226 ouvido essa maravilha", "tem algum brasileiro aqui?"]
+  no_match: ["mais alguém acha que a ponte é fraca", "alguém sabe o nome da música"]
+# Asking where people are from, how many are here, or for likes from a group.
+- pattern: '(cade|onde (estao|tao)) (os|as) (brasileir[oa]s|br|brs|fas|portugues(es|as)|army|armys|blinks|swifties)|(brasileir[oa]s?|br|brs) (on|onde|cade|presentes?|a[ií]|aqui)\s*\?|(algum|alguma|mais algum) (brasileir[oa]|br|portugu[eê]s(a)?)|quant(o|a)s (brasileir[oa]s|br|fas|pessoas|de (voces|vcs)|army|armys) (\S+ )?(estao|tao|ainda|aqui|ouvindo|escutando|assistindo)|de onde (voces|vcs|vc|voce|e a galera|e o pessoal) (\S+ )?(sao|estao|ouvem|assistem|e)|(qual|de qual|de que) (pais|estado|cidade) (voces|vcs|vc|voce)|(deixa|deixe|deixem|comenta|comentem|coloca|coloquem) (\S+ )?(seu|sua|o seu|a sua) (pais|estado|cidade|bandeira)|(curte|curtam|curtem|da like|deixa (o |seu )?like|deixem (o |seu )?like) (se|quem|pra mostrar|para mostrar)|lista de presen(ç|c)a|chamada'
+  match: ["cadê os brasileiros?", "Brasileiros que são fãs, por favor, curtem para mostrar ao mundo que somos muitos", "de onde vocês estão ouvindo?", "Mais algum brasileiro que veio por causa da versão?"]
+  no_match: ["os brasileiros amam", "chamado"]
+# The commenter's own presence at a date or occasion ("ainda aqui em 2026", "carnaval
+# de Salvador e eu aqui").
+- pattern: '(ainda |to |estou |eu |sigo )?(aqui|ouvindo|escutando|assistindo) (em|no dia|n[oa]|depois d[oa]|apos|apos o|antes d[oa]|dia) (\S+ )?(\d+|janeiro|fevereiro|mar(ç|c)o|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro|hoje|natal|ano novo|carnaval|reveillon|super ?bowl|vma|grammy|halftime)|e eu (ainda )?aqui|(\d+|20\d\d|janeiro|fevereiro|mar(ç|c)o|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro) e (eu )?(ainda )?(to |estou |continuo |sigo )?(aqui|ouvindo|escutando|viciad[oa])|aqui (depois|antes|apos) d[oa]'
+  match: ["ainda aqui em 2026", "17 de fevereiro, carnaval de Salvador e eu aqui", "Fevereiro de 2026 e ainda ouvindo", "aqui depois do super bowl"]
+  no_match: ["ouvindo no spotify", "aqui no brasil"]

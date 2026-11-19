@@ -1,0 +1,16 @@
+# Greetings and listening "from" a place ("um salve do Brasil", "abraços de Portugal",
+# "aqui de Lumiar"). The word after "do/da/de" must not be a person, a time or an
+# idiom ("amor de mãe", "aqui de novo", "abraço do coração").
+- pattern: '((abra(ç|c)os?|abra(ç|c)ao|beijos?|beijao|bjs|bjos|sauda(ç|c)(oes|ao)|salve|ola|oi|alo|carinho|amor|love) (\S+ ){0,2}|(direto|diretamente|aqui|ouvindo|escutando|assistindo|curtindo|representando|presente) )(d[oa]s?|de|desde|direto d[oa]|diretamente d[oa]) (?!(voce|vc|vcs|voces|ti|todos|todas|deus|jesus|sempre|novo|nov[oa]|volta|cora(ç|c)ao|verdade|longe|mais|tudo|hoje|ontem|mae|pai|irm|fa|fas|quem|dia|noite|manha|tarde|madrugada|leve|boa|bom|casa|ver|ouvir|escutar|um|uma|uns|umas|meu|minha|meus|minhas|seu|sua|seus|suas|teu|tua|nosso|nossa|mi|mis|tu|su|juventude|infancia|esse|essa|isso|este|esta|ela|ele|elas|eles|trabalho|celular|carro|onibus|quarto|escola|banho|fone|spotify|youtube|tiktok|jeito|lado|alto|graça|gra(ç|c)a|bobeira|alma|vida|amor|mundo|todo|toda|perto|novo|repente|cima|baixo)(?![\p{L}]))\p{L}+'
+  match: ["Um forte abraço do Brasil para todos vocês!!", "Muito carinho do Brasil", "Beijos desde Brasil brasileiro", "Amor de Portugal", "um salve do BRASIL", "amei.. aqui de lumiar", "euu aqui do brasil"]
+  no_match: ["amor de mãe", "eu aqui de novo", "abraço do coração", "amor da minha vida"]
+- pattern: '(sou|somos) (d[oa]s?|de) (?!(acordo|verdade|novo|deus|jesus|voce|vc|ti|ninguem|quem|todos|time|paz|boa|bom|um|uma|esse|essa|lua|signo|ferro|carne|familia|casa|mentira|confian(ç|c)a|luta|fe|antigas?|epoca|velha guarda)(?![\p{L}]))\p{L}+|(eu |nos )?(sou|somos) (\S+ )?(brasileir[oa]s?|portugues(a|es|as)?|angolan[oa]s?|mo(ç|c)ambican[oa]s?|nordestin[oa]s?|carioca|paulista|mineir[oa]|baian[oa]|gauch[oa]|pernambucan[oa]|cearense|paraense|amazonense|goian[oa]|capixaba|catarinense|paranaense|latin[oa]s?|latino-american[oa]s?)|(como|sendo) (um |uma )?(brasileir[oa]|portugues(a)?|latin[oa]|nordestin[oa]|carioca|paulista|mineir[oa]|baian[oa]|gauch[oa])|orgulho (de|em) ser \p{L}+'
+  match: ["sou do Brasil", "Eu sou brasileira", "como brasileiro, fico feliz", "orgulho de ser latina", "somos de Portugal"]
+  no_match: ["sou de acordo", "sou fã"]
+- pattern: '(brasileir[oa]s?|portugues(a|es|as)?|latin[oa]s?|nordestin[oa]s?|carioca|paulista|mineir[oa]|baian[oa]|gauch[oa]|mae|pai|vo|vovo|avo|coroa|idos[oa]|senhora|tia|tio|br|brasil|portugal|angola) (aqui|presente|na area|representando|marcando presen(ç|c)a|ta on|on)(?! (e|é|ta|tem|em) )|^(\s|<\w+>)*(brasil|brazil|portugal|angola|mo(ç|c)ambique)(\s|[!.]|<\w+>)*$'
+  match: ["Brasil presente também", "brasileira aqui", "BR na área", "Brasil", "brasil 🇧🇷🇧🇷"]
+  no_match: ["brasil é o melhor", "o brasil inteiro"]
+# Age and generation.
+- pattern: 'tenho \d+ anos|\d\d anos (e|aqui|de idade)|com \d\d anos (e|aqui|de idade)|gera(ç|c)ao (z|y|x|alpha|alfa|\d0|20\d\d|tiktok|millennial)|(nascid[oa]|nasci) (em|n[oa]s?) (19|20)?\d\d|sou (d[oa]s?|de) (anos|decada) \d+'
+  match: ["tenho 50 anos e amo", "sou da geração z", "nasci em 1985", "sou dos anos 80"]
+  no_match: ["há 40 anos atrás"]

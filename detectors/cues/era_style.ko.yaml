@@ -1,0 +1,10 @@
+# Words that turn a named era into a sound or style: 감성, 느낌, 스타일, 분위기, 사운드,
+# a genre word, or a return (돌아왔다, 부활, 재현).
+- pattern: '감성|갬성|느낌|스타일|분위기|바이브|사운드|음악|노래|발라드|댄스|디스코|힙합|알앤비|트로트|유행|돌아왔|돌아온|부활|재현|시절 ?(?:노래|음악)'
+  match: ["90년대 감성", "레트로 느낌 좋다", "옛날 노래 같아"]
+  no_match: ["극장 개봉"]
+
+- pattern: '(?<=년대|세대|레트로|복고|옛날|스쿨) ?(?:풍|곡|식|팝|락|록)'
+  context: 풍, 곡, 식, 팝 and 락 are one syllable; they are taken only right after an era word ("80년대풍", "90년대 팝").
+  match: ["80년대풍 노래", "복고풍이네", "90년대 팝 느낌"]
+  no_match: ["풍선", "작곡"]

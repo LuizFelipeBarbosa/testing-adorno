@@ -1,0 +1,3 @@
+- pattern: 'coment*|respostas?|textao|(seu|sua|teu|tua|esse|essa|este|esta) (opiniao|resposta|explica(ç|c)ao|ponto de vista|teoria|nome|foto|perfil|argumento|raciocinio|teoria)'
+  match: ["Melhor comentário", "comentário subestimado", "amei sua explicação", "seção de comentários"]
+  no_match: ["essa música", "comer"]

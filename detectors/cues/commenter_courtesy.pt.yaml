@@ -1,0 +1,3 @@
+- pattern: 'parabens|obrigad[oa]|obg|obgd|brigad[oa]|valeu|vlw|agrade(ç|c)o|(fico )?feliz por (voce|vc|ti|vcs|voces)|orgulho de (voce|vc|ti)|deus (te |lhe |vos )?aben(ç|c)o(e|a)|sinto muito|meus (pesames|sentimentos)|muita for(ç|c)a|for(ç|c)a (pra|para|a) (voce|vc|ti|vcs|todos)|abra(ç|c)os?|abra(ç|c)ao|beijos?|bjs|bjos|ora(ç|c)(oes|ao)|orando por|rezando por|igualmente|(pra|para) (voce|vc|ti) tambem|tudo de bom|melhoras|fic(a|e) bem|se cuida|amem'
+  match: ["Parabéns!!", "Muito obrigado! A você também!!", "Sinto muito pela sua perda", "um abraço pra você", "Amém! Pra você também"]
+  no_match: ["parabólica", "sentimos o som"]

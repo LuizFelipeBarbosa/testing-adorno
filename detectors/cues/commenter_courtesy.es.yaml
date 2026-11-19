@@ -1,0 +1,3 @@
+- pattern: 'felicidades|felicitaciones|(te|los|la|lo) felicito|(muchas|mil|muchisimas)? ?gracias|grax|grs|(que |muy |tan )?feliz por (ti|vos|usted|ustedes)|orgullos[oa] de (ti|vos|usted)|(dios )?(te|los|la|lo) bendiga|bendiciones|lo siento (mucho )?(por )?(tu|su)|(mi|mis|mi mas sentido) (pesame|condolencias)|mucha fuerza|(un )?(fuerte )?abrazo|abrazos|te abrazo|(estoy )?orando por (ti|vos|usted)|en mis oraciones|mucho exito|exitos'
+  match: ["Felicidades!!", "Muchas gracias", "lo siento mucho por tu pérdida", "Dios te bendiga", "un fuerte abrazo"]
+  no_match: ["agradecido con la vida", "exitosa carrera"]

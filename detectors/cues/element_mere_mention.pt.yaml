@@ -1,0 +1,12 @@
+- pattern: (procur(ei|ar|ando|o)|pesquis(ei|ar|ando|o)|fui (ver|ler|procurar|pesquisar)|vou (ver|ler|procurar)|l(i|er|endo|eio)|traduz(i|ir|indo)|aprend(i|er|endo)|decor(ei|ar|ando)|quero|queria|preciso|precisava|alguem (tem|sabe|manda|passa)|cade|onde (ta|esta|acho)|ach(ei|ar)) (a |as |toda a |todas as )?(tradu[çc](ao|oes)|letras?)( traduzida| em portugues| em ingles| completa| inteira)?
+  match: ["fui procurar a letra", "quando li a letra", "alguém tem a tradução?", "cadê a letra traduzida", "preciso decorar a letra"]
+  no_match: ["a letra é muito linda"]
+- pattern: (com|coloca|coloquem|bota|botem|ativa|ative|liga|ligue|poe|ponham) (a |as )?(legendas?|letras?|tradu[çc]ao)|(video|clipe|versao) (com|da) (letra|legenda|tradu[çc]ao)|(letra|tradu[çc]ao|legenda) (por favor|pfv|pfvr|pls|plmds|alguem|em portugues|traduzida)
+  match: ["coloca a legenda", "vídeo com letra por favor", "tradução em português pfv"]
+  no_match: ["a letra me pegou"]
+- pattern: (cant(ar|ei|o|ando|amos)|grit(ar|ei|ando|o)|berr(ar|ei|ando)|sei|saber|sabia|decorei) (junto )?(a letra|as letras|a musica inteira|a musica toda|cada palavra|todas as palavras)( inteira| toda)?|karaoque|videoke
+  match: ["cantei a letra inteira no show", "sei a música toda", "noite de videokê"]
+  no_match: ["a letra é perfeita"]
+- pattern: (nao|n|nem|ñ) (entendo|entendi|sei|falo|compreendo|consigo entender|entender) (nada |uma palavra |metade )?(d[ao]s? |a |as )?(letras?|lingua|idioma|espanhol|ingles|coreano|palavras)
+  match: ["não entendo nada da letra mas amo", "n entendi a letra", "não sei a letra"]
+  no_match: ["entendi a letra agora e chorei"]

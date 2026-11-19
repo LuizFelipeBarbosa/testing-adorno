@@ -1,0 +1,9 @@
+- pattern: industria( musical| fonografica| do entretenimento| do kpop| do k-pop| do pop| da musica)?|gravadoras?|(a |da |na |pela |sua )?(empresa|agencia) (dela|dele|delas|deles|d[ao] <artist>)|(a|da|na|pela|sua) agencia|empresari(o|a|os|as)|executiv(o|os|as) (da|de|das|dos)|corpora[çc](ao|oes)|corporativ[ao]s?
+  match: ["a indústria musical", "culpa da gravadora", "a empresa delas não divulga"]
+  no_match: ["industrial", "o site da empresa"]
+- pattern: markenting|divulga[çc](ao|oes)|divulgacao|divulgad[ao]s?|divulg(ar|ando|aram|ou|am|a)|publicidade|propaganda|promo[çc](ao|oes)|promocao|promov(er|endo|eu|id[ao]|eram|em)|assessoria|jaba
+  match: ["muita propaganda", "falta divulgação", "a gravadora não divulga", "promoveram demais"]
+  no_match: ["promotor"]
+- pattern: algoritmos?|(toc(a|ar|ando|am|ou)|toca muito) (na|nas) (radio|radios)|(nas|na) radios?|(a |da |na |pela )midia|(as |nas |das )playlists? (editoria(l|is)|do spotify)|(a|na|da|pela|rede) globo(?! de ouro(?!\p{L}))
+  match: ["o algoritmo me trouxe", "tocando nas rádios", "a mídia ignora"]
+  no_match: ["ritmo"]

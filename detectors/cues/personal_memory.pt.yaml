@@ -1,0 +1,11 @@
+- pattern: 'memorias?|lembran(ç|c)as?|recorda(ç|c)(oes|ao)|nostalgi(a|co|ca|cos|cas)|saudosismo|saudade(s)?'
+  match: ["Ai que nostalgia", "quantas lembranças", "sinto saudade de algo que não vivi"]
+  no_match: ["memorizar a letra", "saudável"]
+# "me lembra ..." or "lembrar de ..." followed by the commenter's own past; the
+# bare "me lembra" is a comparison (resemblance) and is excluded there by overlap.
+- pattern: '(me )?(fa(z|zer|zendo) )?(lembr(a|ar|ou|ava|ando|o|ei)|recorda(r)?|recordo) (\S+ )?(da |do |de |dos |das |d )?(minha|meu|meus|minhas|nossa|nosso|quando|epoca|tempo|tempos|infancia|alguem|uma pessoa|pessoas|amig\w*|familia|vo|avo|vovo|mae|pai|irma|irmao|ex|namorad\w*|escola|colegio|faculdade|juventude|adolesc\w*|crian(ç|c)a|antigamente|20\d\d|uma epoca|momentos)'
+  match: ["essa musica me faz lembrar dos meus amigos", "e lembrar de alguém algum dia", "me lembra minha infância", "me lembrando de alguém que partiu"]
+  no_match: ["me lembra Lana Del Rey", "lembrar a letra"]
+- pattern: '(minha|nossa) (infancia|juventude|adolescencia|epoca)|(meu|nosso) casamento|quando eu era (\S+ )?(crian(ç|c)a|pequen[oa]|nov[oa]|adolescente|jovem|menin[oa]|mais nov[oa])|bons tempos|tempos bons|(que|aquele|aqueles) tempos? bo(m|ns)|me (leva|levou|levando|transporta|transportou) (de volta|pra|para|ao|aos|a)|(voltar|volta|voltei|volto|viajei|viajo) no tempo|me (faz|fez|fazendo|fazer) (lembrar|recordar)|(tudo|o|aquilo) (o )?que (eu )?(passei|vivi|vivemos|passamos)'
+  match: ["me lembra a minha infância", "quando eu era criança", "bons tempos", "me leva de volta pra 2015", "voltei no tempo"]
+  no_match: ["no meu tempo livre"]

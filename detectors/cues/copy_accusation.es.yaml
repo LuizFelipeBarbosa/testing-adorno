@@ -1,0 +1,12 @@
+- pattern: '(?<!(yo|te|me|millones de|miles de|mil|de) )copi(a|as|o|aron|ando|ado|ada|ados|adas|ar|arle|ona|on|ones|ota)(?! ((y|e) )?peg\p{L}*| de seguridad(?!\p{L}))'
+  match: ["una copia barata de Raw Alejandro", "este tema es una copia de este", "es un copión"]
+  no_match: ["vendió millones de copias", "copia y pega", "te copio el comentario"]
+- pattern: 'plagi(o|os|a|an|aron|ado|ada|ar|ando|ario|aria)|fusil(o|aron|ado|ada|ar|ando)|calc(o|ad[oa]|aron) (de|a)|imitaci(on|ones)|imit(a|an|ando|ar|aron|adora|ador)'
+  match: ["la canción es un plagio de esta", "se fusiló el coro", "un calco de Daddy Yankee", "una imitación barata"]
+  no_match: ["un fusil de asalto"]
+- pattern: '(rob(o|aron|a|an|ando|ar|ad[oa])|bajaron) (\p{L}+ )?(el |la |los |las |su |sus |esta |este |toda la |todo el )?(beat|bit|base|ritmo|melodia|coro|estribillo|letra|cancion|idea|estilo|sonido|concepto|flow|pista|instrumental|intro|tema)|(cancion|melodia|beat|base|letra|coro|pista|ritmo|idea) robad[oa]|(sacad[oa]|tomad[oa]|copiad[oa]|calcad[oa]) (\p{L}+ )?de'
+  match: ["se nota como le robó el concepto a Cienfue", "le robaron la canción", "el beat es sacado de otra"]
+  no_match: ["me robó el corazón", "le robaron el show", "tierra robada de los indígenas"]
+- pattern: '(quiere|quieren|queriendo|intenta|intentando|trata|tratando|pretende|busca) (de )?((sonar|parecerse|cantar) (\p{L}+ ){0,2}(como|a|igual)|ser (como|igual a|igualit[oa] a))|suena (exactamente|identic[oa]|igualit[oa]) (a|al|que)|es (identic[oa]|igualit[oa]) (a|al)'
+  match: ["quiere sonar como Anuel", "trata de cantar igual a Ozuna", "suena exactamente a otra", "quiere ser como Bad Bunny"]
+  no_match: ["quiere ser feliz", "eso es exactamente a lo que me refiero", "no quiere ser perfecto"]

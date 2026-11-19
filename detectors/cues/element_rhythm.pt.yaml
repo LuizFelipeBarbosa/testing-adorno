@@ -1,0 +1,18 @@
+- pattern: ritm(o|os|ad[oa]|ic[oa]|icos|icas|icamente|inho)
+  match: ["o ritmo é maravilhoso", "ritmo dançante", "batida bem ritmada"]
+  no_match: ["algoritmo"]
+- pattern: batid(a|as|ao|inha)(?! (de carro|policial|no carro|na porta)(?!\p{L}))|batuques?|batucad(a|as|inha)|tamborzao|pancadao
+  match: ["com uma batida espetacular", "que batidão", "o tamborzão no fundo", "essa batucada"]
+  no_match: ["uma batida de carro", "batido"]
+- pattern: suingue|swingad[oa]|gingad[oa]|(a|essa|que|uma|nessa) levada|levada (de|do|da|dessa)|(a|essa|que|uma) pegada (de|do|da) (funk|samba|pagode|forro|axe|piseiro|bossa|reggaeton|trap|rock|pop|anos)
+  match: ["que suingue", "essa levada de bateria", "tem uma pegada de funk"]
+  no_match: ["ela foi levada pro hospital", "deixou a pegada na areia"]
+- pattern: (e|eh|isso e|tem|parece|lembra|tipo|com|mistura de|mistura com|mistura|batida de|beat de|base de|ritmo de) (um |uma )?funk|funk (carioca|brasileiro|br|mandela|150|automotivo|ostenta[çc]ao)
+  match: ["É funk e tem a capivara no clipe", "ela parece estar usando batida de funk", "tem funk na música", "funk brasileiro sim"]
+  no_match: ["the funk of ophelia"]
+- pattern: andamento|(musica|versao|batida|beat) (mais )?(acelerad[ao]|lent[ao]|rapid[ao]|lentinh[ao])|contratempos? (da|na) (batida|bateria|musica)|sincopad[ao]s?|sincope
+  match: ["o andamento da música", "versão acelerada", "a batida mais lenta", "batida sincopada"]
+  no_match: ["foi um contratempo no trabalho"]
+- pattern: (?<!(minha|meu|sua|tua|com|sem|pouca|mi|tu|su|sin|poca) )bateria(s)?(?! ((do|da|de|del|no|na) (celular|cel|telefone|carro|moto|notebook)|acabou|acabando|fraca|descarregou|viciada)(?!\p{L}))|batera|percuss(ao|ivo|iva|oes)|tambor(es|zinho)?
+  match: ["a bateria dessa música", "que percussão", "os tambores no refrão"]
+  no_match: ["a bateria do celular acabou", "minha bateria acabou"]

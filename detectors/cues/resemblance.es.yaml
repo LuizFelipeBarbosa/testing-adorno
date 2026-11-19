@@ -1,0 +1,18 @@
+# "suena a/como" compares unless a clause follows ("suena como si...") or it is blame ("suena a mierda").
+# "suena a éxito" is excluded in the concept (likeness_evaluative).
+- pattern: '(me )?(suena|suenan|sonaba|sonaban|sono|sonar|sonando|se oye|se escucha) (igual |identic[oa] |exactamente |muy |bastante |demasiado |un poco |un monton |mucho |casi |tal cual |medio |re |algo |full )?(a|como|parecid[oa] a|similar a|igualit[oa] a)(?! (si|que|cuando|mierda|basura|nada|madres|la verga)(?![\p{L}\d]))|(me )?suena (muy |bastante |demasiado |re )?(familiar|conocid[oa])|(se|le|te) parece(n)? (mucho |un poco |bastante |demasiado |muchisimo |un monton |full )?(a|al)|(parecid[oa]s?|parecidisim[oa]s?|igualit[oa]s?|identic[oa]s?|similar(es)?) (a|al)|similitud(es)? (con|a|entre)|(ya )?(la|lo) (habia escuchado|habia oido|escuche|oi) (antes|en otro lado)'
+  match: ["suena igual a otra canción", "suena como Hector Lavoe", "le parece a Endrick", "me suena familiar", "veo una similitud con la coreografía", "parecida a la de Daddy"]
+  no_match: ["suena como si estuviera llorando", "suena a mierda", "me parece bien"]
+- pattern: '(me|nos|te) (recuerda|recuerdan|recordo|recordaron|hace recordar|hizo recordar|hace acordar|acuerda|acordo) (mucho |un poco |bastante |demasiado |muchisimo )?(a|al)|(me|nos) recordo|evoca|reminiscente'
+  match: ["me recuerda a una canción de los 2000", "Esa pista de inicio me récordo a loca", "me acuerda a Tego"]
+  no_match: ["recuerdan el día"]
+- pattern: 'copia(da|do|das|dos|ndo|ron|ste|n|s)?|copio|copion(es)?|plagi(o|ado|ada|aron|ar|o|ando|os)|(se )?rob(o|aron|aste) (\S+ )?(la cancion|el ritmo|el beat|la melodia|la idea|el coro|el estilo|la pista)|calcad[oa]|(igual|misma) (que|a) (la de|el de)'
+  match: ["es una copia de otra canción", "plagio total", "se robó el ritmo de Tito"]
+  no_match: ["copyright", "robado el corazón"]
+- pattern: 'sampleo|samplea(do|da|ron|ndo|r)|interpola(do|da|cion|ron)|(mismo|misma|parecido|parecida|similar) (ritmo|beat|melodia|instrumental|pista|base|flow|coro|intro|tono|estilo|letra|riff) (que|a|de|del)|inspirad[oa]s? en|(inspiracion|inspiro|inspiraron) (en|de)|(homenaje|tributo) a (la cancion|las canciones|el tema|los temas) de|influenciad[oa]s? por|influencia de|sobre (el|la) (ritmo|pista|base|beat) de'
+  match: ["un homenaje a la canción de Lavoe", "el mismo ritmo que perreo baby", "inspirado en Tito"]
+  no_match: ["mezclado", "ejemplo", "un homenaje a su cultura", "una mezcla de culturas"]
+# Heard in or came from somewhere else (an app, an ad, a film), not the radio.
+- pattern: '(la |lo )?(escuche|oi|conoci|descubri|encontre|vi) (\S+ ){0,2}(en|por|desde) (el |un |una |la )?(tik ?tok|reels?|instagram|insta|shorts|facebook|anuncio|comercial|edit|juego|pelicula|serie|novela|videojuego|fortnite|trailer)|(veng[oa]|venimos|vine|vinimos|llegue|llegamos|vienen) (aqui )?(de|del|desde|por) (el |un |una |la )?(tik ?tok|instagram|reels?|shorts|facebook|pelicula|serie|comercial|anuncio|juego|fortnite|trailer)'
+  match: ["vengo del tik tok de la señora", "la escuché en un tiktok", "llegué aquí por instagram"]
+  no_match: ["la escuché en la radio hoy"]

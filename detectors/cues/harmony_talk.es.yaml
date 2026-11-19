@@ -1,0 +1,3 @@
+- pattern: '(?<!(me|te|se|nos|le|les|ya|no) )acordes?(?! (a|al|con)(?!\p{L}))|progresi(on|ones) (armonica|armonicas|de acordes)|cambio de (tono|tonalidad)|cambi(a|o|an) (de )?(tono|tonalidad)|(tono|tonos|tonalidad|escala|escalas|acorde|acordes|modo|tercera|septima|sexta) (menor|mayor|menores|mayores)|tonalidad(es)?|modula(cion|ciones|r|ndo|do)|disonan(te|tes|cia|cias)|armonic(o|os|as|amente)|(?<!(la|una|su|tocar|toca|tocando|con|de) )armonica|armon(ia|ias) (de|en) (los|el|la) (acordes|progresion|puente|coro|estribillo|estrofa|tonalidad)|rearmoniza*'
+  match: ["los mismos cuatro acordes de siempre", "ese cambio de tono antes del último coro", "se va a tono menor en el puente"]
+  no_match: ["acorde a lo que dijo", "me encantan las armonías", "mi hermano mayor"]

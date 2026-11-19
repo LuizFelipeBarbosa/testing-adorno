@@ -1,0 +1,3 @@
+- pattern: '\d+([.,]\d+)? ?(milhoes|milhao|bilhoes|bilhao)(?! de (anos|pessoas|reais|dolares|habitantes))|\d+([.,]\d+)? ?(mi|bi)(?=\s*$|\s*[!.?]|\s+de\s|\s+<)|(um|uma|1|meio) (milhao|bilhao)|(milhoes|bilhoes|mil) de (views|visualiza(ç|c)(oes|ao)|visus|streams|reprodu(ç|c)(oes|ao)|plays|ouvintes|curtidas|likes|acessos)|\d[\d,.]* (mil |milhoes |milhao |mi |bi )?(de )?(visualiza(ç|c)(oes|ao)|visus|reprodu(ç|c)(oes|ao)|ouvintes|curtidas|acessos)'
+  match: ["100 milhões de views", "rumo a 1 bilhão", "chegou a 500 mi", "2 bilhões", "300 mil visualizações"]
+  no_match: ["milhões de anos", "mil vezes"]

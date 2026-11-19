@@ -1,0 +1,8 @@
+# A death or loss.
+- pattern: 'fallec(io|ieron|id[oa]s?|imiento)|(?<!me )muri(o|eron)(?! por (ti|mi|nosotros|todos|nuestros pecados))|(se )?(nos|me) (dejo|dejaron)|ha muerto|ya no esta (con nosotros|aqui|conmigo)|se (fue|nos fue|me fue) (al cielo|de este mundo|antes)|(esta|estan|estas) en el cielo|(desde|hasta) el cielo|partio (al cielo|de este mundo)|q\.? ?e\.? ?p\.? ?d|que en paz descanse|en paz descans[ae]s?|descans[ae] en paz|(perdi|perdimos) a (mi|mis|nuestr\w*)|(la )?(perdida|partida|muerte) de (mi|mis|nuestr\w*)|funeral|velorio|entierro|luto|aniversario luctuoso|(te|la|lo|los|las|les) extrañ(o|amos|are|aremos)|extrañ(o|amos|ando) (a mi|a mis|a nuestr\w*|tanto a|mucho a)|(mi|a mi) (\S+ )?(abuel\w*|abue|papa|mama|padre|madre|herman\w*|hij[oa]|espos[oa]|tio|tia|prim[oa]|amig[oa]|novi[oa]) (fallecid[oa]|difunt[oa]|que en paz descanse|que ya no esta|que esta en el cielo)'
+  match: ["mi hijo falleció", "mi abuela murió el año pasado", "QEPD", "te extraño papá", "hasta el cielo abuelita", "perdí a mi madre"]
+  no_match: ["me morí de risa", "el cielo está azul"]
+# Dedications.
+- pattern: 'dedic(o|a|ar|ada|ado|amos|atoria|andole|andosela)|se la dedico|(esta|esto|va|es) (\S+ )?(para|pa) (mi|mis|ti|todos los que) ?(mama|mami|papa|papi|madre|padre|abuel\w*|hij[oa]s?|espos[oa]|novi[oa]|herman[oa]s?|amor|viejit[oa]s?|viejos|familia|ex)?|(para|pa) (mi|mis) (mama|mami|papa|papi|madre|padre|abuel\w*|hij[oa]s?|espos[oa]|novi[oa]|herman[oa]s?|amor|viejit[oa]s?|viejos|familia|bebe|princesa)|en (memoria|honor) (de|a)'
+  match: ["esta canción se la dedico a mi esposo", "va para mi mamá", "para mis abuelos", "en memoria de mi padre"]
+  no_match: ["dedicación al trabajo", "paramos aqui"]

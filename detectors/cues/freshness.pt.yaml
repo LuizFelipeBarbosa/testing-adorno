@@ -1,0 +1,3 @@
+- pattern: 'refrescante|sopro de (ar fresco|frescor|novidade|renova(ç|c)ao|esperan(ç|c)a)|(lufada|brisa) de ar fresco|ar fresco|algo (novo|diferente|fresco|inovador) (n[oa]s?|pra|para|em)|inovador(a)?'
+  match: ["Muito refrescante", "um sopro de ar fresco", "algo diferente no pop atual"]
+  no_match: ["comida fresca"]

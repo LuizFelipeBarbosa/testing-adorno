@@ -1,0 +1,7 @@
+# Named parts. "coro" also means choir; "al final" alone is mostly "in the end", kept only with the song named.
+- pattern: '(pre ?)?coro|estribillo|precoro|puente|introduccion|versos?|estrofas?|el (break|drop|bridge|cierre|remate|solo de|solo del)'
+  match: ["el coro se salva", "el estribillo es pegajoso", "el puente", "su verso"]
+  no_match: ["coronado", "universo", "diverso", "la coreografía"]
+- pattern: '(el|ese|este) (final|inicio|comienzo|principio)(?! de(l)? (?!la cancion|el tema|la rola|el video|esta cancion)(\S+))|(la|esa|esta|aquella) (parte|primera parte|segunda parte|tercera parte|ultima parte|parte final) (de|del|donde|cuando|en que|que|en|a|con|<time>)|(la|esa) (primera|segunda|tercera|ultima) (estrofa|parte|linea|frase|vez que (dice|canta))|(al|a la) (final|principio|inicio|comienzo|mitad) (de la cancion|del tema|del video|de la rola|cuando|donde|con)|(el|en el|del) (minuto|segundo) \d+|cuando (dice|canta|entra|empieza|sale|suena) (\S+ )?(la parte|el coro|el beat|la trompeta|el piano)'
+  match: ["El final de la canción es lo mejor", "esa parte donde dice", "la parte de Tito", "al final de la canción", "en el minuto 2"]
+  no_match: ["al final salsa es salsa", "el final del día", "de mi parte", "el inicio de su carrera"]

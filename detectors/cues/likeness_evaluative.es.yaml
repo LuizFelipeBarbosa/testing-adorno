@@ -1,0 +1,3 @@
+- pattern: '(suena|suenan|se siente|se oye|sabe|huele|parece) (a|como) (un |una |puro |pura )?(exito|hit|exitazo|palo|temazo|clasico|gloria|cielo|verano|navidad|fiesta|amor|paraiso|magia|sueño|libertad|felicidad|arte|pelicula|cine|himno|grammy|dinero|plata|billete|calle|barrio|hogar|perreo|vacaciones|playa|futuro|pelicula|obra maestra)'
+  match: ["suena a éxito", "se siente como verano", "sabe a gloria", "suena a futuro"]
+  no_match: ["suena a Tego Calderón"]

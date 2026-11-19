@@ -1,0 +1,12 @@
+- pattern: generic(o|a|os|as|ona|ao|amente)|formulaic[ao]|formula (pronta|batida|de sucesso|do sucesso|do pop|do kpop|de hit)|previsiv(el|eis)|clichezao|clichezona|clichezinho|pasteurizad[ao]s?|padronizad[ao]s?|enlatad[ao]s?|requentad[ao]s?|reciclad[ao]s?
+  match: ["que música genérica", "pop genericão", "tudo muito previsível", "letra clichezona", "som pasteurizado", "música enlatada"]
+  no_match: ["geneticamente", "a reciclagem"]
+- pattern: ((nao|n|nem) (e|eh|tem) )?(nada|nem um pouco|zero|sem|nenhuma|falta de|falta|faltou|pouca|pouquissima|nada de) (originalidade|criatividade|inovacao|inova[çc]ao|identidade)|((nao|n) (e|eh|tem) )?(nada|nem um pouco|pouco|zero) (original|criativ[ao]|inovador[ao]?)|((nao|n) tem )?nada (de )?novo|mais do mesmo|mesmice|(sempre|tudo) (o|a) mesm[ao] (coisa|merda|porcaria|bosta|lixo)
+  match: ["zero originalidade", "não é nada original", "falta criatividade", "nada de novo", "mais do mesmo"]
+  no_match: ["a original é melhor", "muito criativo"]
+- pattern: (muito|mt|mto|bem|super|tao|meio|que) basic(a|o|ona|ao|zinha|zinho)|basic(a|o) demais|basicona|basicao|basiquinh[ao]
+  match: ["música muito básica", "básica demais", "que basicona"]
+  no_match: ["o básico bem feito", "básicamente"]
+- pattern: (musica|som|pop|batida|melodia|letra|refrao|kpop|k-pop|hit|beat) de (elevador|supermercado|loja|academia|propaganda|comercial|fabrica)|(feit[ao]s?|produzid[ao]s?|lan[çc]ad[ao]s?) em (serie|massa|linha de produ[çc]ao)|linha de produ[çc]ao|copia e cola|copia e colar|ctrl ?c,? ?ctrl ?v|control c,? ?control v|(tema|assunto|formula|refrao|ideia) batid[oa]|(pop|musica|kpop|som|batida|letra|refrao) padrao
+  match: ["parece música de elevador", "pop feito em série", "copia e cola", "ctrl c ctrl v", "tema batido", "pop padrão"]
+  no_match: ["no elevador ouvi essa", "a batida é forte"]

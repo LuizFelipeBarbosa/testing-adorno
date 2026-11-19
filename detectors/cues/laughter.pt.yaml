@@ -1,3 +1,8 @@
-- pattern: 'kk|rs(rs)+'
-  match: ["kkkkkkk", "rsrs"]
-  no_match: ["k", "kick"]
+# "kkkk" (squeezed to "kk" on the folded view), "kkkj", "kakaka"; "rsrs", and a lone
+# "rs" only where it closes the comment or a sentence, since RS is also a state.
+- pattern: 'k[kaj]*k[kaj]*|kj+|rs(rs)+|rs(?=\s*([.!?]|<emoji_\w+>|$))|a(ha)+h?|hu[ae](hu[ae])+h?|ha(u|ua)(ha(u|ua))+|ks(ks)+k?'
+  match: ["kkkkkkk", "kkkj", "rsrs", "é bem capaz de continuar linda até careca rs", "ahahahah", "huahuahua", "kakkaka", "ksksks"]
+  no_match: ["k", "kick", "rs grande do sul tem gente boa", "kaiser"]
+- pattern: '(morr(i|endo|emos|o)|chor(ei|ando|ar|o)|me mij(ei|ando)) de rir|rindo|ri (muito|demais|alto|litros|horrores)|rachei|racho|dei (muita |boas |uma )?risadas?|risad(a|as|inha)|risos|(to|estou|fiquei) mort[oa]|morri+(?! de (saudade|amor|chorar|vergonha))'
+  match: ["chorei de rir", "to rindo muito", "morri kkk", "que risada"]
+  no_match: ["morri de saudade", "rinite"]

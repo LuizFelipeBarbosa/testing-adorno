@@ -1,0 +1,12 @@
+# Korean: neutral words for the machinery of success. 회사 is also one's workplace, so it
+# is taken only with the words fans use for an agency's actions.
+- pattern: '기획사|소속사|엔터사|엔터테인먼트|레이블|레이벨|음반사|제작사|배급사|투자사|자본|(음악|음반|케이팝|k팝|아이돌|엔터|가요|연예|영화|음원)\s?(산업|업계|시장)|업계|대형\s?(기획사|소속사|회사)'
+  match: ["대형기획사 틀에 가둬두기엔", "일본자본인데", "음악 산업 구조", "소속사 일 좀 해라"]
+  no_match: ["노래 좋다"]
+- pattern: '마케팅|홍보|프로모션|(?<!공익)광고|바이럴|알고리즘|언론|방송사|차트\s?(성적|순위|진입)|음원\s?(차트|성적)|(?<!\p{Hangul})회사(가|는|도|측|놈|새끼|들|에서\s?(밀|푸|홍보|안\s?밀|일)|\s?(일\s?해|일\s?좀|일\s?안|푸시|푸쉬|홍보|마케팅))'
+  match: ["마케팅 잘했네", "알고리즘이 여기로 데려옴", "회사가 일을 안 함", "광고에 나온 노래"]
+  no_match: ["회식 끝났다", "공익광고 같은 느낌"]
+- pattern: '(?<![\p{Hangul}a-z])(와이지|하이브|빅히트|에스엠|제이와이피|더블랙레이블|어도어|소니\s?뮤직)'
+  note: the film's studio and distributor (소니 픽처스, 넷플릭스) are left out; Korean comments under Golden name them mostly to ask for a cinema release
+  match: ["하이브 일해라", "와이지 탈출"]
+  no_match: ["소니 픽처스는 미국 회사"]

@@ -1,0 +1,8 @@
+# Bare agreement. "yo" alone is a roll-call answer, not agreement, so it is not here.
+- pattern: 'si+p?|sep|asi es|exacto|exactamente|totalmente|(totalmente )?de acuerdo|tal cual|igual(mente)?|yo (tambien|igual|tmb|tb)|y yo|lo mismo|(eso|esto) mismo|eso+|esto|verdad|es verdad|(muy|tan|que) cierto|cierto|claro( que si)?|obvio|por supuesto|sin duda( alguna)?|confirmo|literal|neta|la neta|(tienes|tenes|tiene|tienen) (toda la )?razon|(pienso|opino|digo) (igual|lo mismo)|(ya )?somos dos|tambien|tmb|de verdad|x[2-9]|ja(ja)+j?|je(je)+'
+  match: ["Sii", "Asi es", "x3", "yo también", "Tienes toda la razón", "jajaja"]
+  no_match: ["siempre", "verdadero", "estoy aquí"]
+# Cheering.
+- pattern: 'vamo+s?|dale+|arriba+|wepa+|epa+|bravo+|ole+|fuerza|a darle|con todo|si se puede|se puede|que viva|viva+'
+  match: ["Vamoooos", "Dale", "Wepa!", "Si se puede"]
+  no_match: ["vampiro", "puedes", "vivaldi"]

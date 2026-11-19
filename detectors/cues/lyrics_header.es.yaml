@@ -1,0 +1,3 @@
+- pattern: 'letras?\s*:|\[\s*(verso|estrofa|estribillo|pre-?coro|puente|introduccion|refran)[^\]\n]{0,30}\]'
+  match: ["Letra:\nSi te quieres divertir", "[Verso 1]", "[Estribillo]"]
+  no_match: ["la letra es hermosa", "[editado]"]

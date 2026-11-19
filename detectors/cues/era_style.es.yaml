@@ -1,0 +1,3 @@
+- pattern: 'vibras?|vibes?|sonido|suena|sonando|onda|estilo|ritmo|musica|cancion(es)?|tema|temas|reggaeton|regueton|perreo|salsa|bachata|dembow|trap|rap|hip hop|pop|rock|balada|cumbia|bolero|merengue|flow|esencia|ambiente|toque|se siente|(ha|esta de) (vuelta|regreso|vuelto)|volvio|regreso|trae de vuelta|revive|como en'
+  match: ["un estilo de los 90", "suena a los 80", "el reggaeton de antes ha vuelto"]
+  no_match: ["los 90 años de mi abuela"]

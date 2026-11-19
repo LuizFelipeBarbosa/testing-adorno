@@ -1,0 +1,9 @@
+# Named sections. "versão" is not "verso" (whole words); "ponte aérea" is travel.
+- pattern: '(pre[- ]?)?refrao|refroes|(a|na|da|essa|nessa|que) ponte|estrofes?|versos?|introdu(ç|c)ao|(o|esse|aquele|nesse|no|do|que) drop|(a|essa|nessa|na|que) (virada|transi(ç|c)ao|quebrada)'
+  match: ["Adoro o refrão desta música!", "o pré-refrão", "a ponte é tudo", "esse verso", "que virada"]
+  no_match: ["a versão brasileira", "ponte aérea"]
+# A moment of the song: "a parte que ela canta", "essa parte", "o final", "no começo".
+# Not "faz parte", "o final de semana", "no fim das contas", "final de fevereiro".
+- pattern: '(parte|trecho|pedacinho|peda(ç|c)o) (d[oa] (refr|rap|ponte|final|come(ç|c)o|inicio|meio|<time>)\p{L}*|que (ela|ele|eles|elas|fala|diz|canta|toca)|em que|onde|quando|com|n[oa] <time>|d[oa]s? <time>)|(essa|esta|aquela|nessa|naquela|amo a|melhor) (parte|trecho)(?! (de mim|do dia|da minha|do mundo|da vida))|a (hora|parte) (que|em que|quando)|((o|esse|nesse|ao|pro|ate o) (final|finalzinho|fim|come(ç|c)o|comecinho|inicio)|no (final|finalzinho|come(ç|c)o|comecinho|inicio))(?! (d[eoa]s? (semana|ano|mes|dia|mundo|tarde|noite|carreira|janeiro|fevereiro|mar(ç|c)o|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro|contas|vida|namoro|relacionamento|era|show|jogo|filme|epis\p{L}*|\d)|de \d))'
+  match: ["a parte que ela canta mais alto", "essa parte", "no começo da música confundi", "o final é lindo", "a melhor parte é a ponte"]
+  no_match: ["faz parte do Brasil", "no final das contas", "Final de fevereiro", "o fim de semana"]

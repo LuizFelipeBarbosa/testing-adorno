@@ -1,0 +1,25 @@
+- pattern: '(finge|fingen|fingiendo|fingir|pretende|pretenden|pretendiendo|intenta|intentan|intentando|trata|tratan|tratando|quiere|quieren|queriendo|se hace|se hacen|haciendose|se cree|se creen|creyendose|aparenta|aparentan|aparentando|vende|venden|vendiendo) (de |tanto |mucho |demasiado )?(ser |hacerse |parecer |verse |el |la |lo )?(muy |tan |el mas |la mas )?(unic[oa]s?|diferentes?|original(es)?|distint[oa]s?|especial(es)?|autentic[oa]s?|rebeldes?|alternativ[oa]s?|profund[oa]s?|edgy|rar[oa]s?|innovador(a|es)?|revolucionari[oa]s?|underground|del barrio|malandro|maleante|humilde)'
+  match: ["todos fingen ser únicos", "se hace el diferente", "quiere parecer profundo"]
+  no_match: ["es muy diferente a lo demás"]
+- pattern: '(personaje|imagen|personalidad|estetica|actitud|identidad|autenticidad|humildad|rebeldia|faceta|pose) (\p{L}+ )?(fabricad[oa]|fals[oa]|cread[oa]|inventad[oa]|calculad[oa]|construid[oa]|armad[oa]|prefabricad[oa]|actuad[oa]|forzad[oa]|de marketing|de mentira|de carton)|(fals[oa]|fabricad[oa]|inventad[oa]|forzad[oa]|calculad[oa]) (\p{L}+ )?(personaje|imagen|personalidad|rebeldia|autenticidad|humildad|identidad|actitud|estetica)'
+  match: ["su imagen fabricada por la disquera", "esa humildad falsa", "una personalidad muy forzada"]
+  no_match: ["su imagen es preciosa"]
+- pattern: '(es|todo es|puro|pura|solo|nomas|nada mas que|solo es) (un |una )?(personaje|pose|fachada|mascara|disfraz|farsa|teatro|actuacion|montaje)(?! (de|del)(?!\p{L}))|puro show'
+  match: ["todo es una pose", "es puro teatro", "es un personaje"]
+  no_match: ["es un personaje de la película de Disney"]
+- pattern: '(otra|otro|nueva|nuevo|diferente|distint[oa]|otras|otros|nuevas|nuevos|diferentes|distint[oa]s) (cara|caras|nombre|nombres|ropa|look|peinado|pelo|color de pelo|disfraz|vestuario|empaque|envoltura|cantante|artista|grupo)s?,? (pero |y |con )?(la |el |lo )?mism[oa]s? (producto|cancion|musica|formula|basura|mierda|beat|ritmo|base|letra|cosa)|(la |el )?mism[oa] (producto|cancion|musica|formula|cosa|basura|mierda) (con|en|bajo) (otra|otro|nueva|nuevo|diferente|distinta) (cara|nombre|ropa|look|peinado|disfraz|empaque|envoltura|cantante|artista)'
+  match: ["otra cara, la misma canción", "nuevo cantante, pero la misma fórmula", "la misma canción con otro nombre"]
+  no_match: ["la misma canción todo el día"]
+- pattern: 'clones?|clonad[oa]s?|intercambiables?|reemplazables?|(version|copia) (barata|pirata|china|de (wish|temu|aliexpress|shein|mercado libre)) de|(de|del) (wish|temu|aliexpress)|todos (se ven|visten|se visten|lucen|parecen|actuan) (\p{L}+ )?(igual|iguales|lo mismo)|(misma|mismas) (cara|caras|imagen|estetica|pose|actitud)'
+  match: ["el Bad Bunny de Temu", "todos son clones", "una copia barata de Raw Alejandro", "todos se visten igual"]
+  no_match: ["lo compré en Temu ayer barato"]
+- pattern: '(quiere|quieren|queriendo|intenta|intentando|trata|tratando|pretende) (de )?ser (el|la) (nuevo|nueva|proximo|proxima|siguiente)|(el|la) (nuevo|nueva|proximo|proxima|siguiente) (bad bunny|daddy yankee|shakira|karol g|rosalia|anuel|ozuna|maluma|balvin|don omar|tego|<artist>)'
+  match: ["quiere ser el nuevo Daddy Yankee", "la nueva Shakira"]
+  no_match: ["el nuevo álbum de Shakira"]
+- pattern: '(copi\p{L}*|rob(o|a|an|aron|ando|ar)|imit\p{L}*) (\p{L}+ )?(el |su |la |sus |los )?(estilo|imagen|look|estetica|personaje|vestuario|ropa|outfits?|concepto|identidad|personalidad|forma de vestir|pasos|moda|actitud)'
+  match: ["podrá copiar su estilo de salsa", "le robó el look a otra"]
+  no_match: ["copió la canción"]
+- pattern: '(preparad[oa]|planead[oa]|armad[oa]|calculad[oa]|fabricad[oa]|diseñad[oa]|disenad[oa]|cread[oa]|idead[oa]|montad[oa]|construid[oa]) ([\p{L},]+ ){0,5}(por|de) (la |las |su |sus |el |los )?(industria|disquera|disqueras|discografica|marketing|sello|managers?|ejecutivos)|(idea|plan|estrategia|invento) de (la|su) (industria|disquera|discografica|equipo de marketing)'
+  note: an act or persona said to be prepared by the industry rather than the artist
+  match: ["no fue algo preparado por él, más bien de la industria de entretenimiento", "todo armado por la disquera", "fue idea de su disquera"]
+  no_match: ["preparado para el concierto"]

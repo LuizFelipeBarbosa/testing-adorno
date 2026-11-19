@@ -1,0 +1,15 @@
+# Retrieval (concept 5). Dancing as something done to the song, not the dance in the
+# video ("a dança", "essa coreografia", "dancinha" of the trend). "ritmo dançante"
+# describes the music, so "dançante" is left out.
+- pattern: '(?<!(a|essa|esta|que|da|na|sua|uma|minha|nessa|dessa|pela|tua|seu|nova|linda|melhor) )dan(ç|c)(ar|ando|ei|o|ou|amos|aram|ava|avam|aria|arei|arem|am|a)(?! (d[ao]s? (clipe|video|tiktok)|(e|é) (perfeita|linda|incrivel|maravilhosa|top)|coreografada))'
+  match: ["não consigo parar de dançar", "dancei muito", "fico dançando no quarto", "impossível não dançar", "pra eu poder dançar com as minhas amigas"]
+  no_match: ["a dança é perfeita", "essa dança do clipe", "ritmo dançante", "dancinha do tiktok"]
+- pattern: '(nao consigo|impossivel|nao da (pra|para)|nao tem como) (ficar |me manter )?(parad[oa]|quiet[oa])|impossivel nao (mexer|se mexer|balan(ç|c)ar|pular|rebolar|cantar junto)|nao (tem como|da pra) nao (mexer|se mexer|balan(ç|c)ar|pular|rebolar)|rebol(ar|ando|ei|o|a|ou)|requebr*|(mexer|mexendo|mexo|mexi|balan(ç|c)ar|balan(ç|c)ando|balan(ç|c)o|batendo) (o |a |os |as )?(corpo|esqueleto|quadril|cabe(ç|c)a|pezinho|pes|pe|ombros?|bunda|raba|bumbum)|(faz|fez|da|deu|bate) (\S+ )?vontade de (dan(ç|c)ar|pular|mexer|sair dan(ç|c)ando|rebolar)|pulando|pular (muito|junto|carnaval)|(cantando|cantar|cantei|canto) e dan(ç|c)\w*|dan(ç|c)(ando|o|ei) e cant\w*|fritando|fritei|fritar'
+  match: ["impossível ficar parado", "não consigo ficar parada", "me dá vontade de dançar", "balançando a cabeça", "2026 fritando no som", "rebolando muito"]
+  no_match: ["ficou parado no tempo"]
+- pattern: 'academia|treino|treinando|treinar|malhar|malhando|malho|muscula(ç|c)ao|corrida|correndo|caminhada|esteira|crossfit|pedalando|aerobica'
+  match: ["minha música de academia", "perfeita pro treino", "ouço correndo"]
+  no_match: ["trein"]
+- pattern: '(n[oa]|dentro d[oa]) (carro|uber|onibus|moto|estrada|busao)|dirigindo|dirijo|dirigir|no volante|viagem de carro|pegando estrada|na estrada|no talo|(volume|som) (no )?(maximo|talo|alto|100)|(no|em) volume (maximo|alto|100)|(ouvindo|escutando|cantando|tocando) (\S+ )?(bem |muito )?alt(o|issimo)|a todo volume|(estourando|estourar|estourei) (\S+ )?(caixa|caixinha|fone|ouvido|timpano|som)|caixa de som|caixinha de som|pared(a|ã)o|aumenta(r|ndo)? (o )?(som|volume)|aumentei o (som|volume)'
+  match: ["ouvindo no carro com o vidro aberto", "som no talo", "volume no máximo", "cantando bem alto"]
+  no_match: ["carro do clipe"]

@@ -1,0 +1,3 @@
+- pattern: 'voces|vcs|galera|(o|esse|essa|esses|essas|este|esta) (povo|gente|pessoal|povinho)|(as|essas|certas|algumas|umas) pessoas|(pessoas|gente|povo|pessoal) (que|aqui|nos coment\p{L}*|dizendo|falando|achando|comentando)|quem (diz|fala|acha|odeia|critica|reclama|comenta|chama)|todo mundo (que|aqui|falando|dizendo|achando)|(os|as|esses|essas) (fas|fans|haters|comentarios|brasileir[oa]s|br|brs|gringos|kpoppers|ouvintes)|fas|kpoppers?'
+  match: ["vocês são muito chatos", "esse povo reclama de tudo", "as pessoas que dizem isso", "os fãs dela"]
+  no_match: ["povoado", "faso"]

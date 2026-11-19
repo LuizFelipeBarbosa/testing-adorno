@@ -1,0 +1,6 @@
+- pattern: '(?<!(hecho|made) en )fabricad[oa]s?(?! en (china|mexico|usa|serie)(?!\p{L}))|prefabricad[oa]s?|de fabrica|(producto|productos) (de (la|las|una) (industria|disquera|disqueras|discografica|maquinaria|empresa|mercadotecnia)|del (sistema|marketing|mercado)|comercial(es)?|de marketing|de consumo)|(hech[oa]s?|producid[oa]s?|fabricad[oa]s?) en (serie|masa|cadena|laboratorio|una fabrica)|cadena de (montaje|produccion)|linea de (ensamblaje|produccion|montaje)|maquin(a|ita) de (hacer )?(dinero|billetes|plata)|fabrica de (artistas|estrellas|idols|cantantes)'
+  match: ["un artista fabricado", "otro producto de la industria", "música hecha en serie", "una máquina de hacer dinero"]
+  no_match: ["mi carro fue fabricado en México"]
+- pattern: '(titere|titeres|marioneta|marionetas|muñec[oa]s?|robots?|proyecto|creacion|invento) (de|del) (la |las |los )?(industria|disquera|disqueras|discografica|sistema|elite|illuminati|globalistas|gobierno|hollywood|marketing|disney|sello)|(es|son|un|una|solo|puro|pura|otro|otra) (titere|titeres|marioneta|marionetas)'
+  match: ["es un títere de la industria", "solo una marioneta", "un invento de la disquera"]
+  no_match: ["el show de marionetas del parque"]

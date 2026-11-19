@@ -1,0 +1,6 @@
+- pattern: acordes|(?<!(que|quando|me|se|eu|ele|ela|voce|vc|amanha|cedo) )acorde(?! (com|con|a|al|o|para|pra|cedo|logo)(?!\p{L}))
+  match: ["os mesmos quatro acordes", "um acorde menor no refrão"]
+  no_match: ["acorde com o que você quer", "quando eu acorde"]
+- pattern: (mudan[çc]a|troca|subida|descida) de tom|(mud(a|ou|ando|ar)|sob(e|ir)|subiu|subindo|baix(a|ou|ando|ar)) (o |de )?tom|tom (maior|menor|acima|abaixo|mais (alto|baixo|agudo|grave))|(mesmo|outro|no) tom(?! de(?!\p{L}))|tonalidades?|(escala|acorde|modo|tom|tonalidade) (maior|menor)|em (do|re|mi|fa|sol|la|si)( sustenido| bemol)? (maior|menor)|modula[çc](ao|oes)|modul(a|ou|ando)|disson(ante|antes|ancia)|harmonic(o|os|amente)|progress(ao|oes) (de acordes|harmonica)|harmonia (do|da|de|dos) (acordes|refrao|ponte|progressao)
+  match: ["a mudança de tom antes do último refrão", "no mesmo tom", "em ré menor", "harmonicamente é simples"]
+  no_match: ["mudança de vida", "Tom Holland", "que harmonia linda"]

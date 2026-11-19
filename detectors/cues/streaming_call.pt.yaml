@@ -1,0 +1,6 @@
+- pattern: 'stream(ar|ando|em|a|ei|amos|ou|e)|(n(ao)?|nunca) parem de (ouvir|escutar|assistir|ver|streamar|dar play)|(continuem|bora|vamos|vamo) (\S+ )?(ouvindo|escutando|assistindo|streamando|dando play|dar play|reproduzindo)|(dar|dando|deem|deem|dêem|da|de) (o |um |mais |muito )?(play|replay|repeat) (\S+ )?(nessa|na|no|aqui|galera|gente|sem parar)'
+  match: ["bora streamar", "não parem de ouvir", "continuem streamando", "vamos dar play nessa"]
+  no_match: ["streaming no spotify foi lançado"]
+- pattern: 'vot(em|ar|ando|ei|amos)|vota(ç|c)ao|#\S*vot\S*|(pe(ç|c)am|pedir|pe(ç|c)a|pedindo) (\S+ )?(na|nas) radios?|compartilh(em|e|ar|ando) (\S+ )?(musica|clipe|video|com|em todo|nas redes)|(vamos|vamo|bora|vambora|ajudem|ajude|precisamos|temos que) (\S+ ){0,3}(chegar|bater|levar|fazer|colocar|botar|ajudar|subir|alcan(ç|c)ar|passar|deixar) (\S+ ){0,3}(a|ao|aos|no|nos|na|em|de|o|os) (\d+|#\s?\d|topo|primeiro|numero|um bilh|bilh|milh|meta|recorde|top)\p{L}*|rumo (a|ao|aos) (\d+|topo|primeiro|bilh|milh|#)\p{L}*|falt(a|am) (pouco|so \d+|\d+) (pra|para|p/) (\d+\p{L}*|bater|chegar|o|a)'
+  match: ["Vamos fazer essa chegar no topo das paradas!", "votem nela", "peçam nas rádios", "rumo ao bilhão", "falta pouco pra 1B"]
+  no_match: ["vamos ver o clipe", "devotada"]

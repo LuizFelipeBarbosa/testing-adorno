@@ -1,0 +1,3 @@
+- pattern: 'com+entari(o|os|ista|istas)|coment(e|o|aste|as|an)|(tu|su|esa|ese|este|esta) (opinion|respuesta|punto de vista|perfil|nombre de usuario|foto de perfil|argumento|explicacion)|respuestas?|(la )?seccion de comentarios|lo que (dijiste|dices|escribiste|comentaste|pusiste)'
+  match: ["Que buen comentario", "tu opinión no cuenta", "lo que dijiste es verdad"]
+  no_match: ["comentarista deportivo del partido", "la opinión de la gente"]

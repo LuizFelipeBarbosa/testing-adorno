@@ -1,0 +1,11 @@
+# Bare agreement and cheering, matched as whole words only (no Hangul on either side),
+# because a Korean hit marks its whole word as covered: 인정 must not cover 인정하기.
+- pattern: '(?<!\p{Hangul})(?:(?:ㄹㅇ)+|(?:ㅇㅈ)+|(?:ㅇㅇ)+|ㄱㄱ+|레알|찐|진짜(?:요|루|로)?|진심|정말|완전|인정(?:요|합니다|해요|함|이요|입니다)?|공감(?:요|합니다|해요|함)?|동감(?:요|합니다|해요|이에요|입니다|이요|함)?|맞(?:아|아요|음|습니다|지|죠|네|네요|다|아요오)|마자|마쟈|그니까|그러니까|그쵸|그죠|그치|그러게(?:요)?|(?:내|제) ?말이(?:요|에요|야)?|옳소|옳아|옳다|당연(?:하지|하죠|하다|함)?|정답|팩트|트루|예스|나도(?:요)?|저도(?:요)?|나두|저두|응|네|넵|넹|웅|오|와|헐|꺅|꺄|이거(?:지|다|야|죠)?|이게 맞(?:지|다|음)?)+(?!\p{Hangul})'
+  context: Every alternative is held to a whole word by the lookarounds, so the one-syllable and jamo forms (ㄹㅇ, 응, 네) cannot match inside a longer word; the cue only tests whether every word of a reply is agreement.
+  match: ["ㄹㅇ", "ㅇㅈ <laugh>", "인정합니다", "맞아요", "내 말이요", "공감공감", "진짜 이거 레알", "저도요"]
+  no_match: ["인정하기 싫지만", "맞춤법", "진짜좋다", "네가 뭘 알아"]
+
+# Cheering: let's go, fighting, please (pleading along with the parent).
+- pattern: '(?<!\p{Hangul})(?:가자(?:가자)*|가즈아+|드가자|가보자|고고+|렛츠고|레츠고|화이팅|파이팅|홧팅|힘내(?:요|세요|자)?|제발(?:요)?|옳소)+(?!\p{Hangul})'
+  match: ["가자가자", "화이팅!!", "제발요 <cry>", "드가자~"]
+  no_match: ["가자미 구이", "파이팅넘치는", "제발로 걸어감"]

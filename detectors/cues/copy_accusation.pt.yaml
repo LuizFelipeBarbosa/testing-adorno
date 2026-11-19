@@ -1,0 +1,18 @@
+- pattern: (?<!(eu|vc|voce|pra|pode|posso|so|me|te|vou) )copi(a|as|ou|aram|ando|ad[ao]s?|ar|am|ona|onas|azinha)(?! (e|and|n) col(a|ar|ou|ei)(?!\p{L}))
+  match: ["essa música é cópia de outra", "copiou a Rihanna descaradamente", "copiaram tudo", "uma copiazinha barata"]
+  no_match: ["copia e cola", "eu copiei o link", "vou copiar o texto"]
+- pattern: pl[aá]gi(o|os|ou|aram|ando|ad[ao]s?|ar|adora|ador)
+  match: ["isso é plágio", "plagiou descaradamente"]
+  no_match: ["plano"]
+- pattern: imita[çc](ao|oes|aozinha)|imit(ou|ando|aram|ar|adora|ador)
+  match: ["uma imitação barata", "tá imitando a Billie"]
+  no_match: ["limitação"]
+- pattern: roub(ou|aram|ando|ad[ao]|o|ar|a|am) (a |o |essa |esse |da |do |isso |tudo )?(\p{L}+ )?(musica|batida|melodia|refrao|beat|ideia|estilo|letra|som|ritmo|base|instrumental|flow|conceito)|chup(ou|aram|ad[ao]|inhou|inharam|inhad[ao]) (\p{L}+ ){0,3}(de|d[ao]|melodia|batida|refrao|beat|ideia|estilo|letra)
+  match: ["roubou a batida de outra música", "roubaram a melodia", "chupou descaradamente da música da Anitta"]
+  no_match: ["roubou meu coração", "roubou a cena"]
+- pattern: (versao|copia|imita[çc]ao) (paraguaia|do paraguai|da shopee|da shein|do aliexpress|xing ?ling|chinesa|china|barata|pirata|generica)|\p{L}+ (da shopee|da shein|do aliexpress|da temu|do wish|xing ?ling)|generic[ao] d[aoe] (<artist>|\p{L}+)
+  match: ["versão paraguaia da Shakira", "a Beyoncé da Shopee", "genérico da Rihanna"]
+  no_match: ["comprei na Shopee"]
+- pattern: (tentando|tenta|tentou|quer|querendo|quis) (muito |demais |for[çc]ar |for[çc]ando )?(soar|cantar|parecer) (igual|como|que nem|tipo)|igualzinh[ao]s? (a|ao|as|aos)|identic[ao]s? (a|ao|as|aos)
+  match: ["tentando soar igual a Rihanna", "igualzinha a música da Anitta", "idêntica a outra"]
+  no_match: ["tentando cantar junto"]

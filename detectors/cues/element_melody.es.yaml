@@ -1,0 +1,12 @@
+- pattern: 'melod(ia|ias|ico|ica|icos|icas|ioso|iosa|iosos|iosas)|melodicamente'
+  match: ["la melodía del estribillo es increíble", "el beat tiene melodías parecidas", "muy melódica"]
+  no_match: ["un melodrama"]
+- pattern: 'tonadas?|tonadita|tonaditas|tarare*'
+  match: ["esa tonadita no se me sale", "me la paso tarareando"]
+  no_match: ["una tonelada de comentarios"]
+- pattern: 'notas musicales'
+  match: ["tiene todos los ritmos y notas musicales que nos describen"]
+  no_match: ["mis notas de la escuela"]
+- pattern: '(coro|estribillo|tonada|gancho|hook) (es |esta |tan |)?(muy |tan |bien |super |re |demasiado )?pegajos[oa]|pegajos[oa] (coro|estribillo|tonada|gancho|hook)'
+  match: ["el coro es muy pegajoso", "qué estribillo tan pegajoso", "un pegajoso coro"]
+  no_match: ["la canción es pegajosa"]

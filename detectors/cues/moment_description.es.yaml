@@ -1,0 +1,18 @@
+- pattern: '(beat|bit|base|ritmo|bajo|bateria|percusion|piano|guitarra|sintetizador|violines|trompetas?|voz|voces|musica|instrumental|pista|melodia|tono|tempo|coro|estribillo|puente|verso|estrofa|drop|intro|outro|flow) (\p{L}+ ){0,2}(cambia|cambio|cambian|entra|entran|entro|vuelve|vuelven|volvio|regresa|se corta|corta|baja|sube|subio|se acelera|acelera|se detiene|se para|explota|exploto|arranca|arranco|desaparece|se apaga|se calma|frena|se transforma|cae|cayo|da un giro|switchea|se intensifica|crece|retoma|toma fuerza)'
+  match: ["cuando el beat cambia a salsa", "la voz se corta y entra el piano", "el ritmo baja en el puente"]
+  no_match: ["el beat está brutal", "la música me encanta", "la canción se subió el 5 de enero", "este ritmo se va a pegar"]
+- pattern: 'cuando (cambia|entra|entran|vuelve|regresa|baja|sube|explota|arranca|empieza|comienza|se corta|cae|termina|aparece|aparecen|rompe|se acelera|se calma) (el|la|los|las|ese|esa) (beat|bit|base|ritmo|bajo|bajos|bateria|percusion|piano|guitarra|voz|musica|instrumental|pista|melodia|tono|tempo|coro|estribillo|puente|drop|intro|flow|trompetas|tambores|violines|sintetizador|perreo|dembow)'
+  match: ["el final del tema cuando cambia la base", "cuando entra el bajo"]
+  no_match: ["cuando empieza el video"]
+- pattern: 'cambio de (ritmo|beat|bit|base|tono|tempo|estilo|flow|vibra|vibe|genero|pista|compas|tonalidad)|(cambia|pasa|se pasa|se va|se mete|switchea) (de \p{L}+ )?(a|al|hacia) (un |una |otro |otra )?(tono menor|tono mayor|falsete|ritmo|beat|tempo|compas|salsa|reggaeton|dembow|plena|bomba|perreo|trap|rap|a ?capel+a)'
+  match: ["ese cambio de ritmo", "pasa de trap a salsa", "se va a falsete"]
+  no_match: ["un cambio de look"]
+- pattern: '(antes|despues|luego|durante|entre|al terminar|al final) (de |del )?(el |la |los |las )?(primer |primera |segundo |segunda |ultimo |ultima |tercer |tercera )?(coro|estribillo|puente|drop|intro|verso|estrofa|outro|break|pre.?coro|precoro)'
+  match: ["antes del último coro", "después del puente", "al final del coro"]
+  no_match: ["antes del concierto"]
+- pattern: '(\d+|primeros|ultimos|pocos) (segundos|minutos|seg|min) (de (la|esta|esa) (cancion|rola)|del (tema|track))|<time> (\p{L}+ ){0,3}(cambia|entra|empieza|comienza|baja|sube|explota|arranca|vuelve|se escucha|se oye)'
+  match: ["los primeros segundos de la canción", "1:23 entra la guitarra"]
+  no_match: ["los primeros segundos del video"]
+- pattern: '(inicio|intro|comienzo|principio|final|coro|cancion|rola|tema|beat|base|pista) (\p{L}+ )?(comienza|empieza|arranca|inicia|termina|abre|cierra|acaba) con'
+  match: ["el inicio comienza con Perreo Baby de Tito y Héctor", "la canción termina con un solo de guitarra"]
+  no_match: ["el video empieza con una escena"]

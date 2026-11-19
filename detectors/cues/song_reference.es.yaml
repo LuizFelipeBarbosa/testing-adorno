@@ -1,0 +1,3 @@
+- pattern: 'canci(o|ó)n(es)?|temas?|temaz(o|os)|musica|album|disco|sencillo|banda sonora|rolas?|rolon|videoclip|video musical|<title>|<artist>'
+  match: ["las canciones de esta película son lo mejor", "ese tema", "la música"]
+  no_match: ["discoteca", "temático"]

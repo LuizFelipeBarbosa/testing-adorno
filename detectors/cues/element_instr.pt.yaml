@@ -1,0 +1,24 @@
+- pattern: (?<!(super|mega) )produ[çc](ao|oes|aozinha)(?! ((do|de|desse|deste|dess[ea]|dest[ea]) (clipe|video|mv|filme|show|cenario|figurino|novela|serie)|visual|audiovisual|executiva)(?!\p{L}))
+  match: ["a produção dessa música é absurda", "produção impecável", "a producao ta muito boa"]
+  no_match: ["a produção do clipe é linda", "que superprodução", "produção audiovisual"]
+- pattern: (bem|mal|muito bem|super bem|mt bem|lindamente|perfeitamente) produzid[ao]s?|superproduzid[ao] demais
+  match: ["música muito bem produzida", "mal produzido"]
+  no_match: ["produzida por Max Martin"]
+- pattern: mixagem|mixagens|masteriza[çc](ao|oes)|masterizad[ao]s?|(bem|mal) mixad[ao]s?|mixad[ao]s? (bem|mal)
+  match: ["a mixagem tá horrível", "masterização perfeita", "bem mixado"]
+  no_match: ["um mix de pop e rock"]
+- pattern: alto.?tune|sample(ou|ad[ao]|aram|ando|ar|ia)|sampleamento
+  match: ["usa muito altotune", "samplearam uma música antiga", "o beat sampleado"]
+  no_match: ["amostra grátis"]
+- pattern: instrumentos?|instrumenta[çc]ao|arranjos?|orquestr(a|as|al|ais|a[çc]ao)|instrumental (dessa|da) musica
+  match: ["os instrumentos são incríveis", "que arranjo lindo", "a orquestra no final"]
+  no_match: ["instrumentalista"]
+- pattern: violao|violoes|guitarr(a|as|inha)|teclados?|sintetizador(es)?|violin(o|os)|violoncelo|saxofone|trompetes?|flautas?|sanfonas?|acordeao|gaitas?|cavaquinho|cavaco|bandolim|harpa|pandeiros?|atabaques?|cuica|agogo|zabumba|berimbau|trombones?|clarinete|xilofone|viola caipira|metais
+  match: ["o violão no começo", "que solo de guitarra", "a sanfona deu o toque", "o pandeiro no fundo"]
+  no_match: ["violência"]
+- pattern: (o|esse|que|um|do|no|nesse|com|o som do) baixo(?! (nivel|calao|astral|demais|pra|para|da voz)(?!\p{L}))|linha de baixo|(os|esses|que|com) graves|(o|que|esse) grave (dessa|da|batendo)
+  match: ["o baixo dessa música", "a linha de baixo", "os graves batendo forte"]
+  no_match: ["um tom mais baixo", "baixo nível"]
+- pattern: (o|que|esse) som (d[aoe]s?|dess[ae]s?) (guitarra|violao|baixo|bateria|piano|teclado|sintetizador|synth|sax|instrumentos?|cordas|metais|sanfona|flauta)|qualidade (do|de) (som|audio)|efeitos? (sonoros?|de som|na voz|de voz)|eco na voz|distor[çc](ao|ida|ido)|(voz|vocal) (processad[ao]|robotizad[ao]|com efeito)
+  match: ["o som da guitarra", "qualidade do som horrível", "uns efeitos sonoros", "voz processada"]
+  no_match: ["esse som é bom"]

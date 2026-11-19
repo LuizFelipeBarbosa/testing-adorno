@@ -1,0 +1,9 @@
+# Bare agreement, as in replies that only agree with their parent ("verdade", "eu tbm").
+# Laughter is included as in English ("lol", "haha").
+- pattern: 'eu (tambem|tbm|tb|tmb)|tambem|tbm|tmb|idem|isso( mesmo| a[ií])?|exat(o|a|amente)|verdade+|vdd+|sim+|siim+|com certeza|ctz|claro|concordo( plenamente| totalmente| contigo)?|pois e|pse|ne+|nem (me )?fal(a|e)|falou tudo|disse tudo|falou e disse|e isso|fato|sem duvidas?|pprt|papo reto|tamo junto|tmj|demais|mesmo|serio|aham|uhum|amem|assino embaixo|kk[kj]*|rs(rs)*'
+  match: ["Também", "eu tbm", "verdade", "Simm", "exatamente!!", "pois é", "falou tudo", "kkkk"]
+  no_match: ["verdadeiro", "tambor", "neve", "simples"]
+# Cheering.
+- pattern: 'vamo+s?|bora+|vambora|partiu|vai (com tudo|que vai|brasil)|pra cima+|vamo que vamo|uhu+l?|eba+|aee+'
+  match: ["vamooo", "Bora!", "Pra cima🎉", "uhul"]
+  no_match: ["vampira", "borat", "partida"]

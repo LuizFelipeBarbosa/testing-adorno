@@ -1,0 +1,3 @@
+- pattern: 'musicas?|musiquinhas?|can(ç|c)(ao|oes)|faixas?|albuns|trilha sonora|trilha|som|clipes?|videoclipes?|disco'
+  match: ["as músicas desse filme são lindas", "essa canção", "que clipe", "a trilha sonora"]
+  no_match: ["musical da broadway", "sombra"]

@@ -1,0 +1,12 @@
+- pattern: (batida|beat|baixo|bateria|piano|violao|guitarra|synth|sintetizador|voz|vozes|vocal|melodia|ritmo|tom|refrao|ponte|drop|intro|instrumental|percussao|sanfona|orquestra|coral) (dela |dele |d[ao] <artist> )?(\p{L}+ )?(entra|entrando|entrou|volta|voltando|voltou|cai|caindo|caiu|some|sumiu|sumindo|parou|parando|muda|mudando|mudou|troca|trocou|acelera|acelerou|desacelera|desacelerou|diminui|diminuiu|cresce|crescendo|cresceu|sobe|subindo|subiu|desce|descendo|desceu|explode|explodiu|explodindo|vira|virou|quebra|quebrou|fica (mais )?(lent[ao]|rapid[ao]|calm[ao]|pesad[ao]|intens[ao]|grave|agud[ao]))
+  match: ["quando a batida entra", "a voz dela sobe no final", "o beat muda do nada", "quando o baixo cai"]
+  no_match: ["a batida é viciante", "o clipe muda"]
+- pattern: (musica|cancao) (\p{L}+ )?(acelera|acelerou|desacelera|desacelerou|vai crescendo|cresce|cresceu|explode|explodiu|muda de ritmo|muda o ritmo|muda de tom|fica (mais )?(lenta|rapida|calma|pesada|intensa))|vai crescendo
+  match: ["a música vai crescendo", "a música explode no refrão", "quando a música desacelera"]
+  no_match: ["a música mudou minha vida"]
+- pattern: (mudan[çc]a|troca|virada|quebra) (de |do |da )?(batida|beat|ritmo|tom|clima|vibe|flow|estilo|andamento)|(mud(a|ou|ando)|troc(a|ou)|vir(a|ou)|pass(a|ou)|entr(a|ou)|sob(e|iu)|vai|foi) (pro|para o|pra|para a|pro um|pra um|para um) (falsete|agudo|grave|rap|tom menor|tom maior|half time|refrao|ponte|drop|outro tom|outra batida|outro ritmo|meio tempo)
+  match: ["essa mudança de batida", "ela vai pro falsete", "muda pro rap"]
+  no_match: ["mudança de vida"]
+- pattern: (antes|depois|durante|entre|perto|no meio|apos) (d[ao]|de|do|da|o|a) (primeir[ao] |segund[ao] |ultim[ao] )?(refrao|refroes|ponte|drop|intro|introdu[çc]ao|estrofe|verso|parte do rap|solo)|(\d+|uns|poucos|primeiros|ultimos) (segundos|minutos|seg|min) (de|da) (musica|cancao)
+  match: ["a mudança antes do refrão", "depois da ponte", "nos primeiros segundos da música"]
+  no_match: ["antes do show"]

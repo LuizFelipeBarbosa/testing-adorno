@@ -1,0 +1,5 @@
+# Korean: rhythm words. 비트 (beat) is never a verb in Korean, so the English
+# "beat her" problem does not arise; 비트코인 is excluded.
+- pattern: '비트(?!코인)|(?<!알고)리듬|박자|템포|그루브|그루비|드럼(?!통|\s?세탁기)|퍼커션|타악기|엇박|정박|비피엠|장단(?!점)'
+  match: ["비트 미쳤다", "리듬감 최고", "박자 쪼개는거 봐", "업템포라 신남", "드럼 소리 좋아"]
+  no_match: ["비트코인 떡상", "알고리듬이 추천해줌", "장단점이 있음"]

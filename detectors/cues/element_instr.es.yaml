@@ -1,0 +1,19 @@
+- pattern: 'produc(cion|ciones)(?! (audiovisual|del video|de video|visual|del clip|cinematografica)(?!\p{L}))|(bien|mal|super|muy bien|excelentemente|perfectamente|exageradamente|demasiado) producid[oa]s?|sobreproduc*'
+  match: ["la producción es muy buena", "un temazo con una producción impecable", "está muy bien producida"]
+  no_match: ["la producción del video es una locura", "producido por Tainy"]
+- pattern: '(la|esa|buena|mala|tremenda|su) mezcla(?! de(?!\p{L}))|masteriza*|mezcla y master*'
+  match: ["la mezcla está sucia", "la masterización es perfecta"]
+  no_match: ["una mezcla de ritmo africano y caribeño", "somos una mezcla de culturas"]
+- pattern: 'instrumentos?|instrumentacion|instrumentales|(los|sus|tremendos|buenos|esos|estos|que|bonitos|lindos|excelentes|esos) arreglos|arreglos musicales|orquesta(s|cion|ciones)?|orquestal(es)?'
+  match: ["que incluya de nuevo instrumentos", "los arreglos espectaculares", "qué bien suena esa orquesta"]
+  no_match: ["unos arreglos de la casa"]
+- pattern: '(?<!(segui\p{L}*|sigo|sigue|perd\p{L}*|pierdo|dar|dio|da) )(la|esa|esta|una|buena|tremenda|que|misma) pistas?(?! de (baile|aterrizaje|patinaje|hielo|carreras)(?!\p{L}))'
+  note: '"pista" is the instrumental track; "le seguiré la pista" means following someone'
+  match: ["el sonido de la pista", "esa pista de inicio me recordó a", "se equivocó el productor con la pista"]
+  no_match: ["le seguiré la pista a este chico", "todos a la pista de baile"]
+- pattern: 'guitarras?|requinto|sintetizador(es)?|sintes|teclados?|(el|los|un|ese|del|al) bajos?(?! (mundo|recursos|instintos)(?!\p{L}))|violines|violonchelo|trompetas?|trombon(es)?|saxofon|saxo|flautas?|acordeon|arpa|maracas|guira|cencerro|tambora|cuatro puertorriqueño|(los|sus|esos) metales|seccion de (metales|vientos|cuerdas)|(las|esas|unas) cuerdas(?! vocales(?!\p{L}))'
+  match: ["la muchacha en el bajo está brutal", "esa guitarra al final", "las trompetas y el cencerro"]
+  no_match: ["respetada en el bajo mundo", "sus cuerdas vocales"]
+- pattern: 'efectos de (sonido|voz)|(calidad|ingenieria|diseño|diseno) de(l)? (sonido|audio)|samplea*|sampleo|sampleos'
+  match: ["la calidad de sonido es otra cosa", "samplearon una de Héctor"]
+  no_match: ["el efecto que causa"]

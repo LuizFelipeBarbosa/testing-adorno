@@ -1,0 +1,6 @@
+- pattern: 'me ajud(ou|ando)|me ajuda (muito|demais|sempre|tanto|a (superar|passar|seguir|viver|lidar|aguentar))|me (salv(a|ou)|cur(a|ou)|confort(a|ou)|consol(a|ou)|acalm(a|ou)|segur(a|ou)|levant(a|ou))|salvou (minha|a minha) vida|(e|pura|minha|uma) (cura|terapia)|terapeutic[oa]|terapia|(meu|minha) (refugio|porto seguro|escape|calmaria|paz)|conforto|consolo|(passar|passei|passando|superar|superei|aguentar|aguentei) (por )?(esse|essa|aquele|aquela|um|uma|o|a|meu|minha) (momento|fase|periodo|termino|perda|luto|depressao)'
+  match: ["essa música me ajudou muito", "me salvou", "pura terapia", "que a musica conforte seu coraçao, conforto"]
+  no_match: ["me ajuda a achar o nome da música"]
+- pattern: '(momentos?|fases?|tempos|dias|periodo|epoca|ano) (\S+ )?(dificil|dificeis|dur(o|a|os|as)|ruim|ruins|sombri\w*|complicad\w*|pesad\w*|tristes?)|(minha|com|da|na|pela|contra a|com a|crise de) (depressao|ansiedade|solidao|tristeza|dor)(?! de cabe)|depressiv[oa]|deprimid[oa]|depre|ansios[oa]'
+  match: ["me ajudou num momento difícil", "minha depressão", "fase ruim"]
+  no_match: ["dor de cabeça", "dias de sol"]

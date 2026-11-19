@@ -1,0 +1,5 @@
+# "parada" alone is slang for "thing" ("essa parada é boa"); only the plural or a
+# named chart is a chart.
+- pattern: 'numero (um|1)|primeiro lugar|1 ?o? lugar|(topo|top) (d[ao]s? )?(paradas?|charts?|spotify|billboard|mundo|mundial|global|brasil|itunes|apple music|youtube|em alta)|no topo|paradas|parada (musical|global|mundial|da billboard|americana|brasileira)|lider(ando|a|ou) (\S+ ){0,2}(paradas|charts?|spotify|billboard|ranking|mundo|global)|recordes?|(bateu|bate|quebrou|quebra|quebrando|batendo|bater|quebrar) (\S+ ){0,2}recordes?|(nova|bater a|batemos a|bateu a|proxima) meta|em alta|ranking|(estreou|estreia|estreando) (em|no|na) (primeiro|\d|#|top)'
+  match: ["número 1 na Billboard", "primeiro lugar no Spotify", "Vamos fazer essa chegar no topo das paradas!", "quebrou mais um recorde", "em alta no YouTube"]
+  no_match: ["essa parada é boa", "lembro bem"]

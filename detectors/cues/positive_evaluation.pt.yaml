@@ -1,0 +1,22 @@
+# Declarations of love, liking and attachment. "gosto" alone is also the noun
+# "taste" ("gosto musical"), so it needs a following word that makes it the verb.
+- pattern: 'amo+|amei+|amamos|amando|adoro+|adorei+|adoramos|adorando|gostei+|gostamos|gostando|gosto (muito|mt|mto|demais|tanto|bastante|dessa|desta|desse|deste|da|do|de)|curto|curti+|curtindo|curtimos|apaixonad[oa]s?|me apaixonei|apaixonante|viciad[oa]s?|viciei|viciante|vicio|encantad[oa]|encantador[a]?|me encant(ou|a)|s2'
+  match: ["Eu amo essa música", "amooo", "Amei demais", "adorei o clipe", "gostei muito", "gosto muito dessa", "tô viciada nessa música", "viciei", "me apaixonei"]
+  no_match: ["gosto musical duvidoso", "amor de mãe", "amora"]
+# Quality adjectives, with the stretched spellings the folded view keeps ("lindaa").
+- pattern: 'lind(o+|a+|os|as|inh[oa]s?|issim[oa]s?|eza)|maravilh(a+|os[oa]+s?)|perfeit(o+|a+|os|as|inh[oa])|perfei(ç|c)ao|incrive(l|is)|sensaciona(l|is)|espetacular(es)?|fantastic[oa]s?|excelente|magnific[oa]|esplendid[oa]|deslumbrante|impecave(l|is)|divin[oa]s?|celestial|belissim[oa]|bel[oa](?! horizonte)|bonit(o+|a+|os|as|inh[oa]|issim[oa])|fof(o|a|inh[oa]|ura)|otim[oa]|impressionante|surreal|delicia|gostos(o|a|inh[oa])|chique|elegante|brilhante|emocionante|encantadora?|magic[oa]|maravilha'
+  match: ["Muito linda", "lindaaa", "Belíssima essa música", "Maravilhoso!", "perfeita demais", "música fofinha demais", "que delícia de música", "incrível"]
+  no_match: ["linha do tempo", "belém do pará"]
+# Ordinary good-words. "bom dia", "boa noite", "boa sorte" are greetings and wishes;
+# "boa parte" is "most of". "melhor amiga" is a person, not a ranking of the song.
+- pattern: 'bo(m|a)(?! (dia|noite|tarde|sorte|semana|fim|final|viagem|festa|festas|pascoa|natal|ano|madrugada|parte|pergunta|hora|vontade|saude|recupera))|boas(?! (festas|vindas))|(a|o|as|os|uma das|um dos|e a|e o) melhor(es)?(?! (amig|parte d|que|do que))|melhor (musica|can(ç|c)ao|cantor[a]?|artista|album|clipe|do ano|de todas|de todos|do mundo|da historia|coisa)|legal|bacana|da hora|dahora|irad[oa]|sinistr[oa]|massa|brab[oa]|brabissim[oa]|(muito|mt|mto|ficou|ta|que|super|mo) top|top (demais|dms|d+|mesmo)|topzera|(que|muito|mt|mto|ficou|ta|mo|super) show|show de bola|(que|muito|mt|mto|musica|som|mo|mais) foda|foda (demais|d+|dms|pra caralho|pra crl|pra krl)'
+  match: ["Boa musica", "muito bom", "Uma das melhores músicas que já escutei", "a melhor do mundo", "ficou top demais", "a brasileira ficou show", "que som massa", "que musica foda", "show de bola"]
+  no_match: ["bom dia a todos", "boa noite", "boa sorte pra você", "boa parte das palavras", "minha melhor amiga", "e foda", "half time show"]
+# Slang and stock praise.
+- pattern: 'hin(o|ao|a(ç|c)o)(?! nacional)|hit(ou|zao|zinho)|(vai ser|virou|virando|e um|um|que) hit|pedrada|chiclete|obra[- ]?prima|obra de arte|(que|uma|pura|e) arte|arte pura|nota (10|dez|mil)|arras(a|ou|ando|aram|ei)|mandou (muito )?bem|mandaram (muito )?bem|sucesso|uau+|genial|genio|talentos[oa]s?|talentosissim[oa]|talento|rainha|diva|deusa|musa|anjo|lenda|lendari[oa]s?|iconic[oa]s?|icone|idolo|merece|merecia|merecid[oa]|mereceu|merecem|subestimad[oa]s?|atemporal|classico|orgulho|orgulhos[oa]|parabens|obrigad[oa]|obg|brigad[oa]|agrade(ç|c)o|admir(o|ador|adora|adores|adoras|a(ç|c)ao)|dadiva|aben(ç|c)o(e|ad[oa])'
+  match: ["Que hino", "essa pedrada", "Uma obra de arte!", "uma obra prima", "arrasou demais", "Simm, ela é lendária", "parabéns você arrasaram", "Obrigada, Jin!", "um sucesso"]
+  no_match: ["hino nacional", "hitler", "obrar"]
+# Attachment and replaying.
+- pattern: 'preferid[oa]s?|favorit[oa]s?|no (repeat|replay|looping|loop)|em (loop|looping|repeat)|(ouvindo|escutando|ou(ç|c)o|escuto) (sem parar|direto|todo dia|todos os dias|o dia todo|o dia inteiro|toda hora|a cada minuto|mil vezes)|n(ao|ão)? canso de (ouvir|escutar|assistir|ver)|nao (consigo|da pra) parar de (ouvir|escutar|assistir|cantar)|nao sai da (minha )?cabe(ç|c)a|grud(a|ou|ento|enta) (na cabe(ç|c)a)?|sem palavras|nao tenho (nem )?palavras|melhor (musica|can(ç|c)ao|clipe) do ano'
+  match: ["minha preferida", "meu top 1 do sportify, minha favorita", "não canso de assistir", "ouvindo sem parar", "não sai da minha cabeça", "Esse cara eu não tenho palavras"]
+  no_match: ["prefiro a outra", "não sai de casa"]

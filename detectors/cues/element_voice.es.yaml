@@ -1,0 +1,40 @@
+- pattern: '(?<!(en|a viva|sin|alzar la|alza la|levantar la|levanta la|dar|darle|da) )(voz|vozes)(?! (alta|baja|del pueblo|de (la gente|los que|un pueblo|los sin))(?!\p{L}))'
+  note: '"en voz alta", "a viva voz", "me quedé sin voz" and "la voz del pueblo" are not the singing'
+  match: ["Que voz más bonita", "la voz no va con el ritmo"]
+  no_match: ["léelo en voz alta", "me quedé sin voz de tanto gritar", "es la voz del pueblo"]
+- pattern: '(?<!(amo|para|pra|todos|todas|conhecer|com|obrigad[oa]|um de|uma de|gosto de|orgulho de|saudades? de|cada um de|qualquer um de) )voces(?! (sao|nao|estao|tem|vao|sabem|podem|gostam|precisam|querem|fazem|ja|e|foram|ficam|merecem|deveriam|vem|acham|viram|conseguem|nunca|so|tambem)(?!\p{L}))'
+  note: Portuguese "vocês" folds to "voces"; its usual contexts are excluded
+  match: ["esas voces de fondo", "con voces increíbles", "solo usaron las voces de Tito"]
+  no_match: ["amo vocês", "vocês não estão preparados", "um forte abraço para todos vocês"]
+- pattern: 'vocales|vocalista|vocalistas|vocalmente|(rango|registro|tecnica|interpretacion|potencia|capacidad|calidad|nivel|linea|habilidad|control|estilo|trabajo|apartado|entrenamiento) vocal(es)?'
+  match: ["su interpretación vocal es increíble", "una de las mejores vocalistas", "tiene buen rango vocal"]
+  no_match: ["la vocal a"]
+- pattern: '(sab(e|en|es|ia|ian|er)|aprend(a|an|e|er|io|ieron|iera)( a)?|ensen(a|e|ar)(le)? a) cantar|cantar (tan |muy |super |re |bien |mas )?(bien|mal|feo|bonito|lindo|precioso|horrible|afinado|desafinado)'
+  match: ["Hay que reconocer que no sabe cantar!", "que aprenda a cantar primero", "pa cantar bien hay que tener voz", "cómo van a cantar tan feo"]
+  no_match: ["vamos a cantar en el carro"]
+- pattern: 'cant(a|an|as|o|aba|aban|ando|ado|aste|ara) (muy |tan |super |re |bien |demasiado |mas |mucho |bastante |de lo mas )?(bien|mal|feo|feisimo|bonito|hermoso|horrible|horrendo|precioso|lindo|rico|increible|divino|espectacular|desafinado|afinado|fatal|del carajo|de la verga|cabron|con el alma|con sentimiento|con (mucho )?autotune|en vivo|como (un|una) \p{L}+)'
+  match: ["Bad Bunny canta horrible", "sigue cantando feo", "cantan muy bien", "canta como un ángel"]
+  no_match: ["canta conmigo esta canción", "cantando en la ducha"]
+- pattern: '(que (bien|mal|feo|bonito|lindo|hermoso|rico|precioso|horrible)|lo (bien|mal|feo|bonito|lindo|hermoso|horrible) que|como) cant(a|an|as|aba)(?! (conmigo|la gente|el publico|todo el mundo|tod[oa]s|a coro)(?!\p{L}))'
+  match: ["descubrí que es horrible como canta", "qué bien canta esta mujer", "lo feo que canta"]
+  no_match: ["mira como canta la gente en el concierto"]
+- pattern: '(su|tu|la|esa|el) (forma|manera|estilo|modo) de cantar|(su|tu) canto(?! (de|a)(?!\p{L}))'
+  match: ["aunque la forma de cantar no me gusta", "su canto me llega al alma"]
+  no_match: ["yo canto de todo"]
+- pattern: 'rape(a|an|as|o|ar|ando|ado|ada|aste|aba|aban)|(su|tu|ese|este|esa|del) (rap|rapeo)(?! (latino|en espanol|gringo|americano|game)(?!\p{L}))'
+  match: ["reggaeton es rapeando en un ritmo de dancehall", "su rap en esta está brutal", "cómo rapea este tipo"]
+  no_match: ["el rap latino de los 90", "un rapero de barrio"]
+- pattern: '(?<!(with the|cash|work|blood|air|ñengo|nengo|charly) )flow(?! (la movie|factory|records)(?!\p{L}))'
+  note: Spanish "flow" is the delivery; "ñengo flow" and "charly flow" are names, "Flow La Movie" a label
+  match: ["que flow tiene este man", "con este flow de la old school", "el flow de JC Reyes en esta canción"]
+  no_match: ["la voz de ñengo flow al final", "just go with the flow", "producido por Flow La Movie"]
+- pattern: 'afinad[oa]s?|afinacion|desafin*|entonacion|falsete|vocaliz*|timbre|agudos|(notas?|tonos?) (alt[oa]s|agud[oa]s|baj[oa]s|graves?|altisim[oa]s)|voz de (cabeza|pecho)|susurr(a|an|ando|o|os)|rasposa|rasposo'
+  match: ["jamás en su vida ha cantado afinado", "tiene un timbre de voz único", "a ver si aprende a vocalizar", "esas notas altas"]
+  no_match: ["el timbrazo de la escuela"]
+- pattern: '(suena|suenan|se escucha|se oye) (muy |tan |medio |bien |re |super |algo |un poco )?(robotic[oa]|nasal|plan[oa]|desafinad[oa]|forzad[oa]|angelical|celestial|ronc[oa])'
+  match: ["su voz suena muy nasal", "se escucha desafinado en vivo"]
+  no_match: ["suena como los 90"]
+- pattern: '(buena|linda|hermosa|bonita|bella|preciosa|tremenda|mala|fea|horrible|esa|su) vos(?! (sos|tenes|sabes|podes|queres|decis|hablas|misma|mismo|tambien|no|que)(?!\p{L}))'
+  note: '"vos" is a common misspelling of "voz" ("buena vos"); "vos sos" is the pronoun'
+  match: ["buena letra, buena vos, buen ritmo", "tienes un timbre de vos maravilloso, esa vos"]
+  no_match: ["esa vos sos tú", "y vos que sabes"]

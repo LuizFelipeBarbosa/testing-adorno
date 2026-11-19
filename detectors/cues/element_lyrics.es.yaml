@@ -1,0 +1,29 @@
+- pattern: '(?<!pie de la )letras?(?! (de (molde|imprenta)|mayusculas|minusculas|grandes|pequeñas|chiquitas)(?!\p{L}))|letrista|letristas|liric(a|as|o|os|amente)|lirismo'
+  match: ["la letra me conmueve mucho", "sus letras son preciosas", "líricamente es perfecta"]
+  no_match: ["lo hice al pie de la letra", "escrito en letras mayúsculas"]
+- pattern: 'rimas?|rima(r|n|ndo|do)|rimad[oa]s?'
+  match: ["no entendí la mitad pero tiene rima", "rima amor con dolor"]
+  no_match: ["un rímel"]
+- pattern: 'composici(on|ones)|compuso|(bien|mal|hermosamente|bellamente|excelentemente|muy bien) escrit[oa]s?|(escribio|escribe|escribir|escribieron|compusieron) (esta|esa|la|una|semejante) (cancion|letra|rola|tema|obra|joya|poesia)'
+  match: ["la composición y letra a Ovy", "muy bien escrita", "quien escribió esta canción es un genio"]
+  no_match: ["escribió un tweet"]
+- pattern: '(la|esa|esta|que|cada|una|tremenda|mejor|buena|primera|ultima) (frase|linea)(?! (de (texto|codigo|tiempo|metro|autobus|telefono|credito)|del tiempo)(?!\p{L}))|(esas|estas|sus|tremendas|que|buenas|puras) (frases|lineas)|(tremendas|que|esas|estas|puras|tirando|tira|tiro|soltando|suelta|buenas) barras'
+  note: '"barras" are rap bars'
+  match: ["esa frase me partió el alma", "qué línea tan fuerte", "tirando barras como siempre"]
+  no_match: ["una línea de tiempo", "la barra brava del equipo"]
+- pattern: 'poes(ia|ias)|poetic[oa]s?|poema|(todo un|es un|eres un|que|un gran|gran) poeta|metafor(a|as|ico|ica|icos|icas)|juegos? de palabras|doble sentido|doble significado'
+  match: ["la letra es poesía pura", "un juego de palabras genial", "todo con doble sentido"]
+  no_match: ["un poemario de mi tía en venta"]
+- pattern: '(el|su|verdadero|gran|profundo|bonito|hermoso|lindo|real|que) significado|significado (de|detras de|que tiene) (la|esta|esa) (cancion|letra|rola)|mensaje (de|que (deja|da|transmite|tiene|lleva)) (la|esta|esa) (cancion|rola|letra|tema)|(cancion|letra|rola|tema|coro) (con|tiene|trae|lleva|deja|da|transmite) (un |una |el |su |tremendo |gran |buen |lindo |hermoso |bonito |fuerte |profundo )?mensaje|(el|su) mensaje (esta|es) (muy |tan |super |re )?(hermoso|bonito|lindo|precioso|claro|profundo|fuerte|real|poderoso|triste)'
+  note: '"el mensaje" alone is often the video, a speech or a comment, so the song or a verdict on the message is required'
+  match: ["tiene rima y el mensaje está hermoso", "el verdadero significado de la canción", "una canción con un mensaje muy fuerte"]
+  no_match: ["me mandó un mensaje de texto", "gracias por ese mensaje tan bonito"]
+- pattern: '(cancion|rola|letra|tema|album|disco|coro|verso)( \p{L}+)? ((habla|trata|hablan|tratan|se trata|va) (de|sobre)|(hace referencia|se refiere) (a|al))|(habla|hablando|trata|tratando|se refiere|hace referencia|haciendo referencia) (de|sobre|a|al) (como|lo que|cuando)|(es|hace|haciendo) (una )?referencia (a|al)'
+  match: ["la canción habla de su primera novia", "Es una referencia a cuando se acaba la persecución", "trata sobre lo que perdimos"]
+  no_match: ["habla mucho este tipo", "esta canción va a cobrar sentido"]
+- pattern: '(dice|dijo|canta|menciona|decia)(?= ?:? ?[''"“«])|cuando (dice|canta|menciona|habla de|dijo|grita)|(la letra|el coro|la cancion|el verso) dice|parte (que|donde|en que|en la que|cuando) (dice|canta)|(lo que|como|que) dice (la cancion|la letra|el coro|en la cancion|<artist>)'
+  match: ["la letra dice: otro sunset bonito", "cuando dice que la vida es una fiesta", "lo que dice la canción es real"]
+  no_match: ["mi mamá dice que no"]
+- pattern: 'palabras que (llegan|tocan|duelen|calan|lastiman|hieren|matan|parten)'
+  match: ["Palabras que llegan al cora"]
+  no_match: ["en otras palabras", "me quedé sin palabras"]

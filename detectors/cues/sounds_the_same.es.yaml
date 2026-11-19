@@ -1,0 +1,15 @@
+- pattern: '((suena|suenan|sonaba|sonaban|suenen|son|se escuchan|se oyen|parecen)( todas| todos| todo)?|(todas|todos|todo) (suenan|suena|son|cantan|canta|es|se escuchan|se escucha|parecen|hacen|hace|sacan)) (igual(es|it[oa]s?)?|identic[oa]s?|lo mismo)(?! (de|que)(?!\p{L}))|(?<!(somos|seamos|fueramos|fuimos|nacimos) )(todas|todos) iguales|todo igual'
+  match: ["Todas las canciones de ahora suenan igual", "son todas iguales", "todo suena igualito", "todos cantan igual ahora"]
+  no_match: ["son igual de buenas", "todos pensamos lo mismo", "todos somos iguales ante Dios"]
+- pattern: 'mas de lo mismo|lo (mismo|de) siempre|siempre (es |hace |sacan |saca |canta )?lo mismo|(la|las) mism(a|as) (formula|formulas|base|bases|mierda|basura|vaina|letra|letras|pista|tonada|melodia|cancion de siempre|canciones de siempre)|(el|los) mism(o|os) (beat|beats|bit|ritmo|ritmos|flow|sonido|estilo|cuento|patron|reggaeton|acordes|tema de siempre|temas de siempre)'
+  match: ["más de lo mismo", "siempre hace lo mismo", "el mismo flow repetitivo y aburrido", "las mismas bases"]
+  no_match: ["me pasa lo mismo", "escuchando la misma canción todo el día"]
+- pattern: '(suena|suenan|es|son|parece) (\p{L}+ )?(como|a) (cualquier|cualquiera|todas las|todos los) (otra|otras|otro|otros|demas|cancion|canciones|rola|rolas|reggaeton|tema|temas)|(una|otra) (cancion|rola) (mas|cualquiera)|como (todas|todos) (las|los) (demas|otras|otros)|se parece a todas'
+  match: ["suena como cualquier otra canción de la radio", "es una canción más", "como todas las demás"]
+  no_match: ["mejor que cualquier otra"]
+- pattern: '(no (aporta|trae|tiene|hay|ofrece|hace|dice|propone|innova) (en )?)?nada (de )?(nuevo|novedoso|innovador|diferente)|ya (lo )?(escuche|hemos escuchado|he escuchado|escuchamos|oi|hemos oido) (esto |esta cancion |eso )?(antes|mil veces|un millon de veces|cien veces)|ya (fue|esta) hech[oa]'
+  match: ["no aporta nada nuevo", "nada nuevo bajo el sol", "ya lo escuché mil veces"]
+  no_match: ["algo nuevo de Bad Bunny"]
+- pattern: 'monoton(o|a|os|as|ia)|repetitiv(o|a|os|as)'
+  match: ["flow monótono", "muy repetitiva"]
+  no_match: ["monopolio"]

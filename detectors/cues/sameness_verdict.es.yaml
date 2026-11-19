@@ -1,0 +1,15 @@
+- pattern: 'generic(o|a|os|as)|predecibles?|trillad[oa]s?|reciclad[oa]s?|refritos?|recalentad[oa]s?|del monton|(hech[oa]s?|fabricad[oa]s?|producid[oa]s?|canciones|musica|rolas) en (serie|masa)'
+  match: ["otra canción genérica más", "casi toda la letra es reciclada del regg antiguo", "una más del montón"]
+  no_match: ["generación de oro"]
+- pattern: '(la|una|misma|mismas|su|esa|vieja|tipica|de) formulas?(?! (1|uno|e|one)(?!\p{L}))'
+  match: ["Sigue con la misma fórmula desde un verano sin ti", "la típica fórmula del reggaeton"]
+  no_match: ["la fórmula 1 este domingo", "the perfect musical formula"]
+- pattern: '(no (es|son|tiene|tienen|hay|fue) |sin |cero |nada |falta de |le falta |les falta |poca |poco |ninguna )(nada |muy |tan |para nada |nada de |ni un poco de )?(original|originalidad|creatividad|creativ[oa]|innovador(a)?|innovacion|autenticidad)'
+  match: ["no es nada original", "cero creatividad", "le falta originalidad", "poco original"]
+  no_match: ["no es el original", "muy original la verdad"]
+- pattern: '(?<!(lo|gustos|necesidades|derechos|servicios|conocimientos|principios) )basic[oa]s?(?! (para|de)(?!\p{L}))'
+  match: ["es musicalmente básica", "una letra muy básica"]
+  no_match: ["lo básico de la vida", "básicamente lo mismo que dije"]
+- pattern: 'musica de (ascensor|elevador|supermercado)|copia y pega|copiar y pegar|copia pega|(musica|canciones?|temas?|rolas?|artistas?) desechables?'
+  match: ["música de ascensor", "puro copia y pega", "música desechable"]
+  no_match: ["copia el link"]

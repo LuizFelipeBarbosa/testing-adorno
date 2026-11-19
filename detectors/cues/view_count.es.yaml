@@ -1,0 +1,4 @@
+# "16 millones" in a lawsuit or in dollars is money, not views.
+- pattern: '(?<!(por|de|demando|pago|pagar|cobra|gana|vale) )\d+([.,]\d+)? ?(millones|millon|mil millones|mill|billones|billon|mil)(?! (de )?(años|anos|dolares|pesos|euros|personas|latinos|inmigrantes|veces|gracias|razones|besos|abrazos|habitantes|boricuas|mexicanos|usd|\$))|(al|el|del|un|los|a|antes del|el primer|primer) (millon|billon)(?! de (veces|gracias|razones|besos|abrazos|años|dolares|pesos))|(millon|millones|mil millones|billon|billones) de (vistas|views|reproducciones|visitas|visualizaciones|likes|me gusta|streams|escuchas|oyentes)|\d[\d,.]* (vistas|views|reproducciones|visitas|visualizaciones|likes|me gusta|escuchas|oyentes|comentarios)'
+  match: ["cuando este temazo llegue a los 300 millones me avisan", "quien antes del millon?", "100 millones de vistas", "2000 likes en solo un dia"]
+  no_match: ["lo demandó por 16 millones", "un millón de gracias", "10 mil años"]

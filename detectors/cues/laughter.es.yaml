@@ -1,3 +1,4 @@
-- pattern: 'ja(ja)+'
-  match: ["jajaja no puede ser", "JAJAJAJA"]
-  no_match: ["jamás", "ja"]
+# jaja, jsjs, jeje, xd, and "me muero de risa".
+- pattern: 'ja+j[ajs]*|j+s+j[js]*|je+j[ej]*|ji+j[ij]*|x+d+|(me|nos) (muero|mori|morimos|cague|meo|mee|orine|parto|parti|tire|revolque) de (la )?risa|muert[oa]s? de (la )?risa|que risa|(me|que) da risa|risa'
+  match: ["jajaja no puede ser", "JAJAJAJA", "jsjsjs", "jajsjs", "XD", "me muero de risa", "jeje"]
+  no_match: ["jamás", "ja", "jefe", "xbox"]

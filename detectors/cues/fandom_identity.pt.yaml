@@ -1,0 +1,5 @@
+# "fã" folds to "fa". "sou fã de X" is devotion to an artist, not membership of a fan
+# group, so a fandom name or "nós fãs" is needed.
+- pattern: '(nos|somos|todos nos) (\S+ )?(fas|fans|fandom)|(nosso|o|esse|este|no|do|ao|pro) fandom|fa[- ]?clubes?|(sou|somos|sendo|como|virei|virou|me tornei|se tornar|tornou|seja) (\S+ ){0,2}(army|armys|blink|swiftie|stan|kpopper|fa de carteirinha|fa raiz|fa numero 1)|bem[- ]?vind[oa]s? (ao|a|na|no) (fandom|familia|clube|army|grupo)|(fas|fans) (brasileir[oa]s|br|de verdade|raiz|leais|fieis)|(army|blinks?|swifties|fandom) (brasileir\w*|br)|brasileir[oa]s que (sao|somos) (fas|fans)'
+  match: ["nós fãs sempre soubemos", "o fandom brasileiro", "Se quiser se tornar Army fica à vontade", "seja bem vindo ao fandom", "Brasileiros que são fãs da Taylor Swift"]
+  no_match: ["sou fã dela desde sempre", "os fãs no vídeo"]

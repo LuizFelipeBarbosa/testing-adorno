@@ -1,0 +1,4 @@
+# The film, cartoon or show the song comes from, a channel, a game, God.
+- pattern: 'filmes?|anima(ç|c)(ao|oes)|desenhos?( animados?)?|series?|novelas?|personage(m|ns)|enredo|roteiro|canal|canais|jogo|copa do mundo|propaganda|(o|um|no|num|esse|nesse) comercial|deus (te |lhe |vos )?(ama|aben(ç|c)o(e|a)|e (fiel|bom|maior|tudo))|jesus (te |lhe )?(ama|salva|aben(ç|c)o(e|a))|ora(ç|c)(ao|oes)'
+  match: ["que filme lindo", "amo esse desenho", "Deus te abençoe", "amei o canal"]
+  no_match: ["filmagem do clipe", "seriedade"]

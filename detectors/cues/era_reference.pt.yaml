@@ -1,0 +1,3 @@
+- pattern: 'anos (19|20)?[0-9]0|anos (sessenta|setenta|oitenta|noventa|dois mil|2k)|decada de (19|20)?[0-9]0|retro|antigament*|(musica|musicas|can(ç|c)ao|can(ç|c)oes|som|sons|vibe|estilo|pegada) (das |da )?antig[oa]s?|flashback|velha guarda|moda antiga|anos dourados|epoca de ouro'
+  match: ["um som anos 80", "vibe dos anos 2000", "muito retrô", "música das antigas", "música antiga"]
+  no_match: ["tenho 80 anos", "a antiga versão", "eu sou das antigas"]
