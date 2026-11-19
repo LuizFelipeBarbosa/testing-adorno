@@ -1,0 +1,27 @@
+- pattern: (?<!(video|film|movie|animation|visual|theater|theatre|stage|big) )production(?! (company|companies|team|house|studio|design|value|values)(?!\p{L}))
+  match: ["The production quality is underrated", "none of the melody or production"]
+  no_match: ["This video production is a visual feast", "A big production like this deserves the big screen"]
+- pattern: (over|under|well|badly|poorly|beautifully|nicely|perfectly|heavily|cleanly) ?-?produced|overproduc*
+  match: ["Overproduced...IMHO", "so well produced", "overproduction ruins it"]
+  no_match: ["co-produced by Max Martin", "produced by Teddy"]
+- pattern: (the|this|that) mix(?! of(?!\p{L}))|(the|sound|audio) mixing(?! of(?!\p{L}))|mixing (and|&) mastering|mastering|mixed (well|badly|poorly)|well.?mixed
+  match: ["the mix is muddy", "mixing and mastering are perfect"]
+  no_match: ["a mix of pop and rock", "a remix", "despite the mixing of different styles"]
+- pattern: auto.?tun(e|ed|ing)|autotun(e|ed|ing)
+  match: ["Brother mucho autotune.", "an autotuned generic pop slop", "full auto-tune"]
+  no_match: ["tuned in"]
+- pattern: sampl(e|es|ed|ing)
+  match: ["Is this a buttons sample??", "they sampled an old song"]
+  no_match: ["for example"]
+- pattern: instruments?|instrumentals?|instrumentation|instrumentally|arrangements?|orchestra(l|tion)?
+  match: ["the instrumental is crazy", "the arrangement is gorgeous"]
+  no_match: ["instrumentalist wanted"]
+- pattern: synth(s|esizers?|y|wave)?|guitars?|piano|keyboards?|bass(line|lines)?|bass line|808s?|violins?|cello|saxophone|sax|trumpets|the trumpet|flute|accordion|bongos?|congas?|timbales|g[uü]iro|marimba|ukulele|harp|choir(?! of angels)
+  match: ["the bass sounds", "piano riff", "the synths are so warm", "an 808 that hits"]
+  no_match: ["basso", "bassist"]
+- pattern: (kick|snare|hi.?hats?|high hats|cymbals?|claps?|strings|brass|horns) (drum|section|line|pattern|sound|hit)s?|hi.?hats|high hats|snares?
+  match: ["kicks, high hats and drums", "the strings section", "trap hi-hats"]
+  no_match: ["no strings attached"]
+- pattern: riffs?|sound (design|effects?|engineering|quality|palette|layers?|textures?)|soundscapes?|sonically|reverb|distortion|layering|layered
+  match: ["bass and piano riff", "a few sound effects", "the soundscape", "sonically it's perfect"]
+  no_match: ["the riffraff", "sound check", "he looks like Sonic"]

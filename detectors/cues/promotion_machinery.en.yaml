@@ -1,0 +1,21 @@
+- pattern: industry plants?|(an? |the |another |total |obvious )plant(?!.(based|life|milk|pot)(?!\p{L}))|nepo(tism| baby| babies)
+  match: ["Industry plant.", "she's such a plant", "another nepo baby"]
+  no_match: ["a plant-based diet", "the power plant"]
+- pattern: (cash|money) ?(grabs?|grabbing|cows?|machines?)|(only|just|all) (for|about) (the )?(money|cash|profit|clout|views|streams|charts)|(a|the|total|such a|definition of|biggest) sell.?out|sellouts|sold out (to|for)|(made|written|done|produced) (only |just |purely )?(for|to make) (the )?(money|profit|cash)
+  match: ["this piece of trash cash grab", "movies that just feel like money grabs", "it's all about the money", "total sellout"]
+  no_match: ["the concert sold out in minutes", "I'd pay money for this", "we couldn't even sell out his tour"]
+- pattern: (shoved|forced|pushed|rammed|crammed) (it |this |that |them |her |him |this song )?(down|on|onto|into) (our|my|your|everyone'?s|people'?s|the public'?s|us)( throats?| ears?)?|(being |so |heavily |hard |aggressively |constantly )pushed|over.?promot(ed|ion|ing)|(heavily|aggressively|massively|hyper|over) ?promoted|promoted to death|pushing (it|this|her|him|them) (so hard|on us|everywhere)|kept pushing
+  match: ["the label shoved it down our throats", "it's being pushed so hard", "he kept pushing until Ordinary was heard"]
+  no_match: ["she pushed through the pain", "promoted to manager"]
+- pattern: (made|built|designed|written|tailored|engineered|catered) (only |just |purely |specifically )?(for|to go viral on|to trend on) (the )?(tiktok|algorithm|radio|streaming|playlists?|virality|views|clout|ads|commercials|reels|shorts|charts)|(tiktok|viral) (bait|song|trend|sound|audio)s?|custom.?built for|for (tiktok|the algorithm) (trends?|dances?)
+  match: ["Everything is made for the algorithm now", "Made for TikTok, nothing else", "custom built for tiktok"]
+  no_match: ["I found it on TikTok"]
+- pattern: (only|just|so) (famous|popular|big|known|successful|charting|trending|viral|here|number one|#1) (because|cuz|cause|bc|due to|thanks to|since) (of )?(the |her |his |their )?(label|marketing|money|promotion|connections|industry|pr|tiktok|algorithm|parents|dad|mom|payola|radio|movie|netflix|disney|hype|bots?)
+  match: ["Only famous because the label shoved it down our throats", "it's only popular because of tiktok"]
+  no_match: ["she's famous because she's talented"]
+- pattern: (decide|decides|decided|choose|chooses|control|controls|controlled|tell|tells|dictate|dictates) (\w+ ){0,2}(what|who) (we|you|people|everyone|the public) (listen|hear|like|watch|stream)|(churn|churns|churning|pump|pumps|pumping|crank|cranks|cranking) (\w+ )?out|feed(s|ing)? (us|people|the masses) (this|the same|garbage|trash|slop)
+  match: ["Labels decide what we like", "Disney keeps pumping out slop", "the labels tell us what we listen to"]
+  no_match: ["I decided to listen", "pumped up kicks"]
+- pattern: (it'?s|is|was|literally|song|songs) everywhere|played (everywhere|nonstop|non.?stop|to death|on every)|overplayed|over.?hyped|hyped up by|can'?t escape (it|this|her|him|this song)|(radio|tiktok|spotify|youtube) (keeps|kept) (pushing|playing|recommending)
+  match: ["this song is literally everywhere", "overplayed and overhyped", "radio keeps pushing it"]
+  no_match: ["fans everywhere love it", "You are everywhere"]

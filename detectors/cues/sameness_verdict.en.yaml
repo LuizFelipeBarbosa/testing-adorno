@@ -1,0 +1,12 @@
+- pattern: generic(ally)?|formula(?! (one|1|e|milk)(?!\p{L}))|formulas|formulaic|cookie.?cutter|derivative|unoriginal|uninspired|cliche|cliches|cliched|predictable|by the numbers|paint.?by.?numbers|run.?of.?the.?mill|mass.?produced|assembly.?line|factory.?made
+  match: ["this is literally a basic radio song, is so generic", "k pop is extremely formulaic", "Derivative, not quite original"]
+  no_match: ["genetically", "a formula one race"]
+- pattern: (not|isn't|isnt|nothing|zero|no|lack of|lacks) (very |that |really |even |remotely |at all |quite )?(original|originality|creative|creativity|unique|new|innovative|fresh)
+  match: ["you're not original you're not unique", "Derivative, not quite original", "nothing new"]
+  no_match: ["the original is better", "nothing like it"]
+- pattern: basic(?! (rights?|needs?|knowledge|english|human|level|math)(?!\p{L}))
+  match: ["This is basic trash lmfao", "so basic"]
+  no_match: ["basically", "basic human decency"]
+- pattern: slop|elevator music|muzak|supermarket music|recycled|rehashed|rehash|copy.?(and.?|&.?|n.?)?paste(d)?
+  match: ["generic pop slop", "elevator music...", "recycled garbage", "Just copy and paste."]
+  no_match: ["a slope", "pasted"]

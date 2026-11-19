@@ -1,0 +1,15 @@
+- pattern: rip.?offs?|ripped (it |this |that )?off|ripping (it |this |them )?off|rips? (it |this |them )?off
+  match: ["It's a rip off of Give your heart a Break", "complete ripoff", "Literally ripped off the main chorus"]
+  no_match: ["the ripple effect"]
+- pattern: (?<!(i|we|u|you|can|to) )cop(y|ies|ied|ying)(?! (and |& |n )?past(e|ed|ing)(?!\p{L}))|copycats?|carbon cop(y|ies)
+  match: ["Simply a copy of Indian song Rani Rani", "Copied song by Bollywood", "literally are carbon copy of buttons", "She is copying American rap"]
+  no_match: ["I copy and pasted and barely saw that", "any text you copy will be saved here", "copyright"]
+- pattern: plagiar(ism|ised|ized|ise|ize|izing|ising|ist|ists|y)|knock.?offs?|bootleg|wannabes?|cheap (version|imitation|copy) of|imitat(ion|ing|es|ed)
+  match: ["I feel like the song is plagiarized", "a cheap imitation of Britney", "a Britney wannabe"]
+  no_match: ["a weightlifting video"]
+- pattern: (stole|stolen|steals?|stealing) (it |this |that |the |her |his |their |a |an )?(whole |entire |exact )?(\w+ )?(from|song|beat|melody|chorus|idea|style|sound|concept|riff|flow|hook|lyrics?|instrumental|verse|aesthetic)|stolen (song|beat|melody|chorus|music)|(lifted|lifting|borrowed|borrowing) (it |this |that |the |her |his )?(\w+ )?(from|straight|directly|wholesale)|directly lifting
+  match: ["She stole this song from a Serbian singer", "She totally stole the chorus", "Or directly lifting it", "lifted straight from Buttons"]
+  no_match: ["Youtube should take responsability for stealing views", "she got lifted for the scene", "steel guitar"]
+- pattern: trying (so |too |really )?(hard )?to (sound|be|look) (\w+ ){0,2}like|sounds? exactly like|(same|identical) (\w+ )?(as|to) (the|that|this)? ?(other|original)|identical to
+  match: ["he's trying to sound really hard like Oliver tree", "melody is identical to What Ever Happened"]
+  no_match: ["trying to sound good"]

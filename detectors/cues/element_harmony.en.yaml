@@ -1,0 +1,12 @@
+- pattern: harmon(y|ies|ize|ized|izes|ic|ics|ically)
+  match: ["love the harmonies", "Is she reusing a famous harmony?"]
+  no_match: ["harmonica"]
+- pattern: (?<!(strikes?|struck|striking|touch(es|ed)?|hits?|hitting) an? )chords?
+  match: ["same four chords as every pop song", "the chord progression"]
+  no_match: ["it strikes a chord in your soul", "struck a chord"]
+- pattern: key ?changes?|changes? (the )?key|keys? of|in the key|(major|minor) (key|chord|scale|mode|third)s?|modulat(e|es|ed|ion|ing)|dissonan(t|ce)|progressions?
+  match: ["That key change before the last chorus", "it goes into the minor key"]
+  no_match: ["Alicia Keys's background music", "the key to success"]
+- pattern: (backing|background|backup|stacked|layered) vocals|choral|vocal harmon(y|ies)
+  match: ["the backing vocals are gorgeous", "stacked vocals in the chorus"]
+  no_match: ["her vocals"]

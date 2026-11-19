@@ -1,0 +1,40 @@
+- pattern: voices?(?! actors?| acting| cast)
+  match: ["Her voice is timeless", "the way the voices sound familiar"]
+  no_match: ["the voice actors did great", "she is a voiceover artist"]
+- pattern: vocals|vocally|vocalists?
+  match: ["Magical vocals", "THE VOCALS, THE VISUAL", "vocally she's stronger"]
+  no_match: ["a vocal minority"]
+- pattern: vocal (range|runs?|chops|performance|line|lines|ability|abilities|skills?|talent|tone|control|delivery|work|prowess|patterns?|layers?|parts?|takes?|style|technique|power|color|colour|texture|stamina|ad.?libs?)
+  match: ["perfect for her vocal range", "Oliver Tree vocal patterns", "Really shows his vocal prowess"]
+  no_match: ["PR people are really vocal when it comes to music"]
+- pattern: vocal ?[-:=]? ?%? ?\d+ ?%?
+  note: fan score lists ("Vocal-100", "VOCAL - 100 %")
+  match: ["Jin / Vocal-100 / Rap-100", "Vocal %100", "VOCAL - 100 %"]
+  no_match: ["vocal performance"]
+- pattern: (can|can't|cant|cannot|could|couldn't|couldnt|how to|really|actually) (really |actually |even |not |barely )?sing(?! (along|this|it|that|the|to|with|a|in|over|karaoke)(?!\p{L}))
+  match: ["she can really sing plus she's beautiful", "he can't sing at all", "knows how to sing"]
+  no_match: ["I can sing along to this", "can I sing this at karaoke"]
+- pattern: sing(s|ing)? (so |really |very |too |extremely )?(well|good|great|beautiful(ly)?|amazing(ly)?|perfect(ly)?|flawless(ly)?|lovely|bad|badly|terribl[ey]|horribl[ey]|awful|off.?key|out of tune|live|like an? \w+)
+  match: ["she sings so beautifully", "they sing lovely like angels", "singing off-key", "she sings like an angel"]
+  no_match: ["she sings about her ex", "singing this song with my heart"]
+- pattern: (her|his|their|the|your|jin's|jennie's|<artist>'s|<artist>) singing
+  match: ["her singing and dancing are both outstanding", "your singing is so good"]
+  no_match: ["I was singing in the car", "the singer"]
+- pattern: (her|his|their|the|this|that|korean|english|<artist>'s) rap(?! god| music| songs?| genre| scene| industry| artists?| battles?)( part| verse| section| line)?
+  match: ["the rap definitely gives off jessi vibes", "The Rap part is MAD IMPRESSIVE", "The korean rap is a banger"]
+  no_match: ["He's a rap/rock guy", "does not deserve more views than rap god", "the rap music of the 90s"]
+- pattern: rapping|raps|rapped
+  match: ["her rapping is so clean", "she raps in Korean"]
+  no_match: ["a rap/rock guy"]
+- pattern: (her|his|their|the|that|this|your|<artist>'s) (flow|delivery|tone|timbre|diction|pronunciation|enunciation|cadence)
+  match: ["where I heard the flow and the raspiness from", "her delivery on the hook", "his tone is unreal"]
+  no_match: ["con este flow de la old school", "food delivery"]
+- pattern: falsetto|head voice|chest voice|belting|belts|vibrato|melisma|runs and riffs|riffs and runs|ad.?libs?|harmonizing|breathy|raspy|raspiness|husky|nasal|whisper(s|ing|ed)|growl(s|ing)?|screams?
+  match: ["she flips into falsetto", "the breathy voice", "she whispers something over stock drum track", "those adlibs"]
+  no_match: ["a seatbelt", "the husk of a song"]
+- pattern: (high|low|the|those|that|every|big|long) notes?(?! app| book)
+  match: ["she hit the high notes", "that note at the end", "hits every note"]
+  no_match: ["a sticky note app", "noted"]
+- pattern: sounds? (so |really |very |kinda |a bit |a little )?(bland|flat|pitchy|nasal|robotic|strained|breathy|angelic|heavenly|off.?key|out of tune)
+  match: ["he still sounds bland", "she sounds pitchy live"]
+  no_match: ["it sounds like an 80s song"]

@@ -1,0 +1,27 @@
+- pattern: (pretend(s|ed|ing)?|claim(s|ed|ing)?|act(s|ed|ing)?|tr(y|ies|ied|ying)|wants?|wanting|posing|poses) (so hard |too hard |hard )?(to be |like (she'?s|he'?s|they'?re|they are|she is|he is) |as )?(so )?(unique|different|original|edgy|quirky|deep|authentic|special|alternative|indie|rebellious|a rebel|an outsider|relatable|not like other)
+  match: ["They all pretend to be unique", "trying so hard to be edgy", "acting like she's different"]
+  no_match: ["she's so unique"]
+- pattern: (fake|manufactured|calculated|engineered|curated|constructed|focus.?grouped|forced|staged|scripted|marketed|packaged|pre.?packaged|try.?hard|plastic) (\w+ )?(persona|image|personality|aesthetic|quirkiness|edginess|rebellion|authenticity|individuality|uniqueness|identity|branding|vibe|outsider|character|act|backstory|story|relatability|innocence|girl.?next.?door|uniqueness)
+  match: ["a manufactured image", "her fake quirky persona", "calculated authenticity"]
+  no_match: ["her image is stunning"]
+- pattern: (persona|image|aesthetic|personality|brand|branding|look|act|style|character|thing|vibe) (was|is|were|are|got|has been) (all )?(designed|built|created|manufactured|crafted|constructed|engineered|invented|made|decided|chosen|planned|curated) (in|by) (a |the |some )?(boardroom|label|marketing|team|company|agency|industry|pr|suits|executives|managers?|stylists?)
+  match: ["Her whole quirky outsider thing was designed in a boardroom", "her image was built by a marketing team"]
+  no_match: ["the video was made by a great team"]
+- pattern: (different|new|another) (face|faces|name|names|outfit|outfits|haircut|hair|hair colou?r|costume|costumes|wrapper|wrapping|packaging|coat of paint|skin|singer|artist|group|idol)s?,? (but |and |with )?(the )?same (product|song|music|thing|formula|sound|stuff|garbage|crap|template|beat)|same (product|song|thing|formula|music) (with|in|under) (a |an )?(different|new) (face|name|outfit|haircut|hair|wrapper|packaging|costume|coat of paint|skin)
+  match: ["Different face, same product.", "New singer, new hair colour, same song", "the same song with a new haircut every year"]
+  no_match: ["same song on repeat"]
+- pattern: (clones?|cloned|interchangeable|replaceable|off.?brand|budget|discount|replacement) (of|for|version of) (\w+)|(interchangeable|replaceable|identical|cookie.?cutter|cloned?) (artists|singers|idols|groups|popstars|pop stars|girls|boys)|(all |they all |just )?(look|looks|dress|dresses|act|acts) (and (sound|sing|dance) )?the same|same (face|faces|look|image|persona|concept|aesthetic|template)
+  match: ["a budget version of Britney", "they all look and sound the same", "the same faces every year", "interchangeable idols"]
+  no_match: ["the original version of the song"]
+- pattern: (it'?s|all|just|only|nothing but) (an? |the |her |his )?(act|facade|front|gimmick|marketing (persona|ploy|stunt|gimmick)|costume|mask|persona|image|aesthetic)(?! (of|for)(?!\p{L}))|gimmick(s|y)?|(industry|label) (puppet|doll|robot|creation|project)s?|(made|built|created|manufactured|designed) (to be|as) (the next|a copy|a replacement|a (new|younger|cheaper))
+  match: ["It's all an act", "just a gimmick", "an industry puppet", "designed to be the next Britney"]
+  no_match: ["just an act of kindness"]
+- pattern: (the next|a (new|younger|cheaper|discount|budget|knock.?off|wannabe|copy of)) (britney|britney spears|taylor|madonna|rihanna|ariana|gaga|lady gaga|billie|beyonce|michael jackson|mj|bieber|lana|olivia|sabrina|whitney|adele|amy winehouse)(?! (song|album|fan|concert|era)s?(?!\p{L}))|(trying|tries|tried) (so hard |too hard |hard )?to be (the next|another|like) \w+|(britney|gaga|madonna|rihanna|beyonce|tyla|ciara) (copy|clone|wannabe|knock.?off)
+  match: ["she's trying to be the next Britney", "a Britney copy", "a cheaper Madonna"]
+  no_match: ["the next song is better", "another Taylor song"]
+- pattern: (copy|copies|copying|copied|stole|steals|stealing|stolen) (her |his |their |the |(\w+ )?\w+'?s )?(whole |entire )?(style|image|look|looks|aesthetic|outfits?|persona|concept|identity|personality|swag|fashion|moves|dance moves|brand|act)|manufactured (pop )?(stars?|idols?|artists?|singers?|groups?|images?|personas?|bands?)|(all |they |idols |artists )(look|sound|dress) (exactly )?(alike|identical)|fake (deep|edgy|quirky|personality|persona|rebel|authenticity)
+  match: ["she copies Lady Gaga's outfits", "copying her whole aesthetic", "manufactured pop stars", "they look alike"]
+  no_match: ["she copied the song"]
+- pattern: (formulaic|generic|the same|identical|same old|all alike)( \w+){0,6},? (despite|regardless of|even with|for all|under|behind) (the |their |its |all the |all their )?(different|mixing|variety|new|diverse|many|change of)
+  match: ["k pop is extremely formulaic in its approach despite the mixing of different styles", "the same song under all the different outfits"]
+  no_match: ["formulaic and boring"]

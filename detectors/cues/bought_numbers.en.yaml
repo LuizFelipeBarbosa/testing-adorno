@@ -1,0 +1,9 @@
+- pattern: (bought|buys?|buying|paid|pay(s|ing)? for|purchased|fake|faked|inflated|botted|artificial) (\w+ ){0,2}(views|streams|likes|plays|numbers|fans|followers|subs|subscribers|comments|charts?|awards?|grammys?|reviews|popularity|success|hype|spots?|placements?|number ones?)
+  match: ["Bought views, obviously.", "fake streams", "she paid for the grammys", "all those inflated numbers"]
+  no_match: ["I bought the album", "I bought tickets"]
+- pattern: (views|streams|likes|numbers|charts?|awards?|grammys?|fans|comments) (are|were|is|was|got|being|all) (all |obviously |clearly |probably |just )?(bought|paid( for)?|botted|faked?|rigged|inflated|purchased)
+  match: ["the views are bought", "the grammys were rigged", "these streams are botted"]
+  no_match: ["the views are amazing"]
+- pattern: (pays?|paid|paying|buys?|bought|buying) (\w+ ){0,8}bots|(uses?|used|using|full of|filled with|bunch of|army of|mostly|all|just|are|were) bots|bot (farm|view|stream|account|like|follower|comment)s?|(view|click|stream|streaming|bot|like) farms?|botted|botting|payola|pay (to|for) (play|win|views|streams)|paid (to|for) (chart|play|win)|(charts?|awards?|grammys?|votes?|voting|numbers|it'?s|all) (are |were |is |was |aren't |arent |weren't |isn't |wasn't )?(so |obviously |clearly |totally )?rigged
+  match: ["filled with bots", "she pays to have almost half of her followers be bots", "the grammys aren't rigged", "click farms", "just a bunch of bots"]
+  no_match: ["Bot", "you sound more like a bot", "robots", "YouTube checks for bot-like behavior"]

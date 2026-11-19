@@ -1,0 +1,15 @@
+- pattern: (?<!(can|cannot|could|to|gonna|will|would|n't|nt|never|ever|cant|wont|may|might|heart|i|we|they|you|soon|finally|already|just|easily|totally|and|or|gotta|gonna|cannot) )beats?(?! (me|you|him|her|them|us|it|that|this|my|your|his|their|our|everyone|everybody|anyone|anybody|any|all|every|out|up|down|cancer|the odds|records?)(?!\p{L}))
+  match: ["love the beat", "Anxiety ahh beat", "the beat and rhythm is incredible", "i hear the 'buttons' beats"]
+  no_match: ["no one can beat her", "soon beat Sony", "the heart beats at the beginning", "I beat cancer"]
+- pattern: rhythms?|rhythmic(ally)?
+  match: ["the rhythm, the way the voices sound", "rhythmically interesting"]
+  no_match: ["an algorithm"]
+- pattern: groov(e|es|y)
+  match: ["I love the song for its groove", "a timeless groove"]
+  no_match: ["groovin"]
+- pattern: (the|this|that|slow|fast|slower|faster|same|mid|steady|upbeat) tempo|tempo (change|changes|switch|shift)s?|bpm|(half|double).?time (feel|beat|groove|rhythm|drums|tempo)|four on the floor|syncopat(ed|ion)|off.?beat|swing feel|dembow|backbeat
+  match: ["I would only listen music on this tempo", "machine drum four on the floor beat", "the dembow underneath", "half-time drums"]
+  no_match: ["temporary", "daqui um tempo essa vai ser nostalgica", "the SB Halftime show"]
+- pattern: drums?|drumming|drumline|drum (beat|track|pattern|machine|loop)s?|percussion|percussive
+  match: ["those drums deserve it", "stock drum track", "the percussion is crazy"]
+  no_match: ["drummer boy"]

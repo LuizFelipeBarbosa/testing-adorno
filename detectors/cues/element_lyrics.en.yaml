@@ -1,0 +1,21 @@
+- pattern: lyric(s|al|ally|ism|ist|ists)?
+  match: ["the lyrics are also great", "Horrible lyricism", "lyrically perfect"]
+  no_match: ["lyra"]
+- pattern: songwrit(ing|ting)|(well|beautifully|poorly|badly|cleverly) written|the writing|wordplay|metaphors?|poetry|poetic|rhym(e|es|ed|ing)
+  match: ["incredible songwritting", "the guy rhymes better with sweater", "a poetic way to express toxicity"]
+  no_match: ["writing a letter", "the songwriters (not the singers)"]
+- pattern: (the|that|this|best|underrated|favorite|favourite|fav|fave|iconic|insane|first|last|opening|which|one|every|those|these) lines?(?! (up|of (people|fans|cars)|at|for)(?!\p{L}))|lines? (like|where|about|hits?|goes|went)
+  match: ["such an underrated line", "That line was the hook for me", "is such an insane line"]
+  no_match: ["waiting in the line at the store", "line up"]
+- pattern: (the|beautiful|deep|deeper|real|true|whole|hidden|its|lyrical) meaning|meaning (of|behind) (the|this|these)|the message|message (of|behind) (the|this) song
+  match: ["a very beautiful meaning", "the meaning behind the song"]
+  no_match: ["meaningless", "I'm meaning to say"]
+- pattern: (song|track|lyrics?|it|this|chorus|verse)( basically| really| literally| actually)?( is| was|'s| are| isn't| isnt| wasn't| wasnt) (basically |literally |really |actually |all |not |just |more |clearly |obviously |definitely |so )*about(?! (to|time|\d+|to be)(?!\p{L}))|(?<!(write|wrote|written|make|made|writing) a )song about
+  match: ["The song basically is about spending time", "this isn't about flawed human love"]
+  no_match: ["it's about time", "this is about to blow up", "She should write a song about it"]
+- pattern: (s?he|they|<artist>) (literally |quite literally |clearly |actually )?(says?|sings?|said|sang)(?=:? ?['"“])|when (s?he|they|<artist>) (says?|sings?|said|sang)
+  match: ["she quite literally says \"you can do it on your own\"", "when he says we should love as much as we can"]
+  no_match: ["she said she loved it"]
+- pattern: (the|these|those|her|his|their|your) words (she |he |they )?(are|hit|mean|of (this|the) song|sung|she sings|he sings)
+  match: ["the words are so true", "those words hit"]
+  no_match: ["No words", "in other words"]

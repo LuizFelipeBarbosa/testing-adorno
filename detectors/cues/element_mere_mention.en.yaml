@@ -1,0 +1,12 @@
+- pattern: (look(s|ed|ing)?( at)?|search(es|ed|ing)?|google(d)?|read(ing)?|check(ed)?|find|found|translat(e|ed|ing)|print(ed)?|learn(ed|ing)?|memori[sz](e|ed|ing)|need|want|where (are|is)) (up )?(for )?(the |all the |these )?(translated |english |spanish |full )?(lyrics?|translation)( up)?
+  match: ["I looked the lyrics up", "I had to look up the lyrics", "when I first read the lyrics", "I was looking for the lyrics", "i had to look at the lyrics to make sure"]
+  no_match: ["the lyrics are so sweet"]
+- pattern: lyrics? (video|videos|vid|sheet|site|website|page|card)|(with|add|turn on) (the )?(lyrics|subtitles|captions)|lyrics (please|pls|plz|anyone|in english)|(english|spanish) lyrics(?! (are|is|hit)(?!\p{L}))
+  match: ["can someone make a lyric video", "add the lyrics at the bottom", "lyrics please"]
+  no_match: ["the lyric goes even harder"]
+- pattern: (sing|singing|sang|scream|screaming|screamed|yell|yelling|know|knew|memori[sz]ed) (along )?(all |every word of )?(of )?(the|these|those) (lyrics|words)|sing.?alongs?|karaoke|sing (it )?along (version|event|release)
+  match: ["make it a sing-along!!!", "a sing along event", "karaoke night", "I couldn't even scream the lyrics to the song"]
+  no_match: ["you can sing right along"]
+- pattern: (do|did|does|don't|dont|didn't|didnt|doesn't|doesnt|never|can't|cant|couldn't|couldnt) (even )?(know|understand|speak|get|catch) (all |any |half )?(of )?(the |a word of the )?(lyrics?|words)
+  match: ["even though i dont understand the lyrics", "didn't know all of the lyrics"]
+  no_match: ["i finally understand the lyrics now and they hurt"]

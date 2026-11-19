@@ -1,0 +1,6 @@
+- pattern: manufactured|(?<!(a|my|the|glaze|labubu) )factory(?! (reset|worker|workers|settings)(?!\p{L}))|factory.?made|assembly.?line|conveyor.?belt|(industry|label|corporate|company|mass|kpop|k-pop) products?|product of (the|an?) (industry|label|machine|company|agency|system)|made in a (lab|factory|boardroom)
+  match: ["It's utterly manufactured... WAKE UP", "another industry product", "pop made on an assembly line"]
+  no_match: ["a factory reset worked", "father of 3 and factory worker", "a whole glaze factory"]
+- pattern: (industry|label|company|corporate|agency|elite|globalist|hollywood|disney|record label|music industry) (puppets?|dolls?|robots?|creations?|projects?|plants?)|(a|just a|nothing but a|she'?s a|he'?s a|they'?re) puppets?(?! state| show(?!\p{L}))|treated as puppets
+  match: ["Shes a puppet and a psyop", "just a puppet of the elite", "an industry puppet"]
+  no_match: ["a puppet state for the US", "the puppet show"]

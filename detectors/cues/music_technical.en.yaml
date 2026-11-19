@@ -1,0 +1,12 @@
+- pattern: synth(s|esizers?|y|wave|pop)?|guitars?|piano|keyboards?|bass(line|lines)?|bass line|808s?|violins?|cello|strings section|saxophone|sax|trumpets|horns section|brass section|flute|accordion|ukulele|harp|marimba|bongos?|congas?|timbales|organ|choir|orchestra(l|tion)?|instrumentation|arrangements?
+  match: ["the synths are so warm", "bass and piano riff", "an 808 that hits"]
+  no_match: ["basso", "the organization"]
+- pattern: drums?|drumming|drum (beat|track|pattern|machine|loop|kit)s?|percussion|percussive|hi.?hats?|high hats|snares?|kick drums?|cymbals?|four on the floor|half.?time (feel|beat|groove|drums)|double.?time|syncopat(ed|ion)|polyrhythm(s|ic)?|backbeat|off.?beat|downbeat|dembow|time signature|(4/4|3/4|6/8|5/4|7/8)|bpm|(the|this|that|slow|fast|slower|faster|same|steady) tempo|tempo (change|changes|switch|shift)s?|(\d+|five|four|three|odd|uneven) bar|bars? (phrase|phrases|loop)|hypermeter|meter
+  match: ["machine drum four on the floor beat", "other than the 5 bar hypermeter", "stock drum track"]
+  no_match: ["the bar was closed", "drummer boy"]
+- pattern: sampl(e|es|ed|ing)|interpolat(e|es|ed|ion|ing)|chopped|pitched (up|down)|auto.?tun(e|ed|ing)|autotun(e|ed|ing)|vocoder|talk ?box|reverb|echo(es|ing)? effect|delay effect|distortion|distorted|compress(ed|ion)|panning|panned|layer(s|ed|ing)?|stacked|muffled|muddy|lo.?fi|acoustic|a cappella|acapella|instrumental (break|section|part|bridge)|sound effects?|riffs?|(production|mixing|mastering) (choices?|quality)|the mix (is|on)|over.?produced|underproduced
+  match: ["Is this a buttons sample??", "a few sound effects thrown in", "her vocals are layered"]
+  no_match: ["for example", "this is so good"]
+- pattern: falsetto|head voice|chest voice|belting|belts|vibrato|melisma|runs and riffs|riffs and runs|vocal (runs?|range|fry|chops|patterns?|delivery|layers?|stacks?|harmon(y|ies))|ad.?libs?|octaves?|register|whisper(s|ing|ed)|breathy|raspy|raspiness|nasal|pitchy|off.?key|out of tune|high notes?|low notes?|harmon(y|ies|ize|ized|izing|ic)|chords?|key ?changes?|keys? of|in the key|(major|minor) (key|chord|scale|mode|third)s?|modulat(e|es|ed|ion|ing)|progressions?|dissonan(t|ce)|counter.?melod(y|ies)|call and response|staccato|legato|crescendo|dynamics|fade(s|d)? out|melodic (line|phrase|contour)|melody line
+  match: ["she flips into head voice on the hook", "the breathy voice", "Oliver Tree vocal patterns", "same four chords"]
+  no_match: ["the voice actors"]

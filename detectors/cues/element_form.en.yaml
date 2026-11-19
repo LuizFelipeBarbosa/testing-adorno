@@ -1,0 +1,25 @@
+- pattern: (pre.?)?chorus(es)?|refrains?|(\d+|two|four|five|eight|sixteen|odd|uneven).?bars?(?! (of chocolate|of soap)(?!\p{L}))|(between|across) (the )?(parts|sections)
+  match: ["the chorus reminds me of an Avril Lavigne song", "ripped off the main chorus", "the pre-chorus", "other than the 5 bar hypermeter", "the uneven breaks between parts"]
+  no_match: ["a chorister"]
+- pattern: (?<!(spider|spider.|bible|scripture|holy) )verses?(?! (movies?|films?|fans?)(?!\p{L}))
+  match: ["except the second verse tho", "the verses are half-time"]
+  no_match: ["across the spider verse", "spider-verse movies", "a bible verse"]
+- pattern: (the|that|this|a|its|second|final|last|first) bridges?(?! (city|street|road)(?!\p{L}))|bridge (section|part)
+  match: ["the plot twist in the bridge", "that bridge though"]
+  no_match: ["2:37 - Anderson Bridge", "a bridges road"]
+- pattern: intros?|(the|that|this|an|its|his|her|their) outros?|interludes?|breakdowns?|build.?ups?|buildups?
+  match: ["La musica del intro", "that outro though", "the build-up into the drop"]
+  no_match: ["introduce", "introspective", "Tudo é para outros públicos", "é outro nível"]
+- pattern: (the|that|this|beat|bass) drop(?!.?dead)|drops? (out|back in)
+  match: ["the drop hits hard", "the bass drops out before the last chorus"]
+  no_match: ["Olivia is drop-dead gorgeous", "a Damn Right MV might drop after that"]
+- pattern: the (very )?(beginning|start|end|ending|opening|middle|last minute|first minute|last seconds|first seconds) of (the|this) (song|track)|(the )?(song|track) (starts|begins|ends|ending)
+  match: ["The end of the song is just so joyful", "the song ends too soon"]
+  no_match: ["at the end of the day", "in the end we all die", "The capybara at the end was so cute"]
+  note: at the end alone mostly locates a moment of the video, so the song must be named
+- pattern: (song )?structure|structured|(first|second|third|last|final|middle|main|rap|slow|quiet|instrumental|piano|dance) (part|section|half)s?|the part (where|when)|parts? of the song
+  match: ["the same structure/pattern", "The Rap part is impressive", "the part where she says"]
+  no_match: ["they were a part of it as children"]
+- pattern: (too|so) short(?! to(?!\p{L}))|minutes? long|longer version|extended version|ends? (so )?abruptly|cut short
+  match: ["way too short", "I need an extended version"]
+  no_match: ["shortly", "Life is too short to hold grudges"]

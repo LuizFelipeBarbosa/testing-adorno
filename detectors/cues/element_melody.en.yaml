@@ -1,0 +1,15 @@
+- pattern: melod(y|ies|ic|ically|ious|iously)
+  match: ["soulfull melodies", "none of the melody or production", "melodically it's simple"]
+  no_match: ["a melodrama"]
+- pattern: (the|enough|no|simple|main) tunes?(?! in(?!\p{L}))
+  match: ["the tune is so catchy", "not enough tune and overproduced"]
+  no_match: ["stay tuned", "Luny Tunes", "Love this tune!!", "tune in tonight"]
+- pattern: tuneful|tuneless|hummable|singable
+  match: ["actually singable songs", "so hummable"]
+  no_match: ["total earworm"]
+- pattern: (catchy|that|this) hook(?! up| me| you)
+  match: ["this hook is so catchy", "that hook though"]
+  no_match: ["hook me up", "hooked", "That line was the hook for me"]
+- pattern: (can|could|easy to|always|just|you can) sing (right )?along
+  match: ["You can sing right along.", "so easy to sing along"]
+  no_match: ["a sing-along event in theaters"]

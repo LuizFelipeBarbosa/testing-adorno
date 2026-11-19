@@ -1,0 +1,6 @@
+- pattern: same (exact )?(\w+ )?(beat|melody|melodies|chords?|progression|riff|bassline|bass line|drum pattern|drums|flow|cadence|hook|instrumental|structure|pattern|vocal patterns?|delivery|piano|synth|chorus|verse|bridge|intro|tempo|key|notes|tune|sample|production|arrangement|pauses)([ /]\w+){0,3} (as|from|like|of|in|except|but)
+  match: ["used the same chords as buttons", "the same structure/pattern except the second verse", "the exact same beat as Buttons"]
+  no_match: ["same here"]
+- pattern: (uses?|used|using|borrows?|borrowed|took|takes|taken|lifted|copied|copies|stole|ripped off|rips off|plagiari[sz]ed|interpolates?|samples?|sampled|sampling) (\w+ ){0,3}(beat|melody|chords?|progression|riff|bassline|bass line|drums|flow|cadence|hook|instrumental|structure|vocal patterns?|piano|synth|chorus|verse|bridge|intro|tempo|notes|tune|sample|pauses|rhythm)|(beat|melody|chords|progression|riff|bassline|flow|instrumental|chorus|hook|intro|piano) (is|are|was|were|sounds?) (\w+ ){0,2}(identical|exactly the same|the same as|similar to|lifted from|taken from|copied from|stolen from|straight from|from)
+  match: ["this plagiarized the beat flow and those pauses", "the melody is identical to What Ever Happened", "Literally ripped off the main chorus"]
+  no_match: ["the chorus is so good"]

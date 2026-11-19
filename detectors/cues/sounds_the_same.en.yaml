@@ -1,0 +1,12 @@
+- pattern: (sounds?|sounding|are|is|all) (exactly |just |pretty much |basically |all |literally )?(the )?(same|alike|identical)
+  match: ["why does all her songs sound the same", "they all sound alike", "it's all the same"]
+  no_match: ["I said the same thing", "same here"]
+- pattern: same (old|exact) (\w+ )?(song|songs|beat|sound|stuff|thing|formula|music|crap|shit|chords?|melody|flow)|same (beat|beats|chords|formula|melody|melodies|sound|stuff|crap|shit|flow|structure|template|progression|instrumental|riff|bassline|cadence)(?! (here|lol)(?!\p{L}))
+  match: ["The same old stuff", "Her music seems to have the same beat", "the exact same sound"]
+  no_match: ["Came here to say the same thing", "same song on repeat"]
+- pattern: (sounds?|sounding|is|like) (just )?(like )?(every|any|all|everything|most|the rest of the) (other|else)( \w+)?|sounds? like (every|any) (\w+ )?(song|pop song|kpop song|radio song)|could be any (\w+ )?song
+  match: ["pop slop that sound like any other mid song from radio", "sounds like every other pop song", "Could be any song on the radio"]
+  no_match: ["better than any other song", "like no other"]
+- pattern: (been|was) done (before|already|a million times|to death)|heard (this|it|that) (a )?(million|thousand|hundred|billion) times|(heard|seen) (this|it) (all )?before|nothing (new|we haven't heard)|same thing over and over|over and over again
+  match: ["It's been done before and with better music", "nothing new here", "I've heard this all before"]
+  no_match: ["I have done it before"]
