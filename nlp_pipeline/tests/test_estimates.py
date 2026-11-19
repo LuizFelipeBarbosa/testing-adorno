@@ -565,8 +565,9 @@ def test_blind_set_draws_the_specified_groups(annotated):
     sheet = pd.read_csv(root / "human/blind_sheet.csv", dtype=str, keep_default_na=False)
     key = pd.read_csv(root / "human/blind_key.csv", dtype=str, keep_default_na=False)
 
-    assert list(sheet.columns) == blind_set.TEXT_COLUMNS + blind_set.LABEL_COLUMNS
-    assert (sheet[blind_set.LABEL_COLUMNS] == "").all().all()
+    label_columns = blind_set.LABEL_COLUMNS + blind_set.SUPPLEMENT_COLUMNS
+    assert list(sheet.columns) == blind_set.TEXT_COLUMNS + label_columns
+    assert (sheet[label_columns] == "").all().all()
     assert len(sheet) == 150 and sheet.item_id.is_unique
     assert set(sheet.item_id) == set(key.item_id)
     strata = dict(zip(frame.item_id, frame.stratum))

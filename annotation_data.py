@@ -1,13 +1,15 @@
 """Load the annotation sample frame and rater labels, validate them, and form consensus codes.
 
 Shared by ``blind_set.py`` and ``estimates.py``. The allowed values below are
-those of ``docs/codebook.md`` (codebook-v1); a label record that departs from
-them in any way is reported, never repaired.
+those of ``docs/codebook.md`` (codebook-v1) and of the five supplement codes in
+``docs/codebook_v2_supplement.md``; a label record that departs from them in
+any way is reported, never repaired.
 """
 
 import json
 from dataclasses import dataclass, field
 from pathlib import Path
+from typing import Callable
 
 import pandas as pd
 
@@ -54,6 +56,28 @@ CODED_FIELDS = (
 )
 ELEMENT_FIELDS = tuple(f"el_{code}" for code in ELEMENT_CODES)
 FLAT_FIELDS = CODED_FIELDS + ELEMENT_FIELDS
+
+# The supplement codes of docs/codebook_v2_supplement.md. Their labels live in
+# ``annotation/labels_v2`` and use the same item_ids and batches as v1.
+SOCIAL_KIND_CODES = (
+    "ROLLCALL_PROMPT", "ROLLCALL_ANSWER", "ORIGIN", "CAMPAIGN", "FANDOM", "NONE",
+)
+INDUSTRY_TALK_CODES = (
+    "CRITIQUE_THIS", "CRITIQUE_OTHER", "CRITIQUE_GENERAL", "NEUTRAL", "NONE",
+)
+FORM_TALK_CODES = ("SECTION", "STRUCTURE", "HARMONY", "NONE")
+YES_NO = (False, True)
+# Allowed values per supplement field; every field is coded for every item.
+SUPPLEMENT_VALUES = {
+    "distinct": YES_NO,
+    "social_kind": SOCIAL_KIND_CODES,
+    "industry_talk": INDUSTRY_TALK_CODES,
+    "form_talk": FORM_TALK_CODES,
+    "voices_pseudo": YES_NO,
+}
+SUPPLEMENT_FIELDS = tuple(SUPPLEMENT_VALUES)
+# Keys of one supplement rater output line, exactly as in the supplement's output format.
+SUPPLEMENT_KEYS = ("item_id", "unsure", *SUPPLEMENT_FIELDS)
 
 
 class _Unresolved:
@@ -107,6 +131,18 @@ def load_pass(directory: Path, is_reply: dict[str, bool], complete: bool) -> Pas
     copies of an item coded more than once are left out of ``records``. With
     ``complete`` every sampled item must be coded.
     """
+    return _load_jsonl_pass(directory, is_reply, complete, LABEL_KEYS, label_errors)
+
+
+def load_supplement_pass(directory: Path, is_reply: dict[str, bool], complete: bool) -> PassLabels:
+    """``load_pass`` for supplement labels (``docs/codebook_v2_supplement.md``)."""
+    return _load_jsonl_pass(directory, is_reply, complete, SUPPLEMENT_KEYS, supplement_label_errors)
+
+
+def _load_jsonl_pass(
+    directory: Path, is_reply: dict[str, bool], complete: bool, keys: tuple,
+    errors_of: Callable[[dict, bool], list[str]],
+) -> PassLabels:
     result = PassLabels()
     by_item: dict[str, list[tuple[str, dict]]] = {}
     mentioned = set()  # item_ids on any line, valid or not
@@ -117,7 +153,7 @@ def load_pass(directory: Path, is_reply: dict[str, bool], complete: bool) -> Pas
                 continue
             result.lines_read += 1
             location = f"{directory.name}/{path.name}:{number}"
-            problems, record = _parse_line(line, is_reply)
+            problems, record = _parse_line(line, is_reply, keys, errors_of)
             if isinstance(record, dict):
                 mentioned.add(record.get("item_id"))
             if problems:
@@ -184,6 +220,49 @@ def label_errors(record: dict, is_reply: bool) -> list[str]:
     return errors
 
 
+def supplement_label_errors(record: dict, is_reply: bool) -> list[str]:
+    """Departures from the supplement's allowed values.
+
+    Every supplement field must be present with an allowed value; the yes/no
+    fields must be JSON booleans. ROLLCALL_ANSWER is defined as "a reply under
+    such a prompt", so a top-level comment cannot have it. ``unsure`` is checked
+    only when present (the human sheet has none).
+    """
+    errors = []
+    for name, allowed in SUPPLEMENT_VALUES.items():
+        value = record.get(name)
+        if allowed == YES_NO:
+            if not isinstance(value, bool):
+                errors.append(f"{name}={value!r} is not true/false")
+        elif not isinstance(value, str) or value not in allowed:
+            errors.append(f"{name}={value!r} not in {list(allowed)}")
+    if not is_reply and record.get("social_kind") == "ROLLCALL_ANSWER":
+        errors.append("social_kind='ROLLCALL_ANSWER' is only for replies")
+    if "unsure" in record and not isinstance(record["unsure"], bool):
+        errors.append(f"unsure={record['unsure']!r} is not true/false")
+    return errors
+
+
+def allowed_values(field: str, is_reply: bool) -> tuple:
+    """Every value a consensus field (v1 flat field or supplement field) may take for an item."""
+    if field.startswith("el_") or field == "attacks_person":
+        return (False, True)
+    if field in ("parent_stance", "relation") and not is_reply:
+        return (None,)
+    if field in SUPPLEMENT_VALUES:
+        return SUPPLEMENT_VALUES[field]
+    return {
+        "object": OBJECT_CODES,
+        "mode": MODE_CODES,
+        "mode2": (None, *MODE_CODES),
+        "music": MUSIC_LEVELS,
+        "stance": STANCE_CODES,
+        "form": (None, *FORM_CODES),
+        "parent_stance": STANCE_CODES,
+        "relation": RELATION_CODES,
+    }[field]
+
+
 def flatten(record: dict) -> dict:
     """One value per consensus field; each element code becomes a yes/no field."""
     flat = {name: record.get(name) for name in CODED_FIELDS}
@@ -201,11 +280,40 @@ def consensus(
     with A or B gives that value ("third_pass"). Otherwise the field is
     ``UNRESOLVED``. A pass missing for an item never agrees with anything.
     """
+    return _consensus(item_ids, (pass_a, pass_b, pass_c), flatten, FLAT_FIELDS)
+
+
+def supplement_codes(record: dict) -> dict:
+    """The five supplement fields of a supplement record (``unsure`` is not a code)."""
+    return {name: record[name] for name in SUPPLEMENT_FIELDS}
+
+
+def supplement_consensus(
+    item_ids, pass_a: dict, pass_b: dict, pass_c: dict
+) -> tuple[dict[str, dict], dict[str, dict]]:
+    """``consensus`` for the supplement fields, by the same rule."""
+    return _consensus(item_ids, (pass_a, pass_b, pass_c), supplement_codes, SUPPLEMENT_FIELDS)
+
+
+def supplement_disagreement_items(pass_a: dict, pass_b: dict, item_ids) -> set[str]:
+    """Items where the supplement passes A and B differ on any field (or either is missing)."""
+    return {
+        item_id
+        for item_id in item_ids
+        if item_id not in pass_a
+        or item_id not in pass_b
+        or supplement_codes(pass_a[item_id]) != supplement_codes(pass_b[item_id])
+    }
+
+
+def _consensus(
+    item_ids, passes: tuple[dict, dict, dict], codes_of: Callable[[dict], dict], fields: tuple
+) -> tuple[dict[str, dict], dict[str, dict]]:
     values, sources = {}, {}
     for item_id in item_ids:
-        codings = [flatten(p[item_id]) if item_id in p else None for p in (pass_a, pass_b, pass_c)]
+        codings = [codes_of(p[item_id]) if item_id in p else None for p in passes]
         item_values, item_sources = {}, {}
-        for name in FLAT_FIELDS:
+        for name in fields:
             a, b, c = (coding[name] if coding else _MISSING for coding in codings)
             if a is not _MISSING and a == b:
                 item_values[name], item_sources[name] = a, "agreement"
@@ -231,7 +339,10 @@ def disagreement_items(pass_a: dict, pass_b: dict, item_ids) -> set[str]:
 _MISSING = object()
 
 
-def _parse_line(line: str, is_reply: dict[str, bool]) -> tuple[list[str], dict | None]:
+def _parse_line(
+    line: str, is_reply: dict[str, bool], expected_keys: tuple,
+    errors_of: Callable[[dict, bool], list[str]],
+) -> tuple[list[str], dict | None]:
     try:
         record = json.loads(line)
     except json.JSONDecodeError as error:
@@ -239,11 +350,11 @@ def _parse_line(line: str, is_reply: dict[str, bool]) -> tuple[list[str], dict |
     if not isinstance(record, dict):
         return ["not a JSON object"], None
     keys = set(record)
-    if keys != set(LABEL_KEYS):
-        missing, extra = sorted(set(LABEL_KEYS) - keys), sorted(keys - set(LABEL_KEYS))
+    if keys != set(expected_keys):
+        missing, extra = sorted(set(expected_keys) - keys), sorted(keys - set(expected_keys))
         return [f"keys differ from the codebook (missing {missing}, unexpected {extra})"], record
     item_id = record["item_id"]
     if item_id not in is_reply:
         return [f"item_id {item_id!r} is not in the sample"], None
-    errors = label_errors(record, is_reply[item_id])
+    errors = errors_of(record, is_reply[item_id])
     return [f"item {item_id}: {error}" for error in errors], record

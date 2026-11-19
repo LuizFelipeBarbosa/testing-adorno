@@ -6,6 +6,13 @@ and writes ``reports/results.json``. Passes A and B are required; pass C, the
 human blind labels and the MUSIC audit are optional and their absence is
 recorded in ``meta.inputs_present``.
 
+Supplement. When ``annotation/labels_v2`` exists (the five codes of
+docs/codebook_v2_supplement.md), a top-level ``supplement`` key is added and no
+other key changes: consensus resolution, weighted distributions, agreement
+(A vs B, and the human's supplement columns against consensus) and the weighted
+prevalence of each concept's yardstick (yardstick.py). Absent batches are
+listed; ``--skip-supplement`` ignores the supplement labels entirely.
+
 Prevalence. For a domain D and indicator Y, each stratum h contributes the
 cells {in D and Y, in D and not Y, outside D}. A sampled stratum gets a
 Dirichlet posterior with Jeffreys prior (0.5 per cell) over its observed
@@ -37,6 +44,7 @@ import numpy as np
 import pandas as pd
 from scipy.stats import beta
 
+import yardstick
 from annotation_data import (
     ANNOTATION_DIR,
     CRITICAL_STANCES,
@@ -52,8 +60,12 @@ from annotation_data import (
     RELATION_CODES,
     ROOT,
     STANCE_CODES,
+    SUPPLEMENT_FIELDS,
+    SUPPLEMENT_VALUES,
     UNRESOLVED,
+    YES_NO,
     PassLabels,
+    allowed_values,
     consensus,
     disagreement_items,
     flatten,
@@ -61,6 +73,11 @@ from annotation_data import (
     load_frame,
     load_pass,
     load_strata,
+    load_supplement_pass,
+    supplement_codes,
+    supplement_consensus,
+    supplement_disagreement_items,
+    supplement_label_errors,
 )
 
 DEFAULT_SEED = 20261118
@@ -140,6 +157,7 @@ def main(argv: list[str] | None = None) -> None:
     )
     audit = _load_music_audit(args.annotation_dir / "human", labels)
     validation = _validation(inputs, audit, args.allow_invalid)
+    supplement = None if args.skip_supplement else _supplement_section(args, inputs, labels)
 
     estimator = _Estimator(_item_table(inputs.frame, labels), inputs.design, args.seed, args.draws)
     agreement = _agreement(inputs, labels, args.seed, args.bootstrap)
@@ -153,6 +171,8 @@ def main(argv: list[str] | None = None) -> None:
         "music_audit": _music_audit(estimator, audit),
         "regex_baseline": _regex_baseline(estimator),
     }
+    if supplement is not None:
+        results["supplement"] = supplement
     args.output.parent.mkdir(parents=True, exist_ok=True)
     text = json.dumps(results, indent=2, ensure_ascii=False, default=_json_default)
     args.output.write_text(text + "\n", encoding="utf-8")
@@ -174,6 +194,10 @@ def _parse_args(argv: list[str] | None) -> argparse.Namespace:
     parser.add_argument(
         "--allow-invalid", action="store_true",
         help="drop invalid records (reported) instead of stopping",
+    )
+    parser.add_argument(
+        "--skip-supplement", action="store_true",
+        help="ignore annotation/labels_v2 and the human's supplement columns (v1 results only)",
     )
     args = parser.parse_args(argv)
     if args.draws < MIN_DRAWS:
@@ -235,7 +259,25 @@ def _load_inputs(args: argparse.Namespace) -> _Inputs:
 
 
 def _load_human(human_dir: Path, frame: pd.DataFrame) -> _Human | None:
-    """Parse the human's filled-in blind sheet against blind_key.csv."""
+    """Parse the v1 columns of the human's filled-in blind sheet against blind_key.csv."""
+    return _read_human_sheet(
+        human_dir, frame, HUMAN_LABEL_COLUMNS, _human_record, label_errors, flatten
+    )
+
+
+def _load_human_supplement(human_dir: Path, frame: pd.DataFrame) -> _Human | None:
+    """Parse the supplement columns of the same sheet, as strictly as the v1 columns."""
+    return _read_human_sheet(
+        human_dir, frame, SUPPLEMENT_FIELDS, _human_supplement_record, supplement_label_errors,
+        supplement_codes,
+    )
+
+
+def _read_human_sheet(
+    human_dir: Path, frame: pd.DataFrame, columns: tuple, to_record: Callable[[dict], dict],
+    errors_of: Callable[[dict, bool], list[str]], codes_of: Callable[[dict], dict],
+) -> _Human | None:
+    """Rows coded in ``columns`` become records checked by ``errors_of``; every key item must be."""
     labels_path, key_path = human_dir / "blind_labels.csv", human_dir / "blind_key.csv"
     if not labels_path.exists():
         return None
@@ -244,7 +286,7 @@ def _load_human(human_dir: Path, frame: pd.DataFrame) -> _Human | None:
     key = pd.read_csv(key_path, dtype=str, keep_default_na=False)
     key["selection_probability"] = key.selection_probability.astype(float)
     sheet = pd.read_csv(labels_path, dtype=str, keep_default_na=False)
-    absent = [column for column in ("item_id", *HUMAN_LABEL_COLUMNS) if column not in sheet]
+    absent = [column for column in ("item_id", *columns) if column not in sheet]
     if absent:
         raise SystemExit(f"{labels_path} lacks columns {absent}")
 
@@ -259,14 +301,14 @@ def _load_human(human_dir: Path, frame: pd.DataFrame) -> _Human | None:
             violations.append(f"{where} is not in blind_key.csv")
         elif counts[item_id] > 1:
             problem_items.add(item_id)
-        elif any(row[column].strip() for column in HUMAN_LABEL_COLUMNS):
-            record = _human_record(row)
-            errors = label_errors(record, is_reply[item_id])
+        elif any(row[column].strip() for column in columns):
+            record = to_record(row)
+            errors = errors_of(record, is_reply[item_id])
             if errors:
                 problem_items.add(item_id)
                 violations += [f"{where}: {error}" for error in errors]
             else:
-                labels[item_id] = flatten(record)
+                labels[item_id] = codes_of(record)
     violations += [f"blind_labels.csv: item {i} appears {counts[i]} times"
                    for i in sorted(i for i in problem_items if counts[i] > 1)]
     uncoded = sorted(key_items - set(labels) - problem_items)
@@ -298,6 +340,18 @@ def _human_record(row: dict) -> dict:
     }
 
 
+def _human_supplement_record(row: dict) -> dict:
+    """A supplement-format record from a sheet row, forgiving case as ``_human_record`` does."""
+    record = {}
+    for name, allowed in SUPPLEMENT_VALUES.items():
+        text = row[name].strip()
+        if allowed == YES_NO:
+            record[name] = _BOOLEAN_WORDS.get(text.lower(), text)
+        else:
+            record[name] = text.upper() or None
+    return record
+
+
 def _load_music_audit(human_dir: Path, labels: dict[str, dict]) -> _Audit | None:
     """The author's yes/no check of every item whose consensus MUSIC is 2 or 3."""
     path = human_dir / "music_audit.csv"
@@ -327,8 +381,17 @@ def _load_music_audit(human_dir: Path, labels: dict[str, dict]) -> _Audit | None
 
 def _validation(inputs: _Inputs, audit: _Audit | None, allow_invalid: bool) -> dict:
     """Stop on any violation unless --allow-invalid; otherwise report what was dropped."""
+    sheets = {"human_blind_labels": inputs.human, "music_audit": audit}
+    return _checked_report(inputs.passes, sheets, allow_invalid)
+
+
+def _checked_report(
+    passes: dict[str, PassLabels | None], sheets: dict, allow_invalid: bool,
+    notes: tuple[str, ...] = (),
+) -> dict:
+    """Violations per source; any violation stops the run (``notes`` printed) unless allowed."""
     report = {"allow_invalid": allow_invalid}
-    for name, labels in inputs.passes.items():
+    for name, labels in passes.items():
         if labels is not None:
             report[name] = {
                 "records_read": labels.lines_read,
@@ -336,7 +399,7 @@ def _validation(inputs: _Inputs, audit: _Audit | None, allow_invalid: bool) -> d
                 "violations": len(labels.violations),
                 "examples": labels.violations[:50],
             }
-    for name, part in (("human_blind_labels", inputs.human), ("music_audit", audit)):
+    for name, part in sheets.items():
         if part is not None:
             report[name] = {
                 "rows_read": part.rows_read,
@@ -349,6 +412,8 @@ def _validation(inputs: _Inputs, audit: _Audit | None, allow_invalid: bool) -> d
         for name, entry in report.items():
             if isinstance(entry, dict) and entry["violations"]:
                 print(f"[{name}]\n" + "\n".join(entry["examples"]), file=sys.stderr)
+        for note in notes:
+            print(note, file=sys.stderr)
         raise SystemExit(1)
     report["violations_total"] = total
     return report
@@ -516,25 +581,9 @@ def _possible_states(item: dict, frame: Predicate, domain: Predicate, indicator:
         try:
             states.add((_TRUE if indicator(view) else _FALSE) if domain(view) else _OUT)
         except _NeedsValue as need:
-            pending += [{**filled, need.field: v} for v in _allowed(need.field, item["is_reply"])]
+            values = allowed_values(need.field, item["is_reply"])
+            pending += [{**filled, need.field: v} for v in values]
     return states
-
-
-def _allowed(field: str, is_reply: bool) -> tuple:
-    if field.startswith("el_") or field == "attacks_person":
-        return (False, True)
-    if field in ("parent_stance", "relation") and not is_reply:
-        return (None,)
-    return {
-        "object": OBJECT_CODES,
-        "mode": MODE_CODES,
-        "mode2": (None, *MODE_CODES),
-        "music": MUSIC_LEVELS,
-        "stance": STANCE_CODES,
-        "form": (None, *FORM_CODES),
-        "parent_stance": STANCE_CODES,
-        "relation": RELATION_CODES,
-    }[field]
 
 
 # --- Domains and indicators ------------------------------------------------
@@ -1138,16 +1187,36 @@ def _agreement(inputs: _Inputs, labels: dict[str, dict], seed: int, replicates: 
     }
     if inputs.human is None:
         return section
-    weights = dict(zip(inputs.frame.item_id, inputs.frame.weight))
-    key = inputs.human.key[inputs.human.key.item_id.isin(inputs.human.labels)]
+    section["human_vs_consensus"].update(_human_vs_consensus(
+        "human_vs_consensus", inputs.frame, inputs.human, labels, DIMENSIONS, seed, replicates
+    ))
+    section["human_vs_consensus"]["notes"] = _HUMAN_AGREEMENT_NOTES
+    return section
+
+
+_HUMAN_AGREEMENT_NOTES = (
+    "Rows are the human, columns the consensus. 'probability' is the 110-item probability "
+    "subsample (headline), 'probability_weighted' weights it by corpus weight / selection "
+    "probability with a bootstrap stratified by design stratum, 'all' is the whole blind set."
+)
+
+
+def _human_vs_consensus(
+    key_prefix: str, frame: pd.DataFrame, human: _Human, labels: dict[str, dict],
+    dimensions: dict, seed: int, replicates: int,
+) -> dict:
+    """Human against consensus on the probability items (plain and weighted) and on all items."""
+    weights = dict(zip(frame.item_id, frame.weight))
+    key = human.key[human.key.item_id.isin(human.labels)]
     probability = key[key.group == "probability"]
+    section = {}
     for set_name, rows, weighted in (
         ("probability", probability, False),
         ("probability_weighted", probability, True),
         ("all", key, False),
     ):
         item_ids = list(rows.item_id)
-        pairs = [(inputs.human.labels[i], labels[i]) for i in item_ids]
+        pairs = [(human.labels[i], labels[i]) for i in item_ids]
         if weighted:
             design_weights = (
                 np.array([weights[i] for i in item_ids]) / rows.selection_probability.to_numpy()
@@ -1155,27 +1224,22 @@ def _agreement(inputs: _Inputs, labels: dict[str, dict], seed: int, replicates: 
             groups = pd.factorize(rows.stratum)[0]
         else:
             design_weights, groups = np.ones(len(item_ids)), np.zeros(len(item_ids), dtype=int)
-        section["human_vs_consensus"][set_name] = _compare_set(
-            f"human_vs_consensus.{set_name}", pairs, np.asarray(design_weights, dtype=float),
-            groups, seed, replicates, human=True,
+        section[set_name] = _compare_set(
+            f"{key_prefix}.{set_name}", pairs, np.asarray(design_weights, dtype=float),
+            groups, seed, replicates, human=True, dimensions=dimensions,
         )
-    section["human_vs_consensus"]["notes"] = (
-        "Rows are the human, columns the consensus. 'probability' is the 110-item probability "
-        "subsample (headline), 'probability_weighted' weights it by corpus weight / selection "
-        "probability with a bootstrap stratified by design stratum, 'all' is the whole blind set."
-    )
     return section
 
 
 def _compare_set(
     key: str, pairs: list, weights: np.ndarray, groups: np.ndarray, seed: int,
-    replicates: int, human: bool,
+    replicates: int, human: bool, dimensions: dict = DIMENSIONS,
 ) -> dict:
     return {
         name: _compare(dimension, pairs, weights, groups,
                        np.random.default_rng([seed, _stable_int(f"{key}.{name}")]),
                        replicates, human)
-        for name, dimension in DIMENSIONS.items()
+        for name, dimension in dimensions.items()
     }
 
 
@@ -1325,20 +1389,205 @@ def _category_name(category) -> str:
     return str(category).lower() if isinstance(category, bool) else str(category)
 
 
+# --- Supplement codes (docs/codebook_v2_supplement.md) ----------------------
+
+
+@dataclass
+class _SupplementInputs:
+    passes: dict[str, PassLabels | None]
+    batches_absent: dict[str, list[str]]  # pass -> rater batch files with no label file yet
+    human: _Human | None
+
+
+def _supplement_dimensions() -> dict[str, _Dimension]:
+    """Each supplement field; a multi-category field also gets one yes/no dimension per value."""
+    dimensions = {}
+    for field, values in SUPPLEMENT_VALUES.items():
+        if values == YES_NO:
+            dimensions[field] = _Dimension(_YES_NO, _field_value(field), True)
+            continue
+        dimensions[field] = _Dimension(values, _field_value(field))
+        for code in values:
+            is_code = _field_value(field, lambda value, code=code: value == code)
+            dimensions[f"{field}_{code}"] = _Dimension(_YES_NO, is_code, True)
+    return dimensions
+
+
+SUPPLEMENT_DIMENSIONS = _supplement_dimensions()
+
+
+def _supplement_section(
+    args: argparse.Namespace, inputs: _Inputs, labels: dict[str, dict]
+) -> dict | None:
+    """The ``supplement`` key of results.json, or None when there are no supplement labels."""
+    supplement = _load_supplement(args.annotation_dir, inputs.frame)
+    if supplement is None:
+        return None
+    validation = _supplement_validation(supplement, args.allow_invalid)
+    records = {
+        name: pass_labels.records if pass_labels else {}
+        for name, pass_labels in supplement.passes.items()
+    }
+    item_ids = list(inputs.frame.item_id)
+    codes, sources = supplement_consensus(
+        item_ids, records["pass_a"], records["pass_b"], records["pass_c"]
+    )
+    combined = {item: {**labels[item], **codes[item]} for item in item_ids}
+    estimator = _Estimator(
+        _item_table(inputs.frame, combined), inputs.design, args.seed, args.draws
+    )
+    return {
+        "inputs": _supplement_inputs(supplement),
+        "validation": validation,
+        "consensus": _supplement_consensus_summary(item_ids, sources, records),
+        "distributions": _supplement_distributions(estimator),
+        "agreement": _supplement_agreement(
+            supplement, inputs.frame, records, codes, args.seed, args.bootstrap
+        ),
+        "concept_yardsticks": _concept_yardsticks(estimator),
+    }
+
+
+def _load_supplement(annotation_dir: Path, frame: pd.DataFrame) -> _SupplementInputs | None:
+    """Supplement passes A, B (required, complete) and C (optional), and the human's columns."""
+    labels_dir = annotation_dir / "labels_v2"
+    if not labels_dir.is_dir():
+        return None
+    is_reply = dict(zip(frame.item_id, frame.is_reply))
+    rater_batches = _batch_names(annotation_dir / "batches" / "pass_a")
+    expected = {
+        "pass_a": rater_batches,
+        "pass_b": rater_batches,
+        "pass_c": _batch_names(annotation_dir / "batches_v2" / "pass_c"),
+    }
+    passes, absent = {}, {}
+    for name, required in (("pass_a", True), ("pass_b", True), ("pass_c", False)):
+        directory = labels_dir / name
+        if directory.is_dir():
+            passes[name] = load_supplement_pass(directory, is_reply, complete=required)
+        elif required:
+            passes[name] = PassLabels(violations=[f"labels_v2/{name}: directory not found"])
+        else:
+            passes[name] = None
+        absent[name] = sorted(expected[name] - _batch_names(directory))
+    human = _load_human_supplement(annotation_dir / "human", frame)
+    return _SupplementInputs(passes=passes, batches_absent=absent, human=human)
+
+
+def _batch_names(directory: Path) -> set[str]:
+    return {path.name for path in directory.glob("*.jsonl")} if directory.is_dir() else set()
+
+
+def _supplement_validation(supplement: _SupplementInputs, allow_invalid: bool) -> dict:
+    notes = tuple(
+        f"labels_v2/{name}: batches absent: {', '.join(batches)}"
+        for name, batches in supplement.batches_absent.items()
+        if batches and name != "pass_c"
+    ) + ("Use --skip-supplement to compute the v1 results only.",)
+    sheets = {"human_blind_labels": supplement.human}
+    return _checked_report(supplement.passes, sheets, allow_invalid, notes)
+
+
+def _supplement_inputs(supplement: _SupplementInputs) -> dict:
+    return {
+        "labels_read": {
+            name: None if labels is None else {
+                "files": labels.files,
+                "records_read": labels.lines_read,
+                "valid_records": len(labels.records),
+            }
+            for name, labels in supplement.passes.items()
+        },
+        "batches_absent": supplement.batches_absent,
+        "pass_c": supplement.passes["pass_c"] is not None,
+        "human_blind_labels": supplement.human is not None,
+        "codebook_v2_supplement_sha256": _sha256(ROOT / "docs/codebook_v2_supplement.md"),
+        "concepts_sha256": _sha256(ROOT / "docs/concepts.md"),
+    }
+
+
+def _supplement_consensus_summary(
+    item_ids: list, sources: dict[str, dict], records: dict[str, dict]
+) -> dict:
+    disagreeing = supplement_disagreement_items(records["pass_a"], records["pass_b"], item_ids)
+    third = set(records["pass_c"])
+    return {
+        "items": len(item_ids),
+        "items_with_any_unresolved_field": sum(
+            any(source == "unresolved" for source in sources[item].values()) for item in item_ids
+        ),
+        "fields": _resolution_by_field(sources, item_ids, SUPPLEMENT_FIELDS),
+        "pass_c": {
+            "items_where_a_and_b_disagree": len(disagreeing),
+            "of_which_coded_in_pass_c": len(disagreeing & third),
+            "pass_c_items_where_a_and_b_agree": len(third - disagreeing),
+        },
+    }
+
+
+def _supplement_distributions(estimator: _Estimator) -> dict:
+    """Per domain: the share true of each yes/no field, the share of each value otherwise."""
+    section = {}
+    for name, frame in DOMAINS.items():
+        section[name] = {}
+        for field, values in SUPPLEMENT_VALUES.items():
+            shown = (True,) if values == YES_NO else values
+            section[name][field] = {
+                _category_name(value): estimator.share(
+                    f"supplement.distributions.{name}.{field}.{_category_name(value)}",
+                    f"Share of {name} with {field} = {_category_name(value)}",
+                    frame, _everything, _equals(field, value),
+                )
+                for value in shown
+            }
+    return section
+
+
+def _supplement_agreement(
+    supplement: _SupplementInputs, frame: pd.DataFrame, records: dict[str, dict],
+    codes: dict[str, dict], seed: int, replicates: int,
+) -> dict:
+    pass_a, pass_b = records["pass_a"], records["pass_b"]
+    both = sorted(set(pass_a) & set(pass_b))
+    pairs = [(supplement_codes(pass_a[i]), supplement_codes(pass_b[i])) for i in both]
+    section = {
+        "a_vs_b": _compare_set(
+            "supplement.a_vs_b", pairs, np.ones(len(both)), np.zeros(len(both), dtype=int),
+            seed, replicates, human=False, dimensions=SUPPLEMENT_DIMENSIONS,
+        ),
+        "human_vs_consensus": {"available": supplement.human is not None},
+    }
+    if supplement.human is None:
+        return section
+    section["human_vs_consensus"].update(_human_vs_consensus(
+        "supplement.human_vs_consensus", frame, supplement.human, codes, SUPPLEMENT_DIMENSIONS,
+        seed, replicates,
+    ))
+    section["human_vs_consensus"]["notes"] = _HUMAN_AGREEMENT_NOTES
+    return section
+
+
+def _concept_yardsticks(estimator: _Estimator) -> dict:
+    """Weighted prevalence of each concept's yardstick (yardstick.py) in each domain."""
+    concepts = {}
+    for concept, predicate in yardstick.PREDICATES.items():
+        concepts[concept] = {"yardstick": yardstick.DEFINITIONS[concept]}
+        for name, frame in DOMAINS.items():
+            concepts[concept][name] = estimator.share(
+                f"supplement.concept_yardsticks.{concept}.{name}",
+                f"Share of {name} meeting the yardstick of concept {concept}",
+                frame, _everything, predicate,
+            )
+    return {"concepts": concepts, "not_expressible": dict(yardstick.NOT_EXPRESSIBLE)}
+
+
 # --- Summaries and output ---------------------------------------------------
 
 
 def _consensus_summary(inputs: _Inputs, sources: dict[str, dict]) -> dict:
     item_ids = list(inputs.frame.item_id)
     total = len(item_ids)
-    fields = {}
-    for name in FLAT_FIELDS:
-        counts = Counter(sources[item][name] for item in item_ids)
-        fields[name] = {
-            **{kind: counts.get(kind, 0) for kind in ("agreement", "third_pass", "unresolved")},
-            **{f"share_{kind}": _num(counts.get(kind, 0) / total)
-               for kind in ("agreement", "third_pass", "unresolved")},
-        }
+    fields = _resolution_by_field(sources, item_ids, FLAT_FIELDS)
     pass_a, pass_b = inputs.passes["pass_a"].records, inputs.passes["pass_b"].records
     pass_c = inputs.passes["pass_c"]
     disagreeing = disagreement_items(pass_a, pass_b, item_ids)
@@ -1356,6 +1605,20 @@ def _consensus_summary(inputs: _Inputs, sources: dict[str, dict]) -> dict:
             "pass_c_items_where_a_and_b_agree": len(third - disagreeing),
         },
     }
+
+
+def _resolution_by_field(sources: dict[str, dict], item_ids: list, fields: tuple) -> dict:
+    """How each field's consensus was reached: counts and shares over all items."""
+    total = len(item_ids)
+    resolution = {}
+    for name in fields:
+        counts = Counter(sources[item][name] for item in item_ids)
+        resolution[name] = {
+            **{kind: counts.get(kind, 0) for kind in ("agreement", "third_pass", "unresolved")},
+            **{f"share_{kind}": _num(counts.get(kind, 0) / total)
+               for kind in ("agreement", "third_pass", "unresolved")},
+        }
+    return resolution
 
 
 def _meta(args: argparse.Namespace, inputs: _Inputs, audit: _Audit | None) -> dict:

@@ -13,7 +13,9 @@
 
 An item is eligible if both passes' ``language`` is one the human reads or
 ``und``. Outputs go to ``annotation/human/``: ``blind_sheet.csv`` (shuffled, no
-labels, strata or groups) and ``blind_key.csv`` (not for the human).
+labels, strata or groups; an empty column for each v1 code and each supplement
+code of docs/codebook_v2_supplement.md) and ``blind_key.csv`` (not for the human).
+The draw uses only the v1 passes, so adding columns leaves the drawn items unchanged.
 
 ``--music-audit`` instead writes ``music_audit_sheet.csv``: every item whose
 consensus MUSIC is 2 or 3 (passes A, B and C if present), for the non-blind check.
@@ -30,6 +32,7 @@ from annotation_data import (
     ANNOTATION_DIR,
     CRITICAL_STANCES,
     REGEX_STRATUM,
+    SUPPLEMENT_FIELDS,
     consensus,
     load_frame,
     load_items,
@@ -43,6 +46,7 @@ LABEL_COLUMNS = [
     "object", "mode", "music", "elements", "stance", "form", "attacks_person",
     "parent_stance", "relation",
 ]
+SUPPLEMENT_COLUMNS = list(SUPPLEMENT_FIELDS)
 KEY_COLUMNS = ["item_id", "group", "stratum", "selection_probability"]
 _STREAMS = {"allocation": 0, "probability": 1, "targeted": 2, "fill": 3, "shuffle": 4}
 
@@ -184,7 +188,7 @@ def _write_blind_files(key: pd.DataFrame, items: dict, output_dir: Path, seed: i
     output_dir.mkdir(parents=True, exist_ok=True)
     order = _rng(seed, "shuffle").permutation(len(key))
     sheet = _text_rows(key.item_id.iloc[order], items)
-    for column in LABEL_COLUMNS:
+    for column in LABEL_COLUMNS + SUPPLEMENT_COLUMNS:
         sheet[column] = ""
     _write_csv(sheet, output_dir / "blind_sheet.csv")
     _write_csv(key.sort_values("item_id"), output_dir / "blind_key.csv")
