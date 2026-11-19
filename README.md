@@ -1,57 +1,83 @@
 # Testing Adorno
 
-## The question and the answer so far
+## The question and the short answer
 
 Theodor Adorno described popular-music listeners as hearing by recognition, using music as a "social cement" and saying almost nothing about the music itself ("On Popular Music", 1941; "A Social Critique of Radio Music", 1945). This project asks whether **84,816 stored YouTube comments on 15 songs first released in 2025** look like that, and whether they could have shown him wrong.
 
-**Provisional answer.** Measured on a stratified sample of 1,999 coded comments, about 1 top-level comment in 200 says anything specific about how the music sounds. Nine in ten positive comments mention no musical feature. A third are emotional release or belonging, and about 2% argue anything. Criticism exists (3.6%), and half of it is bare dislike. That matches Adorno's description, but the match is cheap: his account absorbs almost any pattern of comments, and only two of his statements could have been contradicted here. Neither clearly was. The project's original hypothesis, that critical comments would count against him, misread him, because he never says such comments are impossible. All of these figures come from LLM raters' consensus. The author's blind human coding, which every verdict must pass, is not done yet.
+**Short answer, provisional.** On a stratified sample of 1,999 coded comments, the comment sections are mostly praise that names nothing musical, and belonging: about half of top-level comments with words are positive and name no feature of the music, 49.2% (45.2–53.2%), and saying anything specific about how the music sounds is about one top-level comment in two hundred, 0.52% (0.22–1.33%). Adorno's account fits this, but the fit is cheap, because his essay explains enthusiasm, criticism and mockery alike; of the two statements comments could contradict, "rarely or never about harmony and form" fits (0.06% (0.03–0.54%), a post hoc test) and "mainly about melody" does not. Commenters do voice his critique, rarely (at least 261 comments say the music is samey or copied); fans do turn on critics, though the pre-set test did not reach a verdict; conversations did not become critical; and of the regex detectors scored on held-out data, only the roll-call detector met the bar for corpus-wide counts.
 
-Read [`reports/findings.md`](reports/findings.md) for the full statement of results, verdict by verdict, with intervals and limits.
+Read [`reports/findings.md`](reports/findings.md) for the full statement of results, verdict by verdict, with intervals, departures from the pre-set rules and limits. A draft article for a general reader is in [`article/`](article/) (`adorno-culture-industry-youtube.md`, with its table of sourced numbers `numbers.json`); it is in progress. The [earlier published essay](https://github.com/LuizFelipeBarbosa/portfolio-website/blob/main/content/articles/adorno-culture-industry-youtube.md) rests on the retired regex baseline; section 1 of [`reports/claims_ledger.md`](reports/claims_ledger.md) audits it.
 
-## The regex classifier is a retired baseline
+## Status
 
-The project started with a six-label regular-expression classifier (`nlp_pipeline/`, run by `analysis.py`). It matched 269 of the 84,816 comments (0.32%), with 272 label assignments, and those numbers still reproduce. Coding every one of its matches showed that it did not measure what its labels claim. The five critique labels are right 55% of the time and find about 5% (interval 3.0–6.3%) of the corpus's negative or mixed comments about the song or artist. Its "counter-evidence" label, `FORMAL_RESISTANCE`, matched 166 comments, and none of them says anything specific about the music. The classifier is kept, and measured, as a baseline. Its defects are listed in [`reports/pipeline_defects.md`](reports/pipeline_defects.md).
+**Model-coded, human checks pending, nothing validated yet.** Every figure was coded by a language model and has not been checked by a person. The owner's blind codes on 150 comments are not in, so no result has passed the human agreement check the rules require; the MUSIC audit, the circularity check of the roll-call detector, the confirmation of the 823 verified rare-concept instances and the check of the radio-essay quotations are pending too. Until the blind sheet is in, describe every figure as "coded by a model, not yet checked by a person". Verdicts can still change: a rule whose governing code has κ below 0.4 becomes "not reportable".
 
 ## Layout
 
 ```text
-testing-adorno.ipynb      Notebook: Part 1 walks through the regex baseline, Part 2 presents the validated results
-analysis.py               Regex baseline CLI: summary, ID-safe matched-comment reports, figures
-figures.py                Baseline figures and the shared plot style
-nlp_pipeline/             Ingestion, preprocessing, regex rules (regex_rules.yaml, labels.yaml) and all unit tests
-standardization.py        Corpus-wide duplicate and template measures
-sampling.py               Stratified probability sample, pilot set and rater batches
-make_pass_c.py            Third-pass rater batches for items where passes A and B disagree
-blind_set.py              The 150-item blind set and the MUSIC audit sheet for human coding
-annotation_data.py        Shared loading, validation and consensus code for the annotation files
-estimates.py              Weighted estimates, rater agreement and rule verdicts
-collect_comments.py       Optional live scrape; not part of reproduction
-data/                     Frozen corpus comments_merged.json (Git LFS) and song list youtube_urls.csv
-docs/                     codebook.md (frozen, git tag codebook-v1), decision_rules.md,
-                          decision_rules_addendum.md, adorno_claims.md (every Adorno quotation and claim)
-annotation/               sample_frame.csv, strata.json, batches/, labels/pass_a|pass_b|pass_c,
-                          pilot/, human/, rater_instructions.md, strata_lexicons.yaml, cluster_labels.json
-reports/                  findings.md, results.json, claims_ledger.md, pipeline_defects.md and
-                          historical exploratory exports
-reports/generated/        Regenerated outputs (ignored by Git)
-article/                  Draft article and numbers.json, its table of sourced numbers (in progress)
-check_article.py          Checks the draft's numbers and quotations against their sources
+README.md, requirements.txt      This file; pinned packages for the analysis and the notebook
+testing-adorno.ipynb             Short walk through the stored results in reports/*.json (no heavy stage)
+
+data/                            Frozen corpus comments_merged.json (Git LFS) and the song list youtube_urls.csv
+docs/                            What is measured and how it is judged:
+  adorno_claims.md                 every Adorno quotation and claim (the ledger)
+  concepts.md                      the 17 concepts, each with its yardstick in the codes (tag concepts-v1)
+  codebook.md                      v1 comment codes (tag codebook-v1)
+  codebook_v2_supplement.md        five supplement codes (tag concepts-v1)
+  codebook_census.md, codebook_dialogue.md, codebook_verification.md
+                                   coding guides for the census, conversations and retrieval verification
+  decision_rules.md (+ _addendum)  first-round rules and verdict thresholds, fixed before coding
+  detector_rules.md (+ _addendum)  how detectors are written, scored, tiered and reported; census rules
+  dialogue_rules.md                the conversation hypothesis and its decision rule (tag dialogue-v1)
+
+Sample and first-round estimates
+  sampling.py                    stratified probability sample, pilot set and rater batches -> annotation/
+  split.py                       development / held-out halves of the sample -> annotation/split.csv
+  supplement_sampling.py         Portuguese and Korean supplement for language-specific scoring
+  make_pass_c.py, make_pass_c_v2.py
+                                 third-pass rater batches where passes A and B disagree (v1, supplement)
+  annotation_data.py             shared loading, validation and consensus code for the label files
+  yardstick.py                   each concept's yardstick as a test on an item's consensus codes
+  estimates.py                   weighted estimates, rater agreement, rule verdicts -> reports/results.json
+  standardization.py             corpus-wide duplicate and template measures (concept 2, rule 5c)
+
+Detectors (regex, four languages)
+  detectors/                     normalisation, language, cue store (cues/, lexicons/), context helpers,
+                                 concept composites; WRITING_PATTERNS.md and ADDING_A_LANGUAGE.md
+  run_detectors.py               apply every detector to the corpus -> reports/generated/detectors/
+  evaluate_detectors.py          score detectors against yardsticks (development free; held-out sealed)
+  detector_estimates.py          corpus figures the rules allow -> reports/detector_results.json
+  make_detector_workspace.py     the pattern writers' workspace -> detector_workspace/ (ignored)
+
+Rare concepts, census, conversations
+  retrieval_verify.py            "retrieve then verify" counts -> reports/retrieval_results.json
+  critic_census.py               threads under critical comments, rule 4a -> reports/census_results.json
+  dialogue_threads.py            whole-conversation analysis -> reports/dialogue_results.json
+
+Human checks and documents
+  blind_set.py                   the blind sheet and the MUSIC audit sheet -> annotation/human/
+  circularity_sheet.py           the circularity sheet for the roll-call detector, and its analysis
+  check_article.py               checks a document's numbers and quotations against their sources
+
+Archived baseline and collection
+  nlp_pipeline/                  the original regex pipeline (regex_rules.yaml, labels.yaml), kept as a
+                                 measured baseline; also holds every unit test (nlp_pipeline/tests/)
+  analysis.py, figures.py        baseline CLI and figures; figures.py also holds the shared plot style
+  collect_comments.py            optional live scrape; not part of reproduction
+
+annotation/                      Sample frames, strata and splits; rater batches (batches*/) and labels
+                                 (labels*/) for every coding task; census/, dialogue/, retrieval/,
+                                 supplement/, pilot/; rater_instructions*.md; human/ (the owner's sheets)
+reports/                         findings.md (current results), findings_numbers.json (its sourced numbers),
+                                 the results JSON files above, detector_eval.json and _record.json (sealed),
+                                 claims_ledger.md, pipeline_defects.md, historical exploratory exports
+reports/generated/               Rebuilt outputs (ignored by Git)
+article/                         Draft article and numbers.json (in progress)
 ```
 
-The reports, in reading order:
+## Setup
 
-- [`reports/findings.md`](reports/findings.md): current results (provisional).
-- [`reports/results.json`](reports/results.json): every estimate, interval, agreement statistic and verdict, written by `estimates.py`.
-- [`docs/adorno_claims.md`](docs/adorno_claims.md) and [`docs/decision_rules.md`](docs/decision_rules.md) (with its [addendum](docs/decision_rules_addendum.md)): what Adorno claims and how each verdict was fixed before labelling.
-- [`reports/claims_ledger.md`](reports/claims_ledger.md): an audit of every claim in the earlier article, notebooks and README against the frozen data.
-- [`reports/pipeline_defects.md`](reports/pipeline_defects.md): measured defects of the regex pipeline.
-- `reports/matched_comments_detailed.md`, `reports/top_comments_by_song.md`, `reports/top_replies_by_song.md`: the regex matches by label (regenerated by comment ID) and historical exploratory exports. They are reading material, not evaluation data.
-
-The [earlier published essay](https://github.com/LuizFelipeBarbosa/portfolio-website/blob/main/content/articles/adorno-culture-industry-youtube.md) rests on the regex baseline; section 1 of the claims ledger audits it.
-
-## Reproduce from a fresh clone
-
-You need Python 3.11+ and [Git LFS](https://git-lfs.com/). Run every command from the repository root. Install both requirement files: `requirements.txt` alone lacks `langdetect` and `pytest`.
+You need Python 3.11+ and [Git LFS](https://git-lfs.com/). Run every command from the repository root. Install both requirement files: `requirements.txt` alone lacks `langdetect`, `pydantic` and `pytest`.
 
 ```bash
 git clone https://github.com/LuizFelipeBarbosa/testing-adorno.git
@@ -63,33 +89,144 @@ python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt -r nlp_pipeline/pipeline_requirements.txt
 
-python -m pytest nlp_pipeline/tests -q            # 157 tests
+python -m pytest nlp_pipeline/tests -q
+```
 
-python analysis.py --figures                       # regex baseline -> reports/generated/ (several minutes)
-python standardization.py --cluster-labels annotation/cluster_labels.json
-                                                   # -> reports/generated/standardization.json, top_clusters.json
-python sampling.py                                 # -> annotation/ sample, strata and batches (about 8 minutes)
-python estimates.py                                # -> reports/results.json (about 2 minutes)
+## Reproduce
 
+Each command below is marked by what re-running it does:
+
+- **safe**: writes nothing tracked (only `reports/generated/`, `detector_workspace/` or nothing at all);
+- **re-run**: deterministic; rewrites tracked files under `reports/` or `annotation/` from the stored inputs. Re-run these when inputs change, for example after the owner's files arrive;
+- **one-off**: drew a sample or built rater batches once. The output is stored and there is no reason to rebuild it; some of these scripts refuse to overwrite;
+- **sealed**: ran once and must not be run again.
+
+**The coding itself is not re-run by any script.** Every label file was produced by language-model raters following `annotation/rater_instructions*.md` and the guides in `docs/`, reading the stored batches: `annotation/labels/` and `labels_v2/` (passes A, B and C), `pilot/`, `supplement/labels*/`, `census/labels/`, `dialogue/labels/` and `dialogue/pilot/`, and `retrieval/labels/`. They are stored, not regenerated. `annotation/cluster_labels.json`, the labels for the largest duplicate clusters, is likewise a stored input to `standardization.py`.
+
+### Re-running the analysis from the stored labels
+
+This is the sequence to run after any input changes. Every step is **re-run** or **safe**:
+
+```bash
+python standardization.py --cluster-labels annotation/cluster_labels.json   # safe
+python estimates.py                  # reports/results.json; reads standardization.json for rule 5c
+python critic_census.py analyze      # reports/census_results.json
+python dialogue_threads.py analyze   # reports/dialogue_results.json
+python retrieval_verify.py analyze   # reports/retrieval_results.json, annotation/retrieval/to_confirm.csv
+python detector_estimates.py         # reports/detector_results.json; reads results.json and detector_eval.json
+python check_article.py reports/findings.md reports/findings_numbers.json   # safe, read-only
 jupyter nbconvert --to notebook --execute --inplace testing-adorno.ipynb
 ```
 
-**What each step does, and what is not re-run.**
+`estimates.py` gives byte-identical output if you leave out `--timestamp`. `detector_estimates.py` and `retrieval_verify.py analyze` also record the current commit in their `meta`, so those fields change with HEAD. `retrieval_verify.py analyze` reads `reports/results.json`, so run it after `estimates.py`.
 
-- `analysis.py` is deterministic (language detection is seeded at 0; `--language-seed` changes it). It also accepts `--dataset` and `--output`. Its tracked report `reports/matched_comments_detailed.md` is byte-identical to the regenerated one.
-- `standardization.py`, `sampling.py` and `estimates.py` are deterministic: re-running them gives byte-identical `standardization.json`, annotation files and `results.json`. `sampling.py` rewrites the tracked `annotation/sample_frame.csv`, `strata.json`, `batches/pass_a`, `batches/pass_b` and the pilot frame with identical content. `standardization.py` needs `--cluster-labels` to reproduce the tracked results, and `estimates.py` quotes its output for rule 5c, so run it first. Leave out `estimates.py --timestamp` if you want byte-identical output.
-- **The coding itself is not re-run by any script.** The labels in `annotation/labels/pass_a`, `pass_b` and `pass_c` and the pilot labels in `annotation/pilot/` were produced by LLM raters following `annotation/rater_instructions.md` and the codebook, reading the batches in `annotation/batches/`. `annotation/cluster_labels.json`, the labels for the largest duplicate clusters, is a stored input to `standardization.py`; no script writes it. `make_pass_c.py` (seeded) built `batches/pass_c` from passes A and B. `blind_set.py` drew the blind set once and refuses to redraw it. `estimates.py` starts from these stored files.
-- The notebook never contacts YouTube. Its Part 2 reads `reports/results.json` and `reports/generated/standardization.json`, so run `standardization.py` before it.
+### Every stage
 
-## Still to do: the human coding
+**Archived regex baseline** (`nlp_pipeline/`). It matched 269 comments (0.32% of the corpus); every match is coded in the sample and measured in `reports/findings.md` ("The old pipeline, measured") and [`reports/pipeline_defects.md`](reports/pipeline_defects.md).
 
-No verdict is final until the author's blind codes are in. `estimates.py` looks for two files in `annotation/human/`:
+```bash
+python analysis.py --figures         # safe: summary, matched-comment reports, figures -> reports/generated/ (several minutes)
+```
 
-1. **Blind set.** Copy `annotation/human/blind_sheet.csv` (150 shuffled comments, no model labels) to **`annotation/human/blind_labels.csv`** and fill its nine code columns for every row, following [`docs/codebook.md`](docs/codebook.md): `object`, `mode`, `music`, `elements`, `stance`, `form`, `attacks_person`, `parent_stance`, `relation`. Keep `item_id` unchanged. Codes are case-insensitive. Separate several `elements` with `;`, `,` or spaces, and leave `elements` empty when `music` is 0. `attacks_person` is `true` or `false` (`yes`/`no`/`1`/`0` also work). Fill `form` only when `stance` is NEG or MIXED, and `parent_stance` and `relation` only for replies. Every item in `blind_key.csv` must be coded exactly once. Do not open `blind_key.csv`.
-2. **MUSIC audit.** Then copy `annotation/human/music_audit_sheet.csv` (the 16 comments whose consensus MUSIC is 2 or 3) to **`annotation/human/music_audit.csv`** and fill its `confirmed` column with `yes` or `no` for every row.
-3. Re-run `python estimates.py`. It stops on any invalid row and lists the problems; `--allow-invalid` drops and reports them instead. In the new `results.json`, `meta.inputs_present.human_blind_labels` and `meta.inputs_present.music_audit` become true and the agreement gates are applied. Then re-execute the notebook, whose provisional note disappears on its own, and update `reports/findings.md`.
+Language detection is seeded (`--language-seed`, default 0); `--dataset` and `--output` are also accepted.
 
-Separately, the radio-essay quotations in `docs/adorno_claims.md` were recovered from a web page in fragments, and each needs checking against the 1945 print text before publication.
+**Sample and split.**
+
+```bash
+python sampling.py                   # one-off: annotation/sample_frame.csv, strata.json, batches/pass_a|pass_b, pilot/ (several minutes)
+python split.py                      # one-off: annotation/split.csv, tagged concepts-v1 before any pattern existed
+python supplement_sampling.py        # one-off: annotation/supplement/ (Portuguese and Korean held-out supplement)
+python make_pass_c.py                # one-off: annotation/batches/pass_c from v1 passes A and B (overwrites)
+python make_pass_c_v2.py             # one-off: annotation/batches_v2/pass_c for the supplement codes (refuses without --force)
+```
+
+All are seeded and deterministic; `sampling.py` rewrites its tracked files with identical content.
+
+**First-round estimates.**
+
+```bash
+python estimates.py                  # re-run: reports/results.json
+```
+
+It needs passes A and B; pass C, the owner's blind labels and the MUSIC audit are optional and their presence is recorded in `meta.inputs_present`. `--allow-invalid` drops and reports bad rows instead of stopping; `--skip-supplement` runs the v1 part alone.
+
+**Detectors.**
+
+```bash
+python run_detectors.py              # safe: reports/generated/detectors/ (--jobs sets worker processes)
+python evaluate_detectors.py --half development   # safe: reports/generated/detector_eval_development.json and error lists
+python make_detector_workspace.py    # safe: detector_workspace/ (ignored), what pattern writers may see
+python detector_estimates.py         # re-run: reports/detector_results.json
+```
+
+`python evaluate_detectors.py --half held_out --unseal` is **sealed**. It ran once, on a clean tree at tag `detectors-v1`, and wrote `reports/detector_eval.json` and `reports/detector_eval_record.json` (the commit and the output's hash). It refuses to run again; do not try to make it.
+
+**Rare concepts: retrieve then verify.**
+
+```bash
+python retrieval_verify.py batches       # one-off: candidates and pass A batches; refuses unless HEAD is a clean tree at detectors-v1
+python retrieval_verify.py second-pass   # one-off: pass B batches
+python retrieval_verify.py analyze       # re-run: reports/retrieval_results.json and annotation/retrieval/to_confirm.csv
+```
+
+**Critic-threads census.**
+
+```bash
+python critic_census.py parents                          # one-off: Task P batches, pass A
+python critic_census.py replies --second-pass-batches    # one-off: pass B parents
+python critic_census.py replies --reply-batches --max-replies-per-thread 150   # one-off: Task R batches (cap recorded in census/replies_selection.json)
+python critic_census.py replies --third-pass-batches     # one-off: pass C replies, added after the two-pass result
+python critic_census.py analyze                          # re-run: reports/census_results.json
+```
+
+**Conversations.**
+
+```bash
+python dialogue_threads.py sample    # one-off: thread sample, pilot and rater batches -> annotation/dialogue/
+python dialogue_threads.py analyze   # re-run: reports/dialogue_results.json
+```
+
+**Human sheets.**
+
+```bash
+python blind_set.py --music-audit        # re-run: annotation/human/music_audit_sheet.csv
+python circularity_sheet.py analyze      # after circularity_answers.csv exists: reports/circularity_results.json
+```
+
+`blind_set.py --languages ... --seed ...` drew the blind sheet and `circularity_sheet.py sheet` drew the circularity sheet; both are **one-off** and refuse to redraw. Both circularity subcommands refuse to run if `detectors/` differs from the tag `detectors-v1`.
+
+**Documents and notebook.**
+
+```bash
+python check_article.py reports/findings.md reports/findings_numbers.json   # safe: every number and quotation in the findings against its source
+python check_article.py                                                      # safe: the draft article against article/numbers.json
+jupyter nbconvert --to notebook --execute --inplace testing-adorno.ipynb    # reads reports/*.json only; runs in seconds
+```
+
+The notebook never contacts YouTube and does not need the corpus file. Its outputs are stored in the repository, so re-execute it after the results change.
+
+## What the owner still has to do
+
+In this order (details and allowed values in [`annotation/human/README.md`](annotation/human/README.md)):
+
+1. **Blind sheet.** Copy `annotation/human/blind_sheet.csv` to `annotation/human/blind_labels.csv` and fill every code column, the v1 codes of `docs/codebook.md` and the supplement codes of `docs/codebook_v2_supplement.md`, for all 150 comments. Until it is done, do not open `blind_key.csv`, any `annotation/labels*` or `annotation/batches*` folder, or `reports/`.
+2. **MUSIC audit**, not blind. Copy `annotation/human/music_audit_sheet.csv` to `annotation/human/music_audit.csv` and fill `confirmed` with `yes` or `no`.
+3. Run `python estimates.py`, then the rest of the re-run sequence above. Every verdict is then re-read through the agreement gate, and `reports/findings.md` must be updated. The detector yardstick gate is computed inside held-out scoring, which is sealed; no script yet applies it to the stored held-out scores once the blind labels exist.
+4. **Circularity check**, blind. Copy `annotation/human/circularity_sheet.csv` (132 comments) to `annotation/human/circularity_answers.csv`, answer `yes` or `no` for each, then run `python circularity_sheet.py analyze`. Only then may the roll-call figures be called validated.
+5. **Retrieval confirmation**, not blind. Confirm the 823 verified instances in `annotation/retrieval/to_confirm.csv`, save them as `annotation/retrieval/human_confirmed.csv` (columns `item_id`, `concept`, `confirmed`), then run `python retrieval_verify.py analyze`.
+6. **Radio-essay quotations.** The six quotations from "A Social Critique of Radio Music" were recovered from a web page in fragments; check each against the 1945 print text and add page numbers (`docs/adorno_claims.md`, "Sources and conventions").
+
+The remaining items, about the article, are listed under "What remains to do" in `reports/findings.md`.
+
+## Limits
+
+- **Comments are not listening.** Commenters are a self-selected minority writing public text after the fact.
+- **The yardstick is one language-model family.** Two passes agreeing shows consistency, not correctness; detectors were tuned to and scored on the same model's codes.
+- **The corpus is a truncated, popularity-sorted scrape**: 15 songs on 20 videos, one snapshot. Estimates describe these 84,816 rows and nothing wider.
+- **No comparison corpus.** Nothing can be attributed to popular music rather than to YouTube comment sections.
+- **Concepts and thresholds were chosen after the first-round results had been seen**; only the scoring procedures were fixed before their data were coded.
+- **Verified counts are floors with unknown recall**, and the interval method is harsh on rare categories.
+- **Consistency is cheap.** Adorno's account absorbs acceptance, enthusiasm, mockery and resistance alike.
 
 ## Optional new collection
 

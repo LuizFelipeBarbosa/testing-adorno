@@ -1,6 +1,6 @@
 # Human coding: what to do
 
-Two steps, in this order. The first is blind, the second is not.
+Four tasks. Steps 1 and 2 go in that order: the first is blind, the second is not. The circularity check is a separate blind task. The retrieval confirmation is not blind and comes last.
 
 ## Before you start
 
@@ -88,3 +88,21 @@ Then run, from the repository root:
 ```
 
 It checks the file, stops with a list of problems if a row is missing, repeated or not answered, and writes `reports/circularity_results.json`.
+
+## Retrieval confirmation (not blind)
+
+Do this last, after step 1 and the circularity check: the file shows which concept the model raters assigned to each comment.
+
+`annotation/retrieval/to_confirm.csv` lists the 823 comments that two model passes both coded as an instance of a rare concept (columns `item_id`, `concept`, `song`, `text`, `parent_text`, `confirmed`). A comment that counts for two concepts has two rows.
+
+1. Copy `to_confirm.csv` to **`annotation/retrieval/human_confirmed.csv`**. Do not fill in `to_confirm.csv` itself: the analysis rewrites it on every run.
+2. For each row, decide whether the comment in `text` is an instance of the concept in `concept`, by that concept's "Counts" and "Does not count" in `docs/concepts.md`. Write `yes` or `no` in `confirmed`. A row left empty is treated as not reviewed, so you can do the concepts that matter most first (12 to 16, 468 rows).
+3. Save it as CSV in UTF-8 with the same columns. Do not change `item_id` or `concept`.
+
+Then run, from the repository root:
+
+```
+.venv/bin/python retrieval_verify.py analyze
+```
+
+It writes the counts restricted to the comments you confirmed into `reports/retrieval_results.json` under `human_confirmed`.
