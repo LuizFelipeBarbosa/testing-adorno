@@ -6917,5 +6917,3984 @@
       "FORMAL_RESISTANCE_precision": "OBJECT M or A and MUSIC 2 or 3",
       "FORMAL_RESISTANCE_recall_denominator": "MUSIC 2 or 3"
     }
+  },
+  "supplement": {
+    "inputs": {
+      "labels_read": {
+        "pass_a": {
+          "files": 20,
+          "records_read": 1999,
+          "valid_records": 1999
+        },
+        "pass_b": {
+          "files": 20,
+          "records_read": 1999,
+          "valid_records": 1999
+        },
+        "pass_c": {
+          "files": 1,
+          "records_read": 57,
+          "valid_records": 57
+        }
+      },
+      "batches_absent": {
+        "pass_a": [],
+        "pass_b": [],
+        "pass_c": []
+      },
+      "pass_c": true,
+      "human_blind_labels": false,
+      "codebook_v2_supplement_sha256": "7185dd17118b7d7a072e6917558388b1ec929d8a8b8684670ab8ec0090bbc533",
+      "concepts_sha256": "2c0b2e8a378545fc8f84332edd5936d997f7e658bd098defc9ed58a7a41401f9"
+    },
+    "validation": {
+      "allow_invalid": false,
+      "pass_a": {
+        "records_read": 1999,
+        "valid_records": 1999,
+        "violations": 0,
+        "examples": []
+      },
+      "pass_b": {
+        "records_read": 1999,
+        "valid_records": 1999,
+        "violations": 0,
+        "examples": []
+      },
+      "pass_c": {
+        "records_read": 57,
+        "valid_records": 57,
+        "violations": 0,
+        "examples": []
+      },
+      "violations_total": 0
+    },
+    "consensus": {
+      "items": 1999,
+      "items_with_any_unresolved_field": 1,
+      "fields": {
+        "distinct": {
+          "agreement": 1984,
+          "third_pass": 15,
+          "unresolved": 0,
+          "share_agreement": 0.992496,
+          "share_third_pass": 0.007504,
+          "share_unresolved": 0.0
+        },
+        "social_kind": {
+          "agreement": 1975,
+          "third_pass": 24,
+          "unresolved": 0,
+          "share_agreement": 0.987994,
+          "share_third_pass": 0.012006,
+          "share_unresolved": 0.0
+        },
+        "industry_talk": {
+          "agreement": 1993,
+          "third_pass": 5,
+          "unresolved": 1,
+          "share_agreement": 0.996998,
+          "share_third_pass": 0.002501,
+          "share_unresolved": 0.0005
+        },
+        "form_talk": {
+          "agreement": 1988,
+          "third_pass": 11,
+          "unresolved": 0,
+          "share_agreement": 0.994497,
+          "share_third_pass": 0.005503,
+          "share_unresolved": 0.0
+        },
+        "voices_pseudo": {
+          "agreement": 1997,
+          "third_pass": 2,
+          "unresolved": 0,
+          "share_agreement": 0.998999,
+          "share_third_pass": 0.001001,
+          "share_unresolved": 0.0
+        }
+      },
+      "pass_c": {
+        "items_where_a_and_b_disagree": 57,
+        "of_which_coded_in_pass_c": 57,
+        "pass_c_items_where_a_and_b_agree": 0
+      }
+    },
+    "distributions": {
+      "top_level_non_trivial": {
+        "distinct": {
+          "true": {
+            "definition": "Share of top_level_non_trivial with distinct = true",
+            "interval": {
+              "lower": 0.007542,
+              "upper": 0.024223
+            },
+            "unresolved_as_false": {
+              "ht_estimate": 0.013166,
+              "mean_of_draws": 0.014171,
+              "lower": 0.007542,
+              "upper": 0.024223,
+              "numerator": 54,
+              "denominator": 933
+            },
+            "unresolved_as_true": {
+              "ht_estimate": 0.013166,
+              "mean_of_draws": 0.014171,
+              "lower": 0.007542,
+              "upper": 0.024223,
+              "numerator": 54,
+              "denominator": 933
+            },
+            "uncertain_items": 0,
+            "denominator_certain": 933
+          }
+        },
+        "social_kind": {
+          "ROLLCALL_PROMPT": {
+            "definition": "Share of top_level_non_trivial with social_kind = ROLLCALL_PROMPT",
+            "interval": {
+              "lower": 0.073555,
+              "upper": 0.122272
+            },
+            "unresolved_as_false": {
+              "ht_estimate": 0.095787,
+              "mean_of_draws": 0.096548,
+              "lower": 0.073555,
+              "upper": 0.122272,
+              "numerator": 57,
+              "denominator": 933
+            },
+            "unresolved_as_true": {
+              "ht_estimate": 0.095787,
+              "mean_of_draws": 0.096548,
+              "lower": 0.073555,
+              "upper": 0.122272,
+              "numerator": 57,
+              "denominator": 933
+            },
+            "uncertain_items": 0,
+            "denominator_certain": 933
+          },
+          "ROLLCALL_ANSWER": {
+            "definition": "Share of top_level_non_trivial with social_kind = ROLLCALL_ANSWER",
+            "interval": {
+              "lower": 1.7e-05,
+              "upper": 0.004605
+            },
+            "unresolved_as_false": {
+              "ht_estimate": 0.0,
+              "mean_of_draws": 0.001023,
+              "lower": 1.7e-05,
+              "upper": 0.004605,
+              "numerator": 0,
+              "denominator": 933
+            },
+            "unresolved_as_true": {
+              "ht_estimate": 0.0,
+              "mean_of_draws": 0.001023,
+              "lower": 1.7e-05,
+              "upper": 0.004605,
+              "numerator": 0,
+              "denominator": 933
+            },
+            "uncertain_items": 0,
+            "denominator_certain": 933
+          },
+          "ORIGIN": {
+            "definition": "Share of top_level_non_trivial with social_kind = ORIGIN",
+            "interval": {
+              "lower": 0.044922,
+              "upper": 0.081483
+            },
+            "unresolved_as_false": {
+              "ht_estimate": 0.060775,
+              "mean_of_draws": 0.061692,
+              "lower": 0.044922,
+              "upper": 0.081483,
+              "numerator": 79,
+              "denominator": 933
+            },
+            "unresolved_as_true": {
+              "ht_estimate": 0.060775,
+              "mean_of_draws": 0.061692,
+              "lower": 0.044922,
+              "upper": 0.081483,
+              "numerator": 79,
+              "denominator": 933
+            },
+            "uncertain_items": 0,
+            "denominator_certain": 933
+          },
+          "CAMPAIGN": {
+            "definition": "Share of top_level_non_trivial with social_kind = CAMPAIGN",
+            "interval": {
+              "lower": 0.031864,
+              "upper": 0.066726
+            },
+            "unresolved_as_false": {
+              "ht_estimate": 0.046745,
+              "mean_of_draws": 0.047714,
+              "lower": 0.031864,
+              "upper": 0.066726,
+              "numerator": 33,
+              "denominator": 933
+            },
+            "unresolved_as_true": {
+              "ht_estimate": 0.046745,
+              "mean_of_draws": 0.047714,
+              "lower": 0.031864,
+              "upper": 0.066726,
+              "numerator": 33,
+              "denominator": 933
+            },
+            "uncertain_items": 0,
+            "denominator_certain": 933
+          },
+          "FANDOM": {
+            "definition": "Share of top_level_non_trivial with social_kind = FANDOM",
+            "interval": {
+              "lower": 0.002702,
+              "upper": 0.015886
+            },
+            "unresolved_as_false": {
+              "ht_estimate": 0.006631,
+              "mean_of_draws": 0.007662,
+              "lower": 0.002702,
+              "upper": 0.015886,
+              "numerator": 8,
+              "denominator": 933
+            },
+            "unresolved_as_true": {
+              "ht_estimate": 0.006631,
+              "mean_of_draws": 0.007662,
+              "lower": 0.002702,
+              "upper": 0.015886,
+              "numerator": 8,
+              "denominator": 933
+            },
+            "uncertain_items": 0,
+            "denominator_certain": 933
+          },
+          "NONE": {
+            "definition": "Share of top_level_non_trivial with social_kind = NONE",
+            "interval": {
+              "lower": 0.756461,
+              "upper": 0.821763
+            },
+            "unresolved_as_false": {
+              "ht_estimate": 0.790062,
+              "mean_of_draws": 0.789704,
+              "lower": 0.756461,
+              "upper": 0.821763,
+              "numerator": 756,
+              "denominator": 933
+            },
+            "unresolved_as_true": {
+              "ht_estimate": 0.790062,
+              "mean_of_draws": 0.789704,
+              "lower": 0.756461,
+              "upper": 0.821763,
+              "numerator": 756,
+              "denominator": 933
+            },
+            "uncertain_items": 0,
+            "denominator_certain": 933
+          }
+        },
+        "industry_talk": {
+          "CRITIQUE_THIS": {
+            "definition": "Share of top_level_non_trivial with industry_talk = CRITIQUE_THIS",
+            "interval": {
+              "lower": 0.000111,
+              "upper": 0.00495
+            },
+            "unresolved_as_false": {
+              "ht_estimate": 0.000281,
+              "mean_of_draws": 0.001323,
+              "lower": 0.000111,
+              "upper": 0.00495,
+              "numerator": 1,
+              "denominator": 933
+            },
+            "unresolved_as_true": {
+              "ht_estimate": 0.000281,
+              "mean_of_draws": 0.001323,
+              "lower": 0.000111,
+              "upper": 0.00495,
+              "numerator": 1,
+              "denominator": 933
+            },
+            "uncertain_items": 0,
+            "denominator_certain": 933
+          },
+          "CRITIQUE_OTHER": {
+            "definition": "Share of top_level_non_trivial with industry_talk = CRITIQUE_OTHER",
+            "interval": {
+              "lower": 8e-05,
+              "upper": 0.00474
+            },
+            "unresolved_as_false": {
+              "ht_estimate": 6.1e-05,
+              "mean_of_draws": 0.001103,
+              "lower": 8e-05,
+              "upper": 0.00474,
+              "numerator": 1,
+              "denominator": 933
+            },
+            "unresolved_as_true": {
+              "ht_estimate": 6.1e-05,
+              "mean_of_draws": 0.001103,
+              "lower": 8e-05,
+              "upper": 0.00474,
+              "numerator": 1,
+              "denominator": 933
+            },
+            "uncertain_items": 0,
+            "denominator_certain": 933
+          },
+          "CRITIQUE_GENERAL": {
+            "definition": "Share of top_level_non_trivial with industry_talk = CRITIQUE_GENERAL",
+            "interval": {
+              "lower": 0.000141,
+              "upper": 0.004827
+            },
+            "unresolved_as_false": {
+              "ht_estimate": 0.000122,
+              "mean_of_draws": 0.001176,
+              "lower": 0.000141,
+              "upper": 0.004827,
+              "numerator": 2,
+              "denominator": 933
+            },
+            "unresolved_as_true": {
+              "ht_estimate": 0.000122,
+              "mean_of_draws": 0.001176,
+              "lower": 0.000141,
+              "upper": 0.004827,
+              "numerator": 2,
+              "denominator": 933
+            },
+            "uncertain_items": 0,
+            "denominator_certain": 933
+          },
+          "NEUTRAL": {
+            "definition": "Share of top_level_non_trivial with industry_talk = NEUTRAL",
+            "interval": {
+              "lower": 0.001378,
+              "upper": 0.012404
+            },
+            "unresolved_as_false": {
+              "ht_estimate": 0.004254,
+              "mean_of_draws": 0.00529,
+              "lower": 0.001378,
+              "upper": 0.012404,
+              "numerator": 5,
+              "denominator": 933
+            },
+            "unresolved_as_true": {
+              "ht_estimate": 0.004254,
+              "mean_of_draws": 0.00529,
+              "lower": 0.001378,
+              "upper": 0.012404,
+              "numerator": 5,
+              "denominator": 933
+            },
+            "uncertain_items": 0,
+            "denominator_certain": 933
+          },
+          "NONE": {
+            "definition": "Share of top_level_non_trivial with industry_talk = NONE",
+            "interval": {
+              "lower": 0.987424,
+              "upper": 0.998209
+            },
+            "unresolved_as_false": {
+              "ht_estimate": 0.995282,
+              "mean_of_draws": 0.994268,
+              "lower": 0.987424,
+              "upper": 0.998209,
+              "numerator": 924,
+              "denominator": 933
+            },
+            "unresolved_as_true": {
+              "ht_estimate": 0.995282,
+              "mean_of_draws": 0.994268,
+              "lower": 0.987424,
+              "upper": 0.998209,
+              "numerator": 924,
+              "denominator": 933
+            },
+            "uncertain_items": 0,
+            "denominator_certain": 933
+          }
+        },
+        "form_talk": {
+          "SECTION": {
+            "definition": "Share of top_level_non_trivial with form_talk = SECTION",
+            "interval": {
+              "lower": 0.035961,
+              "upper": 0.071086
+            },
+            "unresolved_as_false": {
+              "ht_estimate": 0.051123,
+              "mean_of_draws": 0.052018,
+              "lower": 0.035961,
+              "upper": 0.071086,
+              "numerator": 47,
+              "denominator": 933
+            },
+            "unresolved_as_true": {
+              "ht_estimate": 0.051123,
+              "mean_of_draws": 0.052018,
+              "lower": 0.035961,
+              "upper": 0.071086,
+              "numerator": 47,
+              "denominator": 933
+            },
+            "uncertain_items": 0,
+            "denominator_certain": 933
+          },
+          "STRUCTURE": {
+            "definition": "Share of top_level_non_trivial with form_talk = STRUCTURE",
+            "interval": {
+              "lower": 0.000235,
+              "upper": 0.0052
+            },
+            "unresolved_as_false": {
+              "ht_estimate": 0.000563,
+              "mean_of_draws": 0.001593,
+              "lower": 0.000235,
+              "upper": 0.0052,
+              "numerator": 2,
+              "denominator": 933
+            },
+            "unresolved_as_true": {
+              "ht_estimate": 0.000563,
+              "mean_of_draws": 0.001593,
+              "lower": 0.000235,
+              "upper": 0.0052,
+              "numerator": 2,
+              "denominator": 933
+            },
+            "uncertain_items": 0,
+            "denominator_certain": 933
+          },
+          "HARMONY": {
+            "definition": "Share of top_level_non_trivial with form_talk = HARMONY",
+            "interval": {
+              "lower": 8e-05,
+              "upper": 0.00482
+            },
+            "unresolved_as_false": {
+              "ht_estimate": 6.1e-05,
+              "mean_of_draws": 0.001114,
+              "lower": 8e-05,
+              "upper": 0.00482,
+              "numerator": 1,
+              "denominator": 933
+            },
+            "unresolved_as_true": {
+              "ht_estimate": 6.1e-05,
+              "mean_of_draws": 0.001114,
+              "lower": 8e-05,
+              "upper": 0.00482,
+              "numerator": 1,
+              "denominator": 933
+            },
+            "uncertain_items": 0,
+            "denominator_certain": 933
+          },
+          "NONE": {
+            "definition": "Share of top_level_non_trivial with form_talk = NONE",
+            "interval": {
+              "lower": 0.928316,
+              "upper": 0.963312
+            },
+            "unresolved_as_false": {
+              "ht_estimate": 0.948254,
+              "mean_of_draws": 0.947287,
+              "lower": 0.928316,
+              "upper": 0.963312,
+              "numerator": 883,
+              "denominator": 933
+            },
+            "unresolved_as_true": {
+              "ht_estimate": 0.948254,
+              "mean_of_draws": 0.947287,
+              "lower": 0.928316,
+              "upper": 0.963312,
+              "numerator": 883,
+              "denominator": 933
+            },
+            "uncertain_items": 0,
+            "denominator_certain": 933
+          }
+        },
+        "voices_pseudo": {
+          "true": {
+            "definition": "Share of top_level_non_trivial with voices_pseudo = true",
+            "interval": {
+              "lower": 1.8e-05,
+              "upper": 0.0046
+            },
+            "unresolved_as_false": {
+              "ht_estimate": 0.0,
+              "mean_of_draws": 0.001042,
+              "lower": 1.8e-05,
+              "upper": 0.0046,
+              "numerator": 0,
+              "denominator": 933
+            },
+            "unresolved_as_true": {
+              "ht_estimate": 0.0,
+              "mean_of_draws": 0.001042,
+              "lower": 1.8e-05,
+              "upper": 0.0046,
+              "numerator": 0,
+              "denominator": 933
+            },
+            "uncertain_items": 0,
+            "denominator_certain": 933
+          }
+        }
+      },
+      "replies_non_trivial": {
+        "distinct": {
+          "true": {
+            "definition": "Share of replies_non_trivial with distinct = true",
+            "interval": {
+              "lower": 0.000744,
+              "upper": 0.005686
+            },
+            "unresolved_as_false": {
+              "ht_estimate": 0.001151,
+              "mean_of_draws": 0.002143,
+              "lower": 0.000744,
+              "upper": 0.005686,
+              "numerator": 21,
+              "denominator": 966
+            },
+            "unresolved_as_true": {
+              "ht_estimate": 0.001151,
+              "mean_of_draws": 0.002143,
+              "lower": 0.000744,
+              "upper": 0.005686,
+              "numerator": 21,
+              "denominator": 966
+            },
+            "uncertain_items": 0,
+            "denominator_certain": 966
+          }
+        },
+        "social_kind": {
+          "ROLLCALL_PROMPT": {
+            "definition": "Share of replies_non_trivial with social_kind = ROLLCALL_PROMPT",
+            "interval": {
+              "lower": 1.6e-05,
+              "upper": 0.004488
+            },
+            "unresolved_as_false": {
+              "ht_estimate": 0.0,
+              "mean_of_draws": 0.000995,
+              "lower": 1.6e-05,
+              "upper": 0.004488,
+              "numerator": 0,
+              "denominator": 966
+            },
+            "unresolved_as_true": {
+              "ht_estimate": 0.0,
+              "mean_of_draws": 0.000995,
+              "lower": 1.6e-05,
+              "upper": 0.004488,
+              "numerator": 0,
+              "denominator": 966
+            },
+            "uncertain_items": 0,
+            "denominator_certain": 966
+          },
+          "ROLLCALL_ANSWER": {
+            "definition": "Share of replies_non_trivial with social_kind = ROLLCALL_ANSWER",
+            "interval": {
+              "lower": 0.290407,
+              "upper": 0.366237
+            },
+            "unresolved_as_false": {
+              "ht_estimate": 0.327461,
+              "mean_of_draws": 0.327916,
+              "lower": 0.290407,
+              "upper": 0.366237,
+              "numerator": 195,
+              "denominator": 966
+            },
+            "unresolved_as_true": {
+              "ht_estimate": 0.327461,
+              "mean_of_draws": 0.327916,
+              "lower": 0.290407,
+              "upper": 0.366237,
+              "numerator": 195,
+              "denominator": 966
+            },
+            "uncertain_items": 0,
+            "denominator_certain": 966
+          },
+          "ORIGIN": {
+            "definition": "Share of replies_non_trivial with social_kind = ORIGIN",
+            "interval": {
+              "lower": 0.01165,
+              "upper": 0.032588
+            },
+            "unresolved_as_false": {
+              "ht_estimate": 0.019649,
+              "mean_of_draws": 0.020586,
+              "lower": 0.01165,
+              "upper": 0.032588,
+              "numerator": 33,
+              "denominator": 966
+            },
+            "unresolved_as_true": {
+              "ht_estimate": 0.019649,
+              "mean_of_draws": 0.020586,
+              "lower": 0.01165,
+              "upper": 0.032588,
+              "numerator": 33,
+              "denominator": 966
+            },
+            "uncertain_items": 0,
+            "denominator_certain": 966
+          },
+          "CAMPAIGN": {
+            "definition": "Share of replies_non_trivial with social_kind = CAMPAIGN",
+            "interval": {
+              "lower": 0.027811,
+              "upper": 0.05966
+            },
+            "unresolved_as_false": {
+              "ht_estimate": 0.041318,
+              "mean_of_draws": 0.042198,
+              "lower": 0.027811,
+              "upper": 0.05966,
+              "numerator": 34,
+              "denominator": 966
+            },
+            "unresolved_as_true": {
+              "ht_estimate": 0.041318,
+              "mean_of_draws": 0.042198,
+              "lower": 0.027811,
+              "upper": 0.05966,
+              "numerator": 34,
+              "denominator": 966
+            },
+            "uncertain_items": 0,
+            "denominator_certain": 966
+          },
+          "FANDOM": {
+            "definition": "Share of replies_non_trivial with social_kind = FANDOM",
+            "interval": {
+              "lower": 0.002527,
+              "upper": 0.015412
+            },
+            "unresolved_as_false": {
+              "ht_estimate": 0.006366,
+              "mean_of_draws": 0.007327,
+              "lower": 0.002527,
+              "upper": 0.015412,
+              "numerator": 8,
+              "denominator": 966
+            },
+            "unresolved_as_true": {
+              "ht_estimate": 0.006366,
+              "mean_of_draws": 0.007327,
+              "lower": 0.002527,
+              "upper": 0.015412,
+              "numerator": 8,
+              "denominator": 966
+            },
+            "uncertain_items": 0,
+            "denominator_certain": 966
+          },
+          "NONE": {
+            "definition": "Share of replies_non_trivial with social_kind = NONE",
+            "interval": {
+              "lower": 0.565561,
+              "upper": 0.644354
+            },
+            "unresolved_as_false": {
+              "ht_estimate": 0.605206,
+              "mean_of_draws": 0.604968,
+              "lower": 0.565561,
+              "upper": 0.644354,
+              "numerator": 696,
+              "denominator": 966
+            },
+            "unresolved_as_true": {
+              "ht_estimate": 0.605206,
+              "mean_of_draws": 0.604968,
+              "lower": 0.565561,
+              "upper": 0.644354,
+              "numerator": 696,
+              "denominator": 966
+            },
+            "uncertain_items": 0,
+            "denominator_certain": 966
+          }
+        },
+        "industry_talk": {
+          "CRITIQUE_THIS": {
+            "definition": "Share of replies_non_trivial with industry_talk = CRITIQUE_THIS",
+            "interval": {
+              "lower": 0.000831,
+              "upper": 0.006092
+            },
+            "unresolved_as_false": {
+              "ht_estimate": 0.001388,
+              "mean_of_draws": 0.00237,
+              "lower": 0.000831,
+              "upper": 0.006075,
+              "numerator": 11,
+              "denominator": 966
+            },
+            "unresolved_as_true": {
+              "ht_estimate": 0.001405,
+              "mean_of_draws": 0.002387,
+              "lower": 0.000848,
+              "upper": 0.006092,
+              "numerator": 12,
+              "denominator": 966
+            },
+            "uncertain_items": 1,
+            "denominator_certain": 966
+          },
+          "CRITIQUE_OTHER": {
+            "definition": "Share of replies_non_trivial with industry_talk = CRITIQUE_OTHER",
+            "interval": {
+              "lower": 0.000127,
+              "upper": 0.00475
+            },
+            "unresolved_as_false": {
+              "ht_estimate": 0.000251,
+              "mean_of_draws": 0.001238,
+              "lower": 0.000127,
+              "upper": 0.004734,
+              "numerator": 3,
+              "denominator": 966
+            },
+            "unresolved_as_true": {
+              "ht_estimate": 0.000267,
+              "mean_of_draws": 0.001255,
+              "lower": 0.000144,
+              "upper": 0.00475,
+              "numerator": 4,
+              "denominator": 966
+            },
+            "uncertain_items": 1,
+            "denominator_certain": 966
+          },
+          "CRITIQUE_GENERAL": {
+            "definition": "Share of replies_non_trivial with industry_talk = CRITIQUE_GENERAL",
+            "interval": {
+              "lower": 0.000274,
+              "upper": 0.008357
+            },
+            "unresolved_as_false": {
+              "ht_estimate": 0.001776,
+              "mean_of_draws": 0.002763,
+              "lower": 0.000274,
+              "upper": 0.00834,
+              "numerator": 2,
+              "denominator": 966
+            },
+            "unresolved_as_true": {
+              "ht_estimate": 0.001792,
+              "mean_of_draws": 0.002779,
+              "lower": 0.000291,
+              "upper": 0.008357,
+              "numerator": 3,
+              "denominator": 966
+            },
+            "uncertain_items": 1,
+            "denominator_certain": 966
+          },
+          "NEUTRAL": {
+            "definition": "Share of replies_non_trivial with industry_talk = NEUTRAL",
+            "interval": {
+              "lower": 0.004756,
+              "upper": 0.019189
+            },
+            "unresolved_as_false": {
+              "ht_estimate": 0.00953,
+              "mean_of_draws": 0.010488,
+              "lower": 0.004756,
+              "upper": 0.019172,
+              "numerator": 21,
+              "denominator": 966
+            },
+            "unresolved_as_true": {
+              "ht_estimate": 0.009547,
+              "mean_of_draws": 0.010505,
+              "lower": 0.004772,
+              "upper": 0.019189,
+              "numerator": 22,
+              "denominator": 966
+            },
+            "uncertain_items": 1,
+            "denominator_certain": 966
+          },
+          "NONE": {
+            "definition": "Share of replies_non_trivial with industry_talk = NONE",
+            "interval": {
+              "lower": 0.976459,
+              "upper": 0.992646
+            },
+            "unresolved_as_false": {
+              "ht_estimate": 0.987039,
+              "mean_of_draws": 0.986077,
+              "lower": 0.976459,
+              "upper": 0.99263,
+              "numerator": 928,
+              "denominator": 966
+            },
+            "unresolved_as_true": {
+              "ht_estimate": 0.987055,
+              "mean_of_draws": 0.986093,
+              "lower": 0.976476,
+              "upper": 0.992646,
+              "numerator": 929,
+              "denominator": 966
+            },
+            "uncertain_items": 1,
+            "denominator_certain": 966
+          }
+        },
+        "form_talk": {
+          "SECTION": {
+            "definition": "Share of replies_non_trivial with form_talk = SECTION",
+            "interval": {
+              "lower": 0.002133,
+              "upper": 0.012999
+            },
+            "unresolved_as_false": {
+              "ht_estimate": 0.005075,
+              "mean_of_draws": 0.006015,
+              "lower": 0.002133,
+              "upper": 0.012999,
+              "numerator": 11,
+              "denominator": 966
+            },
+            "unresolved_as_true": {
+              "ht_estimate": 0.005075,
+              "mean_of_draws": 0.006015,
+              "lower": 0.002133,
+              "upper": 0.012999,
+              "numerator": 11,
+              "denominator": 966
+            },
+            "uncertain_items": 0,
+            "denominator_certain": 966
+          },
+          "STRUCTURE": {
+            "definition": "Share of replies_non_trivial with form_talk = STRUCTURE",
+            "interval": {
+              "lower": 4.9e-05,
+              "upper": 0.004523
+            },
+            "unresolved_as_false": {
+              "ht_estimate": 3.3e-05,
+              "mean_of_draws": 0.001016,
+              "lower": 4.9e-05,
+              "upper": 0.004523,
+              "numerator": 2,
+              "denominator": 966
+            },
+            "unresolved_as_true": {
+              "ht_estimate": 3.3e-05,
+              "mean_of_draws": 0.001016,
+              "lower": 4.9e-05,
+              "upper": 0.004523,
+              "numerator": 2,
+              "denominator": 966
+            },
+            "uncertain_items": 0,
+            "denominator_certain": 966
+          },
+          "HARMONY": {
+            "definition": "Share of replies_non_trivial with form_talk = HARMONY",
+            "interval": {
+              "lower": 9.1e-05,
+              "upper": 0.00475
+            },
+            "unresolved_as_false": {
+              "ht_estimate": 0.000218,
+              "mean_of_draws": 0.001211,
+              "lower": 9.1e-05,
+              "upper": 0.00475,
+              "numerator": 1,
+              "denominator": 966
+            },
+            "unresolved_as_true": {
+              "ht_estimate": 0.000218,
+              "mean_of_draws": 0.001211,
+              "lower": 9.1e-05,
+              "upper": 0.00475,
+              "numerator": 1,
+              "denominator": 966
+            },
+            "uncertain_items": 0,
+            "denominator_certain": 966
+          },
+          "NONE": {
+            "definition": "Share of replies_non_trivial with form_talk = NONE",
+            "interval": {
+              "lower": 0.986759,
+              "upper": 0.997618
+            },
+            "unresolved_as_false": {
+              "ht_estimate": 0.994674,
+              "mean_of_draws": 0.9937,
+              "lower": 0.986759,
+              "upper": 0.997618,
+              "numerator": 952,
+              "denominator": 966
+            },
+            "unresolved_as_true": {
+              "ht_estimate": 0.994674,
+              "mean_of_draws": 0.9937,
+              "lower": 0.986759,
+              "upper": 0.997618,
+              "numerator": 952,
+              "denominator": 966
+            },
+            "uncertain_items": 0,
+            "denominator_certain": 966
+          }
+        },
+        "voices_pseudo": {
+          "true": {
+            "definition": "Share of replies_non_trivial with voices_pseudo = true",
+            "interval": {
+              "lower": 0.000211,
+              "upper": 0.005152
+            },
+            "unresolved_as_false": {
+              "ht_estimate": 0.000452,
+              "mean_of_draws": 0.001445,
+              "lower": 0.000211,
+              "upper": 0.005152,
+              "numerator": 3,
+              "denominator": 966
+            },
+            "unresolved_as_true": {
+              "ht_estimate": 0.000452,
+              "mean_of_draws": 0.001445,
+              "lower": 0.000211,
+              "upper": 0.005152,
+              "numerator": 3,
+              "denominator": 966
+            },
+            "uncertain_items": 0,
+            "denominator_certain": 966
+          }
+        }
+      },
+      "all_rows": {
+        "distinct": {
+          "true": {
+            "definition": "Share of all_rows with distinct = true",
+            "interval": {
+              "lower": 0.002818,
+              "upper": 0.009176
+            },
+            "unresolved_as_false": {
+              "ht_estimate": 0.003367,
+              "mean_of_draws": 0.005171,
+              "lower": 0.002818,
+              "upper": 0.009176,
+              "numerator": 75,
+              "denominator": 1999
+            },
+            "unresolved_as_true": {
+              "ht_estimate": 0.003367,
+              "mean_of_draws": 0.005171,
+              "lower": 0.002818,
+              "upper": 0.009176,
+              "numerator": 75,
+              "denominator": 1999
+            },
+            "uncertain_items": 0,
+            "denominator_certain": 1999
+          }
+        },
+        "social_kind": {
+          "ROLLCALL_PROMPT": {
+            "definition": "Share of all_rows with social_kind = ROLLCALL_PROMPT",
+            "interval": {
+              "lower": 0.015725,
+              "upper": 0.026643
+            },
+            "unresolved_as_false": {
+              "ht_estimate": 0.018902,
+              "mean_of_draws": 0.020676,
+              "lower": 0.015725,
+              "upper": 0.026643,
+              "numerator": 58,
+              "denominator": 1999
+            },
+            "unresolved_as_true": {
+              "ht_estimate": 0.018902,
+              "mean_of_draws": 0.020676,
+              "lower": 0.015725,
+              "upper": 0.026643,
+              "numerator": 58,
+              "denominator": 1999
+            },
+            "uncertain_items": 0,
+            "denominator_certain": 1999
+          },
+          "ROLLCALL_ANSWER": {
+            "definition": "Share of all_rows with social_kind = ROLLCALL_ANSWER",
+            "interval": {
+              "lower": 0.221729,
+              "upper": 0.27843
+            },
+            "unresolved_as_false": {
+              "ht_estimate": 0.248481,
+              "mean_of_draws": 0.249687,
+              "lower": 0.221729,
+              "upper": 0.27843,
+              "numerator": 205,
+              "denominator": 1999
+            },
+            "unresolved_as_true": {
+              "ht_estimate": 0.248481,
+              "mean_of_draws": 0.249687,
+              "lower": 0.221729,
+              "upper": 0.27843,
+              "numerator": 205,
+              "denominator": 1999
+            },
+            "uncertain_items": 0,
+            "denominator_certain": 1999
+          },
+          "ORIGIN": {
+            "definition": "Share of all_rows with social_kind = ORIGIN",
+            "interval": {
+              "lower": 0.022284,
+              "upper": 0.040409
+            },
+            "unresolved_as_false": {
+              "ht_estimate": 0.028803,
+              "mean_of_draws": 0.030475,
+              "lower": 0.022284,
+              "upper": 0.040409,
+              "numerator": 117,
+              "denominator": 1999
+            },
+            "unresolved_as_true": {
+              "ht_estimate": 0.028803,
+              "mean_of_draws": 0.030475,
+              "lower": 0.022284,
+              "upper": 0.040409,
+              "numerator": 117,
+              "denominator": 1999
+            },
+            "uncertain_items": 0,
+            "denominator_certain": 1999
+          },
+          "CAMPAIGN": {
+            "definition": "Share of all_rows with social_kind = CAMPAIGN",
+            "interval": {
+              "lower": 0.029127,
+              "upper": 0.05334
+            },
+            "unresolved_as_false": {
+              "ht_estimate": 0.038546,
+              "mean_of_draws": 0.04035,
+              "lower": 0.029127,
+              "upper": 0.05334,
+              "numerator": 67,
+              "denominator": 1999
+            },
+            "unresolved_as_true": {
+              "ht_estimate": 0.038546,
+              "mean_of_draws": 0.04035,
+              "lower": 0.029127,
+              "upper": 0.05334,
+              "numerator": 67,
+              "denominator": 1999
+            },
+            "uncertain_items": 0,
+            "denominator_certain": 1999
+          },
+          "FANDOM": {
+            "definition": "Share of all_rows with social_kind = FANDOM",
+            "interval": {
+              "lower": 0.003539,
+              "upper": 0.013905
+            },
+            "unresolved_as_false": {
+              "ht_estimate": 0.005829,
+              "mean_of_draws": 0.007642,
+              "lower": 0.003539,
+              "upper": 0.013905,
+              "numerator": 16,
+              "denominator": 1999
+            },
+            "unresolved_as_true": {
+              "ht_estimate": 0.005829,
+              "mean_of_draws": 0.007642,
+              "lower": 0.003539,
+              "upper": 0.013905,
+              "numerator": 16,
+              "denominator": 1999
+            },
+            "uncertain_items": 0,
+            "denominator_certain": 1999
+          },
+          "NONE": {
+            "definition": "Share of all_rows with social_kind = NONE",
+            "interval": {
+              "lower": 0.628086,
+              "upper": 0.688103
+            },
+            "unresolved_as_false": {
+              "ht_estimate": 0.659439,
+              "mean_of_draws": 0.658534,
+              "lower": 0.628086,
+              "upper": 0.688103,
+              "numerator": 1536,
+              "denominator": 1999
+            },
+            "unresolved_as_true": {
+              "ht_estimate": 0.659439,
+              "mean_of_draws": 0.658534,
+              "lower": 0.628086,
+              "upper": 0.688103,
+              "numerator": 1536,
+              "denominator": 1999
+            },
+            "uncertain_items": 0,
+            "denominator_certain": 1999
+          }
+        },
+        "industry_talk": {
+          "CRITIQUE_THIS": {
+            "definition": "Share of all_rows with industry_talk = CRITIQUE_THIS",
+            "interval": {
+              "lower": 0.00104,
+              "upper": 0.006539
+            },
+            "unresolved_as_false": {
+              "ht_estimate": 0.001046,
+              "mean_of_draws": 0.002857,
+              "lower": 0.00104,
+              "upper": 0.006527,
+              "numerator": 12,
+              "denominator": 1999
+            },
+            "unresolved_as_true": {
+              "ht_estimate": 0.001058,
+              "mean_of_draws": 0.002869,
+              "lower": 0.001052,
+              "upper": 0.006539,
+              "numerator": 13,
+              "denominator": 1999
+            },
+            "uncertain_items": 1,
+            "denominator_certain": 1999
+          },
+          "CRITIQUE_OTHER": {
+            "definition": "Share of all_rows with industry_talk = CRITIQUE_OTHER",
+            "interval": {
+              "lower": 0.000395,
+              "upper": 0.005693
+            },
+            "unresolved_as_false": {
+              "ht_estimate": 0.000191,
+              "mean_of_draws": 0.001994,
+              "lower": 0.000395,
+              "upper": 0.005681,
+              "numerator": 4,
+              "denominator": 1999
+            },
+            "unresolved_as_true": {
+              "ht_estimate": 0.000203,
+              "mean_of_draws": 0.002006,
+              "lower": 0.000406,
+              "upper": 0.005693,
+              "numerator": 5,
+              "denominator": 1999
+            },
+            "uncertain_items": 1,
+            "denominator_certain": 1999
+          },
+          "CRITIQUE_GENERAL": {
+            "definition": "Share of all_rows with industry_talk = CRITIQUE_GENERAL",
+            "interval": {
+              "lower": 0.000675,
+              "upper": 0.00775
+            },
+            "unresolved_as_false": {
+              "ht_estimate": 0.001292,
+              "mean_of_draws": 0.003099,
+              "lower": 0.000675,
+              "upper": 0.007739,
+              "numerator": 4,
+              "denominator": 1999
+            },
+            "unresolved_as_true": {
+              "ht_estimate": 0.001304,
+              "mean_of_draws": 0.00311,
+              "lower": 0.000687,
+              "upper": 0.00775,
+              "numerator": 5,
+              "denominator": 1999
+            },
+            "uncertain_items": 1,
+            "denominator_certain": 1999
+          },
+          "NEUTRAL": {
+            "definition": "Share of all_rows with industry_talk = NEUTRAL",
+            "interval": {
+              "lower": 0.00481,
+              "upper": 0.016037
+            },
+            "unresolved_as_false": {
+              "ht_estimate": 0.007629,
+              "mean_of_draws": 0.009388,
+              "lower": 0.00481,
+              "upper": 0.016025,
+              "numerator": 26,
+              "denominator": 1999
+            },
+            "unresolved_as_true": {
+              "ht_estimate": 0.007641,
+              "mean_of_draws": 0.0094,
+              "lower": 0.004821,
+              "upper": 0.016037,
+              "numerator": 27,
+              "denominator": 1999
+            },
+            "uncertain_items": 1,
+            "denominator_certain": 1999
+          },
+          "NONE": {
+            "definition": "Share of all_rows with industry_talk = NONE",
+            "interval": {
+              "lower": 0.980699,
+              "upper": 0.993221
+            },
+            "unresolved_as_false": {
+              "ht_estimate": 0.98983,
+              "mean_of_draws": 0.988076,
+              "lower": 0.980699,
+              "upper": 0.993209,
+              "numerator": 1952,
+              "denominator": 1999
+            },
+            "unresolved_as_true": {
+              "ht_estimate": 0.989842,
+              "mean_of_draws": 0.988088,
+              "lower": 0.980711,
+              "upper": 0.993221,
+              "numerator": 1953,
+              "denominator": 1999
+            },
+            "uncertain_items": 1,
+            "denominator_certain": 1999
+          }
+        },
+        "form_talk": {
+          "SECTION": {
+            "definition": "Share of all_rows with form_talk = SECTION",
+            "interval": {
+              "lower": 0.012148,
+              "upper": 0.023757
+            },
+            "unresolved_as_false": {
+              "ht_estimate": 0.015461,
+              "mean_of_draws": 0.017174,
+              "lower": 0.012148,
+              "upper": 0.023757,
+              "numerator": 63,
+              "denominator": 1999
+            },
+            "unresolved_as_true": {
+              "ht_estimate": 0.015461,
+              "mean_of_draws": 0.017174,
+              "lower": 0.012148,
+              "upper": 0.023757,
+              "numerator": 63,
+              "denominator": 1999
+            },
+            "uncertain_items": 0,
+            "denominator_certain": 1999
+          },
+          "STRUCTURE": {
+            "definition": "Share of all_rows with form_talk = STRUCTURE",
+            "interval": {
+              "lower": 0.000375,
+              "upper": 0.005544
+            },
+            "unresolved_as_false": {
+              "ht_estimate": 0.000132,
+              "mean_of_draws": 0.001949,
+              "lower": 0.000375,
+              "upper": 0.005544,
+              "numerator": 4,
+              "denominator": 1999
+            },
+            "unresolved_as_true": {
+              "ht_estimate": 0.000132,
+              "mean_of_draws": 0.001949,
+              "lower": 0.000375,
+              "upper": 0.005544,
+              "numerator": 4,
+              "denominator": 1999
+            },
+            "uncertain_items": 0,
+            "denominator_certain": 1999
+          },
+          "HARMONY": {
+            "definition": "Share of all_rows with form_talk = HARMONY",
+            "interval": {
+              "lower": 0.000373,
+              "upper": 0.005628
+            },
+            "unresolved_as_false": {
+              "ht_estimate": 0.000167,
+              "mean_of_draws": 0.001977,
+              "lower": 0.000373,
+              "upper": 0.005628,
+              "numerator": 2,
+              "denominator": 1999
+            },
+            "unresolved_as_true": {
+              "ht_estimate": 0.000167,
+              "mean_of_draws": 0.001977,
+              "lower": 0.000373,
+              "upper": 0.005628,
+              "numerator": 2,
+              "denominator": 1999
+            },
+            "uncertain_items": 0,
+            "denominator_certain": 1999
+          },
+          "NONE": {
+            "definition": "Share of all_rows with form_talk = NONE",
+            "interval": {
+              "lower": 0.97613,
+              "upper": 0.987632
+            },
+            "unresolved_as_false": {
+              "ht_estimate": 0.98424,
+              "mean_of_draws": 0.982543,
+              "lower": 0.97613,
+              "upper": 0.987632,
+              "numerator": 1930,
+              "denominator": 1999
+            },
+            "unresolved_as_true": {
+              "ht_estimate": 0.98424,
+              "mean_of_draws": 0.982543,
+              "lower": 0.97613,
+              "upper": 0.987632,
+              "numerator": 1930,
+              "denominator": 1999
+            },
+            "uncertain_items": 0,
+            "denominator_certain": 1999
+          }
+        },
+        "voices_pseudo": {
+          "true": {
+            "definition": "Share of all_rows with voices_pseudo = true",
+            "interval": {
+              "lower": 0.000483,
+              "upper": 0.005738
+            },
+            "unresolved_as_false": {
+              "ht_estimate": 0.000323,
+              "mean_of_draws": 0.002134,
+              "lower": 0.000483,
+              "upper": 0.005738,
+              "numerator": 3,
+              "denominator": 1999
+            },
+            "unresolved_as_true": {
+              "ht_estimate": 0.000323,
+              "mean_of_draws": 0.002134,
+              "lower": 0.000483,
+              "upper": 0.005738,
+              "numerator": 3,
+              "denominator": 1999
+            },
+            "uncertain_items": 0,
+            "denominator_certain": 1999
+          }
+        }
+      }
+    },
+    "agreement": {
+      "a_vs_b": {
+        "distinct": {
+          "n_items": 1999,
+          "excluded_unresolved": 0,
+          "raw_agreement": {
+            "estimate": 0.992496,
+            "lower": 0.988494,
+            "upper": 0.995998
+          },
+          "cohen_kappa": {
+            "estimate": 0.895433,
+            "lower": 0.838223,
+            "upper": 0.943759
+          },
+          "gwet_ac1": {
+            "estimate": 0.991916,
+            "lower": 0.98753,
+            "upper": 0.995721
+          },
+          "positive_specific_agreement": {
+            "estimate": 0.899329,
+            "lower": 0.843745,
+            "upper": 0.945742
+          },
+          "negative_specific_agreement": {
+            "estimate": 0.996103,
+            "lower": 0.994006,
+            "upper": 0.99793
+          },
+          "confusion_matrix": {
+            "false": {
+              "false": 1917,
+              "true": 9
+            },
+            "true": {
+              "false": 6,
+              "true": 67
+            }
+          }
+        },
+        "social_kind": {
+          "n_items": 1999,
+          "excluded_unresolved": 0,
+          "raw_agreement": {
+            "estimate": 0.987994,
+            "lower": 0.982991,
+            "upper": 0.992496
+          },
+          "cohen_kappa": {
+            "estimate": 0.969475,
+            "lower": 0.956591,
+            "upper": 0.980945
+          },
+          "gwet_ac1": {
+            "estimate": 0.986969,
+            "lower": 0.981525,
+            "upper": 0.991881
+          },
+          "confusion_matrix": {
+            "ROLLCALL_PROMPT": {
+              "ROLLCALL_PROMPT": 58,
+              "ROLLCALL_ANSWER": 0,
+              "ORIGIN": 0,
+              "CAMPAIGN": 0,
+              "FANDOM": 0,
+              "NONE": 1
+            },
+            "ROLLCALL_ANSWER": {
+              "ROLLCALL_PROMPT": 0,
+              "ROLLCALL_ANSWER": 202,
+              "ORIGIN": 0,
+              "CAMPAIGN": 1,
+              "FANDOM": 0,
+              "NONE": 3
+            },
+            "ORIGIN": {
+              "ROLLCALL_PROMPT": 0,
+              "ROLLCALL_ANSWER": 0,
+              "ORIGIN": 110,
+              "CAMPAIGN": 0,
+              "FANDOM": 1,
+              "NONE": 2
+            },
+            "CAMPAIGN": {
+              "ROLLCALL_PROMPT": 0,
+              "ROLLCALL_ANSWER": 0,
+              "ORIGIN": 0,
+              "CAMPAIGN": 66,
+              "FANDOM": 0,
+              "NONE": 1
+            },
+            "FANDOM": {
+              "ROLLCALL_PROMPT": 1,
+              "ROLLCALL_ANSWER": 0,
+              "ORIGIN": 0,
+              "CAMPAIGN": 0,
+              "FANDOM": 13,
+              "NONE": 3
+            },
+            "NONE": {
+              "ROLLCALL_PROMPT": 1,
+              "ROLLCALL_ANSWER": 2,
+              "ORIGIN": 6,
+              "CAMPAIGN": 1,
+              "FANDOM": 1,
+              "NONE": 1526
+            }
+          }
+        },
+        "social_kind_ROLLCALL_PROMPT": {
+          "n_items": 1999,
+          "excluded_unresolved": 0,
+          "raw_agreement": {
+            "estimate": 0.998499,
+            "lower": 0.996498,
+            "upper": 1.0
+          },
+          "cohen_kappa": {
+            "estimate": 0.974017,
+            "lower": 0.939636,
+            "upper": 1.0
+          },
+          "gwet_ac1": {
+            "estimate": 0.998407,
+            "lower": 0.99628,
+            "upper": 1.0
+          },
+          "positive_specific_agreement": {
+            "estimate": 0.97479,
+            "lower": 0.941176,
+            "upper": 1.0
+          },
+          "negative_specific_agreement": {
+            "estimate": 0.999227,
+            "lower": 0.998194,
+            "upper": 1.0
+          },
+          "confusion_matrix": {
+            "false": {
+              "false": 1938,
+              "true": 2
+            },
+            "true": {
+              "false": 1,
+              "true": 58
+            }
+          }
+        },
+        "social_kind_ROLLCALL_ANSWER": {
+          "n_items": 1999,
+          "excluded_unresolved": 0,
+          "raw_agreement": {
+            "estimate": 0.996998,
+            "lower": 0.994497,
+            "upper": 0.998999
+          },
+          "cohen_kappa": {
+            "estimate": 0.983694,
+            "lower": 0.969771,
+            "upper": 0.994679
+          },
+          "gwet_ac1": {
+            "estimate": 0.996321,
+            "lower": 0.993173,
+            "upper": 0.998788
+          },
+          "positive_specific_agreement": {
+            "estimate": 0.985366,
+            "lower": 0.972837,
+            "upper": 0.995238
+          },
+          "negative_specific_agreement": {
+            "estimate": 0.998328,
+            "lower": 0.996913,
+            "upper": 0.999446
+          },
+          "confusion_matrix": {
+            "false": {
+              "false": 1791,
+              "true": 2
+            },
+            "true": {
+              "false": 4,
+              "true": 202
+            }
+          }
+        },
+        "social_kind_ORIGIN": {
+          "n_items": 1999,
+          "excluded_unresolved": 0,
+          "raw_agreement": {
+            "estimate": 0.995498,
+            "lower": 0.992496,
+            "upper": 0.997999
+          },
+          "cohen_kappa": {
+            "estimate": 0.958311,
+            "lower": 0.92816,
+            "upper": 0.981988
+          },
+          "gwet_ac1": {
+            "estimate": 0.994953,
+            "lower": 0.991529,
+            "upper": 0.99778
+          },
+          "positive_specific_agreement": {
+            "estimate": 0.960699,
+            "lower": 0.932127,
+            "upper": 0.983051
+          },
+          "negative_specific_agreement": {
+            "estimate": 0.997612,
+            "lower": 0.996005,
+            "upper": 0.998945
+          },
+          "confusion_matrix": {
+            "false": {
+              "false": 1880,
+              "true": 6
+            },
+            "true": {
+              "false": 3,
+              "true": 110
+            }
+          }
+        },
+        "social_kind_CAMPAIGN": {
+          "n_items": 1999,
+          "excluded_unresolved": 0,
+          "raw_agreement": {
+            "estimate": 0.998499,
+            "lower": 0.996498,
+            "upper": 1.0
+          },
+          "cohen_kappa": {
+            "estimate": 0.977001,
+            "lower": 0.948455,
+            "upper": 1.0
+          },
+          "gwet_ac1": {
+            "estimate": 0.998394,
+            "lower": 0.996235,
+            "upper": 1.0
+          },
+          "positive_specific_agreement": {
+            "estimate": 0.977778,
+            "lower": 0.95,
+            "upper": 1.0
+          },
+          "negative_specific_agreement": {
+            "estimate": 0.999223,
+            "lower": 0.998183,
+            "upper": 1.0
+          },
+          "confusion_matrix": {
+            "false": {
+              "false": 1930,
+              "true": 2
+            },
+            "true": {
+              "false": 1,
+              "true": 66
+            }
+          }
+        },
+        "social_kind_FANDOM": {
+          "n_items": 1999,
+          "excluded_unresolved": 0,
+          "raw_agreement": {
+            "estimate": 0.996998,
+            "lower": 0.994497,
+            "upper": 0.998999
+          },
+          "cohen_kappa": {
+            "estimate": 0.810993,
+            "lower": 0.637657,
+            "upper": 0.944014
+          },
+          "gwet_ac1": {
+            "estimate": 0.99695,
+            "lower": 0.994394,
+            "upper": 0.998989
+          },
+          "positive_specific_agreement": {
+            "estimate": 0.8125,
+            "lower": 0.639909,
+            "upper": 0.944518
+          },
+          "negative_specific_agreement": {
+            "estimate": 0.998487,
+            "lower": 0.997223,
+            "upper": 0.999497
+          },
+          "confusion_matrix": {
+            "false": {
+              "false": 1980,
+              "true": 2
+            },
+            "true": {
+              "false": 4,
+              "true": 13
+            }
+          }
+        },
+        "social_kind_NONE": {
+          "n_items": 1999,
+          "excluded_unresolved": 0,
+          "raw_agreement": {
+            "estimate": 0.989495,
+            "lower": 0.984992,
+            "upper": 0.993497
+          },
+          "cohen_kappa": {
+            "estimate": 0.970464,
+            "lower": 0.957251,
+            "upper": 0.981755
+          },
+          "gwet_ac1": {
+            "estimate": 0.983696,
+            "lower": 0.976435,
+            "upper": 0.989924
+          },
+          "positive_specific_agreement": {
+            "estimate": 0.993166,
+            "lower": 0.990144,
+            "upper": 0.995775
+          },
+          "negative_specific_agreement": {
+            "estimate": 0.977297,
+            "lower": 0.966959,
+            "upper": 0.985916
+          },
+          "confusion_matrix": {
+            "false": {
+              "false": 452,
+              "true": 10
+            },
+            "true": {
+              "false": 11,
+              "true": 1526
+            }
+          }
+        },
+        "industry_talk": {
+          "n_items": 1999,
+          "excluded_unresolved": 0,
+          "raw_agreement": {
+            "estimate": 0.996998,
+            "lower": 0.993997,
+            "upper": 0.998999
+          },
+          "cohen_kappa": {
+            "estimate": 0.932283,
+            "lower": 0.868441,
+            "upper": 0.978128
+          },
+          "gwet_ac1": {
+            "estimate": 0.996965,
+            "lower": 0.99393,
+            "upper": 0.99899
+          },
+          "confusion_matrix": {
+            "CRITIQUE_THIS": {
+              "CRITIQUE_THIS": 11,
+              "CRITIQUE_OTHER": 1,
+              "CRITIQUE_GENERAL": 0,
+              "NEUTRAL": 0,
+              "NONE": 0
+            },
+            "CRITIQUE_OTHER": {
+              "CRITIQUE_THIS": 0,
+              "CRITIQUE_OTHER": 4,
+              "CRITIQUE_GENERAL": 0,
+              "NEUTRAL": 0,
+              "NONE": 0
+            },
+            "CRITIQUE_GENERAL": {
+              "CRITIQUE_THIS": 0,
+              "CRITIQUE_OTHER": 1,
+              "CRITIQUE_GENERAL": 3,
+              "NEUTRAL": 0,
+              "NONE": 0
+            },
+            "NEUTRAL": {
+              "CRITIQUE_THIS": 0,
+              "CRITIQUE_OTHER": 0,
+              "CRITIQUE_GENERAL": 0,
+              "NEUTRAL": 23,
+              "NONE": 0
+            },
+            "NONE": {
+              "CRITIQUE_THIS": 0,
+              "CRITIQUE_OTHER": 0,
+              "CRITIQUE_GENERAL": 1,
+              "NEUTRAL": 3,
+              "NONE": 1952
+            }
+          }
+        },
+        "industry_talk_CRITIQUE_THIS": {
+          "n_items": 1999,
+          "excluded_unresolved": 0,
+          "raw_agreement": {
+            "estimate": 0.9995,
+            "lower": 0.998499,
+            "upper": 1.0
+          },
+          "cohen_kappa": {
+            "estimate": 0.956271,
+            "lower": 0.845171,
+            "upper": 1.0
+          },
+          "gwet_ac1": {
+            "estimate": 0.999494,
+            "lower": 0.998476,
+            "upper": 1.0
+          },
+          "positive_specific_agreement": {
+            "estimate": 0.956522,
+            "lower": 0.846154,
+            "upper": 1.0
+          },
+          "negative_specific_agreement": {
+            "estimate": 0.999748,
+            "lower": 0.999244,
+            "upper": 1.0
+          },
+          "confusion_matrix": {
+            "false": {
+              "false": 1987,
+              "true": 0
+            },
+            "true": {
+              "false": 1,
+              "true": 11
+            }
+          }
+        },
+        "industry_talk_CRITIQUE_OTHER": {
+          "n_items": 1999,
+          "excluded_unresolved": 0,
+          "raw_agreement": {
+            "estimate": 0.998999,
+            "lower": 0.997499,
+            "upper": 1.0
+          },
+          "cohen_kappa": {
+            "estimate": 0.799519,
+            "lower": 0.332777,
+            "upper": 1.0
+          },
+          "gwet_ac1": {
+            "estimate": 0.998994,
+            "lower": 0.99748,
+            "upper": 1.0
+          },
+          "positive_specific_agreement": {
+            "estimate": 0.8,
+            "lower": 0.333333,
+            "upper": 1.0
+          },
+          "negative_specific_agreement": {
+            "estimate": 0.999498,
+            "lower": 0.998745,
+            "upper": 1.0
+          },
+          "confusion_matrix": {
+            "false": {
+              "false": 1993,
+              "true": 2
+            },
+            "true": {
+              "false": 0,
+              "true": 4
+            }
+          }
+        },
+        "industry_talk_CRITIQUE_GENERAL": {
+          "n_items": 1999,
+          "excluded_unresolved": 0,
+          "raw_agreement": {
+            "estimate": 0.998999,
+            "lower": 0.997499,
+            "upper": 1.0
+          },
+          "cohen_kappa": {
+            "estimate": 0.749499,
+            "lower": 0.0,
+            "upper": 1.0
+          },
+          "gwet_ac1": {
+            "estimate": 0.998995,
+            "lower": 0.997477,
+            "upper": 1.0
+          },
+          "positive_specific_agreement": {
+            "estimate": 0.75,
+            "lower": 0.0,
+            "upper": 1.0
+          },
+          "negative_specific_agreement": {
+            "estimate": 0.999499,
+            "lower": 0.998744,
+            "upper": 1.0
+          },
+          "confusion_matrix": {
+            "false": {
+              "false": 1994,
+              "true": 1
+            },
+            "true": {
+              "false": 1,
+              "true": 3
+            }
+          }
+        },
+        "industry_talk_NEUTRAL": {
+          "n_items": 1999,
+          "excluded_unresolved": 0,
+          "raw_agreement": {
+            "estimate": 0.998499,
+            "lower": 0.996498,
+            "upper": 1.0
+          },
+          "cohen_kappa": {
+            "estimate": 0.938019,
+            "lower": 0.855651,
+            "upper": 1.0
+          },
+          "gwet_ac1": {
+            "estimate": 0.998462,
+            "lower": 0.996411,
+            "upper": 1.0
+          },
+          "positive_specific_agreement": {
+            "estimate": 0.938776,
+            "lower": 0.857143,
+            "upper": 1.0
+          },
+          "negative_specific_agreement": {
+            "estimate": 0.99924,
+            "lower": 0.998227,
+            "upper": 1.0
+          },
+          "confusion_matrix": {
+            "false": {
+              "false": 1973,
+              "true": 3
+            },
+            "true": {
+              "false": 0,
+              "true": 23
+            }
+          }
+        },
+        "industry_talk_NONE": {
+          "n_items": 1999,
+          "excluded_unresolved": 0,
+          "raw_agreement": {
+            "estimate": 0.997999,
+            "lower": 0.995998,
+            "upper": 0.9995
+          },
+          "cohen_kappa": {
+            "estimate": 0.954534,
+            "lower": 0.904698,
+            "upper": 0.990224
+          },
+          "gwet_ac1": {
+            "estimate": 0.997907,
+            "lower": 0.995776,
+            "upper": 0.999482
+          },
+          "positive_specific_agreement": {
+            "estimate": 0.998976,
+            "lower": 0.997943,
+            "upper": 0.999745
+          },
+          "negative_specific_agreement": {
+            "estimate": 0.955556,
+            "lower": 0.906235,
+            "upper": 0.990481
+          },
+          "confusion_matrix": {
+            "false": {
+              "false": 43,
+              "true": 0
+            },
+            "true": {
+              "false": 4,
+              "true": 1952
+            }
+          }
+        },
+        "form_talk": {
+          "n_items": 1999,
+          "excluded_unresolved": 0,
+          "raw_agreement": {
+            "estimate": 0.994497,
+            "lower": 0.990995,
+            "upper": 0.997499
+          },
+          "cohen_kappa": {
+            "estimate": 0.912816,
+            "lower": 0.85213,
+            "upper": 0.959068
+          },
+          "gwet_ac1": {
+            "estimate": 0.994379,
+            "lower": 0.990797,
+            "upper": 0.997453
+          },
+          "confusion_matrix": {
+            "SECTION": {
+              "SECTION": 53,
+              "STRUCTURE": 0,
+              "HARMONY": 0,
+              "NONE": 8
+            },
+            "STRUCTURE": {
+              "SECTION": 1,
+              "STRUCTURE": 4,
+              "HARMONY": 0,
+              "NONE": 0
+            },
+            "HARMONY": {
+              "SECTION": 0,
+              "STRUCTURE": 0,
+              "HARMONY": 2,
+              "NONE": 0
+            },
+            "NONE": {
+              "SECTION": 2,
+              "STRUCTURE": 0,
+              "HARMONY": 0,
+              "NONE": 1929
+            }
+          }
+        },
+        "form_talk_SECTION": {
+          "n_items": 1999,
+          "excluded_unresolved": 0,
+          "raw_agreement": {
+            "estimate": 0.994497,
+            "lower": 0.990995,
+            "upper": 0.997499
+          },
+          "cohen_kappa": {
+            "estimate": 0.903154,
+            "lower": 0.84021,
+            "upper": 0.955235
+          },
+          "gwet_ac1": {
+            "estimate": 0.994166,
+            "lower": 0.990448,
+            "upper": 0.997377
+          },
+          "positive_specific_agreement": {
+            "estimate": 0.905983,
+            "lower": 0.844808,
+            "upper": 0.956522
+          },
+          "negative_specific_agreement": {
+            "estimate": 0.997166,
+            "lower": 0.995361,
+            "upper": 0.998719
+          },
+          "confusion_matrix": {
+            "false": {
+              "false": 1935,
+              "true": 3
+            },
+            "true": {
+              "false": 8,
+              "true": 53
+            }
+          }
+        },
+        "form_talk_STRUCTURE": {
+          "n_items": 1999,
+          "excluded_unresolved": 0,
+          "raw_agreement": {
+            "estimate": 0.9995,
+            "lower": 0.998499,
+            "upper": 1.0
+          },
+          "cohen_kappa": {
+            "estimate": 0.888641,
+            "lower": 0.499625,
+            "upper": 1.0
+          },
+          "gwet_ac1": {
+            "estimate": 0.999497,
+            "lower": 0.998488,
+            "upper": 1.0
+          },
+          "positive_specific_agreement": {
+            "estimate": 0.888889,
+            "lower": 0.5,
+            "upper": 1.0
+          },
+          "negative_specific_agreement": {
+            "estimate": 0.999749,
+            "lower": 0.999247,
+            "upper": 1.0
+          },
+          "confusion_matrix": {
+            "false": {
+              "false": 1994,
+              "true": 0
+            },
+            "true": {
+              "false": 1,
+              "true": 4
+            }
+          }
+        },
+        "form_talk_HARMONY": {
+          "n_items": 1999,
+          "excluded_unresolved": 0,
+          "raw_agreement": {
+            "estimate": 1.0,
+            "lower": 1.0,
+            "upper": 1.0
+          },
+          "cohen_kappa": {
+            "estimate": 1.0,
+            "lower": 1.0,
+            "upper": 1.0
+          },
+          "gwet_ac1": {
+            "estimate": 1.0,
+            "lower": 1.0,
+            "upper": 1.0
+          },
+          "positive_specific_agreement": {
+            "estimate": 1.0,
+            "lower": 1.0,
+            "upper": 1.0
+          },
+          "negative_specific_agreement": {
+            "estimate": 1.0,
+            "lower": 1.0,
+            "upper": 1.0
+          },
+          "confusion_matrix": {
+            "false": {
+              "false": 1997,
+              "true": 0
+            },
+            "true": {
+              "false": 0,
+              "true": 2
+            }
+          }
+        },
+        "form_talk_NONE": {
+          "n_items": 1999,
+          "excluded_unresolved": 0,
+          "raw_agreement": {
+            "estimate": 0.994997,
+            "lower": 0.991496,
+            "upper": 0.997999
+          },
+          "cohen_kappa": {
+            "estimate": 0.920497,
+            "lower": 0.867766,
+            "upper": 0.965589
+          },
+          "gwet_ac1": {
+            "estimate": 0.994662,
+            "lower": 0.990991,
+            "upper": 0.997873
+          },
+          "positive_specific_agreement": {
+            "estimate": 0.997415,
+            "lower": 0.995622,
+            "upper": 0.998968
+          },
+          "negative_specific_agreement": {
+            "estimate": 0.923077,
+            "lower": 0.871782,
+            "upper": 0.966667
+          },
+          "confusion_matrix": {
+            "false": {
+              "false": 60,
+              "true": 8
+            },
+            "true": {
+              "false": 2,
+              "true": 1929
+            }
+          }
+        },
+        "voices_pseudo": {
+          "n_items": 1999,
+          "excluded_unresolved": 0,
+          "raw_agreement": {
+            "estimate": 0.998999,
+            "lower": 0.997499,
+            "upper": 1.0
+          },
+          "cohen_kappa": {
+            "estimate": 0.499499,
+            "lower": -0.001002,
+            "upper": 1.0
+          },
+          "gwet_ac1": {
+            "estimate": 0.998997,
+            "lower": 0.997487,
+            "upper": 1.0
+          },
+          "positive_specific_agreement": {
+            "estimate": 0.5,
+            "lower": 0.0,
+            "upper": 1.0
+          },
+          "negative_specific_agreement": {
+            "estimate": 0.999499,
+            "lower": 0.998747,
+            "upper": 1.0
+          },
+          "confusion_matrix": {
+            "false": {
+              "false": 1996,
+              "true": 1
+            },
+            "true": {
+              "false": 1,
+              "true": 1
+            }
+          }
+        }
+      },
+      "human_vs_consensus": {
+        "available": false
+      }
+    },
+    "concept_yardsticks": {
+      "concepts": {
+        "1_enthusiasm_no_musical_item": {
+          "yardstick": "STANCE = POS and MUSIC = 0.",
+          "top_level_non_trivial": {
+            "definition": "Share of top_level_non_trivial meeting the yardstick of concept 1_enthusiasm_no_musical_item",
+            "interval": {
+              "lower": 0.451877,
+              "upper": 0.531581
+            },
+            "unresolved_as_false": {
+              "ht_estimate": 0.491752,
+              "mean_of_draws": 0.491378,
+              "lower": 0.451877,
+              "upper": 0.531298,
+              "numerator": 440,
+              "denominator": 933
+            },
+            "unresolved_as_true": {
+              "ht_estimate": 0.492033,
+              "mean_of_draws": 0.491658,
+              "lower": 0.452156,
+              "upper": 0.531581,
+              "numerator": 441,
+              "denominator": 933
+            },
+            "uncertain_items": 1,
+            "denominator_certain": 933
+          },
+          "replies_non_trivial": {
+            "definition": "Share of replies_non_trivial meeting the yardstick of concept 1_enthusiasm_no_musical_item",
+            "interval": {
+              "lower": 0.205098,
+              "upper": 0.272031
+            },
+            "unresolved_as_false": {
+              "ht_estimate": 0.236885,
+              "mean_of_draws": 0.237685,
+              "lower": 0.205098,
+              "upper": 0.272014,
+              "numerator": 247,
+              "denominator": 966
+            },
+            "unresolved_as_true": {
+              "ht_estimate": 0.236902,
+              "mean_of_draws": 0.237702,
+              "lower": 0.205115,
+              "upper": 0.272031,
+              "numerator": 248,
+              "denominator": 966
+            },
+            "uncertain_items": 1,
+            "denominator_certain": 966
+          },
+          "all_rows": {
+            "definition": "Share of all_rows meeting the yardstick of concept 1_enthusiasm_no_musical_item",
+            "interval": {
+              "lower": 0.268595,
+              "upper": 0.322174
+            },
+            "unresolved_as_false": {
+              "ht_estimate": 0.294144,
+              "mean_of_draws": 0.29481,
+              "lower": 0.268595,
+              "upper": 0.322105,
+              "numerator": 728,
+              "denominator": 1999
+            },
+            "unresolved_as_true": {
+              "ht_estimate": 0.29421,
+              "mean_of_draws": 0.294875,
+              "lower": 0.26866,
+              "upper": 0.322174,
+              "numerator": 730,
+              "denominator": 1999
+            },
+            "uncertain_items": 2,
+            "denominator_certain": 1999
+          }
+        },
+        "3_recognition_resemblance": {
+          "yardstick": "MODE or MODE2 = RESEMBLE.",
+          "top_level_non_trivial": {
+            "definition": "Share of top_level_non_trivial meeting the yardstick of concept 3_recognition_resemblance",
+            "interval": {
+              "lower": 0.03355,
+              "upper": 0.151628
+            },
+            "unresolved_as_false": {
+              "ht_estimate": 0.048488,
+              "mean_of_draws": 0.049379,
+              "lower": 0.03355,
+              "upper": 0.068021,
+              "numerator": 47,
+              "denominator": 933
+            },
+            "unresolved_as_true": {
+              "ht_estimate": 0.123728,
+              "mean_of_draws": 0.124415,
+              "lower": 0.099477,
+              "upper": 0.151628,
+              "numerator": 126,
+              "denominator": 933
+            },
+            "uncertain_items": 79,
+            "denominator_certain": 933
+          },
+          "replies_non_trivial": {
+            "definition": "Share of replies_non_trivial meeting the yardstick of concept 3_recognition_resemblance",
+            "interval": {
+              "lower": 0.005741,
+              "upper": 0.069744
+            },
+            "unresolved_as_false": {
+              "ht_estimate": 0.01127,
+              "mean_of_draws": 0.012219,
+              "lower": 0.005741,
+              "upper": 0.021635,
+              "numerator": 33,
+              "denominator": 966
+            },
+            "unresolved_as_true": {
+              "ht_estimate": 0.051487,
+              "mean_of_draws": 0.052321,
+              "lower": 0.037658,
+              "upper": 0.069744,
+              "numerator": 114,
+              "denominator": 966
+            },
+            "uncertain_items": 81,
+            "denominator_certain": 966
+          },
+          "all_rows": {
+            "definition": "Share of all_rows meeting the yardstick of concept 3_recognition_resemblance",
+            "interval": {
+              "lower": 0.013204,
+              "upper": 0.076094
+            },
+            "unresolved_as_false": {
+              "ht_estimate": 0.01742,
+              "mean_of_draws": 0.019211,
+              "lower": 0.013204,
+              "upper": 0.027027,
+              "numerator": 80,
+              "denominator": 1999
+            },
+            "unresolved_as_true": {
+              "ht_estimate": 0.060687,
+              "mean_of_draws": 0.062429,
+              "lower": 0.050429,
+              "upper": 0.076094,
+              "numerator": 240,
+              "denominator": 1999
+            },
+            "uncertain_items": 160,
+            "denominator_certain": 1999
+          }
+        },
+        "4_emotional_release": {
+          "yardstick": "MODE or MODE2 = EMO.",
+          "top_level_non_trivial": {
+            "definition": "Share of top_level_non_trivial meeting the yardstick of concept 4_emotional_release",
+            "interval": {
+              "lower": 0.056767,
+              "upper": 0.169753
+            },
+            "unresolved_as_false": {
+              "ht_estimate": 0.07413,
+              "mean_of_draws": 0.074863,
+              "lower": 0.056767,
+              "upper": 0.09584,
+              "numerator": 100,
+              "denominator": 933
+            },
+            "unresolved_as_true": {
+              "ht_estimate": 0.141328,
+              "mean_of_draws": 0.141863,
+              "lower": 0.116621,
+              "upper": 0.169753,
+              "numerator": 173,
+              "denominator": 933
+            },
+            "uncertain_items": 73,
+            "denominator_certain": 933
+          },
+          "replies_non_trivial": {
+            "definition": "Share of replies_non_trivial meeting the yardstick of concept 4_emotional_release",
+            "interval": {
+              "lower": 0.024426,
+              "upper": 0.098594
+            },
+            "unresolved_as_false": {
+              "ht_estimate": 0.036286,
+              "mean_of_draws": 0.037219,
+              "lower": 0.024426,
+              "upper": 0.053027,
+              "numerator": 50,
+              "denominator": 966
+            },
+            "unresolved_as_true": {
+              "ht_estimate": 0.076552,
+              "mean_of_draws": 0.077382,
+              "lower": 0.059024,
+              "upper": 0.098594,
+              "numerator": 134,
+              "denominator": 966
+            },
+            "uncertain_items": 84,
+            "denominator_certain": 966
+          },
+          "all_rows": {
+            "definition": "Share of all_rows meeting the yardstick of concept 4_emotional_release",
+            "interval": {
+              "lower": 0.03198,
+              "upper": 0.099892
+            },
+            "unresolved_as_false": {
+              "ht_estimate": 0.040245,
+              "mean_of_draws": 0.041974,
+              "lower": 0.03198,
+              "upper": 0.054108,
+              "numerator": 150,
+              "denominator": 1999
+            },
+            "unresolved_as_true": {
+              "ht_estimate": 0.081992,
+              "mean_of_draws": 0.083664,
+              "lower": 0.069439,
+              "upper": 0.099892,
+              "numerator": 307,
+              "denominator": 1999
+            },
+            "uncertain_items": 157,
+            "denominator_certain": 1999
+          }
+        },
+        "5_bodily_response": {
+          "yardstick": "MODE or MODE2 = BODY.",
+          "top_level_non_trivial": {
+            "definition": "Share of top_level_non_trivial meeting the yardstick of concept 5_bodily_response",
+            "interval": {
+              "lower": 0.002931,
+              "upper": 0.106453
+            },
+            "unresolved_as_false": {
+              "ht_estimate": 0.006912,
+              "mean_of_draws": 0.00792,
+              "lower": 0.002931,
+              "upper": 0.016232,
+              "numerator": 9,
+              "denominator": 933
+            },
+            "unresolved_as_true": {
+              "ht_estimate": 0.082495,
+              "mean_of_draws": 0.083289,
+              "lower": 0.063317,
+              "upper": 0.106453,
+              "numerator": 90,
+              "denominator": 933
+            },
+            "uncertain_items": 81,
+            "denominator_certain": 933
+          },
+          "replies_non_trivial": {
+            "definition": "Share of replies_non_trivial meeting the yardstick of concept 5_bodily_response",
+            "interval": {
+              "lower": 0.001364,
+              "upper": 0.064505
+            },
+            "unresolved_as_false": {
+              "ht_estimate": 0.004172,
+              "mean_of_draws": 0.005164,
+              "lower": 0.001364,
+              "upper": 0.012277,
+              "numerator": 5,
+              "denominator": 966
+            },
+            "unresolved_as_true": {
+              "ht_estimate": 0.046415,
+              "mean_of_draws": 0.047336,
+              "lower": 0.033348,
+              "upper": 0.064505,
+              "numerator": 91,
+              "denominator": 966
+            },
+            "uncertain_items": 86,
+            "denominator_certain": 966
+          },
+          "all_rows": {
+            "definition": "Share of all_rows meeting the yardstick of concept 5_bodily_response",
+            "interval": {
+              "lower": 0.002659,
+              "upper": 0.063938
+            },
+            "unresolved_as_false": {
+              "ht_estimate": 0.004316,
+              "mean_of_draws": 0.006124,
+              "lower": 0.002659,
+              "upper": 0.011665,
+              "numerator": 14,
+              "denominator": 1999
+            },
+            "unresolved_as_true": {
+              "ht_estimate": 0.049096,
+              "mean_of_draws": 0.050795,
+              "lower": 0.039739,
+              "upper": 0.063938,
+              "numerator": 181,
+              "denominator": 1999
+            },
+            "uncertain_items": 167,
+            "denominator_certain": 1999
+          }
+        },
+        "6_belonging_rollcalls": {
+          "yardstick": "MODE or MODE2 = SOCIAL, and `social_kind` in ROLLCALL_PROMPT, ROLLCALL_ANSWER, ORIGIN, FANDOM.",
+          "top_level_non_trivial": {
+            "definition": "Share of top_level_non_trivial meeting the yardstick of concept 6_belonging_rollcalls",
+            "interval": {
+              "lower": 0.111338,
+              "upper": 0.171923
+            },
+            "unresolved_as_false": {
+              "ht_estimate": 0.137394,
+              "mean_of_draws": 0.13816,
+              "lower": 0.111338,
+              "upper": 0.167082,
+              "numerator": 99,
+              "denominator": 933
+            },
+            "unresolved_as_true": {
+              "ht_estimate": 0.142022,
+              "mean_of_draws": 0.142772,
+              "lower": 0.115662,
+              "upper": 0.171923,
+              "numerator": 110,
+              "denominator": 933
+            },
+            "uncertain_items": 11,
+            "denominator_certain": 933
+          },
+          "replies_non_trivial": {
+            "definition": "Share of replies_non_trivial meeting the yardstick of concept 6_belonging_rollcalls",
+            "interval": {
+              "lower": 0.303877,
+              "upper": 0.380934
+            },
+            "unresolved_as_false": {
+              "ht_estimate": 0.340058,
+              "mean_of_draws": 0.340383,
+              "lower": 0.303877,
+              "upper": 0.379006,
+              "numerator": 215,
+              "denominator": 966
+            },
+            "unresolved_as_true": {
+              "ht_estimate": 0.342052,
+              "mean_of_draws": 0.342373,
+              "lower": 0.305905,
+              "upper": 0.380934,
+              "numerator": 218,
+              "denominator": 966
+            },
+            "uncertain_items": 3,
+            "denominator_certain": 966
+          },
+          "all_rows": {
+            "definition": "Share of all_rows meeting the yardstick of concept 6_belonging_rollcalls",
+            "interval": {
+              "lower": 0.249772,
+              "upper": 0.308454
+            },
+            "unresolved_as_false": {
+              "ht_estimate": 0.276065,
+              "mean_of_draws": 0.277262,
+              "lower": 0.249772,
+              "upper": 0.305895,
+              "numerator": 320,
+              "denominator": 1999
+            },
+            "unresolved_as_true": {
+              "ht_estimate": 0.278384,
+              "mean_of_draws": 0.279577,
+              "lower": 0.252068,
+              "upper": 0.308454,
+              "numerator": 334,
+              "denominator": 1999
+            },
+            "uncertain_items": 14,
+            "denominator_certain": 1999
+          }
+        },
+        "7_fans_promoting": {
+          "yardstick": "`social_kind` = CAMPAIGN.",
+          "top_level_non_trivial": {
+            "definition": "Share of top_level_non_trivial meeting the yardstick of concept 7_fans_promoting",
+            "interval": {
+              "lower": 0.031824,
+              "upper": 0.066564
+            },
+            "unresolved_as_false": {
+              "ht_estimate": 0.046745,
+              "mean_of_draws": 0.047532,
+              "lower": 0.031824,
+              "upper": 0.066564,
+              "numerator": 33,
+              "denominator": 933
+            },
+            "unresolved_as_true": {
+              "ht_estimate": 0.046745,
+              "mean_of_draws": 0.047532,
+              "lower": 0.031824,
+              "upper": 0.066564,
+              "numerator": 33,
+              "denominator": 933
+            },
+            "uncertain_items": 0,
+            "denominator_certain": 933
+          },
+          "replies_non_trivial": {
+            "definition": "Share of replies_non_trivial meeting the yardstick of concept 7_fans_promoting",
+            "interval": {
+              "lower": 0.027815,
+              "upper": 0.059739
+            },
+            "unresolved_as_false": {
+              "ht_estimate": 0.041318,
+              "mean_of_draws": 0.042175,
+              "lower": 0.027815,
+              "upper": 0.059739,
+              "numerator": 34,
+              "denominator": 966
+            },
+            "unresolved_as_true": {
+              "ht_estimate": 0.041318,
+              "mean_of_draws": 0.042175,
+              "lower": 0.027815,
+              "upper": 0.059739,
+              "numerator": 34,
+              "denominator": 966
+            },
+            "uncertain_items": 0,
+            "denominator_certain": 966
+          },
+          "all_rows": {
+            "definition": "Share of all_rows meeting the yardstick of concept 7_fans_promoting",
+            "interval": {
+              "lower": 0.029195,
+              "upper": 0.053254
+            },
+            "unresolved_as_false": {
+              "ht_estimate": 0.038546,
+              "mean_of_draws": 0.040261,
+              "lower": 0.029195,
+              "upper": 0.053254,
+              "numerator": 67,
+              "denominator": 1999
+            },
+            "unresolved_as_true": {
+              "ht_estimate": 0.038546,
+              "mean_of_draws": 0.040261,
+              "lower": 0.029195,
+              "upper": 0.053254,
+              "numerator": 67,
+              "denominator": 1999
+            },
+            "uncertain_items": 0,
+            "denominator_certain": 1999
+          }
+        },
+        "8_part_over_whole": {
+          "yardstick": "MODE or MODE2 = QUOTE, or `form_talk` = SECTION.",
+          "top_level_non_trivial": {
+            "definition": "Share of top_level_non_trivial meeting the yardstick of concept 8_part_over_whole",
+            "interval": {
+              "lower": 0.063523,
+              "upper": 0.179891
+            },
+            "unresolved_as_false": {
+              "ht_estimate": 0.082152,
+              "mean_of_draws": 0.083158,
+              "lower": 0.063523,
+              "upper": 0.106053,
+              "numerator": 88,
+              "denominator": 933
+            },
+            "unresolved_as_true": {
+              "ht_estimate": 0.150132,
+              "mean_of_draws": 0.151039,
+              "lower": 0.124743,
+              "upper": 0.179891,
+              "numerator": 163,
+              "denominator": 933
+            },
+            "uncertain_items": 75,
+            "denominator_certain": 933
+          },
+          "replies_non_trivial": {
+            "definition": "Share of replies_non_trivial meeting the yardstick of concept 8_part_over_whole",
+            "interval": {
+              "lower": 0.006593,
+              "upper": 0.073936
+            },
+            "unresolved_as_false": {
+              "ht_estimate": 0.012765,
+              "mean_of_draws": 0.013757,
+              "lower": 0.006593,
+              "upper": 0.024062,
+              "numerator": 18,
+              "denominator": 966
+            },
+            "unresolved_as_true": {
+              "ht_estimate": 0.054791,
+              "mean_of_draws": 0.055682,
+              "lower": 0.040302,
+              "upper": 0.073936,
+              "numerator": 103,
+              "denominator": 966
+            },
+            "uncertain_items": 85,
+            "denominator_certain": 966
+          },
+          "all_rows": {
+            "definition": "Share of all_rows meeting the yardstick of concept 8_part_over_whole",
+            "interval": {
+              "lower": 0.026122,
+              "upper": 0.092548
+            },
+            "unresolved_as_false": {
+              "ht_estimate": 0.032605,
+              "mean_of_draws": 0.034187,
+              "lower": 0.026122,
+              "upper": 0.044025,
+              "numerator": 120,
+              "denominator": 1999
+            },
+            "unresolved_as_true": {
+              "ht_estimate": 0.07576,
+              "mean_of_draws": 0.07728,
+              "lower": 0.064332,
+              "upper": 0.092548,
+              "numerator": 280,
+              "denominator": 1999
+            },
+            "uncertain_items": 160,
+            "denominator_certain": 1999
+          }
+        },
+        "9_asserting_difference": {
+          "yardstick": "`distinct` = true.",
+          "top_level_non_trivial": {
+            "definition": "Share of top_level_non_trivial meeting the yardstick of concept 9_asserting_difference",
+            "interval": {
+              "lower": 0.00768,
+              "upper": 0.024066
+            },
+            "unresolved_as_false": {
+              "ht_estimate": 0.013166,
+              "mean_of_draws": 0.014219,
+              "lower": 0.00768,
+              "upper": 0.024066,
+              "numerator": 54,
+              "denominator": 933
+            },
+            "unresolved_as_true": {
+              "ht_estimate": 0.013166,
+              "mean_of_draws": 0.014219,
+              "lower": 0.00768,
+              "upper": 0.024066,
+              "numerator": 54,
+              "denominator": 933
+            },
+            "uncertain_items": 0,
+            "denominator_certain": 933
+          },
+          "replies_non_trivial": {
+            "definition": "Share of replies_non_trivial meeting the yardstick of concept 9_asserting_difference",
+            "interval": {
+              "lower": 0.000734,
+              "upper": 0.005787
+            },
+            "unresolved_as_false": {
+              "ht_estimate": 0.001151,
+              "mean_of_draws": 0.002139,
+              "lower": 0.000734,
+              "upper": 0.005787,
+              "numerator": 21,
+              "denominator": 966
+            },
+            "unresolved_as_true": {
+              "ht_estimate": 0.001151,
+              "mean_of_draws": 0.002139,
+              "lower": 0.000734,
+              "upper": 0.005787,
+              "numerator": 21,
+              "denominator": 966
+            },
+            "uncertain_items": 0,
+            "denominator_certain": 966
+          },
+          "all_rows": {
+            "definition": "Share of all_rows meeting the yardstick of concept 9_asserting_difference",
+            "interval": {
+              "lower": 0.002838,
+              "upper": 0.009108
+            },
+            "unresolved_as_false": {
+              "ht_estimate": 0.003367,
+              "mean_of_draws": 0.005167,
+              "lower": 0.002838,
+              "upper": 0.009108,
+              "numerator": 75,
+              "denominator": 1999
+            },
+            "unresolved_as_true": {
+              "ht_estimate": 0.003367,
+              "mean_of_draws": 0.005167,
+              "lower": 0.002838,
+              "upper": 0.009108,
+              "numerator": 75,
+              "denominator": 1999
+            },
+            "uncertain_items": 0,
+            "denominator_certain": 1999
+          }
+        },
+        "10_turning_on_critics": {
+          "yardstick": "Replies: RELATION in DISMISS, BOTH and PARENT_STANCE in NEG, MIXED. Top-level comments: `attacks_person` = true.",
+          "top_level_non_trivial": {
+            "definition": "Share of top_level_non_trivial meeting the yardstick of concept 10_turning_on_critics",
+            "interval": {
+              "lower": 0.001326,
+              "upper": 0.012451
+            },
+            "unresolved_as_false": {
+              "ht_estimate": 0.004254,
+              "mean_of_draws": 0.005253,
+              "lower": 0.001326,
+              "upper": 0.012451,
+              "numerator": 5,
+              "denominator": 933
+            },
+            "unresolved_as_true": {
+              "ht_estimate": 0.004254,
+              "mean_of_draws": 0.005253,
+              "lower": 0.001326,
+              "upper": 0.012451,
+              "numerator": 5,
+              "denominator": 933
+            },
+            "uncertain_items": 0,
+            "denominator_certain": 933
+          },
+          "replies_non_trivial": {
+            "definition": "Share of replies_non_trivial meeting the yardstick of concept 10_turning_on_critics",
+            "interval": {
+              "lower": 0.002125,
+              "upper": 0.014732
+            },
+            "unresolved_as_false": {
+              "ht_estimate": 0.005964,
+              "mean_of_draws": 0.00691,
+              "lower": 0.002125,
+              "upper": 0.014732,
+              "numerator": 8,
+              "denominator": 966
+            },
+            "unresolved_as_true": {
+              "ht_estimate": 0.005964,
+              "mean_of_draws": 0.00691,
+              "lower": 0.002125,
+              "upper": 0.014732,
+              "numerator": 8,
+              "denominator": 966
+            },
+            "uncertain_items": 0,
+            "denominator_certain": 966
+          },
+          "all_rows": {
+            "definition": "Share of all_rows meeting the yardstick of concept 10_turning_on_critics",
+            "interval": {
+              "lower": 0.002923,
+              "upper": 0.013019
+            },
+            "unresolved_as_false": {
+              "ht_estimate": 0.005082,
+              "mean_of_draws": 0.006926,
+              "lower": 0.002923,
+              "upper": 0.013019,
+              "numerator": 13,
+              "denominator": 1999
+            },
+            "unresolved_as_true": {
+              "ht_estimate": 0.005082,
+              "mean_of_draws": 0.006926,
+              "lower": 0.002923,
+              "upper": 0.013019,
+              "numerator": 13,
+              "denominator": 1999
+            },
+            "uncertain_items": 0,
+            "denominator_certain": 1999
+          }
+        },
+        "11_ambivalence": {
+          "yardstick": "STANCE = MIXED.",
+          "top_level_non_trivial": {
+            "definition": "Share of top_level_non_trivial meeting the yardstick of concept 11_ambivalence",
+            "interval": {
+              "lower": 0.007664,
+              "upper": 0.024582
+            },
+            "unresolved_as_false": {
+              "ht_estimate": 0.013538,
+              "mean_of_draws": 0.014565,
+              "lower": 0.007664,
+              "upper": 0.024582,
+              "numerator": 24,
+              "denominator": 933
+            },
+            "unresolved_as_true": {
+              "ht_estimate": 0.013538,
+              "mean_of_draws": 0.014565,
+              "lower": 0.007664,
+              "upper": 0.024582,
+              "numerator": 24,
+              "denominator": 933
+            },
+            "uncertain_items": 0,
+            "denominator_certain": 933
+          },
+          "replies_non_trivial": {
+            "definition": "Share of replies_non_trivial meeting the yardstick of concept 11_ambivalence",
+            "interval": {
+              "lower": 0.001616,
+              "upper": 0.007189
+            },
+            "unresolved_as_false": {
+              "ht_estimate": 0.00246,
+              "mean_of_draws": 0.00344,
+              "lower": 0.001616,
+              "upper": 0.007189,
+              "numerator": 15,
+              "denominator": 966
+            },
+            "unresolved_as_true": {
+              "ht_estimate": 0.00246,
+              "mean_of_draws": 0.00344,
+              "lower": 0.001616,
+              "upper": 0.007189,
+              "numerator": 15,
+              "denominator": 966
+            },
+            "uncertain_items": 0,
+            "denominator_certain": 966
+          },
+          "all_rows": {
+            "definition": "Share of all_rows meeting the yardstick of concept 11_ambivalence",
+            "interval": {
+              "lower": 0.003688,
+              "upper": 0.010205
+            },
+            "unresolved_as_false": {
+              "ht_estimate": 0.004373,
+              "mean_of_draws": 0.006169,
+              "lower": 0.003688,
+              "upper": 0.010205,
+              "numerator": 39,
+              "denominator": 1999
+            },
+            "unresolved_as_true": {
+              "ht_estimate": 0.004373,
+              "mean_of_draws": 0.006169,
+              "lower": 0.003688,
+              "upper": 0.010205,
+              "numerator": 39,
+              "denominator": 1999
+            },
+            "uncertain_items": 0,
+            "denominator_certain": 1999
+          }
+        },
+        "12_voicing_standardization": {
+          "yardstick": "STANCE in NEG, MIXED and FORM = COPY.",
+          "top_level_non_trivial": {
+            "definition": "Share of top_level_non_trivial meeting the yardstick of concept 12_voicing_standardization",
+            "interval": {
+              "lower": 0.000481,
+              "upper": 0.005474
+            },
+            "unresolved_as_false": {
+              "ht_estimate": 0.000807,
+              "mean_of_draws": 0.001843,
+              "lower": 0.000481,
+              "upper": 0.005474,
+              "numerator": 6,
+              "denominator": 933
+            },
+            "unresolved_as_true": {
+              "ht_estimate": 0.000807,
+              "mean_of_draws": 0.001843,
+              "lower": 0.000481,
+              "upper": 0.005474,
+              "numerator": 6,
+              "denominator": 933
+            },
+            "uncertain_items": 0,
+            "denominator_certain": 933
+          },
+          "replies_non_trivial": {
+            "definition": "Share of replies_non_trivial meeting the yardstick of concept 12_voicing_standardization",
+            "interval": {
+              "lower": 0.001897,
+              "upper": 0.010346
+            },
+            "unresolved_as_false": {
+              "ht_estimate": 0.003761,
+              "mean_of_draws": 0.004744,
+              "lower": 0.001897,
+              "upper": 0.010346,
+              "numerator": 37,
+              "denominator": 966
+            },
+            "unresolved_as_true": {
+              "ht_estimate": 0.003761,
+              "mean_of_draws": 0.004744,
+              "lower": 0.001897,
+              "upper": 0.010346,
+              "numerator": 37,
+              "denominator": 966
+            },
+            "uncertain_items": 0,
+            "denominator_certain": 966
+          },
+          "all_rows": {
+            "definition": "Share of all_rows meeting the yardstick of concept 12_voicing_standardization",
+            "interval": {
+              "lower": 0.002065,
+              "upper": 0.009293
+            },
+            "unresolved_as_false": {
+              "ht_estimate": 0.002843,
+              "mean_of_draws": 0.004653,
+              "lower": 0.002065,
+              "upper": 0.009293,
+              "numerator": 43,
+              "denominator": 1999
+            },
+            "unresolved_as_true": {
+              "ht_estimate": 0.002843,
+              "mean_of_draws": 0.004653,
+              "lower": 0.002065,
+              "upper": 0.009293,
+              "numerator": 43,
+              "denominator": 1999
+            },
+            "uncertain_items": 0,
+            "denominator_certain": 1999
+          }
+        },
+        "13_voicing_pseudo_individualization": {
+          "yardstick": "`voices_pseudo` = true.",
+          "top_level_non_trivial": {
+            "definition": "Share of top_level_non_trivial meeting the yardstick of concept 13_voicing_pseudo_individualization",
+            "interval": {
+              "lower": 2e-05,
+              "upper": 0.004727
+            },
+            "unresolved_as_false": {
+              "ht_estimate": 0.0,
+              "mean_of_draws": 0.001053,
+              "lower": 2e-05,
+              "upper": 0.004727,
+              "numerator": 0,
+              "denominator": 933
+            },
+            "unresolved_as_true": {
+              "ht_estimate": 0.0,
+              "mean_of_draws": 0.001053,
+              "lower": 2e-05,
+              "upper": 0.004727,
+              "numerator": 0,
+              "denominator": 933
+            },
+            "uncertain_items": 0,
+            "denominator_certain": 933
+          },
+          "replies_non_trivial": {
+            "definition": "Share of replies_non_trivial meeting the yardstick of concept 13_voicing_pseudo_individualization",
+            "interval": {
+              "lower": 0.000214,
+              "upper": 0.005028
+            },
+            "unresolved_as_false": {
+              "ht_estimate": 0.000452,
+              "mean_of_draws": 0.001442,
+              "lower": 0.000214,
+              "upper": 0.005028,
+              "numerator": 3,
+              "denominator": 966
+            },
+            "unresolved_as_true": {
+              "ht_estimate": 0.000452,
+              "mean_of_draws": 0.001442,
+              "lower": 0.000214,
+              "upper": 0.005028,
+              "numerator": 3,
+              "denominator": 966
+            },
+            "uncertain_items": 0,
+            "denominator_certain": 966
+          },
+          "all_rows": {
+            "definition": "Share of all_rows meeting the yardstick of concept 13_voicing_pseudo_individualization",
+            "interval": {
+              "lower": 0.000479,
+              "upper": 0.005725
+            },
+            "unresolved_as_false": {
+              "ht_estimate": 0.000323,
+              "mean_of_draws": 0.002122,
+              "lower": 0.000479,
+              "upper": 0.005725,
+              "numerator": 3,
+              "denominator": 1999
+            },
+            "unresolved_as_true": {
+              "ht_estimate": 0.000323,
+              "mean_of_draws": 0.002122,
+              "lower": 0.000479,
+              "upper": 0.005725,
+              "numerator": 3,
+              "denominator": 1999
+            },
+            "uncertain_items": 0,
+            "denominator_certain": 1999
+          }
+        },
+        "14_voicing_commodity_critique": {
+          "yardstick": "`industry_talk` in CRITIQUE_THIS, CRITIQUE_GENERAL. CRITIQUE_OTHER is reported separately.",
+          "top_level_non_trivial": {
+            "definition": "Share of top_level_non_trivial meeting the yardstick of concept 14_voicing_commodity_critique",
+            "interval": {
+              "lower": 0.000235,
+              "upper": 0.005055
+            },
+            "unresolved_as_false": {
+              "ht_estimate": 0.000403,
+              "mean_of_draws": 0.001436,
+              "lower": 0.000235,
+              "upper": 0.005055,
+              "numerator": 3,
+              "denominator": 933
+            },
+            "unresolved_as_true": {
+              "ht_estimate": 0.000403,
+              "mean_of_draws": 0.001436,
+              "lower": 0.000235,
+              "upper": 0.005055,
+              "numerator": 3,
+              "denominator": 933
+            },
+            "uncertain_items": 0,
+            "denominator_certain": 933
+          },
+          "replies_non_trivial": {
+            "definition": "Share of replies_non_trivial meeting the yardstick of concept 14_voicing_commodity_critique",
+            "interval": {
+              "lower": 0.001339,
+              "upper": 0.009861
+            },
+            "unresolved_as_false": {
+              "ht_estimate": 0.003164,
+              "mean_of_draws": 0.004124,
+              "lower": 0.001339,
+              "upper": 0.009844,
+              "numerator": 13,
+              "denominator": 966
+            },
+            "unresolved_as_true": {
+              "ht_estimate": 0.003181,
+              "mean_of_draws": 0.004141,
+              "lower": 0.001355,
+              "upper": 0.009861,
+              "numerator": 14,
+              "denominator": 966
+            },
+            "uncertain_items": 1,
+            "denominator_certain": 966
+          },
+          "all_rows": {
+            "definition": "Share of all_rows meeting the yardstick of concept 14_voicing_commodity_critique",
+            "interval": {
+              "lower": 0.001551,
+              "upper": 0.008795
+            },
+            "unresolved_as_false": {
+              "ht_estimate": 0.002338,
+              "mean_of_draws": 0.004129,
+              "lower": 0.001551,
+              "upper": 0.008783,
+              "numerator": 16,
+              "denominator": 1999
+            },
+            "unresolved_as_true": {
+              "ht_estimate": 0.00235,
+              "mean_of_draws": 0.00414,
+              "lower": 0.001563,
+              "upper": 0.008795,
+              "numerator": 17,
+              "denominator": 1999
+            },
+            "uncertain_items": 1,
+            "denominator_certain": 1999
+          }
+        },
+        "15_analysing_music": {
+          "yardstick": "MUSIC in 2, 3.",
+          "top_level_non_trivial": {
+            "definition": "Share of top_level_non_trivial meeting the yardstick of concept 15_analysing_music",
+            "interval": {
+              "lower": 0.002151,
+              "upper": 0.013999
+            },
+            "unresolved_as_false": {
+              "ht_estimate": 0.005158,
+              "mean_of_draws": 0.006221,
+              "lower": 0.002151,
+              "upper": 0.013324,
+              "numerator": 9,
+              "denominator": 933
+            },
+            "unresolved_as_true": {
+              "ht_estimate": 0.005721,
+              "mean_of_draws": 0.006781,
+              "lower": 0.002627,
+              "upper": 0.013999,
+              "numerator": 11,
+              "denominator": 933
+            },
+            "uncertain_items": 2,
+            "denominator_certain": 933
+          },
+          "replies_non_trivial": {
+            "definition": "Share of replies_non_trivial meeting the yardstick of concept 15_analysing_music",
+            "interval": {
+              "lower": 0.000387,
+              "upper": 0.005271
+            },
+            "unresolved_as_false": {
+              "ht_estimate": 0.000719,
+              "mean_of_draws": 0.001713,
+              "lower": 0.000387,
+              "upper": 0.005254,
+              "numerator": 7,
+              "denominator": 966
+            },
+            "unresolved_as_true": {
+              "ht_estimate": 0.000735,
+              "mean_of_draws": 0.00173,
+              "lower": 0.000403,
+              "upper": 0.005271,
+              "numerator": 8,
+              "denominator": 966
+            },
+            "uncertain_items": 1,
+            "denominator_certain": 966
+          },
+          "all_rows": {
+            "definition": "Share of all_rows meeting the yardstick of concept 15_analysing_music",
+            "interval": {
+              "lower": 0.001327,
+              "upper": 0.00706
+            },
+            "unresolved_as_false": {
+              "ht_estimate": 0.00151,
+              "mean_of_draws": 0.003294,
+              "lower": 0.001327,
+              "upper": 0.006938,
+              "numerator": 16,
+              "denominator": 1999
+            },
+            "unresolved_as_true": {
+              "ht_estimate": 0.001631,
+              "mean_of_draws": 0.003414,
+              "lower": 0.001453,
+              "upper": 0.00706,
+              "numerator": 19,
+              "denominator": 1999
+            },
+            "uncertain_items": 3,
+            "denominator_certain": 1999
+          }
+        },
+        "16_harmony_or_form_talk": {
+          "yardstick": "`form_talk` in STRUCTURE, HARMONY.",
+          "top_level_non_trivial": {
+            "definition": "Share of top_level_non_trivial meeting the yardstick of concept 16_harmony_or_form_talk",
+            "interval": {
+              "lower": 0.000299,
+              "upper": 0.005388
+            },
+            "unresolved_as_false": {
+              "ht_estimate": 0.000624,
+              "mean_of_draws": 0.001668,
+              "lower": 0.000299,
+              "upper": 0.005388,
+              "numerator": 3,
+              "denominator": 933
+            },
+            "unresolved_as_true": {
+              "ht_estimate": 0.000624,
+              "mean_of_draws": 0.001668,
+              "lower": 0.000299,
+              "upper": 0.005388,
+              "numerator": 3,
+              "denominator": 933
+            },
+            "uncertain_items": 0,
+            "denominator_certain": 933
+          },
+          "replies_non_trivial": {
+            "definition": "Share of replies_non_trivial meeting the yardstick of concept 16_harmony_or_form_talk",
+            "interval": {
+              "lower": 0.000126,
+              "upper": 0.004815
+            },
+            "unresolved_as_false": {
+              "ht_estimate": 0.000251,
+              "mean_of_draws": 0.001246,
+              "lower": 0.000126,
+              "upper": 0.004815,
+              "numerator": 3,
+              "denominator": 966
+            },
+            "unresolved_as_true": {
+              "ht_estimate": 0.000251,
+              "mean_of_draws": 0.001246,
+              "lower": 0.000126,
+              "upper": 0.004815,
+              "numerator": 3,
+              "denominator": 966
+            },
+            "uncertain_items": 0,
+            "denominator_certain": 966
+          },
+          "all_rows": {
+            "definition": "Share of all_rows meeting the yardstick of concept 16_harmony_or_form_talk",
+            "interval": {
+              "lower": 0.000501,
+              "upper": 0.005738
+            },
+            "unresolved_as_false": {
+              "ht_estimate": 0.0003,
+              "mean_of_draws": 0.002105,
+              "lower": 0.000501,
+              "upper": 0.005738,
+              "numerator": 6,
+              "denominator": 1999
+            },
+            "unresolved_as_true": {
+              "ht_estimate": 0.0003,
+              "mean_of_draws": 0.002105,
+              "lower": 0.000501,
+              "upper": 0.005738,
+              "numerator": 6,
+              "denominator": 1999
+            },
+            "uncertain_items": 0,
+            "denominator_certain": 1999
+          }
+        },
+        "17_element_VOICE": {
+          "yardstick": "The ELEMENTS codes (VOICE, MELODY, RHYTHM, INSTR, HARMONY, FORM, LYRICS), one yes/no per element: VOICE.",
+          "top_level_non_trivial": {
+            "definition": "Share of top_level_non_trivial meeting the yardstick of concept 17_element_VOICE",
+            "interval": {
+              "lower": 0.019003,
+              "upper": 0.043159
+            },
+            "unresolved_as_false": {
+              "ht_estimate": 0.02845,
+              "mean_of_draws": 0.02941,
+              "lower": 0.019003,
+              "upper": 0.043159,
+              "numerator": 49,
+              "denominator": 933
+            },
+            "unresolved_as_true": {
+              "ht_estimate": 0.02845,
+              "mean_of_draws": 0.02941,
+              "lower": 0.019003,
+              "upper": 0.043159,
+              "numerator": 49,
+              "denominator": 933
+            },
+            "uncertain_items": 0,
+            "denominator_certain": 933
+          },
+          "replies_non_trivial": {
+            "definition": "Share of replies_non_trivial meeting the yardstick of concept 17_element_VOICE",
+            "interval": {
+              "lower": 0.001886,
+              "upper": 0.010604
+            },
+            "unresolved_as_false": {
+              "ht_estimate": 0.003833,
+              "mean_of_draws": 0.004842,
+              "lower": 0.001886,
+              "upper": 0.010604,
+              "numerator": 17,
+              "denominator": 966
+            },
+            "unresolved_as_true": {
+              "ht_estimate": 0.003833,
+              "mean_of_draws": 0.004842,
+              "lower": 0.001886,
+              "upper": 0.010604,
+              "numerator": 17,
+              "denominator": 966
+            },
+            "uncertain_items": 0,
+            "denominator_certain": 966
+          },
+          "all_rows": {
+            "definition": "Share of all_rows meeting the yardstick of concept 17_element_VOICE",
+            "interval": {
+              "lower": 0.006495,
+              "upper": 0.015213
+            },
+            "unresolved_as_false": {
+              "ht_estimate": 0.008236,
+              "mean_of_draws": 0.010032,
+              "lower": 0.006495,
+              "upper": 0.015213,
+              "numerator": 66,
+              "denominator": 1999
+            },
+            "unresolved_as_true": {
+              "ht_estimate": 0.008236,
+              "mean_of_draws": 0.010032,
+              "lower": 0.006495,
+              "upper": 0.015213,
+              "numerator": 66,
+              "denominator": 1999
+            },
+            "uncertain_items": 0,
+            "denominator_certain": 1999
+          }
+        },
+        "17_element_MELODY": {
+          "yardstick": "The ELEMENTS codes (VOICE, MELODY, RHYTHM, INSTR, HARMONY, FORM, LYRICS), one yes/no per element: MELODY.",
+          "top_level_non_trivial": {
+            "definition": "Share of top_level_non_trivial meeting the yardstick of concept 17_element_MELODY",
+            "interval": {
+              "lower": 0.000635,
+              "upper": 0.005977
+            },
+            "unresolved_as_false": {
+              "ht_estimate": 0.001186,
+              "mean_of_draws": 0.00223,
+              "lower": 0.000635,
+              "upper": 0.005977,
+              "numerator": 5,
+              "denominator": 933
+            },
+            "unresolved_as_true": {
+              "ht_estimate": 0.001186,
+              "mean_of_draws": 0.00223,
+              "lower": 0.000635,
+              "upper": 0.005977,
+              "numerator": 5,
+              "denominator": 933
+            },
+            "uncertain_items": 0,
+            "denominator_certain": 933
+          },
+          "replies_non_trivial": {
+            "definition": "Share of replies_non_trivial meeting the yardstick of concept 17_element_MELODY",
+            "interval": {
+              "lower": 0.000362,
+              "upper": 0.00534
+            },
+            "unresolved_as_false": {
+              "ht_estimate": 0.000686,
+              "mean_of_draws": 0.001694,
+              "lower": 0.000362,
+              "upper": 0.00534,
+              "numerator": 5,
+              "denominator": 966
+            },
+            "unresolved_as_true": {
+              "ht_estimate": 0.000686,
+              "mean_of_draws": 0.001694,
+              "lower": 0.000362,
+              "upper": 0.00534,
+              "numerator": 5,
+              "denominator": 966
+            },
+            "uncertain_items": 0,
+            "denominator_certain": 966
+          },
+          "all_rows": {
+            "definition": "Share of all_rows meeting the yardstick of concept 17_element_MELODY",
+            "interval": {
+              "lower": 0.000813,
+              "upper": 0.006222
+            },
+            "unresolved_as_false": {
+              "ht_estimate": 0.000719,
+              "mean_of_draws": 0.002522,
+              "lower": 0.000813,
+              "upper": 0.006222,
+              "numerator": 10,
+              "denominator": 1999
+            },
+            "unresolved_as_true": {
+              "ht_estimate": 0.000719,
+              "mean_of_draws": 0.002522,
+              "lower": 0.000813,
+              "upper": 0.006222,
+              "numerator": 10,
+              "denominator": 1999
+            },
+            "uncertain_items": 0,
+            "denominator_certain": 1999
+          }
+        },
+        "17_element_RHYTHM": {
+          "yardstick": "The ELEMENTS codes (VOICE, MELODY, RHYTHM, INSTR, HARMONY, FORM, LYRICS), one yes/no per element: RHYTHM.",
+          "top_level_non_trivial": {
+            "definition": "Share of top_level_non_trivial meeting the yardstick of concept 17_element_RHYTHM",
+            "interval": {
+              "lower": 0.007266,
+              "upper": 0.017637
+            },
+            "unresolved_as_false": {
+              "ht_estimate": 0.010375,
+              "mean_of_draws": 0.011367,
+              "lower": 0.007266,
+              "upper": 0.017637,
+              "numerator": 33,
+              "denominator": 933
+            },
+            "unresolved_as_true": {
+              "ht_estimate": 0.010375,
+              "mean_of_draws": 0.011367,
+              "lower": 0.007266,
+              "upper": 0.017637,
+              "numerator": 33,
+              "denominator": 933
+            },
+            "uncertain_items": 0,
+            "denominator_certain": 933
+          },
+          "replies_non_trivial": {
+            "definition": "Share of replies_non_trivial meeting the yardstick of concept 17_element_RHYTHM",
+            "interval": {
+              "lower": 0.001626,
+              "upper": 0.007117
+            },
+            "unresolved_as_false": {
+              "ht_estimate": 0.00246,
+              "mean_of_draws": 0.003438,
+              "lower": 0.001626,
+              "upper": 0.007117,
+              "numerator": 15,
+              "denominator": 966
+            },
+            "unresolved_as_true": {
+              "ht_estimate": 0.00246,
+              "mean_of_draws": 0.003438,
+              "lower": 0.001626,
+              "upper": 0.007117,
+              "numerator": 15,
+              "denominator": 966
+            },
+            "uncertain_items": 0,
+            "denominator_certain": 966
+          },
+          "all_rows": {
+            "definition": "Share of all_rows meeting the yardstick of concept 17_element_RHYTHM",
+            "interval": {
+              "lower": 0.003386,
+              "upper": 0.009331
+            },
+            "unresolved_as_false": {
+              "ht_estimate": 0.003762,
+              "mean_of_draws": 0.005561,
+              "lower": 0.003386,
+              "upper": 0.009331,
+              "numerator": 48,
+              "denominator": 1999
+            },
+            "unresolved_as_true": {
+              "ht_estimate": 0.003762,
+              "mean_of_draws": 0.005561,
+              "lower": 0.003386,
+              "upper": 0.009331,
+              "numerator": 48,
+              "denominator": 1999
+            },
+            "uncertain_items": 0,
+            "denominator_certain": 1999
+          }
+        },
+        "17_element_INSTR": {
+          "yardstick": "The ELEMENTS codes (VOICE, MELODY, RHYTHM, INSTR, HARMONY, FORM, LYRICS), one yes/no per element: INSTR.",
+          "top_level_non_trivial": {
+            "definition": "Share of top_level_non_trivial meeting the yardstick of concept 17_element_INSTR",
+            "interval": {
+              "lower": 0.005849,
+              "upper": 0.017811
+            },
+            "unresolved_as_false": {
+              "ht_estimate": 0.009401,
+              "mean_of_draws": 0.010426,
+              "lower": 0.005849,
+              "upper": 0.017811,
+              "numerator": 28,
+              "denominator": 933
+            },
+            "unresolved_as_true": {
+              "ht_estimate": 0.009401,
+              "mean_of_draws": 0.010426,
+              "lower": 0.005849,
+              "upper": 0.017811,
+              "numerator": 28,
+              "denominator": 933
+            },
+            "uncertain_items": 0,
+            "denominator_certain": 933
+          },
+          "replies_non_trivial": {
+            "definition": "Share of replies_non_trivial meeting the yardstick of concept 17_element_INSTR",
+            "interval": {
+              "lower": 0.001474,
+              "upper": 0.007069
+            },
+            "unresolved_as_false": {
+              "ht_estimate": 0.002292,
+              "mean_of_draws": 0.003284,
+              "lower": 0.001474,
+              "upper": 0.007069,
+              "numerator": 17,
+              "denominator": 966
+            },
+            "unresolved_as_true": {
+              "ht_estimate": 0.002292,
+              "mean_of_draws": 0.003284,
+              "lower": 0.001474,
+              "upper": 0.007069,
+              "numerator": 17,
+              "denominator": 966
+            },
+            "uncertain_items": 0,
+            "denominator_certain": 966
+          },
+          "all_rows": {
+            "definition": "Share of all_rows meeting the yardstick of concept 17_element_INSTR",
+            "interval": {
+              "lower": 0.003033,
+              "upper": 0.009062
+            },
+            "unresolved_as_false": {
+              "ht_estimate": 0.003454,
+              "mean_of_draws": 0.005245,
+              "lower": 0.003033,
+              "upper": 0.009062,
+              "numerator": 45,
+              "denominator": 1999
+            },
+            "unresolved_as_true": {
+              "ht_estimate": 0.003454,
+              "mean_of_draws": 0.005245,
+              "lower": 0.003033,
+              "upper": 0.009062,
+              "numerator": 45,
+              "denominator": 1999
+            },
+            "uncertain_items": 0,
+            "denominator_certain": 1999
+          }
+        },
+        "17_element_HARMONY": {
+          "yardstick": "The ELEMENTS codes (VOICE, MELODY, RHYTHM, INSTR, HARMONY, FORM, LYRICS), one yes/no per element: HARMONY.",
+          "top_level_non_trivial": {
+            "definition": "Share of top_level_non_trivial meeting the yardstick of concept 17_element_HARMONY",
+            "interval": {
+              "lower": 7.9e-05,
+              "upper": 0.004804
+            },
+            "unresolved_as_false": {
+              "ht_estimate": 6.1e-05,
+              "mean_of_draws": 0.001105,
+              "lower": 7.9e-05,
+              "upper": 0.004804,
+              "numerator": 1,
+              "denominator": 933
+            },
+            "unresolved_as_true": {
+              "ht_estimate": 6.1e-05,
+              "mean_of_draws": 0.001105,
+              "lower": 7.9e-05,
+              "upper": 0.004804,
+              "numerator": 1,
+              "denominator": 933
+            },
+            "uncertain_items": 0,
+            "denominator_certain": 933
+          },
+          "replies_non_trivial": {
+            "definition": "Share of replies_non_trivial meeting the yardstick of concept 17_element_HARMONY",
+            "interval": {
+              "lower": 0.000194,
+              "upper": 0.004949
+            },
+            "unresolved_as_false": {
+              "ht_estimate": 0.000435,
+              "mean_of_draws": 0.001418,
+              "lower": 0.000194,
+              "upper": 0.004949,
+              "numerator": 2,
+              "denominator": 966
+            },
+            "unresolved_as_true": {
+              "ht_estimate": 0.000435,
+              "mean_of_draws": 0.001418,
+              "lower": 0.000194,
+              "upper": 0.004949,
+              "numerator": 2,
+              "denominator": 966
+            },
+            "uncertain_items": 0,
+            "denominator_certain": 966
+          },
+          "all_rows": {
+            "definition": "Share of all_rows meeting the yardstick of concept 17_element_HARMONY",
+            "interval": {
+              "lower": 0.000477,
+              "upper": 0.005791
+            },
+            "unresolved_as_false": {
+              "ht_estimate": 0.000323,
+              "mean_of_draws": 0.002124,
+              "lower": 0.000477,
+              "upper": 0.005791,
+              "numerator": 3,
+              "denominator": 1999
+            },
+            "unresolved_as_true": {
+              "ht_estimate": 0.000323,
+              "mean_of_draws": 0.002124,
+              "lower": 0.000477,
+              "upper": 0.005791,
+              "numerator": 3,
+              "denominator": 1999
+            },
+            "uncertain_items": 0,
+            "denominator_certain": 1999
+          }
+        },
+        "17_element_FORM": {
+          "yardstick": "The ELEMENTS codes (VOICE, MELODY, RHYTHM, INSTR, HARMONY, FORM, LYRICS), one yes/no per element: FORM.",
+          "top_level_non_trivial": {
+            "definition": "Share of top_level_non_trivial meeting the yardstick of concept 17_element_FORM",
+            "interval": {
+              "lower": 0.00587,
+              "upper": 0.019671
+            },
+            "unresolved_as_false": {
+              "ht_estimate": 0.010287,
+              "mean_of_draws": 0.011319,
+              "lower": 0.00587,
+              "upper": 0.019671,
+              "numerator": 21,
+              "denominator": 933
+            },
+            "unresolved_as_true": {
+              "ht_estimate": 0.010287,
+              "mean_of_draws": 0.011319,
+              "lower": 0.00587,
+              "upper": 0.019671,
+              "numerator": 21,
+              "denominator": 933
+            },
+            "uncertain_items": 0,
+            "denominator_certain": 933
+          },
+          "replies_non_trivial": {
+            "definition": "Share of replies_non_trivial meeting the yardstick of concept 17_element_FORM",
+            "interval": {
+              "lower": 0.000384,
+              "upper": 0.005224
+            },
+            "unresolved_as_false": {
+              "ht_estimate": 0.000719,
+              "mean_of_draws": 0.001697,
+              "lower": 0.000384,
+              "upper": 0.005224,
+              "numerator": 7,
+              "denominator": 966
+            },
+            "unresolved_as_true": {
+              "ht_estimate": 0.000719,
+              "mean_of_draws": 0.001697,
+              "lower": 0.000384,
+              "upper": 0.005224,
+              "numerator": 7,
+              "denominator": 966
+            },
+            "uncertain_items": 0,
+            "denominator_certain": 966
+          },
+          "all_rows": {
+            "definition": "Share of all_rows meeting the yardstick of concept 17_element_FORM",
+            "interval": {
+              "lower": 0.002163,
+              "upper": 0.008105
+            },
+            "unresolved_as_false": {
+              "ht_estimate": 0.002502,
+              "mean_of_draws": 0.004286,
+              "lower": 0.002163,
+              "upper": 0.008105,
+              "numerator": 28,
+              "denominator": 1999
+            },
+            "unresolved_as_true": {
+              "ht_estimate": 0.002502,
+              "mean_of_draws": 0.004286,
+              "lower": 0.002163,
+              "upper": 0.008105,
+              "numerator": 28,
+              "denominator": 1999
+            },
+            "uncertain_items": 0,
+            "denominator_certain": 1999
+          }
+        },
+        "17_element_LYRICS": {
+          "yardstick": "The ELEMENTS codes (VOICE, MELODY, RHYTHM, INSTR, HARMONY, FORM, LYRICS), one yes/no per element: LYRICS.",
+          "top_level_non_trivial": {
+            "definition": "Share of top_level_non_trivial meeting the yardstick of concept 17_element_LYRICS",
+            "interval": {
+              "lower": 0.019101,
+              "upper": 0.039698
+            },
+            "unresolved_as_false": {
+              "ht_estimate": 0.026914,
+              "mean_of_draws": 0.02786,
+              "lower": 0.019101,
+              "upper": 0.039698,
+              "numerator": 63,
+              "denominator": 933
+            },
+            "unresolved_as_true": {
+              "ht_estimate": 0.026914,
+              "mean_of_draws": 0.02786,
+              "lower": 0.019101,
+              "upper": 0.039698,
+              "numerator": 63,
+              "denominator": 933
+            },
+            "uncertain_items": 0,
+            "denominator_certain": 933
+          },
+          "replies_non_trivial": {
+            "definition": "Share of replies_non_trivial meeting the yardstick of concept 17_element_LYRICS",
+            "interval": {
+              "lower": 0.007235,
+              "upper": 0.020527
+            },
+            "unresolved_as_false": {
+              "ht_estimate": 0.011553,
+              "mean_of_draws": 0.012486,
+              "lower": 0.007235,
+              "upper": 0.020527,
+              "numerator": 42,
+              "denominator": 966
+            },
+            "unresolved_as_true": {
+              "ht_estimate": 0.011553,
+              "mean_of_draws": 0.012486,
+              "lower": 0.007235,
+              "upper": 0.020527,
+              "numerator": 42,
+              "denominator": 966
+            },
+            "uncertain_items": 0,
+            "denominator_certain": 966
+          },
+          "all_rows": {
+            "definition": "Share of all_rows meeting the yardstick of concept 17_element_LYRICS",
+            "interval": {
+              "lower": 0.010641,
+              "upper": 0.021575
+            },
+            "unresolved_as_false": {
+              "ht_estimate": 0.013453,
+              "mean_of_draws": 0.015223,
+              "lower": 0.010641,
+              "upper": 0.021575,
+              "numerator": 105,
+              "denominator": 1999
+            },
+            "unresolved_as_true": {
+              "ht_estimate": 0.013453,
+              "mean_of_draws": 0.015223,
+              "lower": 0.010641,
+              "upper": 0.021575,
+              "numerator": 105,
+              "denominator": 1999
+            },
+            "uncertain_items": 0,
+            "denominator_certain": 1999
+          }
+        }
+      },
+      "not_expressible": {
+        "2_repeated_formulas": "docs/concepts.md gives no yardstick in the coded sample (\"None in the coded sample. Measured on the full corpus by standardization.py.\"): repetition is a relation between comments."
+      }
+    }
   }
 }
