@@ -1,0 +1,19 @@
+# "sounds like" followed by a clause ("sounds like you're...") is not a comparison,
+# nor is "sounds like any other song" (a sameness verdict, concept 12); "looks like"
+# compares only with an intensifier ("looks so much like"), since plain "looks like"
+# is mostly "it seems". "Sounds like a hit" is excluded in the concept (likeness_evaluative).
+- pattern: '(sounds?|sounding) (just |exactly |so much |a lot |a bit |kinda |kind of |very |really |almost |too much )?(like|similar to)(?! (you|he|she|they|we|i|it|this|that)(''|\s+(is|are|was|were|have|has|had|would|will|put|just|really)\s))(?! (any|every|all) other)|(looks?|looking) (just |exactly |so much |a lot |kinda |kind of |almost |too much )like|(sounds?|sounding) (so |very |really |too )?(similar|familiar)|similar to|similarities with|heard (this|it|that) (somewhere )?before'
+  match: ["sounds exactly like Buttons", "kinda sounds like adele", "you look so much like Finn", "sounds so familiar", "I heard this before"]
+  no_match: ["sounds like you're mad", "what it sounds like she is saying", "sound like any other mid song", "She looks like GOD gave her sunshine"]
+- pattern: 'reminds? me (so much |a lot |a bit )?of|reminded me (so much )?of|reminiscent of|remind(s|ed)? me'
+  match: ["reminds me of an Avril Lavigne song", "reminiscent of early 00s rock"]
+  no_match: ["remains the same"]
+- pattern: 'rip ?offs?|ripp?ed off|ripping off|copy of|copied|copying|copycat|carbon copy|plagiari\w*|stole[n]? (from|the)|lifted from|knock ?off'
+  match: ["total rip off", "a complete ripoff of Buttons", "copied song", "plagiarism"]
+  no_match: ["rip in peace", "copyright strike"]
+- pattern: 'sampl(e|ed|es|ing)|interpolat\w*|mix of|mashup|mash up|(same|similar) (beat|melody|chords?|vibe|tune|structure|riff|flow|intro|chorus) (as|to|from)|inspired by|inspiration (from|is|came)|homage to|tribute to|nod to|can sing .{1,40} over|influenced by|influences? (from|of)|(same|similar) (beat|melody|chords?|tune|riff|flow|intro|hook)(?! (as|to|from))'
+  match: ["Is this a Buttons sample", "a mix of Buttons and Slave", "inspired by MJ", "same beat as that song"]
+  no_match: ["mixed feelings", "an example"]
+- pattern: '(heard|found|discovered) (this|it) (on|in|from|through|via) (tik ?tok|reels?|instagram|insta|shorts|an? (ad|video|edit|movie|film|game|show|commercial|trailer)|the (ad|movie|film|game|show|commercial|trailer))|came (here )?from (tik ?tok|the (ad|movie|commercial|game|show|trailer))'
+  match: ["heard this in a video and had to come find it", "came here from tiktok"]
+  no_match: ["heard this on the radio today"]

@@ -1,0 +1,3 @@
+- pattern: 'kk|rs(rs)+'
+  match: ["kkkkkkk", "rsrs"]
+  no_match: ["k", "kick"]

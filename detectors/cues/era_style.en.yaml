@@ -1,0 +1,3 @@
+- pattern: 'vibes?|vibey|sound(s|ing)?|pop|music|songs?|tracks?|style|feel|feeling|energy|aesthetic|r&b|rnb|rock|soul|disco|ballad|is back|are back|coming back|brings? back|bringing back|revival|could have (been|come out)|came out in|from the'
+  match: ["an 80s vibe", "90s pop is back", "that early 2000s sound"]
+  no_match: ["80s kid here"]

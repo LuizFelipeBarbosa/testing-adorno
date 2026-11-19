@@ -1,0 +1,3 @@
+- pattern: 'lo+l|lmf?ao+|rofl|(ha){2,}h?|hehe+|laugh\w*|i''?m dead|dying|deceased'
+  match: ["lol", "LMAOOO this comment", "hahaha", "I'm dead"]
+  no_match: ["lollipop", "loyal", "ha", "dyeing"]

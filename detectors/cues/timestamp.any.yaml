@@ -1,0 +1,3 @@
+- pattern: '<time>(?! ?(am|pm|a\.m|p\.m|hrs|h(?![a-z])|o''?clock))'
+  match: ["2:14 🔥🔥🔥", "❤0:46", "(1:14) le parece a Endrick"]
+  no_match: ["10:28 pm in my patio", "February 19th 2026 ( 11:41 am )"]

@@ -1,0 +1,3 @@
+- pattern: 'number (one|1)|(spotify|global|world|us|uk|billboard) (chart|charts|top)|(topp?(ed|ing|s)?|top of|on|hit|hits|climb\w*|debut\w*|enter\w*|dominat\w*|lead\w*|rul\w*|number \d+ on|#\d+ on) (the |every |all )?(\S+ ){0,2}charts?|chart(ed|ing)|record[- ]breaking|(broke|breaking|break|set|holds?) (the |a |another |every |all )?records?|debut(ed|s)? (at|on|in)|milestone|new goals?|trending'
+  match: ["number one globally streamed song", "topping Spotify's global chart", "broke the record", "NEW GOALS FOR GOLDEN"]
+  no_match: ["record label", "charity", "it won't do well in the charts"]

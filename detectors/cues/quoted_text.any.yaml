@@ -1,0 +1,4 @@
+# Three or more words inside double quotes: a quoted line, not a quoted title ("Greedy").
+- pattern: '["“”«»„]\s*[^"“”«»„\s]+(\s+[^"“”«»„\s]+){2,40}\s*["“”«»„]'
+  match: ['"I still keep your jacket by the door" 😭', '“i don’t want the children of another man” is insane']
+  no_match: ['the "vibe"', 'Besides "Greedy" she has many more bangers']

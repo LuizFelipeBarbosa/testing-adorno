@@ -1,0 +1,3 @@
+- pattern: '(sounds?|feels?|looks?) like (a |an |pure |such a )?(hit|smash|banger|bop|classic|summer|spring|heaven|home|love|paradise|magic|a dream|dream|freedom|sunshine|happiness|art|a movie|cinema|money|a hug|therapy|winning|grammy|an anthem|anthem|perfection|a vibe)'
+  match: ["This sounds like a hit", "feels like summer", "sounds like heaven"]
+  no_match: ["sounds like Buttons"]

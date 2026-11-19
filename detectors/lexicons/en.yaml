@@ -8,20 +8,50 @@ negators:
   - "not"
   - "no"
   - "never"
-  - "(do|does|did|is|are|was|were|ca|could|would|should|wo|have|has|had)n'?t"
+  - "(do|does|did|is|are|was|were|ca|could|would|should|wo|have|has|had|ai)n'?t"
   - "cannot"
+  - "nor"
+  - "neither"
+  - "nobody"
+  - "nothing"
+  - "zero"
+  - "hardly"
+  - "barely"
 
 # Contrastive conjunctions: a clause ends before them (as it does at . ! ? ; : and newlines).
 clause_breaks:
   - "but"
   - "however"
   - "though"
+  - "although"
+  - "tho"
+  - "yet"
+  - "except"
+  - "otherwise"
 
 # Positive idioms that contain a negator. Their tokens are masked before negation is checked.
 idioms:
   - "never gets? old"
   - "can'?t stop"
   - "can'?t get enough"
+  - "can'?t wait"
+  - "can'?t get over"
+  - "can'?t get (it|this) out of my head"
+  - "(never|doesn'?t|don'?t|didn'?t) (miss|misses|disappoints?|fails?)"
+  - "no skips?"
+  - "not gonna lie"
+  - "not going to lie"
+  - "no cap"
+  - "no doubt"
+  - "no wonder"
+  - "nothing but"
+  - "not only"
+  - "no matter"
+  - "(no ?one|nobody) (can|could|does|sounds|sings|is) (do it )?like"
+  - "never (been|felt) (so|this)"
+  - "can'?t believe"
+  - "couldn'?t (be happier|agree more|love)"
+  - "never (heard|seen) (anything|something) like"
 
 # Exemption frames: the text after the trigger, up to the end of the clause
 # (commas end it here), is set apart from this song.
@@ -29,18 +59,32 @@ exemption:
   - "unlike"
   - "not like"
   - "different from"
+  - "compared to"
+  - "(better|more) than"
+  - "instead of"
+  - "tired of"
+  - "sick of"
+  - "after (all|so many) (the|those|these)?"
 
 # Attribution frames: the text after the trigger, to the end of the clause, is
 # what other people say or do.
 attribution:
-  - "people (who|that) (say|says|call|think)"
-  - "(those|anyone|everyone) (who|that) (say|says|call|calls)"
-  - "everyone (saying|calling)"
+  - "people (who|that) (say|says|call|think|said|thought|hate)"
+  - "(those|anyone|everyone|everybody|someone|whoever) (who|that) (say|says|said|call|calls|thinks?|hates?)"
+  - "(everyone|people|y'?all|haters) (saying|calling|acting like)"
+  - "my (friends|family|mom|dad|parents|brother|sister|wife|husband|kids?) (say|says|said|thinks?|thought|hates?|hated)"
+  - "(they|he|she) (say|says|said)"
+  - "i (used to|use to) (think|hate|dislike)"
+  - "i (thought|expected)"
 
 # Second-person words, each matching one whole token.
 second_person:
   - "you"
   - "your"
   - "you're"
+  - "youre"
+  - "yours"
+  - "yourself"
   - "u"
   - "ur"
+  - "y'?all"

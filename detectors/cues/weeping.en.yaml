@@ -1,0 +1,10 @@
+# "go cry", "cry about it" and "cry harder" are taunts (concept 10), not tears.
+- pattern: '(?<!go )(?<!go and )cr(y|ies|ied|yin|ying)(?! (about it|harder|more|me a river))'
+  match: ["I cried through the whole thing", "crying rn", "this made me cry"]
+  no_match: ["crystal clear vocals", "go cry about it", "cry harder"]
+- pattern: 'tears|teary( eyed)?|tear(ed|ing)? up|in tears|(eyes|i) (\S+ )?(well|welled|water|watered|watering|teared|tear) up|lump in my throat'
+  match: ["in tears every time", "got teary eyed", "my eyes welled up", "the chorus made my eyes instantly well up"]
+  no_match: ["tearing it up on the dance floor", "tear down the wall"]
+- pattern: 'sob(s|bed|bing)|bawl(s|ed|ing)?|weep(s|ing)?|wept'
+  match: ["literally sobbing", "I wept"]
+  no_match: ["sober now", "sweeping"]

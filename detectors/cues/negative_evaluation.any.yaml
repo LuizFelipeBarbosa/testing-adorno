@@ -1,0 +1,4 @@
+# Codebook rule 6: 🤮 🤢 👎 💩 😴 🗑️, mapped by the normaliser to <emoji_neg>.
+- pattern: '<emoji_neg>'
+  match: ["🤮🤮", "👎"]
+  no_match: ["❤", "😂"]

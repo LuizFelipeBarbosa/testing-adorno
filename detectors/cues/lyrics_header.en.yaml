@@ -1,0 +1,3 @@
+- pattern: 'lyrics?\s*:|\[\s*(verse|chorus|pre-chorus|intro|outro|bridge|hook|refrain|letra|coro)[^\]\n]{0,30}\]'
+  match: ["Lyrics:\nHey, cute jeans", "[Verse 1]\nHey", "[Pre-Chorus]"]
+  no_match: ["the lyrics are great", "[edit]"]

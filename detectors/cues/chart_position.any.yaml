@@ -1,0 +1,3 @@
+- pattern: '#\s?1(?!\d)|no\.? ?1(?!\d)|top ?(3|5|10|20|40|50|100)(?!\d)(?! (song|songs|music|radio|hits?|pop|artists?))|hot ?100|billboard|itunes|melon'
+  match: ["Billboard No. 1", "#1 globally", "top 10", "Hot 100"]
+  no_match: ["#12", "top notch", "a top 40 song"]

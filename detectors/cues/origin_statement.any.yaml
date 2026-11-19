@@ -1,0 +1,3 @@
+- pattern: '<emoji_flag>'
+  match: ["🇧🇷🇧🇷", "Saludos 🇲🇽"]
+  no_match: ["❤"]

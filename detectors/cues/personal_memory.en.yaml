@@ -1,0 +1,6 @@
+- pattern: 'memor(y|ies)|nostalgia|(makes?|made) me (feel )?(so )?nostalgic|takes? me back|brings? back (so many |good |old |the )?memories'
+  match: ["so many memories", "this takes me back", "the nostalgia"]
+  no_match: ["memorial day"]
+- pattern: '(reminds?|remind|reminded) me (so much |a lot )?of (my|me|when|the (time|times|days|summer|years|old days)|times|days|summers?|being|our|growing up|childhood|home|someone|\S+ing|20\d\d)|(my|our) (childhood|youth|wedding|first dance|prom)|growing up|when i was (a kid|young|little|younger|a child|\d+)|back in (high school|college|the day)'
+  match: ["reminds me of my dad", "played at our wedding", "when I was a kid", "it reminds me of going on a vacation", "this song will remind me of 2025 forever"]
+  no_match: ["reminds me of Amy Winehouse"]

@@ -1,0 +1,4 @@
+# Fandom names are proper names used unchanged across languages.
+- pattern: 'army''?s?|armies|armys|blinks?|swifties|swiftie|tater ?tots|ruby ?janes?|rubies|hunt(rix|r/x) ?fans|aroha|carats?|onces?|moa|engene|stays|navys'
+  match: ["ARMY, what country are you supporting Jin from", "Swifties rise", "Proud to be a Tater Tots"]
+  no_match: ["armed", "blinking", "swift"]

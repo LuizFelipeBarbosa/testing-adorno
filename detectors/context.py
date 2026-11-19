@@ -180,15 +180,19 @@ def _frame_spans(comment: Comment, kind: str) -> list[TokenSpan]:
 
 def addresses_second_person(comment: Comment) -> bool:
     """A second-person word in any language, or a reply's leading @mention."""
-    if comment.addressed:
-        return True
+    return comment.addressed or bool(second_person_tokens(comment))
+
+
+def second_person_tokens(comment: Comment) -> list[int]:
+    """Indices of the second-person words (you / tú / você / 너…), so a concept can
+    ask whether one clause addresses someone (``clause_bounds``)."""
     korean = _lexicon("ko").second_person
-    for token in comment.tokens:
-        if korean.match(token.text):
-            return True
-        if any(_lexicon(lang).second_person.fullmatch(token.text) for lang in LATIN_LANGUAGES):
-            return True
-    return False
+    return [
+        index
+        for index, token in enumerate(comment.tokens)
+        if korean.match(token.text)
+        or any(_lexicon(lang).second_person.fullmatch(token.text) for lang in LATIN_LANGUAGES)
+    ]
 
 
 def parent_cid(cid: str) -> str | None:

@@ -1,0 +1,3 @@
+- pattern: 'chills|goose ?bumps|goose ?pimples|shivers|(hairs?|arms?) (stand|stood|standing|raised|rise)'
+  match: ["this gives me chills", "goosebumps every time", "the hair on my arms stood up"]
+  no_match: ["chill song", "just chilling"]

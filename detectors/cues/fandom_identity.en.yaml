@@ -1,0 +1,3 @@
+- pattern: '(we|us|all) (the )?(real |true |big |loyal )?fans|(our|the|this) fandom|fan ?base|fellow (fans|\S+ fans)|(as|i''?m|im|i am) (a |an )?(huge |big |true |loyal |long ?time |proud )?(stan|swiftie|army|blink)|welcome to the (fandom|family|club)'
+  match: ["We fans never doubted", "welcome to the fandom", "as a proud army"]
+  no_match: ["fan-made video", "the fans in the video", "as a fan of Katy Perry songs"]

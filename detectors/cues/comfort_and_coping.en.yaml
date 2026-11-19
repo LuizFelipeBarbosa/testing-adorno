@@ -1,0 +1,6 @@
+- pattern: '(got|gets|getting|helped|helps|helping) me (through|get through|cope|heal|so much)|saved (my life|me)|healing|heals? (me|my)|therap(y|eutic)|my (escape|safe place|comfort)|comfort song|takes? (my|the|all my) (pain|depression|anxiety|stress|sadness) away'
+  match: ["this song got me through a breakup", "so healing", "it saved my life"]
+  no_match: ["got me a ticket"]
+- pattern: '(hard|tough|dark|difficult|rough|darkest) (times?|days?|period|year|moments?)|(my|with|from|through|cured) (anxiety|depression|grief|loneliness|sadness|pain|heartbreak)|depressed|griev(e|ing)'
+  match: ["going through a tough time", "my depression"]
+  no_match: ["a hard beat", "Anxiety ahh beat"]

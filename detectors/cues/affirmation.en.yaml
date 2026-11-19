@@ -1,0 +1,6 @@
+- pattern: 'same|fr|frfr|for real|real|exactly|agreed?|true|so true|facts|fax|literally|this|yes+|yep+|yup+|yeah+|ye+s+|ya+|ikr|i know right|right|periodt?|100 ?%|(me|i) too|definitely|absolutely|indeed|totally|of course|ong|deadass|no cap|ditto|amen|truth|correct|real talk|so much|omg|ok+|okay|same here|for sure|(i )?(said|was thinking|thought) the same( thing)?|indeed|well said|tbh|ngl|lol|lmao|haha+'
+  match: ["Same", "frfr", "100% agree", "exactly!!", "this", "yesss"]
+  no_match: ["reality", "sameness", "thistle"]
+- pattern: 'let''?s go+|lets go+|lesgo+|fighting|go go+|keep going|we got this|come on|w+|(we''?re|we are) (almost|nearly|so close)( there)?|almost there'
+  match: ["let's gooo", "Fighting!", "W"]
+  no_match: ["let's see", "going"]

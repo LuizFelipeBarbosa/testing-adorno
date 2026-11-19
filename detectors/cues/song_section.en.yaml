@@ -1,0 +1,7 @@
+# Not "Spider-Verse", "off the hook", "the end of the day", "drop your country".
+- pattern: '(pre[- ]?)?chorus(es)?|bridge|(?<!spider[- ]?)verses?|intro|outro|(the|that|this|beat|bass) drops?|(?<!off )the hook|that hook|breakdown|refrain|interlude|(beat|key|tempo) (switch|change)|rap (part|verse|section)'
+  match: ["The bridge is everything", "that intro 🔥", "the beat drop", "the second verse"]
+  no_match: ["Spider-Verse", "off the hook", "drop your country", "universe"]
+- pattern: '(?<!in )the (ending|end(?! of the (day|year|world|month))|beginning(?! of (?!the (song|track|video)))|start(?! of (?!the (song|track|video)))|middle|last (part|minute|seconds?|line|chorus|note|bit)|first (part|verse|line|seconds?|minute|chorus)|final (part|chorus|note|minute))|the (part|moment|bit) (where|when|with|that|at)|(this|that) (part|moment) (where|when|at|<time>)|(at|towards|toward|near) the (end(?! of the (day|year|world|month))|beginning|start|middle)(?! of (my|her|his|their|the year|20))'
+  match: ["the ending gave me chills", "the part where she whispers", "towards the middle the vocals ate", "that part at 2:14"]
+  no_match: ["at the end of the day", "the beginning of her career", "part of me", "that part too", "in the end we all die"]

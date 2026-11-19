@@ -23,6 +23,7 @@ from detectors.context import (
     is_short_reply,
     load_lexicon,
     parent_cid,
+    second_person_tokens,
 )
 from detectors.cues import CueError, compile_pattern, find_hits, load_cues, opt_outs
 from detectors.normalize import listed_songs, mask_table, normalize
@@ -415,6 +416,13 @@ def test_second_person(text, is_reply, expected):
     assert addresses_second_person(normalize(text, is_reply=is_reply)) is expected
 
 
+def test_second_person_tokens_give_positions():
+    comment = normalize("Love you jin. Your fans are here")
+    assert [comment.tokens[index].text for index in second_person_tokens(comment)] == ["you", "your"]
+    assert second_person_tokens(normalize("@someone same", is_reply=True)) == []
+    assert second_person_tokens(normalize("")) == []
+
+
 def test_thread_helpers():
     assert parent_cid("Ugabc.xyz") == "Ugabc"
     assert parent_cid("Ugabc") is None
@@ -477,7 +485,7 @@ def test_registry_keys_are_the_yardstick_keys_and_stubs_raise():
     ]
     assert REGISTRY["4_emotional_release"] is emotional_release
     with pytest.raises(NotWrittenYet, match="not written yet"):
-        REGISTRY["5_bodily_response"](normalize(""), [], None, ())
+        REGISTRY["2_repeated_formulas"](normalize(""), [], None, ())
 
 
 def test_registering_a_key_twice_fails():
@@ -523,7 +531,7 @@ def test_runner_is_deterministic_and_lists_dead_patterns(tmp_path, cue_dir):
     summary = json.loads((outputs[0] / "summary.json").read_text(encoding="utf-8"))
     concept = summary["concepts"]["4_emotional_release"]
     assert (concept["all"], concept["top_level"], concept["reply"]) == (3, 2, 1)
-    assert "5_bodily_response" in summary["skipped_concepts"]
+    assert "2_repeated_formulas" in summary["skipped_concepts"]
     assert summary["masking"]["Golden"]["comments_with_title_masked"] == 1
 
 

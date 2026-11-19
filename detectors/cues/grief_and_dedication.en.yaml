@@ -1,0 +1,6 @@
+- pattern: 'passed away|passed on|lost (my|our|her|his) (mom|mum|mother|dad|father|grand\w+|brother|sister|son|daughter|wife|husband|best friend|friend|baby|dog|cat|uncle|aunt|cousin|family|love)|rest in (peace|power)|rip(?![- ]?off)|r\.i\.p|(who|that|since|after|when) (she|he|they)? ?(died|passed)|funeral|in heaven|i miss (my|her|him|you|them)'
+  match: ["my dad passed away last year", "RIP Hulk", "I lost my mom in May", "I miss her so much"]
+  no_match: ["rip off of another song", "rip-off", "lost my keys"]
+- pattern: 'dedicat(e|ed|ing|ion)|(this|it) ?(is|''?s) for (my|you)|for my (mom|mum|mother|dad|father|wife|husband|son|daughter|sister|brother|grand\w+|best friend|girlfriend|boyfriend|baby)'
+  match: ["Dedicating this to my mom", "this is for my daughter"]
+  no_match: ["formal"]

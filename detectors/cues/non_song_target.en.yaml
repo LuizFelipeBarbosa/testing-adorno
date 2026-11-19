@@ -1,0 +1,3 @@
+- pattern: 'movies?|films?|animation|animated|sequel|prequel|netflix|sony|disney|pixar|dreamworks|cartoon|series|(the|this|that|a) show|plot|story ?line|characters?|channel|merch|(jesus|christ|god|lord) (loves?|bless\w*|is)|prayers?|praying'
+  match: ["great movie", "I love how daring Sony has become", "Jesus loves you", "Love ur channel!"]
+  no_match: ["moving", "a filmmaker's dream"]

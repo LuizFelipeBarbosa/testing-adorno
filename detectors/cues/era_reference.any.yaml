@@ -1,0 +1,3 @@
+- pattern: '(19|20)?[0-9]0 ?''?s|y2k'
+  match: ["an 80s vibe", "90's pop is back", "early 2000s", "the 1980s"]
+  no_match: ["2026", "80 years", "1:30"]

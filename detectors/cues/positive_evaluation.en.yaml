@@ -1,0 +1,24 @@
+# Declarations of love or liking. "love from <place>" is a greeting (concept 6), not praise.
+- pattern: 'lo+v(e|ed|es|ing|in)?(?! from)|luv|ilove|ily|lovely|adore[sd]?|(i|we|really|so) (like|liked|enjoy|enjoyed)|enjoyed'
+  match: ["I love this song", "loooove it", "we like it a lot", "ily jennie"]
+  no_match: ["Love from Brazil", "my lover", "a glove", "it looks like rain"]
+# Standard superlatives and quality adjectives.
+- pattern: 'amazing+|awesome+|incredible|impressive|unmatched|special|powerful|adorable|classy|elegant|groovy|sexy|excit(ed|ing)|hyped|fantastic|wonderful|brilliant|excellent|outstanding|phenomenal|magnificent|spectacular|superb|stunning|gorgeous|b(e|ea|eau)tiful+|beautifully|perfect+|perfection|perfectly|flawless|marvell?ous|exquisite|sublime|majestic|breathtaking|impeccable|immaculate|divine|glorious|delightful|fabulous|terrific|lovely'
+  match: ["Amazing!", "so beatiful", "absolutely stunning video", "Perfection."]
+  no_match: ["amaze me", "perfectionist parents"]
+# Ordinary good-words. "good" in greetings and wishes is not an evaluation.
+- pattern: '(?<!(morning|night|luck) )good(?! (morning|night|luck|evening|afternoon|bye))|great|nice|best|cool|fun|sweet|cute|handsome|(so|very|really|she''?s|he''?s|too) pretty|pretty (song|voice|girl|woman|face|video)|fine (af|as hell)'
+  match: ["so good", "Best song ever", "she's pretty", "nice one"]
+  no_match: ["good morning everyone", "goodbye", "pretty sure it's 2025"]
+# Slang and stock praise.
+- pattern: 'master ?pieces?|bangers?|bops?|slaps|slapp?(ing|ed)|sla+y+(s|ed|ing)?|served|iconic|icon|legendary|legends?|goat(ed)?|g\.o\.a\.t|fi+re|li+t+|dope|epic|unreal|insane(ly)?|elite|peak|top tier|10/10|chef''?s kiss|a gem|gem|art|artistry|cinema|perfect 10|w song|huge w|no crumbs|(she|he|they|y''?all|girl|queen|<artist>) (really |totally |absolutely |just )?ate'
+  match: ["MASTERPIECE", "this slaps", "she slayyy", "she really ate", "pure art", "fire song"]
+  no_match: ["artist of the year", "I ate breakfast"]
+# Praise of talent and standing.
+- pattern: 'talent(ed|s)?|genius|queen|king|underrated|timeless|classic|refreshing|breath of fresh air|deserve(s|d)?|well deserved|proud|congrat\w*|grats|bless(ed|ings?)?|thank (you|u)|thanks|tysm|grateful|appreciate[sd]?|goddess|angel(ic)?|heaven(ly)?|magic(al)?'
+  match: ["so talented", "queen behaviour", "Congratulations!!", "underrated", "an instant classic"]
+  no_match: ["kingdom", "angelfish"]
+# Attachment and replaying.
+- pattern: 'favou?rites?|fave|fav|obsessed|obsession|addicted|addictive|addicting|hooked|catchy|on repeat|replay(ing|ed)?|no skips?|can''?t stop (listening|playing|watching|singing|replaying|humming)|never gets? old|stuck in my head|ear ?worm|(song|album|mv|video|artist) of the (year|summer|decade|century)|hits? different|(goes|go|went|hits|hit|slaps|fucks|bangs|rocks) (so |really |too |extra )?hard|hard af|(been )?sleeping on|blown away|mind ?blowing|speechless|wow+|yas+|omg so good|so+ good|too good'
+  match: ["my new fav", "it's been on repeat all week", "Wow", "can't stop listening", "this hits different"]
+  no_match: ["favor", "hook up"]

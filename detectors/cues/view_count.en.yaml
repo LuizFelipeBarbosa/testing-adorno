@@ -1,0 +1,3 @@
+- pattern: '\d+([.,]\d+)? ?(million|billion|thousand|mil|min)(?! (ago|left|long|of my|in))|(to|reach|reached|hit|past|over|at) (a|one|half a) (million|billion)|(million|billion) (views|streams|likes)|\d[\d,.]* (views|streams|likes|plays|listeners)'
+  match: ["100 million views", "38 min view is not enough", "Let's get this to 1 billion", "10 BILLION VIEWS"]
+  no_match: ["3 min ago", "a million reasons"]

@@ -1,0 +1,3 @@
+- pattern: 'retro|throwback|vintage|back in the day|from the (eighties|nineties|seventies|sixties)|(eighties|nineties|seventies|sixties)'
+  match: ["so retro", "a throwback", "from the eighties"]
+  no_match: ["school is over", "old school vibes"]

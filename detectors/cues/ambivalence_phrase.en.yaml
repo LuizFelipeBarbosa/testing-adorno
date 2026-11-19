@@ -1,0 +1,7 @@
+- pattern: 'love (it|this|her|him|them|the song) or hate|hate (that|how much) i (love|like|enjoy)|love[- ]hate|guilty pleasure|(don''?t|do not|dont) know (if|whether) i (love|like|hate)|mixed feelings|(i''?m|im|i am) (so )?(torn|conflicted)|(hate|hated|hating) to (admit|say)|(hate|hated) (it|this) (at first|but)|(not|isn''?t|ain''?t) (that )?(bad|terrible|awful|horrible)|could (have|''ve) been better|(it|this) (could|would) be better|the only (good|bad|decent) (thing|part)|only (good|bad|decent) (thing|part)'
+  match: ["I hate how much I like this song", "guilty pleasure", "not bad at all"]
+  no_match: ["I love it so much", "not good"]
+# A positive and a negative word joined by a contrast (or "and") within a few words.
+- pattern: '(good|great|nice|catchy|love|like|amazing|beautiful|fire|bop|slaps)[\s,.!…-]+(\S+[\s,.!…-]+){0,3}(but|though|tho|however|yet)[\s,.!…-]+(\S+[\s,.!…-]+){0,3}(bad|awful|boring|trash|mid|overrated|hate|terrible|weird|annoying|cringe|repetitive|generic|ugly|lazy|meh)|(bad|awful|boring|trash|mid|overrated|hate|terrible|weird|annoying|cringe|repetitive|generic|ugly|lazy|unoriginal|derivative|formulaic)[\s,.!…-]+(\S+[\s,.!…-]+){0,3}(but|though|tho|however|yet|and)[\s,.!…-]+(\S+[\s,.!…-]+){0,4}(love|like|good|great|catchy|enjoy|addictive|fire|slaps|bop|can''?t stop)'
+  match: ["Overrated, but I can't stop playing it", "So formulaic and I love it anyway", "Catchy chorus but lazy verses"]
+  no_match: ["I love it so much", "boring video"]

@@ -1,0 +1,15 @@
+- pattern: 'moved me|so moving|(deeply|truly|really|so) moved|moves me|touch(ed|es|ing) (my|the|our) (heart|soul)|touch(ed|es)? (me|so many|many|people)|heart ?(warming|felt|touching)|touching|soul ?(touching|stirring)'
+  match: ["this song moved me", "it touched my heart", "so touching"]
+  no_match: ["moved to a new city", "touch the screen"]
+- pattern: '(made|makes|make|making) me (feel|smile|happy|sad|emotional|nostalgic|nervous|excited|calm|want to (cry|live|love|call)|so happy|cry)|made my (day|week|night|year|morning)|making my day|(changed|changes|changing|saved) my (life|year)|life ?changing|(i )?(instantly |really |truly )?felt (it|that|this|something|everything)( so| in)?'
+  match: ["makes me feel young", "made me smile", "It made my day better", "this changed my life", "I instantly felt it from him"]
+  no_match: ["makes me want to dance", "make my day"]
+- pattern: 'i feel (this|that|it|so|every)|felt (that|this|it) in my|(feel|felt|feeling) (so )?(seen|understood|alive|hopeful|at peace|peaceful|emotional|nostalgic|empowered|less alone)'
+  match: ["I feel this so much", "makes me feel seen", "feeling hopeful again"]
+  no_match: ["I feel like the video is too dark"]
+- pattern: '(speaks|spoke|speaking) to (me|my)|relat(e|able|ed) to|so relatable|(hits?|hitting) (so |real |too |me )?(deep|home|close)|hit me (hard|deep)|(right|straight) in the (feels|heart)|in my feels|the feels'
+  match: ["this song speaks to me", "hit real deep", "so relatable", "right in the feels"]
+  no_match: ["speaks Spanish", "it hits the charts"]
+- pattern: '(gives|gave|giving) me (hope|life|strength|confidence|peace|butterflies|comfort|courage)|brings? me (peace|joy|calm|comfort|hope)|heart ?(break|breaking|broken|aches?|hurts|melts?|melted)|heartbroken|my heart is|emotional'
+  match: ["this gives me hope", "my heart melts", "so emotional"]
+  no_match: ["give me a break"]

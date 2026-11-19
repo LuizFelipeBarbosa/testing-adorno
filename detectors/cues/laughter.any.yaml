@@ -1,0 +1,6 @@
+- pattern: '<emoji_laugh>'
+  match: ["😂😂", "I'm crying 💀"]
+  no_match: ["😭😭"]
+- pattern: '<laugh>'
+  match: ["ㅋㅋㅋㅋ"]
+  no_match: ["ㅠㅠ"]

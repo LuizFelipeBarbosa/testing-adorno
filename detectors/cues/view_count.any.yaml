@@ -1,0 +1,3 @@
+- pattern: '\d+([.,]\d+)? ?(m|b|k|mil|mill|bn|mln)(?![a-z])'
+  match: ["42M!!!!", "96M Views in 1 month", "congratulations!!42.4M"]
+  no_match: ["5 min", "2 months", "4am"]

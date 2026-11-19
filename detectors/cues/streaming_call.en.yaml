@@ -1,0 +1,6 @@
+- pattern: 'stre[a@4]{0,2}m+(ing|in|ed|s|ers?)?|stre@m\w*|keep (watching|playing|replaying)|replay (it|this)|(back to back|non ?stop) (view|views|stream\w*|support)'
+  match: ["Keep streaming", "STREAM A LIKE JENNIE", "who is still stre@ming for jin", "back to back view support", "YEAHHH STREAMMM!", "Please keep stre4aming"]
+  no_match: ["streamline", "mainstream music", "Bloodstream"]
+- pattern: 'vot(e|ed|es|ing)|#\S*vote|request(ed|ing)? (it|this) (on|to)|call (your|the) (local )?radio|share (it|this) (with|everywhere)|(let''?s|lets|we (need|have|got) to|we should|help (us|her|him)|time to) (\S+ ){0,3}(get|make|reach|hit|push|break|go|take) (\S+ ){0,3}(to|past|over|for|at) (the )?(\d+|#\s?\d+|number|top|no\.? ?1|a (billion|million)|one billion|one million)'
+  match: ["I'm voting #Jin for #2025MAMAVOTE", "Let's get this to 1 billion", "Let's all go up to 5 million", "Let's go for #1"]
+  no_match: ["let's see", "devoted", "let's go!!"]

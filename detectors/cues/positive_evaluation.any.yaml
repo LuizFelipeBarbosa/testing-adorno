@@ -1,0 +1,4 @@
+# Codebook rule 6: any heart, and the approving emoji the normaliser maps to <emoji_pos>.
+- pattern: '<emoji_pos>'
+  match: ["❤❤❤", "🔥", "so good 😍"]
+  no_match: ["😭", "🤮", "😂"]

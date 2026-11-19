@@ -1,0 +1,3 @@
+- pattern: 'y''?all|stans?|fans|fanboys?|fangirls?|fan ?base|fandoms?|haters?|(these|some|those|you|the) (people|kids|guys|folks|ppl|commenters)|people (who|that|here|in the comments|saying|calling|acting)|everyone (saying|calling|who|that|here)|anyone (who|that)|(the )?comment(s| section)|kpop (stans|fans)|swifties|army|blinks|listeners'
+  match: ["y'all really out here acting like it's a masterpiece", "stans will defend anything", "people who call this mid"]
+  no_match: ["standard", "fantastic"]

@@ -1,0 +1,3 @@
+- pattern: 'idiots?|stupid|dumb(ass)?|clowns?|losers?|trolls?|morons?|delusional|deaf|clueless|pathetic|weirdos?|bitter|salty|pressed|miserable|brain ?rot(ted)?|(no|zero|bad|terrible|trash|horrible) taste|kill ?joy|sheep|brainwashed|ignorant|toxic|cringe|weird|annoying|petty|insecure|lame|childish|npcs?|incels?'
+  match: ["you're an idiot", "you have no taste", "Too much gaming gave you brainrot", "petty hater"]
+  no_match: ["dumbbell"]

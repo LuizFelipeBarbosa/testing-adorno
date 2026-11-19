@@ -1,0 +1,3 @@
+- pattern: 'ja(ja)+'
+  match: ["jajaja no puede ser", "JAJAJAJA"]
+  no_match: ["jamás", "ja"]

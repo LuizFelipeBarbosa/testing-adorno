@@ -1,0 +1,14 @@
+# Retrieval (concept 5): dancing as something done to the song, not the dance in the
+# video ("the dance", "her dancing", "dance crew", "dance challenge").
+- pattern: '(?<!(the|her|his|their|this|that|a|your|our|whole|tiktok|kpop|of|in|for|good|great|amazing|best) )danc(e|es|ed|ing|in)(?! (crew|challenge|team|moves?|routine|cover|practice|style|scene|tutorial|trend|break|choreo\w*|video|version|teacher|class|is|was|were|are|by|in the (video|mv)))'
+  match: ["Can't stop dancing to this in my kitchen", "makes me dance", "I danced all night", "how can you not dance, move, feel", "mee while dancing"]
+  no_match: ["the dance is perfect", "the dancers were incredible", "dance challenge", "her dance is also amazing"]
+- pattern: '(can''?t|cannot|couldn''?t|impossible to|not) (sit|stand|stay|keep) still|(head|body|feet|foot|hips?|shoulders?|booty|butt) (is |are |keeps? |just )?(bopp?ing|moving|nodding|tapping|bobbing|bouncing|shaking|swaying)|bopp?(ing)? (my|along|to)|vib(e|ing|in) (to|out)|jam(ming|min)?( out)? to|groov(e|ing|in) (to|along)|head ?bang\w*|twerk(ing|ed)?|shak(e|ing) (my|it|that)|(move|moving) my (body|feet|hips|head|shoulders)|(makes?|made) (me|you|us) (want to |wanna )?(move|jump|groove|bounce|wiggle|bop|shake)|tap(ping)? my (feet|foot)|wiggl\w*|sing(ing)? and danc\w*'
+  match: ["You simply can not stand still listening to it", "my head keeps bopping", "vibing to this", "makes you wiggle"]
+  no_match: ["she stood still in the video"]
+- pattern: 'gym|work ?outs?|working out|lifting|deadlift\w*|treadmill|cardio|jog(ging)?|on my runs?|running to (this|it)|my runs?|(pr|personal record) with'
+  match: ["Hit a new deadlift record with this on", "my gym song", "perfect for my workout"]
+  no_match: ["the gymnast"]
+- pattern: '(driv(e|ing)|drove|cruis(e|ing)) (to|with|around|home|with the windows)|while (i''?m |i was )?driv(e|ing)|(on|during) (my|the) (drive|commute|road trip)|car (ride|rides|karaoke|radio)|in (the|my) car|road ?trip|windows down|blast(ing|ed|s)?(?! from the past)|full volume|volume (up|all the way|to the max|max)|turn(ed|ing)? (it|this) up|(so|too|really) loud|loud(ly)? in'
+  match: ["Blasting this in the car with the windows down", "full volume", "in my car every morning", "mee while driving"]
+  no_match: ["blast from the past", "no car in the video"]

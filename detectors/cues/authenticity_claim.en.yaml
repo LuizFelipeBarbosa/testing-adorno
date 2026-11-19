@@ -1,0 +1,3 @@
+- pattern: '(real|true|actual|genuine|authentic) (music|musicians?|artists?|artistry|singers?|singing|talent|songs?|pop|r&b|art|songwriters?|songwriting|vocals)|authentic|(music|songs?) with (soul|meaning|substance)|pure talent|(talent|class|classy|elegance|elegant) (over|instead of|not)'
+  match: ["Finally, real music.", "she's a true artist", "pure talent"]
+  no_match: ["real talk", "true story"]

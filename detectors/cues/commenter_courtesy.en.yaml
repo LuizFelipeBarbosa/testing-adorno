@@ -1,0 +1,3 @@
+- pattern: 'congrat\w*|congrats|grats|thanks?|thank (you|u)|tysm|thx|(so )?happy for (you|u)|proud of (you|u)|bless (you|u)|sorry (for|about) (your|ur)|stay strong|hugs|prayers|praying for'
+  match: ["Congrats 🎉!!!!", "So happy for you", "I'm so sorry for ur loss"]
+  no_match: ["congress"]

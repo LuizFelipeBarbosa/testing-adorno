@@ -1,0 +1,12 @@
+- pattern: '(?<!(one|ones|people|those|someone|anyone|everyone|only) )who(''?s| is| are| else)? (still |all |here |else )*(here|listening|watching|streaming|vibing|jamming|came|back|in|on|from|after|before|still)(?! (to|for) (say|tell|ask))'
+  match: ["Who's still listening in 2026?", "who is here after the grammys", "Whos back here after the VMA performance??"]
+  no_match: ["who wrote this song", "who is she", "Am I the only one who is listening to the intro"]
+- pattern: '(anyone|anybody|any ?one|someone|somebody|everyone|any army|any fans?)(?! (who|that|else (who|that)))( else)? (is |are )?(still )?(here|listening|watching|streaming|in|on|from|after|before|today|tonight|\d)|(anyone|anybody|any ?one)\s*[?!.]*$'
+  match: ["Anyone here in November 2025", "anyone in 2026?", "June 2025 anyone??", "Is anybody watching in 2026?", "Anyone is here in 31 December 2025?"]
+  no_match: ["anyone who says this is mid is wrong", "anyone else think the bridge is weak"]
+- pattern: 'how many (of (you|us)|people|armys?|fans|blinks|swifties|international \S+|\S+ fans) (are |is )?(still )?(here|listening|streaming|watching|supporting)|where (is everyone|are you( all| guys)?|r u|y''?all) (listening |watching )?from|what country are you|drop your (country|flag|city)|(like|reply) if you(''re| are)? (here|from|listening)|raise your hand|roll ?call|attendance'
+  match: ["How many of you are still here?", "Where is everyone listening from?", "drop your country"]
+  no_match: ["how many times"]
+- pattern: '(still )?(here|listening|watching) (in|on|after|before|from|during) (the |this |his |her )?(\d|january|february|march|april|may|june|july|august|september|october|november|december|jan|feb|mar|apr|jun|jul|aug|sep|sept|oct|nov|dec|today|tonight|christmas|new year|halloween|valentine|super ?bowl|halftime|grammy|vma|mama|award|emote|movie|fortnite|his|her)|(^|i''?m |im |we''?re |who''?s |whos )(still )?here (before|after)|(still|always) here (in|on|for|after)|(\d+|day \d+|20\d\d) and (i''?m |im |we''?re )?still here'
+  match: ["Here before the fortnite emote", "HERE AFTER THE SUPER BOWl HALFTIME SHOW?", "March 2026 and still here", "here before sombr gets nominated"]
+  no_match: ["here we go", "listening on spotify"]

@@ -1,0 +1,3 @@
+- pattern: 'songs?|tracks?|music|album|single|soundtrack|ost|tunes?|anthem|mv|music video|<title>|<artist>'
+  match: ["the songs in this movie are so good", "this track", "the OST"]
+  no_match: ["songwriter", "musical theatre"]

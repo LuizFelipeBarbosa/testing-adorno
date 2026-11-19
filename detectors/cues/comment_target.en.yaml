@@ -1,0 +1,3 @@
+- pattern: 'comments?|commenter|comment ?section|repl(y|ies)|thread|op|(your|ur|that|this|his|her) (take|opinion|explanation|point|username|pfp|profile picture|name)'
+  match: ["Underrated comment", "love this reply", "your take is wrong"]
+  no_match: ["commentary track", "option", "this song"]

@@ -1,0 +1,3 @@
+- pattern: '(no|without|zero|free of|none of the|not a (single )?(bit|trace) of) (\S+ ){0,2}(vulgar\w*|twerk\w*|swear\w*|cursing|cuss\w*|curse words|explicit|sexuali[sz]\w*|naked|undressed|nudity|trashy|sle+a?z\w*|nasty|toxic\w*|profanity|degrading|ratchet|autotune|auto-tune)|(not|isn''?t|wasn''?t|never) (\S+ ){0,1}(vulgar|trashy|sle+a?z\w*|explicit|nasty|ratchet|half naked|degrading)|no ?one (is )?(swearing|twerking|cursing|cussing)'
+  match: ["zero vulgarity", "no women twerking in a song", "Beautiful and not sleezy", "without being half undressed", "No one is swearing anyone"]
+  no_match: ["vulgar lyrics", "Nobody hears the autotune or what"]
