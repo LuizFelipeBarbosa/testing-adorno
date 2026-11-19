@@ -18,7 +18,7 @@ Status: **provisional**. Every estimate below comes from the model raters' conse
 | 1 | Most listeners hear by recognition and do not follow the music (p. 39) | Share of TLNT saying something specific and checkable about the music (MUSIC ≥ 2) | 0.5–0.6%, interval 0.2–1.4% (9 of 933 sampled) | Consistent (upper bound below 5%) |
 | 1b | Standardization is perceptible (p. 45) | Comments calling the song a copy or noting a resemblance | Model-coded: resemblance is the main mode of 4.6–5.4% of TLNT | Not yet verified: needs one human-coded case |
 | 2 | Music is "largely a social cement" (p. 39) | Release + Belonging versus Argument, among TLNT | 33.6–34.4% (interval 29.9–38.3%) versus 1.7–2.5% (interval 1.1–3.8%) | Consistent |
-| 3 | Two types: "rhythmically obedient" and "emotional" (pp. 40–42) | Emotional and bodily responses among TLNT | Emotional 6.7–7.5%; bodily 0.6–1.5% | Descriptive only |
+| 3 | Two types: "rhythmically obedient" and "emotional" (pp. 40–42) | Emotional and bodily responses among TLNT | Emotional 6.7–7.5%; bodily 0.6–1.4% | Descriptive only |
 | 4a | Fans turn on critics (p. 44) | Replies that disagree with a critical parent: attack the person or answer the claim? | Only 11 such replies in the sample (8 attack the person) | Not informative: fewer than 50 cases |
 | 4b | "Corny", revenge after plugging, self-mockery (pp. 43–46) | none | n/a | Not testable |
 | 4c | Acceptance is not unilateral (p. 45) | Share of TLNT that are negative or mixed | 3.6%, interval 2.5–5.3% | Not informative until one case is human-verified; then consistent |
@@ -57,7 +57,7 @@ Specificity about the music among TLNT: 90.6% nothing; 7.9% name an element and 
 
 ## How standardized the comments are (`standardization.py`, full corpus)
 
-- Without a length floor, 28.4% of rows share their exact text with another row. The largest groups are "me", "yo", "❤", "yes" and "same" (sizes in `reports/generated/top_clusters.json`), almost all of them replies.
+- Without a length floor, 28.4% of rows share their exact text with another row. The largest groups are "me", "yo", "❤" and "yes" (sizes in `reports/generated/top_clusters.json`), mostly replies.
 - Those replies answer a few posts: 20 parent threads hold 23.3% of all replies (15,587 of 66,766).
 - Among texts of 30 or more characters, 4.35% are exact repeats, but only 1.00% repeat a different author. Most long repeats are one account reposting.
 - Near-duplicates across authors: 1.44% of eligible rows. Shared templates across authors (dates and numbers masked): 4.89%.

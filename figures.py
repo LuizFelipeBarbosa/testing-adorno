@@ -12,23 +12,12 @@ import pandas as pd
 
 from nlp_pipeline.utils import load_yaml
 
+BLUE, ORANGE, GREY = "#2463a7", "#bd670d", "#8b98a5"
+BG, INK = "#fafafa", "#243343"
 
-def create_figures(df: pd.DataFrame, output: Path, labels: list[str]) -> list[Path]:
-    output.mkdir(parents=True, exist_ok=True)
-    LABELS = labels
-    NAMES = [
-        "Standardization",
-        "Pseudo-individualization",
-        "Commodification / market logic",
-        "Regressive listening",
-        "Affective prepackaging",
-        "Formal resistance",
-    ]
-    RULES = ["rule_" + label for label in LABELS]
-    N = len(df)
-    hits = df[RULES].any(axis=1)
-    BLUE, ORANGE, GREY = "#2463a7", "#bd670d", "#8b98a5"
-    BG, INK = "#fafafa", "#243343"
+
+def apply_style() -> None:
+    """Set the project's shared matplotlib style (fonts, background, no spines)."""
     plt.rcParams.update(
         {
             "font.family": "DejaVu Sans",
@@ -45,6 +34,23 @@ def create_figures(df: pd.DataFrame, output: Path, labels: list[str]) -> list[Pa
             "svg.fonttype": "none",
         }
     )
+
+
+def create_figures(df: pd.DataFrame, output: Path, labels: list[str]) -> list[Path]:
+    output.mkdir(parents=True, exist_ok=True)
+    LABELS = labels
+    NAMES = [
+        "Standardization",
+        "Pseudo-individualization",
+        "Commodification / market logic",
+        "Regressive listening",
+        "Affective prepackaging",
+        "Formal resistance",
+    ]
+    RULES = ["rule_" + label for label in LABELS]
+    N = len(df)
+    hits = df[RULES].any(axis=1)
+    apply_style()
     book = PdfPages(output / "figures.pdf")
 
     def canvas(title, subtitle, height=6, left=0.29):

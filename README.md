@@ -1,127 +1,102 @@
 # Testing Adorno
 
-An exploratory analysis of **84,816 stored YouTube comments associated with 15 selected songs released in 2025**. The project asks how listeners discuss standardization, commercial production, listening habits and artistic distinction through an Adorno-inspired vocabulary.
+## The question and the answer so far
 
-**269 comments match at least one configured rule (0.32%). This is a lexical match rate, not a validated estimate of critical engagement or listener passivity.**
+Theodor Adorno described popular-music listeners as hearing by recognition, using music as a "social cement" and saying almost nothing about the music itself ("On Popular Music", 1941; "A Social Critique of Radio Music", 1945). This project asks whether **84,816 stored YouTube comments on 15 songs first released in 2025** look like that, and whether they could have shown him wrong.
 
-## Read the analysis
+**Provisional answer.** Measured on a stratified sample of 1,999 coded comments, about 1 top-level comment in 200 says anything specific about how the music sounds. Nine in ten positive comments mention no musical feature. A third are emotional release or belonging, and about 2% argue anything. Criticism exists (3.6%), and half of it is bare dislike. That matches Adorno's description, but the match is cheap: his account absorbs almost any pattern of comments, and only two of his statements could have been contradicted here. Neither clearly was. The project's original hypothesis, that critical comments would count against him, misread him, because he never says such comments are impossible. All of these figures come from LLM raters' consensus. The author's blind human coding, which every verdict must pass, is not done yet.
 
-- [Notebook](testing-adorno.ipynb): scope, corpus audit, raw/cleaned measurements, rule outputs, examples and nine figures.
-- [Essay source](https://github.com/LuizFelipeBarbosa/portfolio-website/blob/main/data/articles/adorno-culture-industry-youtube.js): philosophical interpretation; consult the notebook for computational definitions.
-- [Pattern definitions](nlp_pipeline/regex_rules.yaml) and [label taxonomy](nlp_pipeline/labels.yaml): operational vocabulary and intended policies.
+Read [`reports/findings.md`](reports/findings.md) for the full statement of results, verdict by verdict, with intervals and limits.
 
-## Corpus and selection
+## The regex classifier is a retired baseline
 
-The intended selection is the top-streamed **songs first released in 2025**. Songs released in 2024 do not qualify even if they were popular during 2025. This differs from an unfiltered ranking of streams during 2025.
+The project started with a six-label regular-expression classifier (`nlp_pipeline/`, run by `analysis.py`). It matched 269 of the 84,816 comments (0.32%), with 272 label assignments, and those numbers still reproduce. Coding every one of its matches showed that it did not measure what its labels claim. The five critique labels are right 55% of the time and find about 5% (interval 3.0–6.3%) of the corpus's negative or mixed comments about the song or artist. Its "counter-evidence" label, `FORMAL_RESISTANCE`, matched 166 comments, and none of them says anything specific about the music. The classifier is kept, and measured, as a baseline. Its defects are listed in [`reports/pipeline_defects.md`](reports/pipeline_defects.md).
 
-The reproducible song list is [youtube_urls.csv](data/youtube_urls.csv). It contains five solo Bad Bunny entries plus **VeLDÁ**, credited to Bad Bunny, Omar Courtz and Dei V. The original ranking source, stream totals and snapshot date were not retained. The repository therefore documents a fixed selection of 15 songs; it cannot independently establish their precise historical top-15 rank. Spotify's *Top Tracks of 2025 Global* playlist is not itself a release-year filter.
+## Layout
 
-The frozen [comments_merged.json](data/comments_merged.json) has 84,816 distinct comment IDs and **20 source video URLs**, compared with 15 URLs in the current input CSV. Five songs have two URLs in the merged corpus. Sources include a visualizer as well as music videos. Merge history and per-video retrieval logs were not retained.
+```text
+testing-adorno.ipynb      Notebook: Part 1 walks through the regex baseline, Part 2 presents the validated results
+analysis.py               Regex baseline CLI: summary, ID-safe matched-comment reports, figures
+figures.py                Baseline figures and the shared plot style
+nlp_pipeline/             Ingestion, preprocessing, regex rules (regex_rules.yaml, labels.yaml) and all unit tests
+standardization.py        Corpus-wide duplicate and template measures
+sampling.py               Stratified probability sample, pilot set and rater batches
+make_pass_c.py            Third-pass rater batches for items where passes A and B disagree
+blind_set.py              The 150-item blind set and the MUSIC audit sheet for human coding
+annotation_data.py        Shared loading, validation and consensus code for the annotation files
+estimates.py              Weighted estimates, rater agreement and rule verdicts
+collect_comments.py       Optional live scrape; not part of reproduction
+data/                     Frozen corpus comments_merged.json (Git LFS) and song list youtube_urls.csv
+docs/                     codebook.md (frozen, git tag codebook-v1), decision_rules.md,
+                          decision_rules_addendum.md, adorno_claims.md (every Adorno quotation and claim)
+annotation/               sample_frame.csv, strata.json, batches/, labels/pass_a|pass_b|pass_c,
+                          pilot/, human/, rater_instructions.md, strata_lexicons.yaml, cluster_labels.json
+reports/                  findings.md, results.json, claims_ledger.md, pipeline_defects.md and
+                          historical exploratory exports
+reports/generated/        Regenerated outputs (ignored by Git)
+article/                  Draft article and numbers.json, its table of sourced numbers (in progress)
+check_article.py          Checks the draft's numbers and quotations against their sources
+```
 
-Collection used `youtube-comment-downloader` with popularity sorting and a global 450,000-comment cap. This is a convenience corpus, not a random sample or proof of complete retrieval. **66,766 rows (78.72%) are replies**. There are **20,084 repeated normalized texts beyond their first occurrence** after ingestion's newline normalization, trimming and lowercasing. Separate IDs remain separate observations; repeated wording alone does not establish bot activity.
+The reports, in reading order:
 
-## Reproduce without scraping
+- [`reports/findings.md`](reports/findings.md): current results (provisional).
+- [`reports/results.json`](reports/results.json): every estimate, interval, agreement statistic and verdict, written by `estimates.py`.
+- [`docs/adorno_claims.md`](docs/adorno_claims.md) and [`docs/decision_rules.md`](docs/decision_rules.md) (with its [addendum](docs/decision_rules_addendum.md)): what Adorno claims and how each verdict was fixed before labelling.
+- [`reports/claims_ledger.md`](reports/claims_ledger.md): an audit of every claim in the earlier article, notebooks and README against the frozen data.
+- [`reports/pipeline_defects.md`](reports/pipeline_defects.md): measured defects of the regex pipeline.
+- `reports/matched_comments_detailed.md`, `reports/top_comments_by_song.md`, `reports/top_replies_by_song.md`: the regex matches by label (regenerated by comment ID) and historical exploratory exports. They are reading material, not evaluation data.
 
-Use Python **3.11+** for the pinned notebook environment. [Git LFS](https://git-lfs.com/) is needed for the JSON dataset.
+The [earlier published essay](https://github.com/LuizFelipeBarbosa/portfolio-website/blob/main/content/articles/adorno-culture-industry-youtube.md) rests on the regex baseline; section 1 of the claims ledger audits it.
+
+## Reproduce from a fresh clone
+
+You need Python 3.11+ and [Git LFS](https://git-lfs.com/). Run every command from the repository root. Install both requirement files: `requirements.txt` alone lacks `langdetect` and `pytest`.
 
 ```bash
 git clone https://github.com/LuizFelipeBarbosa/testing-adorno.git
 cd testing-adorno
 git lfs install
-git lfs pull
-python -m venv .venv
+git lfs pull                       # fetches data/comments_merged.json
+
+python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt -r nlp_pipeline/pipeline_requirements.txt
 
-# Summary, provenance-safe matched-comment reports, figures and source tables
-python analysis.py --figures
+python -m pytest nlp_pipeline/tests -q            # 157 tests
 
-# Interactive notebook; Run All never contacts YouTube
-jupyter notebook testing-adorno.ipynb
+python analysis.py --figures                       # regex baseline -> reports/generated/ (several minutes)
+python standardization.py --cluster-labels annotation/cluster_labels.json
+                                                   # -> reports/generated/standardization.json, top_clusters.json
+python sampling.py                                 # -> annotation/ sample, strata and batches (about 8 minutes)
+python estimates.py                                # -> reports/results.json (about 2 minutes)
 
-# Headless notebook execution from the repository root
-jupyter nbconvert --to notebook --execute testing-adorno.ipynb \
-  --output-dir reports/generated --ExecutePreprocessor.timeout=1200
-
-# Unit tests, including repeated-text metadata provenance
-python -m pytest nlp_pipeline/tests -q
+jupyter nbconvert --to notebook --execute --inplace testing-adorno.ipynb
 ```
 
-The command line accepts `--dataset`, `--output` and `--language-seed` (default **0**). Allow several minutes for preprocessing. Results go to the ignored `reports/generated/` directory:
+**What each step does, and what is not re-run.**
 
-| Output | Contents |
-| --- | --- |
-| `summary.json` | Counts, raw/cleaned length definitions, language seed and input SHA-256 hashes |
-| `matched_comments.json` | One record per matched comment ID, with source metadata and match spans |
-| `matched_comments_detailed.md` | Manual-review report grouped by label; multi-label comments appear in each matching section |
-| `figures/` | Nine PNG/SVG figures, combined PDF and supporting CSV tables |
+- `analysis.py` is deterministic (language detection is seeded at 0; `--language-seed` changes it). It also accepts `--dataset` and `--output`. Its tracked report `reports/matched_comments_detailed.md` is byte-identical to the regenerated one.
+- `standardization.py`, `sampling.py` and `estimates.py` are deterministic: re-running them gives byte-identical `standardization.json`, annotation files and `results.json`. `sampling.py` rewrites the tracked `annotation/sample_frame.csv`, `strata.json`, `batches/pass_a`, `batches/pass_b` and the pilot frame with identical content. `standardization.py` needs `--cluster-labels` to reproduce the tracked results, and `estimates.py` quotes its output for rule 5c, so run it first. Leave out `estimates.py --timestamp` if you want byte-identical output.
+- **The coding itself is not re-run by any script.** The labels in `annotation/labels/pass_a`, `pass_b` and `pass_c` and the pilot labels in `annotation/pilot/` were produced by LLM raters following `annotation/rater_instructions.md` and the codebook, reading the batches in `annotation/batches/`. `annotation/cluster_labels.json`, the labels for the largest duplicate clusters, is a stored input to `standardization.py`; no script writes it. `make_pass_c.py` (seeded) built `batches/pass_c` from passes A and B. `blind_set.py` drew the blind set once and refuses to redraw it. `estimates.py` starts from these stored files.
+- The notebook never contacts YouTube. Its Part 2 reads `reports/results.json` and `reports/generated/standardization.json`, so run `standardization.py` before it.
 
-Language detection is now seeded for repeatable assignments. The seeded run assigns 29,271 comments to English, 12,484 to Spanish and 14,723 to unknown. These differ slightly from the original unseeded notebook; **the six rule counts do not change**. A fixed seed does not validate language accuracy, particularly on short text. Package versions can also affect assignments.
+## Still to do: the human coding
 
-## How the pipeline works
+No verdict is final until the author's blind codes are in. `estimates.py` looks for two files in `annotation/human/`:
 
-1. **Ingest:** schema validation, aliases, newline normalization, comment-ID deduplication and emoji flags.
-2. **Preprocess:** Unicode/entity normalization, URL/mention removal, whitespace cleanup, automatic language assignment and cleaned-text features.
-3. **Match:** case-insensitive YAML regex patterns and comment-wide negation suppression; multiple labels can match one comment.
-4. **Audit/export:** retain each row's author/song metadata and attach video/reply metadata by **comment ID**, never by repeated text.
+1. **Blind set.** Copy `annotation/human/blind_sheet.csv` (150 shuffled comments, no model labels) to **`annotation/human/blind_labels.csv`** and fill its nine code columns for every row, following [`docs/codebook.md`](docs/codebook.md): `object`, `mode`, `music`, `elements`, `stance`, `form`, `attacks_person`, `parent_stance`, `relation`. Keep `item_id` unchanged. Codes are case-insensitive. Separate several `elements` with `;`, `,` or spaces, and leave `elements` empty when `music` is 0. `attacks_person` is `true` or `false` (`yes`/`no`/`1`/`0` also work). Fill `form` only when `stance` is NEG or MIXED, and `parent_stance` and `relation` only for replies. Every item in `blind_key.csv` must be coded exactly once. Do not open `blind_key.csv`.
+2. **MUSIC audit.** Then copy `annotation/human/music_audit_sheet.csv` (the 16 comments whose consensus MUSIC is 2 or 3) to **`annotation/human/music_audit.csv`** and fill its `confirmed` column with `yes` or `no` for every row.
+3. Re-run `python estimates.py`. It stops on any invalid row and lists the problems; `--allow-invalid` drops and reports them instead. In the new `results.json`, `meta.inputs_present.human_blind_labels` and `meta.inputs_present.music_audit` become true and the agreement gates are applied. Then re-execute the notebook, whose provisional note disappears on its own, and update `reports/findings.md`.
 
-`raw_text` means text after ingestion, including newline normalization. `clean_text`, `text_length` and `word_count` refer to preprocessed text. The “trivial” flag means fewer than three alphabetic characters, not an assessed lack of meaning.
-
-| Measurement | Ingested raw text | Cleaned text |
-| --- | ---: | ---: |
-| Median characters | 19 | 18 |
-| Below 25 characters | 48,862 | 50,308 |
-| Below 50 characters | 65,359 | 66,332 |
-| Empty strings | 0 | 224 |
-
-## Rule results and their meaning
-
-| Label | Matching comments |
-| --- | ---: |
-| Standardization | 81 |
-| Pseudo-individualization | 1 |
-| Commodification / market logic | 14 |
-| Regressive listening | 7 |
-| Affective prepackaging | 3 |
-| Formal resistance (inverse polarity) | 166 |
-
-There are **272 assignments across 269 comments**, including **three comments with two labels**. Each overlap pairs standardization with market logic, regressive listening or formal resistance. The overlap matrix diagonal counts all matches for each label, including overlaps.
-
-Legacy API fields named `confidence` and `rule_*_conf` contain the **maximum configured pattern weight** among a label's positive matches. They are not calibrated probabilities or measured precision. `labels.yaml` minimum weights, accuracy targets, sarcasm and quoted-voice policies are design intentions; the matcher does not implement or evaluate them. Any configured negation anywhere in a comment suppresses the entire label.
-
-The figures use counts and full-corpus percentages, per-song denominators, cleaned-length quantiles and **matched-phrase comment coverage**. The phrase chart counts a comment once per exact matched phrase. It replaces the older token-frequency charts, which counted repeated word occurrences; the two metrics must not be interchanged.
-
-### Limitations
-
-- English-oriented rules are applied to a multilingual denominator; unmatched critique can be missed.
-- Generic praise (“underrated”, “timeless”), irrelevant mentions and incomplete negation can produce matches without the intended meaning.
-- No annotated evaluation set establishes precision, recall or calibration. The match rate is neither a validated upper nor lower bound on critical engagement.
-- Popularity sorting, replies, repeated text and unequal samples prevent interpreting per-song rates as independent listener estimates.
-- The analysis does not measure audio structure, recommendation-system causality or whether a listener is passive. Selected comments illustrate discourse; they do not confirm or refute Adorno at a population level.
-
-An independent annotation rubric covering both matches and nonmatches, multilingual review and agreement measurement would be needed for semantic validation.
+Separately, the radio-essay quotations in `docs/adorno_claims.md` were recovered from a web page in fragments, and each needs checking against the 1945 print text before publication.
 
 ## Optional new collection
 
-Live scraping is separated from the frozen-data notebook:
+Live scraping is separate from reproduction:
 
 ```bash
 python collect_comments.py --output data/new_collection.json --max-comments 450000
 ```
 
-This uses the current 15-row CSV and popularity ordering. It requires `youtube-comment-downloader` from `requirements.txt`, refuses to replace existing files or the frozen corpus, and reports partial failures. A new scrape will differ from the historical merged dataset; merging or replacing that dataset is a separate research decision.
-
-## Repository map
-
-```text
-testing-adorno.ipynb      Reader-facing analysis, audits and visualizations
-analysis.py             Frozen-data CLI, metrics and ID-safe reports
-figures.py              Shared figure generation and CSV exports
-collect_comments.py     Optional live collection, separate from reproduction
-data/                   Frozen comments and selected song/video list
-nlp_pipeline/           Ingestion, preprocessing, YAML rules and unit tests
-reports/                Historical exploratory reports and corrected match audit
-reports/generated/      Local regenerated outputs (ignored by Git)
-```
-
-The longest-comment and most-replied-comment reports are historical exploratory exports. They are examples for reading, not a labeled evaluation dataset. The tracked matched-comment report is regenerated using comment IDs.
+It reads `data/youtube_urls.csv`, sorts by popularity, refuses to overwrite existing files or the frozen corpus, and reports partial failures. A new scrape will differ from the frozen corpus, which also contains five video URLs that are not in the CSV. Merging or replacing that corpus would be a separate research decision.
