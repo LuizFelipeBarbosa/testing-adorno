@@ -24,7 +24,7 @@ Until the blind sheet is in, every figure should be described as "coded by a mod
 | MUSIC audit | The owner confirms, not blind, each sampled comment the model coded as specific about the music | `annotation/human/music_audit_sheet.csv`, saved as `music_audit.csv` | Pending; do after the blind sheet |
 | Circularity check | 132 comments, blind: every held-out item where the roll-call detector and the model codes disagree, plus as many where they agree. Shows whether the detector's "errors" are errors | `annotation/human/circularity_sheet.csv`, saved as `circularity_answers.csv` | Pending |
 | Retrieval confirmation | The owner confirms, not blind, each of the 823 verified instances of the rare concepts | `annotation/retrieval/to_confirm.csv`, saved as `human_confirmed.csv` | Pending |
-| Radio-essay quotations | The six quotations from "A Social Critique of Radio Music" used in the article were recovered from a web page in fragments and must be checked against the 1945 print text | `docs/adorno_claims.md`, "Sources and conventions" | Pending |
+| Radio-essay quotations | The quotations from "A Social Critique of Radio Music" in the ledger, including those the article uses, were recovered from a web page in fragments and must be checked against the 1945 print text | `docs/adorno_claims.md`, "Sources and conventions" | Pending |
 
 After the files exist, `estimates.py` applies the agreement gates, `circularity_sheet.py analyze` scores the circularity check, and `retrieval_verify.py analyze` reads the confirmations. Verdicts can still change then: a rule whose governing code has κ below 0.4 becomes "not reportable".
 
@@ -105,9 +105,11 @@ These rules were committed before any comment was coded (`docs/decision_rules.md
 | 5c | Fan mail repeated the announcer's phrases (1945) | Duplicate measures | See "How standardized the comments are" | Descriptive only |
 | 6 | "rarely or never about harmony and form" (OPM p. 28 n. 1) | Among TLNT naming melody, rhythm, instruments, harmony or form: share naming harmony or form | 45.1% (28.9–61.4%), 22 of 73 sampled | "In tension"; the measure failed (below) |
 
-**Rule 6 failed as a measurement.** Reading the comments behind it after the result showed that 21 of the 22 were coded FORM because they named a section ("The intro goes really hard") and nothing more; one mentioned harmony. The code let any named section count as talk about form. This judgement was made after seeing the result, so the "in tension" verdict stays in the record but should not be used either way. The replacement measure (concept 16) is reported under Part 2 as a post hoc test.
-
 **Rules 4c and 5b pull in opposite directions**, as `docs/decision_rules.md` notes in advance ("What these rules cannot reach"). A negative share between 2% and 10% fits the 1941 essay and does not fit a literal transfer of the 1945 fan mail; neither is contradicted.
+
+### Caution on rule 6
+
+**Rule 6 failed as a measurement.** Reading the comments behind it after the result showed that 21 of the 22 were coded FORM because they named a section ("The intro goes really hard") and nothing more; one mentioned harmony. The code let any named section count as talk about form. This judgement was made after seeing the result, so the "in tension" verdict stays in the record but should not be used either way. The replacement measure (concept 16) is reported under Part 2 as a post hoc test.
 
 ### What the concepts show (description)
 
@@ -145,7 +147,7 @@ The same procedure found at least 191 comments of bodily response and at least 1
 
 What the counts say:
 
-- **Voicing standardization** is the most common form of the critique: at least 261 comments, against a sample range of 175–788. Most criticism gives no reason at all. Among the 160 critical top-level comments of the census, both rater passes coded 89 as bare dislike and 12 as calling the song a copy or samey.
+- **Voicing standardization** is the most common form of the critique: at least 261 comments, against a sample range of 175–788. Many of these accuse a song of copying one particular other song, which is a plagiarism charge more than Adorno's point about a type of music; the results do not separate the two. Most criticism gives no reason at all. Among the 160 critical top-level comments of the census, both rater passes coded 89 as bare dislike and 12 as calling the song a copy or samey.
 - **Voicing pseudo-individualization** almost never happens: 9 verified comments, 8 of them found by other searches. Its code is also the least reliable: the two rater passes agreed at κ 0.50 on the sample.
 - **The commodity critique** is rare (72 verified). Some of it accuses fraud (bought views), which assumes unbought popularity would be genuine, close to the opposite of Adorno's view; the results do not separate that subset.
 - **Analysing the music** is rare: at least 93 comments in the corpus, 0.52% (0.22–1.33%) of TLNT. The search's precision was low (0.08): most comments with technical words say nothing checkable.
@@ -196,7 +198,7 @@ What this cannot show: that the hostility is hatred turned away from "those who 
 
 **The pre-specified verdict is "indeterminate" on both measures.** What emerges, when anything does, is argument, not critique: no sampled thread produced a critique that a single comment had not already made. Among critical threads, 58.9–67.7% are critical only through one comment. In most threads someone answers a reply once (77.4–85.0%); a sustained back-and-forth is rare (2.8–10.3%). The most common topic is the fans themselves (43.8–48.3%); the song is the topic of 19.0–20.8%.
 
-The verdict is not "against" because the interval method gives an upper bound of 2.43% even for none in 200 sampled threads, above the 2% bar (see the last limit). The rule is not retuned here.
+Neither measure could read "against": their upper bounds, 8.7% and 3.57%, are above the 2% bar. Emergent critique alone has no rule of its own, and even there none in 200 sampled threads gives an upper bound of 2.43% under the interval method (see the limits). The rule is not retuned here.
 
 ## How far regex got
 
@@ -347,7 +349,7 @@ Each is recorded in the doc named; results that depend on one are marked where t
 4. **No comparison corpus.** Nothing here can be attributed to popular music as opposed to YouTube comment sections in general: not the enthusiasm, not the hostility to critics, not the duplicates.
 5. **Concepts and thresholds were chosen after the first-round results had been seen.** The held-out scoring and the census, conversation and retrieval procedures were fixed before their data were coded; the choice of what to measure was not.
 6. **Lower bounds with unknown recall.** Verified counts are floors. The cross-search counts show the searches miss instances: for ambivalence, 74 of 164 verified comments came from other concepts' searches. Verified also means only that two model passes agreed. Reading a random draw of verified comments turned up some that a strict reading would reject, such as praise for this song that calls other music a money grab, counted as commodity critique. The owner's confirmation is what settles those.
-7. **The interval method is harsh on rare categories.** It adds a prior count to every stratum, so rare-category intervals sit high and can exclude the point estimate. This kept the conversation result at "indeterminate" (0 emergent critiques in 200 threads still gives an upper bound of 2.43%), and it makes the tier conditions hard to meet with few positives. The verdicts are reported as the rules give them and are not retuned.
+7. **The interval method is harsh on rare categories.** It adds a prior count to every stratum, so rare-category intervals sit high and can exclude the point estimate. It keeps upper bounds above the conversation rule's 2% bar even where nothing was found (0 emergent critiques in 200 threads still gives 2.43%), and it makes the tier conditions hard to meet with few positives. The verdicts are reported as the rules give them and are not retuned.
 8. **Consistency is cheap.** Adorno hedges ("most", "largely"), and his essay accounts for acceptance, enthusiasm, mockery and resistance alike. Only two of his statements could be contradicted by comments. One was not. The other fits only in part: its "mainly about melody" does not hold for these commenters, in a post hoc test.
 
 ## What remains to do
@@ -355,6 +357,5 @@ Each is recorded in the doc named; results that depend on one are marked where t
 1. The owner codes the blind sheet (150 comments), then the MUSIC audit, then runs `estimates.py`. Every verdict above is then re-read through the agreement gate.
 2. The owner answers the circularity sheet (132 comments) and runs `circularity_sheet.py analyze`. Only then may the roll-call figures be called validated.
 3. The owner confirms the verified retrieval instances in `annotation/retrieval/to_confirm.csv` and reruns `retrieval_verify.py analyze`.
-4. The six radio-essay quotations are checked against the 1945 print text and given page numbers.
+4. The radio-essay quotations are checked against the 1945 print text and given page numbers.
 5. The essay reports the census with the pre-specified "not informative" first and the post hoc third-pass "consistent" second, labelled as such.
-6. The article's numbers file (`article/numbers.json`) cites four figures by line number in this file; those citations point at the old text and must be repointed.

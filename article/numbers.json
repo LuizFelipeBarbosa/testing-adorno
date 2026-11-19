@@ -2,31 +2,69 @@
   "numbers": [
     {
       "text": "150",
-      "source": "reports/findings.md",
-      "line": 3,
+      "source": "annotation/human/README.md",
+      "line": 14,
       "value": "150",
-      "note": "blind human codes pending"
+      "note": "blind sheet size"
+    },
+    {
+      "text": "823",
+      "source": "reports/retrieval_results.json",
+      "keys": [
+        "lower_bounds.5_bodily_response.verified",
+        "lower_bounds.11_ambivalence.verified",
+        "lower_bounds.12_voicing_standardization.verified",
+        "lower_bounds.13_voicing_pseudo_individualization.verified",
+        "lower_bounds.14_voicing_commodity_critique.verified",
+        "lower_bounds.15_analysing_music.verified",
+        "lower_bounds.16_harmony_or_form_talk.verified"
+      ],
+      "combine": "sum",
+      "value": [
+        191,
+        164,
+        261,
+        9,
+        72,
+        93,
+        33
+      ],
+      "note": "verified instances awaiting confirmation"
+    },
+    {
+      "text": "132",
+      "source": "annotation/human/README.md",
+      "line": 57,
+      "value": "132",
+      "note": "circularity sheet size"
     },
     {
       "text": "84,816",
       "source": "reports/results.json",
       "key": "meta.corpus_rows",
-      "note": "comments in corpus",
-      "value": 84816
+      "value": 84816,
+      "note": "comments in corpus"
     },
     {
       "text": "15",
       "source": "reports/generated/standardization.json",
       "key": "dataset.songs",
-      "note": "songs",
-      "value": 15
+      "value": 15,
+      "note": "songs"
+    },
+    {
+      "text": "20",
+      "source": "reports/generated/standardization.json",
+      "key": "dataset.videos",
+      "value": 20,
+      "note": "videos"
     },
     {
       "text": "1,999",
       "source": "reports/results.json",
       "key": "meta.sample_items",
-      "note": "sample size",
-      "value": 1999
+      "value": 1999,
+      "note": "sample size"
     },
     {
       "text": "95%",
@@ -36,93 +74,74 @@
       "note": "interval level"
     },
     {
-      "text": "0.5",
+      "text": "2,779",
+      "source": "reports/retrieval_results.json",
+      "key": "meta.counts.candidates",
+      "value": 2779,
+      "note": "retrieval candidates"
+    },
+    {
+      "text": "4.8",
       "source": "reports/results.json",
-      "key": "rules.rule_1.estimates.music_ge2.unresolved_as_false.ht_estimate",
+      "key": "supplement.concept_yardsticks.concepts.3_recognition_resemblance.top_level_non_trivial.unresolved_as_false.ht_estimate",
       "scale": 100,
       "decimals": 1,
-      "note": "specific about music, disagreements out",
-      "value": 0.005158
+      "value": 0.048488,
+      "note": "concept 3 TLNT"
     },
     {
-      "text": "0.6%",
+      "text": "5.3%",
       "source": "reports/results.json",
-      "key": "rules.rule_1.estimates.music_ge2.unresolved_as_true.ht_estimate",
+      "key": "supplement.concept_yardsticks.concepts.3_recognition_resemblance.top_level_non_trivial.unresolved_as_true.ht_estimate",
       "scale": 100,
       "decimals": 1,
-      "note": "specific about music, disagreements in",
-      "value": 0.005721
+      "value": 0.053243,
+      "note": "concept 3 TLNT"
     },
     {
-      "text": "9",
+      "text": "3.4",
       "source": "reports/results.json",
-      "key": "rules.rule_1.estimates.music_ge2.unresolved_as_false.numerator",
-      "note": "sampled TLNT with MUSIC>=2",
-      "value": 9
-    },
-    {
-      "text": "933",
-      "source": "reports/results.json",
-      "key": "rules.rule_1.estimates.music_ge2.unresolved_as_false.denominator",
-      "note": "sampled TLNT",
-      "value": 933
-    },
-    {
-      "text": "0.2",
-      "source": "reports/results.json",
-      "key": "rules.rule_1.estimates.music_ge2.interval.lower",
+      "key": "supplement.concept_yardsticks.concepts.3_recognition_resemblance.top_level_non_trivial.interval.lower",
       "scale": 100,
       "decimals": 1,
-      "value": 0.002125
+      "value": 0.03355,
+      "note": "concept 3 TLNT"
     },
     {
-      "text": "1.4%",
+      "text": "7.3%",
       "source": "reports/results.json",
-      "key": "rules.rule_1.estimates.music_ge2.interval.upper",
+      "key": "supplement.concept_yardsticks.concepts.3_recognition_resemblance.top_level_non_trivial.interval.upper",
       "scale": 100,
       "decimals": 1,
-      "value": 0.014046
+      "value": 0.073297,
+      "note": "concept 3 TLNT"
     },
     {
-      "text": "2.8%",
+      "text": "49.2%",
       "source": "reports/results.json",
-      "key": "descriptive.top_level_non_trivial.elements.VOICE.unresolved_as_false.ht_estimate",
+      "key": "supplement.concept_yardsticks.concepts.1_enthusiasm_no_musical_item.top_level_non_trivial.unresolved_as_false.ht_estimate",
       "scale": 100,
       "decimals": 1,
-      "value": 0.02845
+      "value": 0.491752,
+      "note": "concept 1 TLNT"
     },
     {
-      "text": "2.7%",
+      "text": "45.2",
       "source": "reports/results.json",
-      "key": "descriptive.top_level_non_trivial.elements.LYRICS.unresolved_as_false.ht_estimate",
+      "key": "supplement.concept_yardsticks.concepts.1_enthusiasm_no_musical_item.top_level_non_trivial.interval.lower",
       "scale": 100,
       "decimals": 1,
-      "value": 0.026914
+      "value": 0.451877,
+      "note": "concept 1 TLNT"
     },
     {
-      "text": "1.0%",
+      "text": "53.2%",
       "source": "reports/results.json",
-      "key": "descriptive.top_level_non_trivial.elements.RHYTHM.unresolved_as_false.ht_estimate",
+      "key": "supplement.concept_yardsticks.concepts.1_enthusiasm_no_musical_item.top_level_non_trivial.interval.upper",
       "scale": 100,
       "decimals": 1,
-      "note": "rhythm",
-      "value": 0.010375
-    },
-    {
-      "text": "0.1%",
-      "source": "reports/results.json",
-      "key": "descriptive.top_level_non_trivial.elements.MELODY.unresolved_as_false.ht_estimate",
-      "scale": 100,
-      "decimals": 1,
-      "value": 0.001186
-    },
-    {
-      "text": "55.5%",
-      "source": "reports/results.json",
-      "key": "descriptive.top_level_non_trivial.stance.POS.unresolved_as_false.ht_estimate",
-      "scale": 100,
-      "decimals": 1,
-      "value": 0.555209
+      "value": 0.531581,
+      "note": "concept 1 TLNT"
     },
     {
       "text": "88.6%",
@@ -130,7 +149,8 @@
       "key": "rules.rule_5a.estimates.music_0_among_pos.unresolved_as_false.ht_estimate",
       "scale": 100,
       "decimals": 1,
-      "value": 0.885706
+      "value": 0.885706,
+      "note": "rule 5a"
     },
     {
       "text": "85.3",
@@ -138,7 +158,8 @@
       "key": "rules.rule_5a.estimates.music_0_among_pos.interval.lower",
       "scale": 100,
       "decimals": 1,
-      "value": 0.853127
+      "value": 0.853127,
+      "note": "rule 5a"
     },
     {
       "text": "91.1%",
@@ -146,226 +167,971 @@
       "key": "rules.rule_5a.estimates.music_0_among_pos.interval.upper",
       "scale": 100,
       "decimals": 1,
-      "value": 0.91117
+      "value": 0.91117,
+      "note": "rule 5a"
     },
     {
       "text": "80%",
       "source": "docs/decision_rules.md",
       "line": 35,
       "value": "80%",
-      "note": "rule 5a threshold"
+      "note": "rule 5a bar"
     },
     {
-      "text": "49.1",
+      "text": "27.6",
       "source": "reports/results.json",
-      "key": "descriptive.top_level_non_trivial.mode_family.Immediate.unresolved_as_false.ht_estimate",
+      "key": "supplement.concept_yardsticks.concepts.6_belonging_rollcalls.all_rows.unresolved_as_false.ht_estimate",
       "scale": 100,
       "decimals": 1,
-      "note": "Immediate (table)",
-      "value": 0.490546
+      "value": 0.276065,
+      "note": "concept 6 all comments"
     },
     {
-      "text": "49.9%",
+      "text": "27.7%",
       "source": "reports/results.json",
-      "key": "descriptive.top_level_non_trivial.mode_family.Immediate.unresolved_as_true.ht_estimate",
+      "key": "supplement.concept_yardsticks.concepts.6_belonging_rollcalls.all_rows.unresolved_as_true.ht_estimate",
       "scale": 100,
       "decimals": 1,
-      "note": "Immediate (table)",
-      "value": 0.498992
+      "value": 0.276742,
+      "note": "concept 6 all comments"
     },
     {
-      "text": "45.1",
+      "text": "25.0",
       "source": "reports/results.json",
-      "key": "descriptive.top_level_non_trivial.mode_family.Immediate.interval.lower",
+      "key": "supplement.concept_yardsticks.concepts.6_belonging_rollcalls.all_rows.interval.lower",
       "scale": 100,
       "decimals": 1,
-      "note": "Immediate (table)",
-      "value": 0.450613
+      "value": 0.249772,
+      "note": "concept 6 all comments"
     },
     {
-      "text": "53.9%",
+      "text": "30.7%",
       "source": "reports/results.json",
-      "key": "descriptive.top_level_non_trivial.mode_family.Immediate.interval.upper",
+      "key": "supplement.concept_yardsticks.concepts.6_belonging_rollcalls.all_rows.interval.upper",
       "scale": 100,
       "decimals": 1,
-      "note": "Immediate (table)",
-      "value": 0.53912
+      "value": 0.306572,
+      "note": "concept 6 all comments"
     },
     {
-      "text": "26.3",
+      "text": "13.7",
       "source": "reports/results.json",
-      "key": "descriptive.top_level_non_trivial.mode_family.Belonging.unresolved_as_false.ht_estimate",
+      "key": "supplement.concept_yardsticks.concepts.6_belonging_rollcalls.top_level_non_trivial.unresolved_as_false.ht_estimate",
       "scale": 100,
       "decimals": 1,
-      "note": "Belonging (table)",
-      "value": 0.262811
+      "value": 0.137394,
+      "note": "concept 6 TLNT"
     },
     {
-      "text": "27.1%",
+      "text": "14.1%",
       "source": "reports/results.json",
-      "key": "descriptive.top_level_non_trivial.mode_family.Belonging.unresolved_as_true.ht_estimate",
+      "key": "supplement.concept_yardsticks.concepts.6_belonging_rollcalls.top_level_non_trivial.unresolved_as_true.ht_estimate",
       "scale": 100,
       "decimals": 1,
-      "note": "Belonging (table)",
-      "value": 0.271257
+      "value": 0.140897,
+      "note": "concept 6 TLNT"
     },
     {
-      "text": "22.8",
+      "text": "11.1",
       "source": "reports/results.json",
-      "key": "descriptive.top_level_non_trivial.mode_family.Belonging.interval.lower",
+      "key": "supplement.concept_yardsticks.concepts.6_belonging_rollcalls.top_level_non_trivial.interval.lower",
       "scale": 100,
       "decimals": 1,
-      "note": "Belonging (table)",
-      "value": 0.228007
+      "value": 0.111338,
+      "note": "concept 6 TLNT"
     },
     {
-      "text": "30.9%",
+      "text": "17.1%",
       "source": "reports/results.json",
-      "key": "descriptive.top_level_non_trivial.mode_family.Belonging.interval.upper",
+      "key": "supplement.concept_yardsticks.concepts.6_belonging_rollcalls.top_level_non_trivial.interval.upper",
       "scale": 100,
       "decimals": 1,
-      "note": "Belonging (table)",
-      "value": 0.30873
+      "value": 0.170713,
+      "note": "concept 6 TLNT"
     },
     {
-      "text": "14.9",
+      "text": "8.2",
       "source": "reports/results.json",
-      "key": "descriptive.top_level_non_trivial.mode_family.Other.unresolved_as_false.ht_estimate",
+      "key": "supplement.concept_yardsticks.concepts.8_part_over_whole.top_level_non_trivial.unresolved_as_false.ht_estimate",
       "scale": 100,
       "decimals": 1,
-      "note": "Other (table)",
-      "value": 0.148719
+      "value": 0.082152,
+      "note": "concept 8 TLNT"
     },
     {
-      "text": "15.7%",
+      "text": "8.5%",
       "source": "reports/results.json",
-      "key": "descriptive.top_level_non_trivial.mode_family.Other.unresolved_as_true.ht_estimate",
+      "key": "supplement.concept_yardsticks.concepts.8_part_over_whole.top_level_non_trivial.unresolved_as_true.ht_estimate",
       "scale": 100,
       "decimals": 1,
-      "note": "Other (table)",
-      "value": 0.157166
+      "value": 0.084811,
+      "note": "concept 8 TLNT"
     },
     {
-      "text": "12.2",
+      "text": "6.4",
       "source": "reports/results.json",
-      "key": "descriptive.top_level_non_trivial.mode_family.Other.interval.lower",
+      "key": "supplement.concept_yardsticks.concepts.8_part_over_whole.top_level_non_trivial.interval.lower",
       "scale": 100,
       "decimals": 1,
-      "note": "Other (table)",
-      "value": 0.121562
+      "value": 0.063523,
+      "note": "concept 8 TLNT"
     },
     {
-      "text": "18.8%",
+      "text": "10.9%",
       "source": "reports/results.json",
-      "key": "descriptive.top_level_non_trivial.mode_family.Other.interval.upper",
+      "key": "supplement.concept_yardsticks.concepts.8_part_over_whole.top_level_non_trivial.interval.upper",
       "scale": 100,
       "decimals": 1,
-      "note": "Other (table)",
-      "value": 0.187922
+      "value": 0.109003,
+      "note": "concept 8 TLNT"
     },
     {
-      "text": "7.3",
+      "text": "7.4",
       "source": "reports/results.json",
-      "key": "descriptive.top_level_non_trivial.mode_family.Release.unresolved_as_false.ht_estimate",
+      "key": "supplement.concept_yardsticks.concepts.4_emotional_release.top_level_non_trivial.unresolved_as_false.ht_estimate",
       "scale": 100,
       "decimals": 1,
-      "note": "Release (table)",
-      "value": 0.072791
+      "value": 0.07413,
+      "note": "concept 4 TLNT"
     },
     {
-      "text": "8.1%",
+      "text": "7.8%",
       "source": "reports/results.json",
-      "key": "descriptive.top_level_non_trivial.mode_family.Release.unresolved_as_true.ht_estimate",
+      "key": "supplement.concept_yardsticks.concepts.4_emotional_release.top_level_non_trivial.unresolved_as_true.ht_estimate",
       "scale": 100,
       "decimals": 1,
-      "note": "Release (table)",
-      "value": 0.081237
+      "value": 0.078195,
+      "note": "concept 4 TLNT"
     },
     {
-      "text": "5.5",
+      "text": "5.7",
       "source": "reports/results.json",
-      "key": "descriptive.top_level_non_trivial.mode_family.Release.interval.lower",
+      "key": "supplement.concept_yardsticks.concepts.4_emotional_release.top_level_non_trivial.interval.lower",
       "scale": 100,
       "decimals": 1,
-      "note": "Release (table)",
-      "value": 0.055458
+      "value": 0.056767,
+      "note": "concept 4 TLNT"
     },
     {
-      "text": "10.4%",
+      "text": "10.0%",
       "source": "reports/results.json",
-      "key": "descriptive.top_level_non_trivial.mode_family.Release.interval.upper",
+      "key": "supplement.concept_yardsticks.concepts.4_emotional_release.top_level_non_trivial.interval.upper",
       "scale": 100,
       "decimals": 1,
-      "note": "Release (table)",
-      "value": 0.104311
+      "value": 0.100192,
+      "note": "concept 4 TLNT"
     },
     {
-      "text": "1.7",
+      "text": "4.7%",
       "source": "reports/results.json",
-      "key": "descriptive.top_level_non_trivial.mode_family.Argument.unresolved_as_false.ht_estimate",
+      "key": "supplement.concept_yardsticks.concepts.7_fans_promoting.top_level_non_trivial.unresolved_as_false.ht_estimate",
       "scale": 100,
       "decimals": 1,
-      "note": "Argument (table)",
-      "value": 0.016687
+      "value": 0.046745,
+      "note": "concept 7 TLNT"
+    },
+    {
+      "text": "3.2",
+      "source": "reports/results.json",
+      "key": "supplement.concept_yardsticks.concepts.7_fans_promoting.top_level_non_trivial.interval.lower",
+      "scale": 100,
+      "decimals": 1,
+      "value": 0.031824,
+      "note": "concept 7 TLNT"
+    },
+    {
+      "text": "6.7%",
+      "source": "reports/results.json",
+      "key": "supplement.concept_yardsticks.concepts.7_fans_promoting.top_level_non_trivial.interval.upper",
+      "scale": 100,
+      "decimals": 1,
+      "value": 0.066564,
+      "note": "concept 7 TLNT"
+    },
+    {
+      "text": "1.4%",
+      "source": "reports/results.json",
+      "key": "supplement.concept_yardsticks.concepts.11_ambivalence.top_level_non_trivial.unresolved_as_false.ht_estimate",
+      "scale": 100,
+      "decimals": 1,
+      "value": 0.013538,
+      "note": "concept 11 TLNT"
+    },
+    {
+      "text": "0.8",
+      "source": "reports/results.json",
+      "key": "supplement.concept_yardsticks.concepts.11_ambivalence.top_level_non_trivial.interval.lower",
+      "scale": 100,
+      "decimals": 1,
+      "value": 0.007664,
+      "note": "concept 11 TLNT"
     },
     {
       "text": "2.5%",
       "source": "reports/results.json",
-      "key": "descriptive.top_level_non_trivial.mode_family.Argument.unresolved_as_true.ht_estimate",
+      "key": "supplement.concept_yardsticks.concepts.11_ambivalence.top_level_non_trivial.interval.upper",
       "scale": 100,
       "decimals": 1,
-      "note": "Argument (table)",
-      "value": 0.025133
+      "value": 0.024582,
+      "note": "concept 11 TLNT"
     },
     {
-      "text": "1.1",
+      "text": "1.3%",
       "source": "reports/results.json",
-      "key": "descriptive.top_level_non_trivial.mode_family.Argument.interval.lower",
+      "key": "supplement.concept_yardsticks.concepts.9_asserting_difference.top_level_non_trivial.unresolved_as_false.ht_estimate",
       "scale": 100,
       "decimals": 1,
-      "note": "Argument (table)",
-      "value": 0.011139
+      "value": 0.013166,
+      "note": "concept 9 TLNT"
     },
     {
-      "text": "3.8%",
+      "text": "0.8",
       "source": "reports/results.json",
-      "key": "descriptive.top_level_non_trivial.mode_family.Argument.interval.upper",
+      "key": "supplement.concept_yardsticks.concepts.9_asserting_difference.top_level_non_trivial.interval.lower",
       "scale": 100,
       "decimals": 1,
-      "note": "Argument (table)",
-      "value": 0.03831
+      "value": 0.00768,
+      "note": "concept 9 TLNT"
     },
     {
-      "text": "33.6",
+      "text": "2.4%",
       "source": "reports/results.json",
-      "key": "rules.rule_2.estimates.release_belonging.unresolved_as_false.ht_estimate",
+      "key": "supplement.concept_yardsticks.concepts.9_asserting_difference.top_level_non_trivial.interval.upper",
       "scale": 100,
       "decimals": 1,
-      "value": 0.335601
+      "value": 0.024066,
+      "note": "concept 9 TLNT"
     },
     {
-      "text": "34.4%",
+      "text": "0.69",
       "source": "reports/results.json",
-      "key": "rules.rule_2.estimates.release_belonging.unresolved_as_true.ht_estimate",
+      "key": "supplement.concept_yardsticks.concepts.5_bodily_response.top_level_non_trivial.unresolved_as_false.ht_estimate",
       "scale": 100,
-      "decimals": 1,
-      "value": 0.344047
+      "decimals": 2,
+      "value": 0.006912,
+      "note": "concept 5 TLNT"
     },
     {
-      "text": "29.9",
+      "text": "0.72%",
       "source": "reports/results.json",
-      "key": "rules.rule_2.estimates.release_belonging.interval.lower",
+      "key": "supplement.concept_yardsticks.concepts.5_bodily_response.top_level_non_trivial.unresolved_as_true.ht_estimate",
       "scale": 100,
-      "decimals": 1,
-      "value": 0.299024
+      "decimals": 2,
+      "value": 0.007194,
+      "note": "concept 5 TLNT"
     },
     {
-      "text": "38.3%",
+      "text": "0.29",
       "source": "reports/results.json",
-      "key": "rules.rule_2.estimates.release_belonging.interval.upper",
+      "key": "supplement.concept_yardsticks.concepts.5_bodily_response.top_level_non_trivial.interval.lower",
+      "scale": 100,
+      "decimals": 2,
+      "value": 0.002931,
+      "note": "concept 5 TLNT"
+    },
+    {
+      "text": "1.66%",
+      "source": "reports/results.json",
+      "key": "supplement.concept_yardsticks.concepts.5_bodily_response.top_level_non_trivial.interval.upper",
+      "scale": 100,
+      "decimals": 2,
+      "value": 0.016563,
+      "note": "concept 5 TLNT"
+    },
+    {
+      "text": "2.8%",
+      "source": "reports/results.json",
+      "key": "supplement.concept_yardsticks.concepts.17_element_VOICE.top_level_non_trivial.unresolved_as_false.ht_estimate",
       "scale": 100,
       "decimals": 1,
-      "value": 0.38272
+      "value": 0.02845,
+      "note": "voice TLNT"
+    },
+    {
+      "text": "2.7%",
+      "source": "reports/results.json",
+      "key": "supplement.concept_yardsticks.concepts.17_element_LYRICS.top_level_non_trivial.unresolved_as_false.ht_estimate",
+      "scale": 100,
+      "decimals": 1,
+      "value": 0.026914,
+      "note": "lyrics TLNT"
+    },
+    {
+      "text": "1.0%",
+      "source": "reports/results.json",
+      "key": "supplement.concept_yardsticks.concepts.17_element_RHYTHM.top_level_non_trivial.unresolved_as_false.ht_estimate",
+      "scale": 100,
+      "decimals": 1,
+      "value": 0.010375,
+      "note": "rhythm TLNT"
+    },
+    {
+      "text": "0.12%",
+      "source": "reports/results.json",
+      "key": "supplement.concept_yardsticks.concepts.17_element_MELODY.top_level_non_trivial.unresolved_as_false.ht_estimate",
+      "scale": 100,
+      "decimals": 2,
+      "value": 0.001186,
+      "note": "melody TLNT"
+    },
+    {
+      "text": "0.7",
+      "source": "reports/results.json",
+      "key": "supplement.concept_yardsticks.concepts.17_element_RHYTHM.top_level_non_trivial.interval.lower",
+      "scale": 100,
+      "decimals": 1,
+      "value": 0.007266,
+      "note": "rhythm TLNT"
+    },
+    {
+      "text": "1.8%",
+      "source": "reports/results.json",
+      "key": "supplement.concept_yardsticks.concepts.17_element_RHYTHM.top_level_non_trivial.interval.upper",
+      "scale": 100,
+      "decimals": 1,
+      "value": 0.017637,
+      "note": "rhythm TLNT"
+    },
+    {
+      "text": "0.52%",
+      "source": "reports/results.json",
+      "key": "supplement.concept_yardsticks.concepts.15_analysing_music.top_level_non_trivial.unresolved_as_false.ht_estimate",
+      "scale": 100,
+      "decimals": 2,
+      "value": 0.005158,
+      "note": "concept 15 TLNT"
+    },
+    {
+      "text": "0.22",
+      "source": "reports/results.json",
+      "key": "supplement.concept_yardsticks.concepts.15_analysing_music.top_level_non_trivial.interval.lower",
+      "scale": 100,
+      "decimals": 2,
+      "value": 0.002151,
+      "note": "concept 15 TLNT"
+    },
+    {
+      "text": "1.33%",
+      "source": "reports/results.json",
+      "key": "supplement.concept_yardsticks.concepts.15_analysing_music.top_level_non_trivial.interval.upper",
+      "scale": 100,
+      "decimals": 2,
+      "value": 0.013324,
+      "note": "concept 15 TLNT"
+    },
+    {
+      "text": "5%",
+      "source": "docs/decision_rules.md",
+      "line": 27,
+      "value": "5%",
+      "note": "rule 1 bar"
+    },
+    {
+      "text": "261",
+      "source": "reports/retrieval_results.json",
+      "key": "lower_bounds.12_voicing_standardization.verified",
+      "value": 261,
+      "note": "concept 12 verified"
+    },
+    {
+      "text": "175",
+      "source": "reports/retrieval_results.json",
+      "key": "lower_bounds.12_voicing_standardization.ceiling.count_interval.lower",
+      "value": 175.14504,
+      "note": "concept 12 sample range"
+    },
+    {
+      "text": "788",
+      "source": "reports/retrieval_results.json",
+      "key": "lower_bounds.12_voicing_standardization.ceiling.count_interval.upper",
+      "value": 788.195088,
+      "note": "concept 12 sample range"
+    },
+    {
+      "text": "9",
+      "source": "reports/retrieval_results.json",
+      "key": "lower_bounds.13_voicing_pseudo_individualization.verified",
+      "value": 9,
+      "note": "concept 13 verified"
+    },
+    {
+      "text": "41",
+      "source": "reports/retrieval_results.json",
+      "key": "lower_bounds.13_voicing_pseudo_individualization.ceiling.count_interval.lower",
+      "value": 40.626864,
+      "note": "concept 13 sample range"
+    },
+    {
+      "text": "486",
+      "source": "reports/retrieval_results.json",
+      "key": "lower_bounds.13_voicing_pseudo_individualization.ceiling.count_interval.upper",
+      "value": 485.5716,
+      "note": "concept 13 sample range"
+    },
+    {
+      "text": "72",
+      "source": "reports/retrieval_results.json",
+      "key": "lower_bounds.14_voicing_commodity_critique.verified",
+      "value": 72,
+      "note": "concept 14 verified"
+    },
+    {
+      "text": "132",
+      "source": "reports/retrieval_results.json",
+      "key": "lower_bounds.14_voicing_commodity_critique.ceiling.count_interval.lower",
+      "value": 131.549616,
+      "note": "concept 14 sample range"
+    },
+    {
+      "text": "746",
+      "source": "reports/retrieval_results.json",
+      "key": "lower_bounds.14_voicing_commodity_critique.ceiling.count_interval.upper",
+      "value": 745.95672,
+      "note": "concept 14 sample range"
+    },
+    {
+      "text": "93",
+      "source": "reports/retrieval_results.json",
+      "key": "lower_bounds.15_analysing_music.verified",
+      "value": 93,
+      "note": "concept 15 verified"
+    },
+    {
+      "text": "113",
+      "source": "reports/retrieval_results.json",
+      "key": "lower_bounds.15_analysing_music.ceiling.count_interval.lower",
+      "value": 112.550832,
+      "note": "concept 15 sample range"
+    },
+    {
+      "text": "589",
+      "source": "reports/retrieval_results.json",
+      "key": "lower_bounds.15_analysing_music.ceiling.count_interval.upper",
+      "value": 589.4712,
+      "note": "concept 15 sample range"
+    },
+    {
+      "text": "33",
+      "source": "reports/retrieval_results.json",
+      "key": "lower_bounds.16_harmony_or_form_talk.verified",
+      "value": 33,
+      "note": "concept 16 verified"
+    },
+    {
+      "text": "42",
+      "source": "reports/retrieval_results.json",
+      "key": "lower_bounds.16_harmony_or_form_talk.ceiling.count_interval.lower",
+      "value": 42.492816,
+      "note": "concept 16 sample range"
+    },
+    {
+      "text": "487",
+      "source": "reports/retrieval_results.json",
+      "key": "lower_bounds.16_harmony_or_form_talk.ceiling.count_interval.upper",
+      "value": 486.674208,
+      "note": "concept 16 sample range"
+    },
+    {
+      "text": "0.06%",
+      "source": "reports/results.json",
+      "key": "supplement.concept_yardsticks.concepts.16_harmony_or_form_talk.top_level_non_trivial.unresolved_as_false.ht_estimate",
+      "scale": 100,
+      "decimals": 2,
+      "value": 0.000624,
+      "note": "concept 16 TLNT"
+    },
+    {
+      "text": "0.03",
+      "source": "reports/results.json",
+      "key": "supplement.concept_yardsticks.concepts.16_harmony_or_form_talk.top_level_non_trivial.interval.lower",
+      "scale": 100,
+      "decimals": 2,
+      "value": 0.000299,
+      "note": "concept 16 TLNT"
+    },
+    {
+      "text": "0.54%",
+      "source": "reports/results.json",
+      "key": "supplement.concept_yardsticks.concepts.16_harmony_or_form_talk.top_level_non_trivial.interval.upper",
+      "scale": 100,
+      "decimals": 2,
+      "value": 0.005388,
+      "note": "concept 16 TLNT"
+    },
+    {
+      "text": "3",
+      "source": "reports/results.json",
+      "key": "supplement.concept_yardsticks.concepts.16_harmony_or_form_talk.top_level_non_trivial.unresolved_as_false.numerator",
+      "value": 3,
+      "note": "concept 16 sampled TLNT"
+    },
+    {
+      "text": "933",
+      "source": "reports/results.json",
+      "key": "supplement.concept_yardsticks.concepts.13_voicing_pseudo_individualization.top_level_non_trivial.unresolved_as_false.denominator",
+      "value": 933,
+      "note": "sampled TLNT"
+    },
+    {
+      "text": "3,475",
+      "source": "reports/census_results.json",
+      "key": "parent_stage.pass_a.parents",
+      "value": 3475,
+      "note": "reply-bearing top-level comments"
+    },
+    {
+      "text": "160",
+      "source": "reports/census_results.json",
+      "key": "parent_stage.classification.critical",
+      "value": 160,
+      "note": "critical parents"
+    },
+    {
+      "text": "1,534",
+      "source": "reports/census_results.json",
+      "key": "reply_stage.reply_items",
+      "value": 1534,
+      "note": "replies coded"
+    },
+    {
+      "text": "50%",
+      "source": "docs/decision_rules.md",
+      "line": 31,
+      "value": "50%",
+      "note": "rule 4a bar"
+    },
+    {
+      "text": "55.5",
+      "source": "reports/census_results.json",
+      "key": "reply_stage.rule_4a.all_critical.estimates.dismiss_or_both.unresolved_as_false.estimate",
+      "scale": 100,
+      "decimals": 1,
+      "value": 0.554622,
+      "note": "condition (i), two passes"
+    },
+    {
+      "text": "73.5%",
+      "source": "reports/census_results.json",
+      "key": "reply_stage.rule_4a.all_critical.estimates.dismiss_or_both.unresolved_as_true.estimate",
+      "scale": 100,
+      "decimals": 1,
+      "value": 0.735294,
+      "note": "condition (i), two passes"
+    },
+    {
+      "text": "47.5",
+      "source": "reports/census_results.json",
+      "key": "reply_stage.rule_4a.all_critical.estimates.dismiss_or_both.interval.lower",
+      "scale": 100,
+      "decimals": 1,
+      "value": 0.475245,
+      "note": "condition (i), two passes"
+    },
+    {
+      "text": "80.1%",
+      "source": "reports/census_results.json",
+      "key": "reply_stage.rule_4a.all_critical.estimates.dismiss_or_both.interval.upper",
+      "scale": 100,
+      "decimals": 1,
+      "value": 0.800862,
+      "note": "condition (i), two passes"
+    },
+    {
+      "text": "66.8",
+      "source": "reports/census_results.json",
+      "key": "reply_stage_with_third_pass.rule_4a.all_critical.estimates.dismiss_or_both.unresolved_as_false.estimate",
+      "scale": 100,
+      "decimals": 1,
+      "value": 0.668224,
+      "note": "condition (i), third pass"
+    },
+    {
+      "text": "68.2%",
+      "source": "reports/census_results.json",
+      "key": "reply_stage_with_third_pass.rule_4a.all_critical.estimates.dismiss_or_both.unresolved_as_true.estimate",
+      "scale": 100,
+      "decimals": 1,
+      "value": 0.682243,
+      "note": "condition (i), third pass"
+    },
+    {
+      "text": "58.2",
+      "source": "reports/census_results.json",
+      "key": "reply_stage_with_third_pass.rule_4a.all_critical.estimates.dismiss_or_both.interval.lower",
+      "scale": 100,
+      "decimals": 1,
+      "value": 0.58192,
+      "note": "condition (i), third pass"
+    },
+    {
+      "text": "75.0%",
+      "source": "reports/census_results.json",
+      "key": "reply_stage_with_third_pass.rule_4a.all_critical.estimates.dismiss_or_both.interval.upper",
+      "scale": 100,
+      "decimals": 1,
+      "value": 0.750023,
+      "note": "condition (i), third pass"
+    },
+    {
+      "text": "28.9",
+      "source": "reports/census_results.json",
+      "key": "reply_stage.rule_4a.all_critical.estimates.attacks_critical_parents.unresolved_as_false.estimate",
+      "scale": 100,
+      "decimals": 1,
+      "value": 0.289062,
+      "note": "attacks under critics, two passes"
+    },
+    {
+      "text": "31.1%",
+      "source": "reports/census_results.json",
+      "key": "reply_stage.rule_4a.all_critical.estimates.attacks_critical_parents.unresolved_as_true.estimate",
+      "scale": 100,
+      "decimals": 1,
+      "value": 0.310547,
+      "note": "attacks under critics, two passes"
+    },
+    {
+      "text": "20.6",
+      "source": "reports/census_results.json",
+      "key": "reply_stage.rule_4a.all_critical.estimates.attacks_critical_parents.interval.lower",
+      "scale": 100,
+      "decimals": 1,
+      "value": 0.206373,
+      "note": "attacks under critics, two passes"
+    },
+    {
+      "text": "47.9%",
+      "source": "reports/census_results.json",
+      "key": "reply_stage.rule_4a.all_critical.estimates.attacks_critical_parents.interval.upper",
+      "scale": 100,
+      "decimals": 1,
+      "value": 0.478662,
+      "note": "attacks under critics, two passes"
+    },
+    {
+      "text": "29.5%",
+      "source": "reports/census_results.json",
+      "key": "reply_stage_with_third_pass.rule_4a.all_critical.estimates.attacks_critical_parents.unresolved_as_false.estimate",
+      "scale": 100,
+      "decimals": 1,
+      "value": 0.294922,
+      "note": "attacks under critics, third pass"
+    },
+    {
+      "text": "20.9",
+      "source": "reports/census_results.json",
+      "key": "reply_stage_with_third_pass.rule_4a.all_critical.estimates.attacks_critical_parents.interval.lower",
+      "scale": 100,
+      "decimals": 1,
+      "value": 0.20864,
+      "note": "attacks under critics, third pass"
+    },
+    {
+      "text": "46.9%",
+      "source": "reports/census_results.json",
+      "key": "reply_stage_with_third_pass.rule_4a.all_critical.estimates.attacks_critical_parents.interval.upper",
+      "scale": 100,
+      "decimals": 1,
+      "value": 0.468858,
+      "note": "attacks under critics, third pass"
+    },
+    {
+      "text": "4.9",
+      "source": "reports/census_results.json",
+      "key": "reply_stage.rule_4a.all_critical.estimates.attacks_control_parents.unresolved_as_false.estimate",
+      "scale": 100,
+      "decimals": 1,
+      "value": 0.048924,
+      "note": "attacks under controls, two passes"
+    },
+    {
+      "text": "6.4%",
+      "source": "reports/census_results.json",
+      "key": "reply_stage.rule_4a.all_critical.estimates.attacks_control_parents.unresolved_as_true.estimate",
+      "scale": 100,
+      "decimals": 1,
+      "value": 0.063601,
+      "note": "attacks under controls, two passes"
+    },
+    {
+      "text": "1.8",
+      "source": "reports/census_results.json",
+      "key": "reply_stage.rule_4a.all_critical.estimates.attacks_control_parents.interval.lower",
+      "scale": 100,
+      "decimals": 1,
+      "value": 0.018482,
+      "note": "attacks under controls, two passes"
+    },
+    {
+      "text": "11.0%",
+      "source": "reports/census_results.json",
+      "key": "reply_stage.rule_4a.all_critical.estimates.attacks_control_parents.interval.upper",
+      "scale": 100,
+      "decimals": 1,
+      "value": 0.110485,
+      "note": "attacks under controls, two passes"
+    },
+    {
+      "text": "5.5%",
+      "source": "reports/census_results.json",
+      "key": "reply_stage_with_third_pass.rule_4a.all_critical.estimates.attacks_control_parents.unresolved_as_false.estimate",
+      "scale": 100,
+      "decimals": 1,
+      "value": 0.054795,
+      "note": "attacks under controls, third pass"
+    },
+    {
+      "text": "2.0",
+      "source": "reports/census_results.json",
+      "key": "reply_stage_with_third_pass.rule_4a.all_critical.estimates.attacks_control_parents.interval.lower",
+      "scale": 100,
+      "decimals": 1,
+      "value": 0.020339,
+      "note": "attacks under controls, third pass"
+    },
+    {
+      "text": "9.5%",
+      "source": "reports/census_results.json",
+      "key": "reply_stage_with_third_pass.rule_4a.all_critical.estimates.attacks_control_parents.interval.upper",
+      "scale": 100,
+      "decimals": 1,
+      "value": 0.095304,
+      "note": "attacks under controls, third pass"
+    },
+    {
+      "text": "386",
+      "source": "reports/census_results.json",
+      "key": "reply_stage_with_third_pass.third_pass.disputed_items",
+      "value": 386,
+      "note": "replies given a third pass"
+    },
+    {
+      "text": "15",
+      "source": "reports/census_results.json",
+      "key": "parent_stage.classification.strict_critical",
+      "value": 15,
+      "note": "critics pointing to dependence"
+    },
+    {
+      "text": "89",
+      "source": "reports/census_results.json",
+      "key": "parent_stage.pass_b.agreement.form.confusion_matrix.BARE.BARE",
+      "value": 89,
+      "note": "critical parents coded bare dislike by both passes"
+    },
+    {
+      "text": "939",
+      "source": "docs/dialogue_rules.md",
+      "line": 17,
+      "value": "939",
+      "note": "conversation threads"
+    },
+    {
+      "text": "200",
+      "source": "reports/dialogue_results.json",
+      "key": "meta.sampled_threads",
+      "value": 200,
+      "note": "threads sampled"
+    },
+    {
+      "text": "25",
+      "source": "docs/dialogue_rules.md",
+      "line": 21,
+      "value": "25",
+      "note": "replies read per thread"
+    },
+    {
+      "text": "10%",
+      "source": "docs/dialogue_rules.md",
+      "line": 43,
+      "value": "10%",
+      "note": "dialogue consistent bar"
+    },
+    {
+      "text": "2%",
+      "source": "docs/dialogue_rules.md",
+      "line": 44,
+      "value": "2%",
+      "note": "dialogue against bar"
+    },
+    {
+      "text": "3.4",
+      "source": "reports/dialogue_results.json",
+      "key": "headline.estimates.emergent.unresolved_as_false.ht_estimate",
+      "scale": 100,
+      "decimals": 1,
+      "value": 0.033584,
+      "note": "emergent, any kind"
+    },
+    {
+      "text": "4.5%",
+      "source": "reports/dialogue_results.json",
+      "key": "headline.estimates.emergent.unresolved_as_true.ht_estimate",
+      "scale": 100,
+      "decimals": 1,
+      "value": 0.044758,
+      "note": "emergent, any kind"
+    },
+    {
+      "text": "1.8",
+      "source": "reports/dialogue_results.json",
+      "key": "headline.estimates.emergent.interval.lower",
+      "scale": 100,
+      "decimals": 1,
+      "value": 0.018072,
+      "note": "emergent, any kind"
+    },
+    {
+      "text": "8.7%",
+      "source": "reports/dialogue_results.json",
+      "key": "headline.estimates.emergent.interval.upper",
+      "scale": 100,
+      "decimals": 1,
+      "value": 0.087059,
+      "note": "emergent, any kind"
+    },
+    {
+      "text": "200",
+      "source": "reports/dialogue_results.json",
+      "key": "headline.estimates.emergent_critique.unresolved_as_false.denominator",
+      "value": 200,
+      "note": "zero emergent critiques in 200"
+    },
+    {
+      "text": "2.43%",
+      "source": "reports/dialogue_results.json",
+      "key": "headline.estimates.emergent_critique.interval.upper",
+      "scale": 100,
+      "decimals": 2,
+      "value": 0.024349,
+      "note": "emergent critique upper bound"
+    },
+    {
+      "text": "0.80",
+      "source": "docs/detector_rules.md",
+      "line": 43,
+      "value": "0.80",
+      "note": "Tier A precision bar"
+    },
+    {
+      "text": "0.60",
+      "source": "docs/detector_rules.md",
+      "line": 43,
+      "value": "0.60",
+      "note": "Tier A recall bar"
+    },
+    {
+      "text": "30",
+      "source": "docs/detector_rules.md",
+      "line": 43,
+      "value": "30",
+      "note": "Tier A positives"
+    },
+    {
+      "text": "0.82",
+      "source": "reports/detector_eval.json",
+      "key": "concepts.6_belonging_rollcalls.groups.all.precision.estimate",
+      "decimals": 2,
+      "value": 0.824412,
+      "note": "roll-call precision"
+    },
+    {
+      "text": "0.90",
+      "source": "reports/detector_eval.json",
+      "key": "concepts.6_belonging_rollcalls.groups.all.recall.estimate",
+      "decimals": 2,
+      "value": 0.901201,
+      "note": "roll-call recall"
+    },
+    {
+      "text": "24,164",
+      "source": "reports/detector_results.json",
+      "key": "concepts.6_belonging_rollcalls.raw_hits.all.hits",
+      "value": 24164,
+      "note": "roll-call raw hits"
+    },
+    {
+      "text": "28.5%",
+      "source": "reports/detector_results.json",
+      "key": "concepts.6_belonging_rollcalls.raw_hits.all.share",
+      "scale": 100,
+      "decimals": 1,
+      "value": 0.284899,
+      "note": "roll-call raw hit share"
+    },
+    {
+      "text": "0.77",
+      "source": "reports/detector_eval.json",
+      "key": "concepts.6_belonging_rollcalls.groups.excluding_duplicates_of_development.precision.estimate",
+      "decimals": 2,
+      "value": 0.766313,
+      "note": "roll-call precision without duplicates"
+    },
+    {
+      "text": "865",
+      "source": "reports/detector_eval.json",
+      "key": "meta.main_sample_items_scored",
+      "value": 865,
+      "note": "held-out comments"
+    },
+    {
+      "text": "0.92",
+      "source": "reports/generated/detector_eval_development.json",
+      "key": "concepts.7_fans_promoting.groups.all.precision.estimate",
+      "decimals": 2,
+      "value": 0.915501,
+      "note": "promotion precision, development half"
+    },
+    {
+      "text": "0.62",
+      "source": "reports/detector_eval.json",
+      "key": "concepts.7_fans_promoting.groups.all.precision.estimate",
+      "decimals": 2,
+      "value": 0.616992,
+      "note": "promotion precision, held-out"
+    },
+    {
+      "text": "269",
+      "source": "reports/generated/summary.json",
+      "key": "any_label",
+      "value": 269,
+      "note": "old label matches"
+    },
+    {
+      "text": "166",
+      "source": "reports/generated/summary.json",
+      "key": "per_label.FORMAL_RESISTANCE",
+      "value": 166,
+      "note": "old counter-evidence label matches"
+    },
+    {
+      "text": "138",
+      "source": "reports/pipeline_defects.md",
+      "line": 18,
+      "value": "138",
+      "note": "matches resting on five praise phrases"
+    },
+    {
+      "text": "55%",
+      "source": "reports/results.json",
+      "key": "regex_baseline.precision.critique_pooled.unresolved_as_false.ht_estimate",
+      "scale": 100,
+      "value": 0.548077,
+      "note": "old critique labels precision"
+    },
+    {
+      "text": "57",
+      "source": "reports/results.json",
+      "key": "regex_baseline.precision.critique_pooled.unresolved_as_false.numerator",
+      "value": 57,
+      "note": "old critique labels correct"
+    },
+    {
+      "text": "104",
+      "source": "reports/results.json",
+      "key": "regex_baseline.precision.critique_pooled.unresolved_as_false.denominator",
+      "value": 104,
+      "note": "old critique label matches coded"
     },
     {
       "text": "3.6%",
@@ -373,8 +1139,8 @@
       "key": "rules.rule_4c.estimates.neg_or_mixed.unresolved_as_false.ht_estimate",
       "scale": 100,
       "decimals": 1,
-      "note": "negative or mixed TLNT",
-      "value": 0.036114
+      "value": 0.036114,
+      "note": "negative or mixed TLNT"
     },
     {
       "text": "2.5",
@@ -382,8 +1148,8 @@
       "key": "rules.rule_4c.estimates.neg_or_mixed.interval.lower",
       "scale": 100,
       "decimals": 1,
-      "note": "negative or mixed, lower bound",
-      "value": 0.024758
+      "value": 0.024758,
+      "note": "negative or mixed TLNT"
     },
     {
       "text": "5.3%",
@@ -391,187 +1157,59 @@
       "key": "rules.rule_4c.estimates.neg_or_mixed.interval.upper",
       "scale": 100,
       "decimals": 1,
-      "value": 0.052703
+      "value": 0.052703,
+      "note": "negative or mixed TLNT"
     },
     {
-      "text": "51%",
+      "text": "164",
+      "source": "reports/retrieval_results.json",
+      "key": "lower_bounds.11_ambivalence.verified",
+      "value": 164,
+      "note": "ambivalence verified"
+    },
+    {
+      "text": "0.88",
       "source": "reports/results.json",
-      "key": "descriptive.top_level_non_trivial.form_among_neg_or_mixed.BARE.unresolved_as_false.ht_estimate",
-      "scale": 100,
-      "decimals": 0,
-      "value": 0.513599
-    },
-    {
-      "text": "2%",
-      "source": "docs/decision_rules.md",
-      "line": 36,
-      "value": "2%",
-      "note": "rule 5b consistent threshold"
-    },
-    {
-      "text": "10%",
-      "source": "docs/decision_rules.md",
-      "line": 36,
-      "value": "10%",
-      "note": "rule 5b tension threshold"
-    },
-    {
-      "text": "28.4%",
-      "source": "reports/generated/standardization.json",
-      "key": "exact_duplicates.all.all_texts.repeated.share",
-      "scale": 100,
-      "decimals": 1,
-      "value": 0.2842
-    },
-    {
-      "text": "23%",
-      "source": "reports/generated/standardization.json",
-      "key": "concentration.replies.replies_under_most_replied_parents.share",
-      "scale": 100,
-      "decimals": 0,
-      "note": "rows 15587 / 66766",
-      "value": 0.2335
-    },
-    {
-      "text": "20",
-      "source": "reports/findings.md",
-      "line": 61,
-      "value": "20",
-      "note": "most-replied parent threads"
-    },
-    {
-      "text": "30",
-      "source": "reports/generated/standardization.json",
-      "key": "parameters.min_chars",
-      "note": "length floor",
-      "value": 30
-    },
-    {
-      "text": "4.35%",
-      "source": "reports/generated/standardization.json",
-      "key": "headline.0.all.share",
-      "scale": 100,
+      "key": "agreement.a_vs_b.mode.cohen_kappa.estimate",
       "decimals": 2,
-      "value": 0.0435
+      "value": 0.878822,
+      "note": "kappa, primary mode"
     },
     {
-      "text": "1.0%",
-      "source": "reports/generated/standardization.json",
-      "key": "headline.1.all.share",
-      "scale": 100,
-      "decimals": 1,
-      "note": "repeat by other author",
-      "value": 0.01
-    },
-    {
-      "text": "19",
+      "text": "0.95",
       "source": "reports/results.json",
-      "key": "rules.rule_4a.estimates.attacks_critical_parents.unresolved_as_false.denominator",
-      "note": "replies under critical parents",
-      "value": 19
-    },
-    {
-      "text": "8",
-      "source": "reports/results.json",
-      "key": "rules.rule_4a.estimates.attacks_critical_parents.unresolved_as_false.numerator",
-      "value": 8
-    },
-    {
-      "text": "48%",
-      "source": "reports/results.json",
-      "key": "rules.rule_4a.estimates.attacks_critical_parents.unresolved_as_false.ht_estimate",
-      "scale": 100,
-      "decimals": 0,
-      "value": 0.481756
-    },
-    {
-      "text": "21",
-      "source": "reports/results.json",
-      "key": "rules.rule_4a.estimates.attacks_critical_parents.interval.lower",
-      "scale": 100,
-      "decimals": 0,
-      "note": "4a interval lower",
-      "value": 0.206054
-    },
-    {
-      "text": "76%",
-      "source": "reports/results.json",
-      "key": "rules.rule_4a.estimates.attacks_critical_parents.interval.upper",
-      "scale": 100,
-      "decimals": 0,
-      "value": 0.761283
-    },
-    {
-      "text": "3.5%",
-      "source": "reports/results.json",
-      "key": "rules.rule_4a.estimates.attacks_baseline.unresolved_as_false.ht_estimate",
-      "scale": 100,
-      "decimals": 1,
-      "value": 0.034606
-    },
-    {
-      "text": "2.4",
-      "source": "reports/results.json",
-      "key": "rules.rule_4a.estimates.attacks_baseline.interval.lower",
-      "scale": 100,
-      "decimals": 1,
-      "value": 0.023966
-    },
-    {
-      "text": "5.2%",
-      "source": "reports/results.json",
-      "key": "rules.rule_4a.estimates.attacks_baseline.interval.upper",
-      "scale": 100,
-      "decimals": 1,
-      "value": 0.0515
-    },
-    {
-      "text": "50",
-      "source": "docs/decision_rules.md",
-      "line": 31,
-      "value": "50",
-      "note": "rule 4a sample-size guard"
-    },
-    {
-      "text": "11",
-      "source": "reports/results.json",
-      "key": "rules.rule_4a.sample_replies_in_domain",
-      "value": 11
-    },
-    {
-      "text": "269",
-      "source": "reports/generated/summary.json",
-      "key": "any_label",
-      "value": 269
-    },
-    {
-      "text": "0.32%",
-      "source": "reports/generated/summary.json",
-      "key": "match_rate_percent",
-      "scale": 1,
+      "key": "agreement.a_vs_b.stance.cohen_kappa.estimate",
       "decimals": 2,
-      "value": 0.31715714016223356
+      "value": 0.951581,
+      "note": "kappa, stance"
     },
     {
-      "text": "166",
-      "source": "reports/generated/summary.json",
-      "key": "per_label.FORMAL_RESISTANCE",
-      "value": 166
+      "text": "977",
+      "source": "reports/claims_ledger.md",
+      "line": 26,
+      "value": "977",
+      "note": "fewest top-level comments per main video"
     },
     {
-      "text": "30",
-      "source": "reports/pipeline_defects.md",
-      "line": 67,
-      "value": "30",
-      "note": "spam template matches / accounts"
+      "text": "1,258",
+      "source": "reports/claims_ledger.md",
+      "line": 26,
+      "value": "1,258",
+      "note": "most top-level comments per main video"
     },
     {
-      "text": "55%",
-      "source": "reports/results.json",
-      "key": "regex_baseline.precision.critique_pooled.unresolved_as_false.ht_estimate",
-      "scale": 100,
-      "decimals": 0,
-      "value": 0.548077
+      "text": "0.70",
+      "source": "docs/detector_rules.md",
+      "line": 43,
+      "value": "0.70",
+      "note": "Tier A precision lower-bound bar"
+    },
+    {
+      "text": "0.45",
+      "source": "docs/detector_rules.md",
+      "line": 43,
+      "value": "0.45",
+      "note": "Tier A recall lower-bound bar"
     },
     {
       "text": "4.9%",
@@ -579,158 +1217,30 @@
       "key": "regex_baseline.recall.critique_pooled.unresolved_as_false.ht_estimate",
       "scale": 100,
       "decimals": 1,
+      "note": "old critique labels recall",
       "value": 0.048919
-    },
-    {
-      "text": "3.0",
-      "source": "reports/results.json",
-      "key": "regex_baseline.recall.critique_pooled.interval.lower",
-      "scale": 100,
-      "decimals": 1,
-      "value": 0.030265
-    },
-    {
-      "text": "6.3%",
-      "source": "reports/results.json",
-      "key": "regex_baseline.recall.critique_pooled.interval.upper",
-      "scale": 100,
-      "decimals": 1,
-      "value": 0.062897
-    },
-    {
-      "text": "20",
-      "source": "reports/generated/standardization.json",
-      "key": "dataset.videos",
-      "value": 20
-    },
-    {
-      "text": "18,050",
-      "source": "reports/generated/standardization.json",
-      "key": "dataset.top_level_rows",
-      "value": 18050
-    },
-    {
-      "text": "66,766",
-      "source": "reports/generated/standardization.json",
-      "key": "dataset.reply_rows",
-      "value": 66766
-    },
-    {
-      "text": "0.88",
-      "source": "reports/results.json",
-      "key": "agreement.a_vs_b.music_ge2.cohen_kappa.estimate",
-      "scale": 1,
-      "decimals": 2,
-      "value": 0.881358
-    },
-    {
-      "text": "0.95",
-      "source": "reports/results.json",
-      "key": "agreement.a_vs_b.stance.cohen_kappa.estimate",
-      "scale": 1,
-      "decimals": 2,
-      "value": 0.951581
-    },
-    {
-      "text": "15",
-      "source": "reports/claims_ledger.md",
-      "line": 26,
-      "value": "15",
-      "note": "primary video URLs"
-    },
-    {
-      "text": "977",
-      "source": "reports/claims_ledger.md",
-      "line": 26,
-      "value": "977"
-    },
-    {
-      "text": "1,258",
-      "source": "reports/claims_ledger.md",
-      "line": 26,
-      "value": "1,258"
-    },
-    {
-      "text": "5%",
-      "source": "reports/findings.md",
-      "line": 93,
-      "value": "5%",
-      "note": "'well under 5%'"
-    },
-    {
-      "text": "15",
-      "source": "docs/decision_rules_addendum.md",
-      "line": 7,
-      "value": "15",
-      "note": "pass A MUSIC 2-3 count"
-    },
-    {
-      "text": "19",
-      "source": "docs/decision_rules_addendum.md",
-      "line": 7,
-      "value": "19",
-      "note": "pass B MUSIC 2-3 count"
-    },
-    {
-      "text": "1,999",
-      "source": "docs/decision_rules_addendum.md",
-      "line": 7,
-      "value": "1,999"
-    },
-    {
-      "text": "45%",
-      "source": "reports/results.json",
-      "key": "rules.rule_6.estimates.harmony_or_form.unresolved_as_false.ht_estimate",
-      "scale": 100,
-      "decimals": 0,
-      "value": 0.451297
-    },
-    {
-      "text": "29",
-      "source": "reports/results.json",
-      "key": "rules.rule_6.estimates.harmony_or_form.interval.lower",
-      "scale": 100,
-      "decimals": 0,
-      "value": 0.289403
-    },
-    {
-      "text": "61%",
-      "source": "reports/results.json",
-      "key": "rules.rule_6.estimates.harmony_or_form.interval.upper",
-      "scale": 100,
-      "decimals": 0,
-      "value": 0.61405
-    },
-    {
-      "text": "22",
-      "source": "reports/results.json",
-      "key": "rules.rule_6.estimates.harmony_or_form.unresolved_as_false.numerator",
-      "value": 22
-    },
-    {
-      "text": "73",
-      "source": "reports/results.json",
-      "key": "rules.rule_6.estimates.harmony_or_form.unresolved_as_false.denominator",
-      "value": 73
-    },
-    {
-      "text": "21",
-      "source": "reports/findings.md",
-      "line": 32,
-      "value": "21",
-      "note": "section-name comments among the 22"
     }
   ],
   "quotes": [
     {
-      "text": "façade",
+      "text": "Every detail is substitutable; it serves its function only as a cog in a machine.",
       "ledger": "docs/adorno_claims.md",
-      "location": "T1 / section 4 table (OPM p. 47)"
+      "location": "L3 (OPM p. 19)"
     },
     {
-      "text": "The composition hears for the listener.",
+      "text": "By pseudo-individualization we mean endowing cultural mass production with the halo of free choice or open market on the basis of standardization itself.",
       "ledger": "docs/adorno_claims.md",
-      "location": "T1; section 4(c) (OPM p. 22)"
+      "location": "L9 (OPM p. 25)"
+    },
+    {
+      "text": "Plugging aims to break down the resistance to the musically ever-equal or identical by, as it were, closing the avenues of escape from the ever-equal.",
+      "ledger": "docs/adorno_claims.md",
+      "location": "L11 (OPM p. 27)"
+    },
+    {
+      "text": "Mass listening habits today gravitate about recognition.",
+      "ledger": "docs/adorno_claims.md",
+      "location": "L1 (OPM p. 32)"
     },
     {
       "text": "becomes prone to evince stronger reactions to the part than to the whole",
@@ -738,9 +1248,9 @@
       "location": "L3 (OPM p. 18)"
     },
     {
-      "text": "One may go so far as to suggest that most listeners of popular music do not understand music as a language in itself",
+      "text": "he feels safety in numbers and follows the crowd of all those who have heard the song before and who are supposed to have made its reputation.",
       "ledger": "docs/adorno_claims.md",
-      "location": "L5 (OPM p. 39)"
+      "location": "L2 (OPM p. 35)"
     },
     {
       "text": "Music today is largely a social cement.",
@@ -748,39 +1258,29 @@
       "location": "L5 (OPM p. 39)"
     },
     {
-      "text": "most",
+      "text": "One may go so far as to suggest that most listeners of popular music do not understand music as a language in itself",
       "ledger": "docs/adorno_claims.md",
-      "location": "L5 strength note (OPM p. 39)"
+      "location": "L5 (OPM p. 39)"
     },
     {
-      "text": "largely",
+      "text": "They consume music in order to be allowed to weep.",
       "ledger": "docs/adorno_claims.md",
-      "location": "L5 strength note (OPM p. 39)"
+      "location": "L7 (OPM p. 42)"
     },
     {
-      "text": "This of course does not imply absolute elimination of resistance. But it is driven into deeper and deeper strata of the psychological structure.",
+      "text": "Mass listening habits today are *ambivalent*.",
       "ledger": "docs/adorno_claims.md",
-      "location": "L13; T2 (OPM p. 44)"
-    },
-    {
-      "text": "Its commodity-character, its domineering standardization, is not so hidden as to be imperceptible altogether. It calls for psychological action on the part of the listener. Passivity alone is not enough.",
-      "ledger": "docs/adorno_claims.md",
-      "location": "L13 (OPM p. 45)"
-    },
-    {
-      "text": "Even the belief that people today react like insects and are degenerating into mere centers of socially conditioned reflexes, still belongs to the façade.",
-      "ledger": "docs/adorno_claims.md",
-      "location": "T1 (OPM p. 47)"
+      "location": "L12 (a) (OPM p. 42)"
     },
     {
       "text": "Hence, they turn their hatred rather on those who point to their dependence than on those who tie their bonds.",
       "ledger": "docs/adorno_claims.md",
-      "location": "L12(d) (OPM p. 44)"
+      "location": "L12 (d) (OPM p. 44)"
     },
     {
-      "text": "His bad taste, his fury, his hidden resistance, his insincerity, his latent contempt for himself, everything is cloaked by \"humor\" and therewith neutralized.",
+      "text": "Listeners to popular music speak mainly about melody and rhythm, sometimes about instrumentation, rarely or never about harmony and form.",
       "ledger": "docs/adorno_claims.md",
-      "location": "L12(g); T3 (OPM p. 46)"
+      "location": "L14; section 3 item 3 (OPM p. 28 n. 1)"
     },
     {
       "text": "It is what might be called standardized enthusiasm.",
@@ -790,7 +1290,7 @@
     {
       "text": "No musical item was mentioned, no specific reference to any particular feature was made",
       "ledger": "docs/adorno_claims.md",
-      "location": "L15 note (RADIO ¶16) [check against print]"
+      "location": "L15 (RADIO ¶16) [check against print]"
     },
     {
       "text": "no criticism was offered, although the programs were amateurish and planless.",
@@ -798,22 +1298,47 @@
       "location": "L15 (RADIO ¶16) [check against print]"
     },
     {
-      "text": "took refuge in repeating, often literally, the announcer's speeches in behalf of culture.",
+      "text": "This of course does not imply absolute elimination of resistance. But it is driven into deeper and deeper strata of the psychological structure.",
       "ledger": "docs/adorno_claims.md",
-      "location": "L15 (RADIO ¶17) [check against print]"
+      "location": "L13; T2 (OPM p. 44)"
     },
     {
-      "text": "It is this veil which enforces upon us scepticism with regard to any first-hand information from listeners.",
+      "text": "Its commodity-character, its domineering standardization, is not so hidden as to be imperceptible altogether.",
       "ledger": "docs/adorno_claims.md",
-      "location": "L14; T10 (RADIO ¶19) [check against print]"
+      "location": "L13; T6 (OPM p. 45)"
     },
     {
-      "text": "We must try to understand them better than they understand themselves.",
+      "text": "It is the paradox of the situation that it is almost insuperably difficult to break through this thin veil.",
       "ledger": "docs/adorno_claims.md",
-      "location": "L14 (RADIO ¶19) [check against print]"
+      "location": "T6 (OPM p. 47)"
     },
     {
-      "text": "social cement",
+      "text": "His bad taste, his fury, his hidden resistance, his insincerity, his latent contempt for himself, everything is cloaked by \"humor\" and therewith neutralized.",
+      "ledger": "docs/adorno_claims.md",
+      "location": "L12 (g); T3 (OPM p. 46)"
+    },
+    {
+      "text": "can only be frustration",
+      "ledger": "docs/adorno_claims.md",
+      "location": "L7 (OPM p. 42)"
+    },
+    {
+      "text": "those who point to their dependence",
+      "ledger": "docs/adorno_claims.md",
+      "location": "L12 (d) (OPM p. 44)"
+    },
+    {
+      "text": "those who tie their bonds",
+      "ledger": "docs/adorno_claims.md",
+      "location": "L12 (d) (OPM p. 44)"
+    },
+    {
+      "text": "most",
+      "ledger": "docs/adorno_claims.md",
+      "location": "L5 strength note (OPM p. 39)"
+    },
+    {
+      "text": "largely",
       "ledger": "docs/adorno_claims.md",
       "location": "L5 (OPM p. 39)"
     },
@@ -828,9 +1353,9 @@
       "location": "section 3 item 1; T10 (OPM p. 45)"
     },
     {
-      "text": "rarely or never about harmony and form",
+      "text": "It is this veil which enforces upon us scepticism with regard to any first-hand information from listeners.",
       "ledger": "docs/adorno_claims.md",
-      "location": "L14; section 3 item 3 (OPM p. 28 n. 1)"
+      "location": "L14; T10 (RADIO ¶19) [check against print]"
     },
     {
       "text": "deeper and deeper strata",
@@ -845,59 +1370,74 @@
     {
       "text": "corny",
       "ledger": "docs/adorno_claims.md",
-      "location": "L12(b); T4 (OPM p. 43)"
+      "location": "L12 (b); T4 (OPM p. 43)"
     },
     {
-      "text": "flatter the fans by apparently allowing them to peep behind the curtain and get the inside story",
+      "text": "rarely or never about harmony and form",
       "ledger": "docs/adorno_claims.md",
-      "location": "L10 (OPM p. 25)"
-    },
-    {
-      "text": "to the part than to the whole",
-      "ledger": "docs/adorno_claims.md",
-      "location": "L3 (OPM p. 18)"
+      "location": "L14 (OPM p. 28 n. 1)"
     }
   ],
   "comments": [
     {
-      "cid": "UgxFBPWv92EB_J6JRRV4AaABAg",
-      "text": "Pero porque le paro el ritmo del primer minutoooo :(",
-      "note": "EoO, top-level; MUSIC 2, both passes"
-    },
-    {
       "cid": "UgzDSNftVE-1cXPHDKZ4AaABAg",
       "text": "Someone listening LIKE NOW????",
-      "note": "The Fate of Ophelia, top-level; SOCIAL"
+      "note": "The Fate of Ophelia, top-level; roll-call prompt"
     },
     {
       "cid": "Ugxzb_b0TRpvasYhjkB4AaABAg.AIGpDO-pg1dAJZhf7PtdYf",
       "text": "me",
-      "note": "one of many replies with this exact text"
+      "note": "one of many roll-call answers with this exact text"
+    },
+    {
+      "cid": "Ugz4krx_6ogLwzooZhB4AaABAg",
+      "text": "Every song literally sounds the same.",
+      "note": "NUEVAYoL, top-level; verified concept 12 (V01178)"
+    },
+    {
+      "cid": "UgyjribltXi8rONfki94AaABAg",
+      "text": "Derivative, not quite original, familiar, comforting, but oh, so good.",
+      "note": "undressed, top-level; verified concept 12 (V01935), opening of the comment"
+    },
+    {
+      "cid": "UgyajoPyYJjpDupCi6t4AaABAg.AEXahlnU-hQAMotY7TwChp",
+      "text": "Her creative input on this music video was minimal to none. Her record label is crafting an image for her.",
+      "note": "Sports car, reply to praise of her originality; verified concepts 13 and 14 (V00867)"
+    },
+    {
+      "cid": "UgzFY_rKXVYPNuxyEzl4AaABAg.ADKGrAWy94MAHz7nwzAfal",
+      "text": "Solo un producto de marketing, de musica y cantante nada de nada",
+      "note": "BAILE INoLVIDABLE, reply; verified concept 14 (V02120)"
+    },
+    {
+      "cid": "Ugx15GP5KU-jK11mZaF4AaABAg.AMppwS3LVMgAMprQX2LRMN",
+      "text": "it's that midtempo beat at 100bpm. It's in the pocket, a different groove from the trap sound of 140+ BPM",
+      "note": "Sports car, reply; verified concept 15 (V01424)"
+    },
+    {
+      "cid": "Ugzzel-DeifBSel-5314AaABAg.ADgJ46n3s56ADhOAFwGhcq",
+      "text": "Es el ritmo típico de Puerto Rico conocido por la Bomba o la plena y se caracteriza por ese tambor",
+      "note": "DtMF, reply; verified concept 15 (V00528), opening of the comment"
+    },
+    {
+      "cid": "UgxL58RiaZtgFOgmwzR4AaABAg.ARYsQk8P76oAS2v4acRuFn",
+      "text": "5 bars per phrases instead of typical 4 bar phrases",
+      "note": "The Fate of Ophelia, reply; verified concepts 15 and 16 (V02123)"
+    },
+    {
+      "cid": "Ugyr-uHqQzgLQZQtpVV4AaABAg.ARLJk52UAq-ARXwNFTJMZF",
+      "text": "while being in Em, it's actually dorian Em.",
+      "note": "Ordinary, reply; verified concept 16 (V01922), one sentence of the comment"
     },
     {
       "cid": "Ugykrm_UVYXgVEb2p9d4AaABAg.ATBuX-hFZWAATIcD3b9XCG",
       "text": "Too much gaming gave you brainrot.",
-      "note": "NUEVAYoL, reply to a NEG parent; attacks_person; regex REGRESSIVE_LISTENING"
+      "note": "NUEVAYoL, reply to a one-line negative parent; attacks_person"
     },
     {
       "cid": "UgxOL5moRBW5xUXbdYp4AaABAg",
       "text": "This song is underrated, ngl",
-      "note": "Sports car, top-level; regex FORMAL_RESISTANCE"
-    },
-    {
-      "cid": "UgydUyYLbeM3RJm59wt4AaABAg",
-      "text": "The production quality is underrated I really appreciate the effort.",
-      "note": "BAILE INoLVIDABLE; same text also at Ugwaq65re0fVfokVjPl4AaABAg (other account)"
-    },
-    {
-      "cid": "UgzR98uOJUrQS441IHR4AaABAg",
-      "text": "The intro goes really hard!",
-      "note": "NUEVAYoL, top-level; FORM element"
-    },
-    {
-      "cid": "UgzmmHtG_yI348aGusd4AaABAg",
-      "text": "El outro wow...",
-      "note": "VeLDÁ, top-level; FORM element"
+      "note": "Sports car, top-level; matched by the old formal-resistance label"
     }
   ]
 }

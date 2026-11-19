@@ -1,124 +1,181 @@
 ---
 title: "Adorno and the Comment Section"
 date: "2026-02-25"
-summary: "Adorno never said critical listeners cannot exist. Measured carefully, YouTube comments under 15 hit songs look much like the fan mail he described in 1945, but his account can absorb almost any pattern of comments, so the resemblance proves less than it seems."
+summary: "I defined Adorno's claims about popular-music listeners from his own sentences and looked for them in 84,816 YouTube comments under 15 hits of 2025. The comment sections look much like the listeners he described, and a small minority says what he said about the music. His account expects both, so the resemblance proves less than it seems."
 author: "Luiz Felipe Barbosa"
 ---
 
-I set out to find YouTube comments that Theodor Adorno’s theory of popular music says cannot exist: listeners who think critically about the hits they are sold. The theory says no such thing. In the same essay that gave us the passive, conditioned listener, Adorno writes that resistance survives, that accepting a hit takes effort, and that the picture of people reacting like insects is itself part of the “façade”.
+*Status (to update or delete when my checks are in).* Every figure below comes from comments coded by a language model. My own checks are still pending: a blind coding of 150 comments, which decides whether each verdict can be reported at all; a hand confirmation of the 823 comments counted as verified examples of the rare kinds; a blind check of 132 comments that tests the roll-call detector described below; and a comparison of the quotations from Adorno's 1945 radio essay with the print text. Any verdict below can still change.[^1]
 
-So I started again and measured the comments properly. They look a lot like the fan mail Adorno read in 1945: enthusiastic, almost never specific about the music, rarely critical. That resemblance proves less than it seems. Adorno’s account can make room for almost any pattern of comments, and only two of his statements about listeners could have been contradicted by what people write under a music video.
+In 1941 Theodor Adorno described how people listen to hit songs. I wanted to know how much of that shows up in what people write under hits today, so I took 84,816 comments posted under the YouTube videos of 15 hit songs of 2025, defined each of his claims about listeners from his own sentences, and counted.
 
-*Status.* The figures below are provisional. The comments were coded by a language model, and my own blind coding of 150 of them, which decides whether each verdict stands, is not finished. The repository will carry the final numbers.[^1]
+The comment sections look a lot like his account. About half of top-level comments praise the song without naming anything in the music, more than a quarter of all comments are roll-calls and fan talk, and about one top-level comment in two hundred says something specific about how the music sounds. A small minority also says what Adorno said: that the song is samey, that the star's image is manufactured, that marketing made the hit. Replies to critics attack the person far more often than replies to other comments, although the test I set in advance did not reach a verdict. My own hypothesis, that conversations turn critical where single comments do not, found argument but no new critique. None of this shows that Adorno was right: his account has room for almost any pattern of comments.
 
-## What Adorno said about listeners
+## What Adorno claims, and what he does not
 
-The text most people mean is “On Popular Music”, written with George Simpson and published in 1941. Its first half is about the music: songs assembled from interchangeable parts on a standard frame, so that “The composition hears for the listener.” (p. 22)
+My sources are "On Popular Music", written with George Simpson (1941), and "A Social Critique of Radio Music" (1945). The argument starts with the music. Hits are assembled from interchangeable parts, which he calls standardization: "Every detail is substitutable; it serves its function only as a cog in a machine." (p. 19) Songs are then made to look different from one another, which he calls pseudo-individualization: "By pseudo-individualization we mean endowing cultural mass production with the halo of free choice or open market on the basis of standardization itself." (p. 25) Relentless promotion, which he calls plugging, closes the way out: "Plugging aims to break down the resistance to the musically ever-equal or identical by, as it were, closing the avenues of escape from the ever-equal." (p. 27)
 
-The claims about listeners follow from that. They react to fragments: the listener “becomes prone to evince stronger reactions to the part than to the whole” (p. 18). Most do not hear music as a language with its own logic: “One may go so far as to suggest that most listeners of popular music do not understand music as a language in itself” (p. 39). Music does a social job instead: “Music today is largely a social cement.” (p. 39) Note the hedges, “most” and “largely”.
+From the music he derives claims about listeners. These are the ones I looked for:
 
-Read on and the passive consumer of the caricature does not appear. Open resistance is crushed, but “This of course does not imply absolute elimination of resistance. But it is driven into deeper and deeper strata of the psychological structure.” (p. 44) Listeners can see what they are being sold: “Its commodity-character, its domineering standardization, is not so hidden as to be imperceptible altogether. It calls for psychological action on the part of the listener. Passivity alone is not enough.” (p. 45) Near the end he files the conditioned-reflex picture under appearances: “Even the belief that people today react like insects and are degenerating into mere centers of socially conditioned reflexes, still belongs to the façade.” (p. 47)
+- **Recognition.** "Mass listening habits today gravitate about recognition." (p. 32)
+- **The part over the whole.** The listener "becomes prone to evince stronger reactions to the part than to the whole" (p. 18).
+- **Belonging.** Recognising a hit, "he feels safety in numbers and follows the crowd of all those who have heard the song before and who are supposed to have made its reputation." (p. 35) More broadly: "Music today is largely a social cement." (p. 39)
+- **Music not heard as a language.** "One may go so far as to suggest that most listeners of popular music do not understand music as a language in itself" (p. 39).
+- **Emotional release.** "They consume music in order to be allowed to weep." (p. 42)
+- **Ambivalence.** "Mass listening habits today are *ambivalent*." (p. 42)
+- **Turning on critics.** "Hence, they turn their hatred rather on those who point to their dependence than on those who tie their bonds." (p. 44)
+- **What listeners talk about.** "Listeners to popular music speak mainly about melody and rhythm, sometimes about instrumentation, rarely or never about harmony and form." (p. 28 n. 1)
+- **Standardized enthusiasm.** Of the fan mail sent to a radio programme, he wrote in 1945: "It is what might be called standardized enthusiasm." "No musical item was mentioned, no specific reference to any particular feature was made", and "no criticism was offered, although the programs were amateurish and planless."
 
-The resistance that survives is mostly not criticism, though. It turns on critics: “Hence, they turn their hatred rather on those who point to their dependence than on those who tie their bonds.” (p. 44) And mockery is absorbed:
+He does not claim that critical listeners are impossible. "This of course does not imply absolute elimination of resistance. But it is driven into deeper and deeper strata of the psychological structure." (p. 44) Listeners can see what they are sold: "Its commodity-character, its domineering standardization, is not so hidden as to be imperceptible altogether." (p. 45) Seeing it changes little: "It is the paradox of the situation that it is almost insuperably difficult to break through this thin veil." (p. 47) Even mockery is absorbed:
 
 > His bad taste, his fury, his hidden resistance, his insincerity, his latent contempt for himself, everything is cloaked by "humor" and therewith neutralized. (p. 46)
 
-So the 1941 essay expects critical-looking responses and reads most of them as part of the machinery. Finding critical comments refutes nothing.
+So a comment calling a hit formulaic is not counter-evidence. His account expects people who see through the music and keep listening. I count such comments to describe how often his critique is voiced, not to refute him.
 
-The better frame for a study of comments is a shorter piece, “A Social Critique of Radio Music” (1945). Adorno describes reading the fan mail sent to an educational radio programme of serious music. “It is what might be called standardized enthusiasm.” [check against print] “No musical item was mentioned, no specific reference to any particular feature was made” [check against print], and “no criticism was offered, although the programs were amateurish and planless.” [check against print] The writers “took refuge in repeating, often literally, the announcer's speeches in behalf of culture.” [check against print]
+## How I read the comments
 
-The same essay warns against the kind of evidence I use: “It is this veil which enforces upon us scepticism with regard to any first-hand information from listeners.” [check against print] “We must try to understand them better than they understand themselves.” [check against print] Comments are first-hand information, so on his terms what they claim cannot be taken at face value. What can be read is their form, how specific, how critical and how alike they are, which is what he did with the letters.
+The corpus is every comment I stored from 20 videos of the 15 songs, collected once and sorted by popularity.
 
-## What the comments look like
+First, I wrote seventeen definitions, one for each kind of comment, each tied to a sentence from Adorno and each saying what counts and what does not. A sample of 1,999 comments, drawn at random within groups, was coded against them by two independent passes of a language model, with a third pass where they disagreed, and weighted back to the whole corpus. Each share has a 95% interval: the range in which the share for the whole corpus probably lies, given that only a sample was coded. When two figures come before the bracket, as in 4.8–5.3% (3.4–7.3%), the first counts comments the coders could not agree on as out and the second counts them as in.
 
-The corpus is 84,816 comments stored from the videos of 15 hit songs released in 2025. A sample of 1,999 was coded for what each comment is about, what it does, how specifically it talks about the music and its stance toward the song, and the results were weighted back to the corpus. What follows concerns top-level comments with at least one letter; replies are mostly answers to roll-calls and chat.
+Second, regex patterns for each kind were written in English, Spanish, Portuguese and Korean on one half of the sample and scored once on the other half, which their writers never saw. Scores on these held-out comments show how a pattern does on new text. Precision is the share of flagged comments that really are instances; recall is the share of real instances a pattern finds.
 
-Where I give a range such as 0.5–0.6%, the two ends count a handful of comments the coders could not agree on first out, then in. Intervals are 95% intervals.
+Third, the rare kinds were counted by search and verify. Broad searches pulled 2,779 candidate comments from the whole corpus, and a comment counts only if two model passes both accepted it. These counts are floors: the searches miss an unknown number.
 
-**Almost nobody describes the music.** I counted a comment as specific if it says something about how the song sounds that another listener could check by listening. Among top-level comments, 0.5–0.6% do (9 of 933 in the sample; interval 0.2–1.4%). No sampled top-level comment relates a part of the song to the whole. A specific comment looks like this one, under Bad Bunny’s “EoO”: “Pero porque le paro el ritmo del primer minutoooo :(” [But why did he stop the beat from the first minute :(].
+By top-level comments I mean comments posted directly under a video, not replies, that contain at least one letter.
 
-When top-level comments do name a part of the music, it is usually the voice (2.8% of them) or the lyrics (2.7%), then rhythm (1.0%). Melody is named by 0.1%, and harmony by one comment in the whole sample.
+## What the comment sections are made of
 
-**Praise without particulars.** Of top-level comments, 55.5% are positive about the song. Of those, 88.6% mention no musical element at all (interval 85.3–91.1%). Before looking at the data I had set 80% as the bar for calling this consistent with the fan-mail observation. It clears it.
+Most of what people write is the listener behaviour Adorno describes, above all praise without content and belonging.
 
-**Belonging and feeling over argument.** Each comment was also coded for what it mainly does:
+About half of top-level comments, 49.2% (45.2–53.2%), are positive about the song and name nothing in the music: no voice, beat, instrument, section or lyric. Among positive top-level comments, 88.6% name nothing musical. Before any comment was coded I had set 80% as the bar for calling this consistent with the fan mail Adorno read, and the whole interval (85.3–91.1%) clears it.
 
-| What the comment mainly does | Share of top-level comments | Interval |
+Belonging is the main activity of replies. Counting replies, more than a quarter of all comments are roll-calls, greetings and fan-group talk: 27.6–27.7% (25.0–30.7%). A typical prompt is "Someone listening LIKE NOW????", and the answers are short and often identical.
+
+| Kind of comment | Share of top-level comments |
+|---|---|
+| Enthusiasm that names nothing musical | 49.2% (45.2–53.2%) |
+| Belonging and roll-calls | 13.7–14.1% (11.1–17.1%) |
+| Reacting to one part: a timestamp, a quoted lyric, a named section | 8.2–8.5% (6.4–10.9%) |
+| Emotional release: crying, chills, memories, comfort | 7.4–7.8% (5.7–10.0%) |
+| Recognition: the song sounds like something else | 4.8–5.3% (3.4–7.3%) |
+| Fans doing the promotion: calls to stream, view counts as targets | 4.7% (3.2–6.7%) |
+| Ambivalence: both for and against the song | 1.4% (0.8–2.5%) |
+| Asserting that this artist is different from the rest | 1.3% (0.8–2.4%) |
+| Bodily response: dancing, working out, driving | 0.69–0.72% (0.29–1.66%) |
+
+Some definitions differ from his concepts. Emotional release includes joy, while for Adorno its content "can only be frustration", and recognition counts only comments saying the song resembles something else. The counts describe what commenters wrote, not why.
+
+When top-level comments name part of the music, it is usually the voice (2.8%) or the lyrics (2.7%), then rhythm (1.0%). Melody is almost never named (0.12%), and harmony in one sampled comment.
+
+Saying anything specific that another listener could check by ear is about one top-level comment in two hundred: 0.52% (0.22–1.33%). This was my pre-set measure for his claim that most listeners do not hear music as a language. Its upper bound lies below the 5% bar I had set, so the verdict is "consistent".
+
+## Commenters who voice his critique
+
+A small minority says what Adorno said about the music, and a few analyse it closely. The counts below are floors from search and verify, beside the range the sample implies for the whole corpus.
+
+| Kind of comment | Verified, at least | Range implied by the sample (comments) |
 |---|---|---|
-| Immediate reaction: a verdict with no reason, a resemblance, a quoted lyric or timestamp | 49.1–49.9% | 45.1–53.9% |
-| Belonging: roll-calls, greetings, fandom, devotion to the artist | 26.3–27.1% | 22.8–30.9% |
-| Other: jokes, chat between users, spam | 14.9–15.7% | 12.2–18.8% |
-| Release: an emotional or bodily response | 7.3–8.1% | 5.5–10.4% |
-| Argument: reasons, analysis, interpretation | 1.7–2.5% | 1.1–3.8% |
+| Voicing standardization: the song or current music is samey or copied | 261 | 175–788 |
+| Voicing pseudo-individualization: an artist's distinctiveness is manufactured | 9 | 41–486 |
+| Voicing the commodity critique: objecting to labels, marketing, promotion | 72 | 132–746 |
+| Analysing the music: something specific and checkable about the sound | 93 | 113–589 |
+| Talking about harmony or form | 33 | 42–487 |
 
-<!-- Figure: dot-and-interval chart of the five mode families among top-level comments with letters. Plot descriptive.top_level_non_trivial.mode_family.{Immediate,Belonging,Other,Release,Argument}: point range from unresolved_as_false.ht_estimate to unresolved_as_true.ht_estimate, bars from interval.lower to interval.upper. -->
+Standardization is the critique voiced most. Some put it as a general law: "Every song literally sounds the same." Many verified comments, though, accuse a song of copying one particular other song, which is a plagiarism charge more than his point about a type of music. Others see the formula and enjoy it anyway: "Derivative, not quite original, familiar, comforting, but oh, so good." That is close to the paradox of the thin veil.
 
-Release and belonging together, the “social cement” of p. 39, account for 33.6–34.4% (interval 29.9–38.3%), against 1.7–2.5% for argument. A typical belonging comment is a roll-call: “Someone listening LIKE NOW????”
+Most criticism gives no reason at all. Of the 160 critical top-level comments in the census below, both model passes coded 89 as bare dislike.
 
-**Criticism exists, and is mostly bare.** Of top-level comments, 3.6% are negative or mixed about the song (interval 2.5–5.3%), and about half of those (51%) give no reason. The letters Adorno read offered no criticism; these comments offer a little. My rule needed the share to stay below 2% to match the letters and to exceed 10% to contradict them. It falls between the two, so it decides nothing.
+Pseudo-individualization is almost never voiced, and its definition was the one the two model passes agreed on least. The clearest case answers a comment praising a singer's original videos: "Her creative input on this music video was minimal to none. Her record label is crafting an image for her."
 
-**Repetition.** Across the corpus, 28.4% of comments share their exact text with another, mostly short replies such as “me” under roll-calls: 23% of all replies sit under just 20 threads. Among comments of at least 30 characters or five words, 4.35% are exact repeats, and only 1.0% repeat text written by a different author. Without a comparison corpus I cannot say whether that is high or low for YouTube.
+The commodity critique is rare too: "Solo un producto de marketing, de musica y cantante nada de nada" [Just a marketing product; as music and as a singer, nothing at all]. Some of these comments accuse an artist of buying views. That assumes popularity earned without fraud would be genuine, close to the opposite of Adorno's view, and the counts do not separate it out.
 
-**Fans and critics.** Adorno expects hostility toward critics. Of 19 sampled replies under a critical comment, 8 attack another commenter (48%, interval 21–76%), against 3.5% (interval 2.4–5.2%) of replies under other comments. The gap is large, but the test I had fixed in advance needed 50 disagreeing replies and the sample held 11, so it gives no verdict. One reply to a one-line dismissal of the song reads: “Too much gaming gave you brainrot.”
+Analysing the music looks like this: "it's that midtempo beat at 100bpm. It's in the pocket, a different groove from the trap sound of 140+ BPM". Or, under a Bad Bunny song: "Es el ritmo típico de Puerto Rico conocido por la Bomba o la plena y se caracteriza por ese tambor" [It's the typical Puerto Rican rhythm known as bomba or plena, and it's marked by that drum].
 
-<!-- Figure: horizontal bars with interval whiskers comparing the attack rate under critical and non-critical parents. Plot rules.rule_4a.estimates.attacks_critical_parents and rules.rule_4a.estimates.attacks_baseline (ht_estimate, interval.lower, interval.upper). -->
+Talk about harmony or form is the one count here that tests a statement Adorno could have got wrong. It is 0.06% (0.03–0.54%) of top-level comments, 3 of 933 sampled, with at least 33 verified in the corpus, such as "5 bars per phrases instead of typical 4 bar phrases" and "while being in Em, it's actually dorian Em." Rhythm is named in 1.0% (0.7–1.8%), and the upper bound for harmony or form lies below the lower bound for rhythm. So "rarely or never about harmony and form" fits these commenters. "Mainly about melody" does not: melody is almost never named, and voice and lyrics, which he does not list, are named most. This test is post hoc. My first measure counted any named section as talk about form and had to be set aside; I wrote this one after seeing why.
 
-## Why the resemblance proves little
+## What happens to critics
 
-The comments look like Adorno’s fan mail. The match is cheap, for three reasons.
+Replies to critics attack the person far more often than replies to other comments. The test I fixed in advance still returned "not informative". A typical attack, under a one-line dismissal of a Bad Bunny song: "Too much gaming gave you brainrot."
 
-His claims are hedged. What “most” listeners do, and music that is “largely” social cement, fit a wide range of shares.
+I had all 3,475 top-level comments that have stored replies coded. A comment counted as critical if two passes agreed it was negative or mixed about the song: 160 did. Each was matched with two top-level comments from the same song with a similar number of replies, and all 1,534 replies under these threads were coded. The rule called the result "consistent" only if two conditions held. Among replies that disagree with a critic, the share attacking the person must have its interval wholly above 50%. And personal attacks must be more common under critics than under the matched comments, with intervals that do not overlap. Here intervals describe variation between threads.
 
-His account also explains the opposite patterns. Had the comments been full of criticism, the essay has spite, revenge on songs once pushed (p. 43) and humour that neutralises resistance (p. 46). Had they been full of fans defending their taste, listeners “passionately defend their own attitude since it allows them to be voluntarily cheated” (p. 45). Assertions of independence count as signs of dependence.
+| | Two passes (pre-specified) | With a third pass (added later) |
+|---|---|---|
+| Replies disagreeing with a critic that attack the person | 55.5–73.5% (47.5–80.1%) | 66.8–68.2% (58.2–75.0%) |
+| Personal attacks among replies under critics | 28.9–31.1% (20.6–47.9%) | 29.5% (20.9–46.9%) |
+| Personal attacks among replies under matched comments | 4.9–6.4% (1.8–11.0%) | 5.5% (2.0–9.5%) |
+| Verdict | Not informative | Consistent |
 
-Only two of his statements commit him to something comments could contradict. One is that acceptance is never unilateral: “neither the material itself nor observation of the listeners supports the assumption of such unilateral acceptance” (p. 45). Criticism is present, so this holds. It is a low bar: one verified critical comment clears it. The other is his footnote that listeners speak “rarely or never about harmony and form” (p. 28 n. 1). My measurement of that one failed, as I explain below.
+The second condition holds clearly. The first does not, because replies the two passes could not agree on stretch its interval below 50%.
 
-## What comments cannot test
+After seeing that result, I added a third pass on the 386 disputed replies. With it, the first condition clears 50% and the verdict becomes "consistent". That verdict came later and is post hoc; the pre-specified answer stands as "not informative".
 
-Comments say nothing about how anyone listened, and nothing about those who never comment. Most of Adorno’s strongest claims concern psychology or consequences: that resistance lives on in “deeper and deeper strata”, that tears reconcile listeners to their situation (p. 42: “One who weeps does not resist any more than one who marches.”), that enthusiasm is forced, that irony neutralises. Text can show crying, irony and enthusiasm. It cannot show what they do.
+Adorno's target is narrower: "those who point to their dependence", critics who call a song samey or industry-made. Only 15 critical comments qualify, too few to test. Nor can a census show that the hostility is hatred turned away from "those who tie their bonds", or that it is particular to music.
 
-Whether listeners’ choices are illusory is a question about the music, and Adorno himself checks his sociology against technical analysis of the songs. The cycle in which pushed songs later become “corny” needs years of data; I have one snapshot.
+## Conversations argue but do not build a critique
 
-In the first version of this essay I made much of comments that explain the industry behind a song, and called it “collective decoding”. Adorno anticipated it: fan terminology is promoted to “flatter the fans by apparently allowing them to peep behind the curtain and get the inside story” (p. 25). Whether a comment about who really wrote a hit is knowledge or that flattery cannot be read off the text. I leave it as an open question, not a finding.
+My hypothesis was that single comments are mostly not critical, but conversations become critical when read as dialogue. The result does not support it. What conversations add, when they add anything, is argument.
+
+A conversation here is a thread with at least three replies, at least two people, and someone speaking twice; there are 939. I sampled 200, oversampling critical threads, and two passes read each to its first 25 replies. A thread counted as emergent if, read whole, it voices a critique, says something specific about the music, or argues both sides, where no single comment in it does. The rule, fixed before any thread was coded: a lower bound above 10% supports the hypothesis, an upper bound below 2% goes against it, and anything else is indeterminate.
+
+Emergent threads of any kind are 3.4–4.5% (1.8–8.7%): "indeterminate". Leaving argument out, the verdict is also "indeterminate". None of the 200 sampled threads produced a critique that no single comment had already made. The interval method still gives an upper bound of 2.43% for zero in 200, above the 2% bar, which shows how hard "against" was to reach with a sample this size. What does emerge is a case and a counter-case exchanged. Most critical threads are critical only because one comment in them is, most conversations are someone answering a reply once, and their most common topic is the fans themselves, not the song.
+
+So the strong form of my idea fails: in this sample, conversations debate but do not build a critique.
+
+## What regex could and could not find
+
+Patterns found one kind of comment reliably: roll-calls. For every other kind they failed.
+
+The bar for counting with patterns across the corpus was set in advance: precision of at least 0.80 and recall of at least 0.60, with intervals reaching no lower than 0.70 and 0.45, at least 30 instances among the held-out comments, and similar scores in English and Spanish. The roll-call detector scored 0.82 and 0.90 and passed. It flags 24,164 comments, 28.5% of the corpus, close to the sample's estimate of 27.6–27.7%. Two cautions apply. Short answers such as "me" repeat across the corpus, and when held-out comments whose exact text also appears in the other half are left out, its precision falls to 0.77, below the bar. And my blind check of it is not done.
+
+The rest failed. Most rare kinds had fewer than ten instances among the 865 held-out comments, so no pattern could pass. Patterns that looked strong on the half their writers saw did worse on new comments: the promotion detector's precision fell from 0.92 to 0.62. For the kinds that bear on Adorno's critique, patterns can pull candidates for a reader to check. They cannot count.
 
 ## The earlier version of this essay
 
-The first version tested the idea that Adorno’s theory leaves no room for critical listeners. That idea is not in his texts.
+The first published version tested the idea that Adorno's theory leaves no room for critical listeners. That idea is not in his texts.
 
-It also measured the wrong thing. A set of keyword rules matched 269 of the 84,816 comments (0.32%) to six labels named after Adorno’s concepts. The label meant to catch counter-evidence, “formal resistance”, matched 166 comments. Most were stock praise, such as “This song is underrated, ngl”, and 30 were one spam template posted by 30 accounts, as in “The production quality is underrated I really appreciate the effort.” Coded for this study, none of the 166 says anything specific about the music. The five critique labels were right 55% of the time and found 4.9% (interval 3.0–6.3%) of the negative or mixed comments about the songs and artists. The 0.32% was neither a floor nor a ceiling on anything.
+It also measured the wrong things. Six keyword labels named after his concepts matched 269 of the 84,816 comments. The label meant to catch counter-evidence, "formal resistance", matched 166 comments, none of which says anything specific about the music; 138 rested on five praise phrases such as "underrated" and "timeless", as in "This song is underrated, ngl". The five critique labels were right 55% of the time (57 of 104) and found 4.9% of the negative or mixed comments about the songs and artists. Its rules were English-only. The published rate was neither a floor nor a ceiling on anything, and this essay replaces it.
 
-This article replaces that version. The old analysis and its audit remain in the repository.
+## Why the resemblance proves little
 
-<!-- Figure: bar chart of regex precision per label, with match counts as labels. Plot regex_baseline.precision.{STANDARDIZATION,COMMODIFICATION_MARKET_LOGIC,REGRESSIVE_LISTENING,AFFECTIVE_PREPACKAGING,PSEUDO_INDIVIDUALIZATION,critique_pooled,FORMAL_RESISTANCE}.unresolved_as_false (ht_estimate, numerator, denominator). -->
+The match with Adorno's picture is cheap.
 
-## How this was done, and its limits
+His claims are hedged. What "most" listeners do, and music that is "largely" social cement, fit a wide range of shares.
 
-The corpus holds 84,816 comments from 20 videos of 15 songs, 18,050 top-level and 66,766 replies, collected once with YouTube’s popularity sort. The sample of 1,999 was stratified, included all 269 comments the old rules had matched, and was weighted back to the corpus.
+His account also explains the opposite patterns. Comments full of criticism would fit his spite, his revenge on songs once their promotion stops, and his humour that neutralises. Fans who defend their taste as their own would fit too: they "passionately defend their own attitude since it allows them to be voluntarily cheated" (p. 45).
 
-Coding followed a written codebook that never mentions Adorno. A language model coded every comment twice, independently; a third pass settled most disagreements, and the rest produce the ranges above. The two passes agree closely: Cohen’s κ, a measure of agreement corrected for chance, is 0.88 for whether a comment is specific about the music and 0.95 for stance. The rules that turn each estimate into a verdict on one of Adorno’s claims were committed before any comment was coded.
+Only two of his statements commit him to something comments could contradict. One held and one held only in part. He wrote that "neither the material itself nor observation of the listeners supports the assumption of such unilateral acceptance" (p. 45). Negative or mixed comments are 3.6% (2.5–5.3%) of top-level comments, and at least 164 ambivalent comments were verified, so acceptance here is not unilateral. That holds once I confirm a single such comment by hand, which makes it a low bar. The footnote on harmony and form fits in its "rarely" and fails in its "mainly about melody", in a post hoc test of commenters, not listeners.
 
-The limits, most important first:
+## What comments cannot test
 
-1. **Comments are not listening.** Commenters are a self-selected minority writing public text after the fact, the kind of evidence Adorno said to distrust. Few analytical comments fit inattentive listening, and fit equally well with attentive listeners who do not write analysis under music videos.
-2. **The corpus is a truncated convenience sample.** Each of the 15 main videos stops between 977 and 1,258 top-level comments, deleted or moderated comments are missing, and there is one snapshot. The estimates describe these stored comments and nothing wider.
-3. **There is no comparison corpus.** Nothing here can be attributed to pop music rather than to YouTube comment sections in general.
-4. **The coder is a language model, and validation is thin.** Agreement between two passes shows consistency, not correctness. The human check rests on one coder, me, and I know the hypotheses.
-5. **Rare categories are imprecise.** The headline estimate rests on 9 sampled comments. It supports “well under 5%”, not a precise rate.
-6. **Consistency is cheap,** for the reasons above.
-7. **Some rules were clarified after labelling.** After both coding passes, and before computing any estimate, I settled gaps in the rules’ wording, such as how the human check gates each verdict. I had seen the agreement between passes and how many comments each coded as specific about the music (15 and 19 of 1,999), but no estimate or verdict. Where two readings were possible I took the one less favourable to a clean verdict. The repository lists every change.
+Most of Adorno's claims are about how people listen, what they feel and what music does to them. Comments show none of that. They are public text written after the fact by a self-selected minority, the kind of evidence he warned against: "It is this veil which enforces upon us scepticism with regard to any first-hand information from listeners." A low share of analytical comments fits inattentive listening, and fits attentive listeners who do not write analysis under music videos.
 
-**The failed measurement.** For Adorno’s footnote on harmony and form, the pre-set rule returns “in tension”: of top-level comments naming a musical element, 45% mention harmony or form (interval 29–61%; 22 of 73 in the sample). I do not use that verdict. Of those 22 comments, 21 were coded as form only because they name a section, as in “The intro goes really hard!” or “El outro wow...” [The outro, wow...]. Only one mentions harmony. Naming a section is not talk about form in Adorno’s sense; it is closer to the stronger reactions “to the part than to the whole” of p. 18. The fault is in my definition of the form code, and because I judged this after seeing the result, I report a failed measurement, not evidence either way.
+His strongest claims are beyond text. Resistance that survives in "deeper and deeper strata" is by definition unstated. That tears reconcile listeners to their lot is a claim about consequences: "One who weeps does not resist any more than one who marches." (p. 42) The cycle in which a pushed hit later becomes "corny" needs years of data, and I have one snapshot. Whether listeners' choices are illusory is, by his own account, a question for analysis of the music.
 
-## What I think the evidence shows
+## Method and limits
 
-Under these videos, people mostly use the comment box to react, to belong and to feel. Almost nobody describes how the music works, positive comments almost never point to anything in the song, and the little criticism there is usually gives no reason. That is a real pattern, and it is close to what Adorno found in a pile of letters in 1945.
+The two model passes agree closely: Cohen's κ, a measure of agreement corrected for chance, is 0.88 for what a comment mainly does and 0.95 for stance toward the song. The limits, most important first:
 
-It does not show that he was right about listening. Comments are not listening, I cannot tell whether YouTube or pop produces the pattern, and his theory had an explanation ready for any other pattern. The one clean test his text offers, talk about harmony and form, is the one I measured badly. Testing Adorno rather than illustrating him would take a comparison corpus, a better form code, and a sample of threads where fans and critics argue, where the most interesting result here was too small to count.
+1. **Comments are not listening.** Everything here describes commenters.
+2. **The coder is one language model.** Agreement between its passes shows consistency, not correctness, and the patterns were tuned to and scored on its codes. The human check rests on one coder, me, who knows the hypotheses.
+3. **The corpus is a truncated scrape.** Each main video stops between 977 and 1,258 top-level comments, deleted comments are missing, and there is one snapshot. The figures describe these 84,816 comments and nothing wider.
+4. **There is no comparison corpus.** Nothing here can be attributed to popular music rather than to YouTube comment sections in general.
+5. **The definitions came after a first look.** I chose the seventeen definitions and the detector bars after seeing the first round of results. The held-out scoring and the census, conversation and search procedures were fixed before their data were coded.
+6. **Floors have unknown recall, and "verified" means two model passes agreed.** Some verified comments would fail a strict reading, such as praise of this song that calls other music a money grab, counted as commodity critique.
+7. **The interval method is harsh on rare kinds.** It pushes their upper bounds up. I report verdicts as the rules give them.
+
+## Conclusion
+
+Under these videos, people use the comment box to praise, to belong and to feel. Almost nobody describes how the music works, and a small minority says what Adorno said about it. That is close to the listeners he described and to the fan mail he read in 1945. His account would also have explained most other patterns, so the match confirms little.
+
+The narrower findings say more. These commenters rarely talk about harmony or form, but they do not talk mainly about melody. Replies to critics attack the person, though my pre-set test could not confirm it. Conversations argue without arriving at critique. Testing Adorno rather than illustrating him would take a comparison corpus and evidence about listening, which comments cannot supply.
 
 ## Works Cited
 
 1. Adorno, T. W., with Simpson, G. (1941). On popular music. *Studies in Philosophy and Social Science*, 9(1), pp. 17–48. https://ctwgwebsite.github.io/assets/pdf/zfs/adorno-simpson-pop-music.pdf
 2. Adorno, T. W. (1945). A social critique of radio music. *The Kenyon Review*, 7(2), pp. 208–217. https://kenyonreview.org/kr-online-issue/weekend-reads/t-w-adorno-656342-2/
-3. Codebook, decision rules, sample, labels and analysis code: https://github.com/LuizFelipeBarbosa/testing-adorno
+3. Definitions, codebooks, decision rules, sample, labels, patterns and analysis code: https://github.com/LuizFelipeBarbosa/testing-adorno
 
-[^1]: Code, codebook, decision rules (including the list of rules clarified after labelling), labels and results: https://github.com/LuizFelipeBarbosa/testing-adorno. Quotations from the radio essay were taken from the Kenyon Review’s online text and are marked for checking against the 1945 print edition.
+[^1]: Code, the seventeen definitions, the rules fixed in advance (with every later change listed), labels and results: https://github.com/LuizFelipeBarbosa/testing-adorno. Quotations from the radio essay were taken from the Kenyon Review's online text and are to be checked against the 1945 print edition.
