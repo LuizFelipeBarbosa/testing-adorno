@@ -12,7 +12,9 @@ import regex
 
 import make_detector_workspace
 import run_detectors
-from detectors.composites import REGISTRY, NotWrittenYet, emotional_release
+import yardstick
+from detectors.composites import REGISTRY, NotWrittenYet, ordered, register
+from detectors.concepts_part1 import emotional_release
 from detectors.context import (
     addresses_second_person,
     attribution_spans,
@@ -307,6 +309,47 @@ def test_placeholder_cue_files_load():
     assert {"weeping", "laughter"} <= set(load_cues())
 
 
+SPANISH_ENTRIES = """\
+- pattern: llor*
+  match: ["lloré"]
+  no_match: ["lluvia"]
+"""
+
+
+def test_cue_split_into_language_files_merges(tmp_path):
+    _write_cue(tmp_path, "weeping", "description: Crying.\nen:\n  - pattern: cry\n    match: [cry]\n    no_match: [sad]\n")
+    _write_cue(tmp_path, "weeping.es", SPANISH_ENTRIES)
+    _write_cue(tmp_path, "laughter", "description: Laughing, all in language files.\n")
+    _write_cue(tmp_path, "laughter.any", "- pattern: <emoji_laugh>\n  match: [\"😂\"]\n  no_match: [\"😭\"]\n")
+    cues = load_cues(tmp_path)
+    assert [(p.language, p.source) for p in cues["weeping"].patterns] == [("en", "cry"), ("es", "llor*")]
+    assert cues["weeping"].patterns[1].file.endswith("weeping.es.yaml")
+    assert [p.language for p in cues["laughter"].patterns] == ["any"]
+    assert [hit.cue for hit in find_hits(normalize("lloré 😂"), cues)] == ["laughter", "weeping"]
+
+
+@pytest.mark.parametrize(
+    "files, message",
+    [
+        ({"weeping": "description: Crying.\nes:\n" + "\n".join("  " + line for line in SPANISH_ENTRIES.splitlines()) + "\n",
+          "weeping.es": SPANISH_ENTRIES}, "both define 'es'"),
+        ({"weeping": "description: Crying.\n", "weeping.es": "es:\n" + SPANISH_ENTRIES}, "YAML list of entries at top level"),
+        ({"weeping.es": SPANISH_ENTRIES}, "no weeping.yaml"),
+        ({"weeping": "description: Crying.\n", "weeping.fr": SPANISH_ENTRIES}, "<cue>.<lang>.yaml"),
+        ({"weeping": "description: Crying.\n"}, "no patterns"),
+        ({"weeping": "description: Crying.\n", "weeping.es": SPANISH_ENTRIES.replace("lloré", "sad")}, "weeping.es.yaml, es[0]"),
+    ],
+)
+def test_language_file_errors_name_the_files(tmp_path, files, message):
+    for name, body in files.items():
+        _write_cue(tmp_path, name, body)
+    with pytest.raises(CueError) as error:
+        load_cues(tmp_path)
+    assert message in str(error.value)
+    if message.startswith("both"):
+        assert "weeping.yaml" in str(error.value) and "weeping.es.yaml" in str(error.value)
+
+
 # --- Context ---------------------------------------------------------------------------
 
 
@@ -426,11 +469,21 @@ def test_emotional_release_rejects_negated_attributed_and_wrong_target(cues, tex
     assert not emotional_release(comment, find_hits(comment, cues))
 
 
-def test_registry_covers_every_concept_and_stubs_raise():
-    assert len(REGISTRY) == 17
-    assert [key[:2] for key in REGISTRY] == [f"{n:02d}" for n in range(1, 18)]
+def test_registry_keys_are_the_yardstick_keys_and_stubs_raise():
+    assert set(REGISTRY) == set(yardstick.PREDICATES) | {"2_repeated_formulas"}
+    assert [int(key.split("_")[0]) for key in ordered()] == sorted(int(key.split("_")[0]) for key in REGISTRY)
+    assert [key for key in ordered() if key.startswith("17_")] == [
+        f"17_element_{code}" for code in ("VOICE", "MELODY", "RHYTHM", "INSTR", "HARMONY", "FORM", "LYRICS")
+    ]
+    assert REGISTRY["4_emotional_release"] is emotional_release
     with pytest.raises(NotWrittenYet, match="not written yet"):
-        REGISTRY["05_bodily_response"](normalize(""), [], None, ())
+        REGISTRY["5_bodily_response"](normalize(""), [], None, ())
+
+
+def test_registering_a_key_twice_fails():
+    with pytest.raises(ValueError, match="registered twice"):
+        register("4_emotional_release", emotional_release)
+    assert REGISTRY["4_emotional_release"] is emotional_release
 
 
 # --- Runner and workspace ------------------------------------------------------------------
@@ -468,16 +521,18 @@ def test_runner_is_deterministic_and_lists_dead_patterns(tmp_path, cue_dir):
     assert len(counts) == 1 + 7  # header + every fixture pattern, zeros included
     assert any(line.startswith("weeping,,ko,0,") and line.endswith(",0,0,0") for line in counts)
     summary = json.loads((outputs[0] / "summary.json").read_text(encoding="utf-8"))
-    concept = summary["concepts"]["04_emotional_release"]
+    concept = summary["concepts"]["4_emotional_release"]
     assert (concept["all"], concept["top_level"], concept["reply"]) == (3, 2, 1)
-    assert "05_bodily_response" in summary["skipped_concepts"]
+    assert "5_bodily_response" in summary["skipped_concepts"]
     assert summary["masking"]["Golden"]["comments_with_title_masked"] == 1
 
 
-def test_workspace_has_corpus_docs_and_nothing_forbidden(tmp_path):
+def test_workspace_has_corpus_docs_and_nothing_forbidden(tmp_path, monkeypatch):
     dataset = tmp_path / "comments.json"
     dataset.write_text(json.dumps(_fixture_records()), encoding="utf-8")
     output = tmp_path / "workspace"
+    # The development items need the coded sample; test_evaluate_detectors covers them.
+    monkeypatch.setattr(make_detector_workspace, "add_development_items", lambda *args: (0, 0))
     make_detector_workspace.main(["--dataset", str(dataset), "--output", str(output)])
     names = sorted(path.name for path in output.iterdir())
     assert names == [

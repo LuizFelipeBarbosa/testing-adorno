@@ -2,7 +2,8 @@
 
 How to add cue patterns and concept detectors. The machinery is in `detectors/`:
 `normalize.py` (text to views), `cues.py` (pattern store and loader), `context.py`
-(negation, frames, address, threads), `composites.py` (concepts). Read
+(negation, frames, address, threads), `composites.py` (the concept registry),
+`concepts_part1.py` and `concepts_part2.py` (the concept detectors). Read
 `docs/concepts.md` for what each concept counts and does not count.
 
 ## What your patterns see
@@ -69,6 +70,28 @@ any:
 Optional keys: `view` (`folded` or `plain`), `note`, `no_boundary: <reason>`,
 `context: <reason>` (Korean only), and `status:` at file level (e.g. `draft`).
 
+### Splitting a cue by language
+
+So that writers of different languages never edit the same file, a cue can be
+split. `weeping.yaml` keeps the description (and `status`), and may hold nothing
+else. Each `weeping.<lang>.yaml` (lang one of `en`, `es`, `pt`, `ko`, `any`)
+holds that language's entries as a **YAML list at top level**, with no language
+key and no description:
+
+```yaml
+# detectors/cues/weeping.es.yaml
+- pattern: llor*
+  match: ["Lloré con esta canción"]
+  no_match: ["la lluvia no para"]
+```
+
+The loader merges the files into one cue; every check below applies unchanged,
+and errors name the file the entry is in (`detectors/cues/weeping.es.yaml,
+es[0] ...`). It rejects a language file written as a mapping (`es:` on top), a
+language file without its `<cue>.yaml`, an unknown language suffix, and the
+same language defined both in `<cue>.yaml` and in `<cue>.<lang>.yaml` (the
+error names both files). Both forms can be mixed across cues and languages.
+
 ## What the loader enforces
 
 `python -m detectors.cues` loads every file and stops at the first broken rule,
@@ -100,19 +123,26 @@ naming the file and entry (`detectors/cues/weeping.yaml, en[2] 'tears': ...`).
 
 ## Turning cues into a concept
 
-A concept is a plain function in `detectors/composites.py`, registered in
-`REGISTRY` under its key (`04_emotional_release`). It gets the normalised
+A concept is a plain function in `detectors/concepts_part1.py` (concepts 1-11)
+or `detectors/concepts_part2.py` (concepts 12-17), registered with
+`register(key, detector)` into `REGISTRY` in `detectors/composites.py`. The keys
+are exactly the yardstick keys the scorer matches on (`yardstick.PREDICATES`):
+`4_emotional_release`, `9_asserting_difference`, ..., and for concept 17 one
+detector per element, `17_element_VOICE`, `17_element_MELODY`,
+`17_element_RHYTHM`, `17_element_INSTR`, `17_element_HARMONY`,
+`17_element_FORM`, `17_element_LYRICS`. Registering a key twice is an error.
+It gets the normalised
 comment, its cue hits, and for a reply the parent's comment and hits. Each hit
 carries `cue`, `language`, `index`, `view`, character offsets and a token span.
 The worked example:
 
 ```python
 def emotional_release(comment, hits, parent=None, parent_hits=()):
-    weeping = _cue(hits, "weeping")
+    weeping = cue_hits(hits, "weeping")
     if not weeping:
         return False
     attributed = attribution_spans(comment)
-    laughter = _cue(hits, "laughter")
+    laughter = cue_hits(hits, "laughter")
     return any(
         not is_negated(comment, hit)                                   # "I didn't cry"
         and not inside(hit, attributed)                                # "people who say they cried"
@@ -137,8 +167,8 @@ Helpers in `detectors/context.py`:
 
 The word lists are seeds in `detectors/lexicons/<lang>.yaml`; extend them there.
 A detector must return False for an empty comment with no hits. Replace the
-`_not_written(...)` stub of your concept with the function; the runner skips
-stubs.
+`not_written(...)` stub in your concept's `register(...)` line with the
+function, keeping the key; the runner skips stubs.
 
 ## Running
 

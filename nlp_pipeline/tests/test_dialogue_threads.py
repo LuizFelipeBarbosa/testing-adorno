@@ -356,9 +356,42 @@ def test_validation_accepts_equal_levels_and_1_vs_1L():
     assert dt._label_errors(_label("D001", **EMERGENT_CRITIQUE, **EMERGENT_ARGUMENT)) == []
 
 
-def test_unresolved_states_respect_codebook_constraints():
+def _thread_codes(first: dict, second: dict | None) -> dict:
+    """A thread as analyze builds it: consensus codes and the raters' values where they differ."""
+    return {**dt._consensus(first, second), "candidates": dt._candidates(first, second)}
+
+
+def test_unresolved_field_takes_only_the_raters_two_values():
+    # raters gave thread_music 0 and 1: neither value is 2 or 3, so not emergent either way
+    thread = _thread_codes(_label("D001", thread_music="0"), _label("D001", thread_music="1"))
+    assert thread["thread_music"] is UNRESOLVED
+    assert dt._possible_states(thread, dt._everything, dt._emergent_specificity) == {_FALSE}
+    thread = _thread_codes(_label("D001", thread_music="1"), _label("D001", thread_music="2"))
+    assert dt._possible_states(thread, dt._everything, dt._emergent_specificity) == {_FALSE, _TRUE}
+    thread = _thread_codes(_label("D001", exchange="PARALLEL"),
+                           _label("D001", exchange="RESPONSIVE"))
+    assert dt._possible_states(thread, dt._everything, dt._equals("exchange", "SUSTAINED")) == {
+        _FALSE}
+
+
+def test_unresolved_values_leave_out_combinations_the_codebook_forbids():
+    # A: thread 1, single 1; B: thread 3, single 3. Mixing them into (thread 1, single 3)
+    # would put the thread below the single comment, so that combination is never considered.
+    thread = _thread_codes(_label("D001", thread_music="1", single_music="1"),
+                           _label("D001", thread_music="3", single_music="3"))
+    states = dt._possible_states(thread, dt._everything,
+                                 lambda t: t["thread_music"] == "1" and t["single_music"] == "3")
+    assert states == {_FALSE}
+    thread = _thread_codes(_label("D001", disagreement=False, manner="NONE"),
+                           _label("D001", disagreement=True, manner="REASONS"))
+    states = dt._possible_states(thread, dt._everything,
+                                 lambda t: not t["disagreement"] and t["manner"] == "REASONS")
+    assert states == {_FALSE}
+
+
+def test_thread_missing_from_a_pass_ranges_over_every_allowed_value():
     resolved = dt._flatten(_label("D001"))
-    unresolved_music = {**resolved, "thread_music": UNRESOLVED}
+    unresolved_music = {**resolved, "thread_music": UNRESOLVED, "candidates": {}}
     states = dt._possible_states({**unresolved_music, "single_music": "0"}, dt._everything,
                                  dt._emergent_specificity)
     assert states == {_FALSE, _TRUE}
@@ -369,13 +402,23 @@ def test_unresolved_states_respect_codebook_constraints():
     states = dt._possible_states({**unresolved_music, "single_music": "3"}, dt._everything,
                                  dt._critical_thread)
     assert states == {_TRUE}
-    unresolved_disagreement = {**resolved, "disagreement": UNRESOLVED, "manner": "REASONS"}
+    unresolved_disagreement = {**resolved, "disagreement": UNRESOLVED, "manner": "REASONS",
+                               "candidates": {}}
     states = dt._possible_states(unresolved_disagreement, dt._equals("disagreement", True),
                                  dt._equals("manner", "REASONS"))
     assert states == {_TRUE}
-    states = dt._possible_states({**resolved, "disagreement": UNRESOLVED},
+    states = dt._possible_states({**resolved, "disagreement": UNRESOLVED, "candidates": {}},
                                  dt._equals("disagreement", True), dt._equals("manner", "NONE"))
     assert states == {_OUT, _TRUE}
+
+
+def test_candidates_per_code():
+    first = _label("D001", thread_critique=["SAMENESS", "PROMOTION"], thread_music="2")
+    second = _label("D001", thread_critique=["SAMENESS"], thread_music="3")
+    assert dt._candidates(first, second) == {"thread_music": ("2", "3"),
+                                             "thread_critique.PROMOTION": (True, False)}
+    assert dt._candidates(first, first) == {}
+    assert dt._candidates(first, None) == {}
 
 
 def test_consensus_per_code():
@@ -520,6 +563,26 @@ def test_descriptive_and_sensitivity(tmp_path):
     assert only_single["ht_estimate"] == 0
     sensitivity = report["sensitivity_excluding_truncated"]["estimates"]["emergent"]
     assert sensitivity["unresolved_as_false"]["denominator"] == 204
+
+
+def test_analyze_counts_music_disagreement_by_the_raters_values(tmp_path):
+    ids = _write_design(tmp_path)
+    pass_a = [_label(i, thread_music="0") for i in ids]
+    pass_b = [_label(i, thread_music="1L") for i in ids]
+    report = _analyze(tmp_path, pass_a, pass_b)
+    assert report["consensus"]["thread_music"]["unresolved"] == len(ids)
+    specificity = report["headline"]["estimates"]["emergent_specificity"]
+    assert specificity["uncertain_threads"] == 0
+    assert specificity["unresolved_as_true"]["numerator"] == 0
+
+
+def test_analyze_accepts_music_1_against_1L(tmp_path):
+    ids = _write_design(tmp_path)
+    pass_a = [_label(i, thread_music="1", single_music="1L") for i in ids]
+    pass_b = [_label(i, thread_music="1L", single_music="1") for i in ids]
+    report = _analyze(tmp_path, pass_a, pass_b)
+    assert report["validation"]["violations"] == 0
+    assert report["agreement"]["fields"]["thread_music"]["quadratic_weighted_kappa"] is not None
 
 
 def test_analyze_validation_stops_unless_allowed(tmp_path):

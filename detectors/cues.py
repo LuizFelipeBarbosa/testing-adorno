@@ -12,6 +12,12 @@ One YAML file per atomic cue. The file name is the cue name::
         match: ["눈물이 났어요"]
         no_match: ["노래 좋다"]
 
+So that several writers can work at once, a cue may instead be split: ``<cue>.yaml``
+keeps the description (and may hold nothing else), and ``<cue>.<lang>.yaml`` holds
+one language's entries as a YAML list at top level (no language key, no
+description; a mapping there is rejected). A language defined both in the base
+file and in a language file is an error naming both files.
+
 Rules the loader enforces (any failure raises CueError naming the file and entry):
 
 * Writers never write word boundaries. Every en/es/pt/any pattern, and every ko
@@ -67,6 +73,7 @@ class CuePattern:
     regex: regex.Pattern
     no_boundary: str | None  # the written reason, if the boundary was dropped
     context: str | None  # the written reason, for a short Korean pattern
+    file: str  # the file the entry is written in
 
 
 @dataclass(frozen=True)
@@ -74,7 +81,8 @@ class Cue:
     name: str
     description: str
     status: str
-    file: str
+    file: str  # the base file, <cue>.yaml
+    paths: tuple[Path, ...]  # the base file and any <cue>.<lang>.yaml files
     patterns: tuple[CuePattern, ...]
     prefilters: dict  # view -> one alternation of all the cue's patterns on that view
 
@@ -92,11 +100,16 @@ class CueHit:
 
 
 def load_cues(directory: Path = CUES_DIR) -> dict[str, Cue]:
-    """Load and check every cue file; raises CueError on the first broken rule."""
-    paths = sorted(directory.glob("*.yaml"))
-    if not paths:
-        raise CueError(f"no cue files in {directory}")
-    return {path.stem: _load_cue_file(path) for path in paths}
+    """Load and check every cue; raises CueError on the first broken rule.
+
+    A cue is ``<cue>.yaml`` (description, optional status, optional language keys)
+    plus any ``<cue>.<lang>.yaml`` files, each a top-level list of that language's
+    entries. A language may be defined in only one of them.
+    """
+    return {
+        name: _load_cue(name, base, language_files)
+        for name, (base, language_files) in sorted(_cue_files(directory).items())
+    }
 
 
 def find_hits(comment: Comment, cues: dict[str, Cue]) -> list[CueHit]:
@@ -130,7 +143,7 @@ def opt_outs(cues: dict[str, Cue]) -> list[dict]:
                 if reason:
                     rows.append(
                         {
-                            "file": cue.file,
+                            "file": pattern.file,
                             "language": pattern.language,
                             "index": pattern.index,
                             "pattern": pattern.source,
@@ -204,49 +217,99 @@ def _expand_stem(match: regex.Match) -> str:
     return match.group(1) + _STEM_TAIL
 
 
-def _load_cue_file(path: Path) -> Cue:
-    where = _display(path)
-    if not regex.fullmatch(r"[a-z][a-z0-9_]*", path.stem):
-        raise CueError(f"{where}: cue file names must be lower_snake_case")
-    try:
-        data = yaml.safe_load(path.read_text(encoding="utf-8"))
-    except yaml.YAMLError as error:
-        raise CueError(f"{where}: not valid YAML: {error}") from None
+def _cue_files(directory: Path) -> dict[str, tuple[Path, dict[str, Path]]]:
+    """Group the YAML files by cue: {cue: (base file, {language: language file})}."""
+    paths = sorted(directory.glob("*.yaml"))
+    if not paths:
+        raise CueError(f"no cue files in {directory}")
+    bases, language_files = {}, {}
+    for path in paths:
+        name, _, language = path.name.removesuffix(".yaml").partition(".")
+        if not regex.fullmatch(r"[a-z][a-z0-9_]*", name):
+            raise CueError(f"{_display(path)}: cue names must be lower_snake_case")
+        if not language:
+            bases[name] = path
+        elif language in LANGUAGES:
+            language_files.setdefault(name, {})[language] = path
+        else:
+            raise CueError(
+                f"{_display(path)}: language files are named <cue>.<lang>.yaml with lang in {LANGUAGES}"
+            )
+    for name, files in language_files.items():
+        if name not in bases:
+            first = _display(next(iter(files.values())))
+            raise CueError(f"{first}: no {name}.yaml giving the cue's description")
+    return {name: (base, language_files.get(name, {})) for name, base in bases.items()}
+
+
+def _load_cue(name: str, base: Path, language_files: dict[str, Path]) -> Cue:
+    where = _display(base)
+    data = _read_yaml(base)
     if not isinstance(data, dict):
-        raise CueError(f"{where}: expected a mapping with 'description' and language keys")
+        raise CueError(f"{where}: expected a mapping with 'description' (and optionally language keys)")
     unknown = set(data) - _FILE_KEYS
     if unknown:
         raise CueError(f"{where}: unknown keys {sorted(unknown)}; allowed: {sorted(_FILE_KEYS)}")
     description = data.get("description")
     if not isinstance(description, str) or not description.strip() or "\n" in description.strip():
         raise CueError(f"{where}: 'description' must be one line of text")
-    if not any(language in data for language in LANGUAGES):
-        raise CueError(f"{where}: no patterns under any of {LANGUAGES}")
+
+    # Where each language's entries come from: the base file or its own language file.
+    sources = {language: (base, data[language]) for language in LANGUAGES if language in data}
+    for language, path in sorted(language_files.items()):
+        if language in sources:
+            raise CueError(
+                f"{where} and {_display(path)} both define '{language}' entries for cue "
+                f"'{name}'; keep them in one file"
+            )
+        entries = _read_yaml(path)
+        if not isinstance(entries, list):
+            raise CueError(
+                f"{_display(path)}: a language file holds a YAML list of entries at top "
+                f"level (no '{language}:' key and no description)"
+            )
+        sources[language] = (path, entries)
+    if not sources:
+        raise CueError(f"{where}: no patterns under any of {LANGUAGES} (here or in {name}.<lang>.yaml)")
 
     patterns = []
     for language in LANGUAGES:
-        entries = data.get(language) or []
+        if language not in sources:
+            continue
+        path, entries = sources[language]
+        entries = entries or []
         if not isinstance(entries, list):
-            raise CueError(f"{where}: '{language}' must be a list of entries")
+            raise CueError(f"{_display(path)}: '{language}' must be a list of entries")
         seen = set()
         for index, entry in enumerate(entries):
-            label = f"{where}, {language}[{index}]"
-            pattern = _load_entry(entry, path.stem, language, index, label)
+            pattern = _load_entry(entry, name, language, index, _display(path))
             if pattern.source.strip() in seen:
-                raise CueError(f"{label}: duplicate pattern '{pattern.source}' in this cue and language")
+                raise CueError(
+                    f"{pattern.file}, {language}[{index}]: duplicate pattern '{pattern.source}' "
+                    "in this cue and language"
+                )
             seen.add(pattern.source.strip())
             patterns.append(pattern)
     return Cue(
-        name=path.stem,
+        name=name,
         description=description.strip(),
         status=str(data.get("status", "")),
         file=where,
+        paths=(base, *(path for _, path in sorted(language_files.items()))),
         patterns=tuple(patterns),
         prefilters=_prefilters(patterns),
     )
 
 
-def _load_entry(entry, cue: str, language: str, index: int, label: str) -> CuePattern:
+def _read_yaml(path: Path):
+    try:
+        return yaml.safe_load(path.read_text(encoding="utf-8"))
+    except yaml.YAMLError as error:
+        raise CueError(f"{_display(path)}: not valid YAML: {error}") from None
+
+
+def _load_entry(entry, cue: str, language: str, index: int, file: str) -> CuePattern:
+    label = f"{file}, {language}[{index}]"
     if not isinstance(entry, dict) or "pattern" not in entry:
         raise CueError(f"{label}: each entry needs 'pattern', 'match' and 'no_match'")
     label = f"{label} '{entry['pattern']}'"
@@ -268,7 +331,7 @@ def _load_entry(entry, cue: str, language: str, index: int, label: str) -> CuePa
     except ValueError as error:
         raise CueError(f"{label}: {error}") from None
     _check_examples(compiled, view, entry, label)
-    return CuePattern(cue, language, index, source, view, compiled, no_boundary, context)
+    return CuePattern(cue, language, index, source, view, compiled, no_boundary, context, file)
 
 
 def _reason(entry: dict, key: str, label: str) -> str | None:

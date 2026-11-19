@@ -1,7 +1,11 @@
-"""Concepts assembled from cue hits.
+"""The concept registry and the helpers concept detectors share.
 
-REGISTRY maps a concept key (number and short name from docs/concepts.md) to a
-plain function::
+Concept detectors live in two modules that register into REGISTRY:
+``detectors/concepts_part1.py`` (concepts 1-11 of docs/concepts.md) and
+``detectors/concepts_part2.py`` (concepts 12-17). Importing this module imports
+both, so REGISTRY is always complete.
+
+A detector is a plain function::
 
     detector(comment, hits, parent=None, parent_hits=()) -> bool
 
@@ -9,84 +13,56 @@ plain function::
 For a reply, ``parent`` and ``parent_hits`` are the same for the top-level comment
 that started the thread; for a top-level comment they are None and ().
 
-A detector must return False on an empty comment with no hits. A concept whose
-detector is not written yet raises NotWrittenYet, and the runner skips it.
+Keys are exactly the yardstick keys of yardstick.PREDICATES ("4_emotional_release",
+"17_element_VOICE"), so the scorer pairs each detector with its yardstick; concept
+2 has no yardstick. A detector must return False on an empty comment with no
+hits. A concept whose detector is not written yet raises NotWrittenYet, and the
+runner skips it.
 """
 
 from __future__ import annotations
 
 from typing import Callable, Sequence
 
-from detectors.context import attribution_spans, inside, is_negated, same_clause
 from detectors.cues import CueHit
 from detectors.normalize import Comment
 
 Detector = Callable[[Comment, Sequence[CueHit], "Comment | None", Sequence[CueHit]], bool]
+ELEMENT_CODES = ("VOICE", "MELODY", "RHYTHM", "INSTR", "HARMONY", "FORM", "LYRICS")
+
+REGISTRY: dict[str, Detector] = {}
 
 
 class NotWrittenYet(NotImplementedError):
     """Raised by a concept whose detector has not been written."""
 
 
-def _cue(hits: Sequence[CueHit], name: str) -> list[CueHit]:
-    return [hit for hit in hits if hit.cue == name]
+def register(key: str, detector: Detector) -> None:
+    """Add a concept detector; a key registered twice is an error."""
+    if key in REGISTRY:
+        raise ValueError(f"concept key {key!r} is registered twice")
+    REGISTRY[key] = detector
 
 
-# --- Worked example ------------------------------------------------------------------
+def ordered() -> dict[str, Detector]:
+    """REGISTRY in concept order (1, 2, ..., 17), whatever order the parts loaded in."""
+    return dict(sorted(REGISTRY.items(), key=lambda item: int(item[0].split("_", 1)[0])))
 
 
-def emotional_release(
-    comment: Comment,
-    hits: Sequence[CueHit],
-    parent: Comment | None = None,
-    parent_hits: Sequence[CueHit] = (),
-) -> bool:
-    """Concept 4: the commenter reports crying (cue ``weeping``) and means it.
+def not_written(key: str, detection: str) -> Detector:
+    """A stub for a concept whose detector is not written yet."""
 
-    A weeping hit counts unless it is negated ("I didn't cry"), sits inside a frame
-    attributing it to other people ("people who say they cried"), or shares its
-    clause with laughter ("I'm crying 💀 these comments"), which marks the wrong
-    target. Crying emoji alone are not in the weeping cue (codebook: ambiguous).
-    """
-    weeping = _cue(hits, "weeping")
-    if not weeping:
-        return False
-    attributed = attribution_spans(comment)
-    laughter = _cue(hits, "laughter")
-    return any(
-        not is_negated(comment, hit)
-        and not inside(hit, attributed)
-        and not any(same_clause(comment, hit, laugh) for laugh in laughter)
-        for hit in weeping
-    )
-
-
-# --- Not written yet ---------------------------------------------------------------------
-
-
-def _not_written(key: str, detection: str) -> Detector:
     def detector(comment, hits, parent=None, parent_hits=()):
         raise NotWrittenYet(f"concept {key} ({detection}): detector not written yet")
 
     return detector
 
 
-REGISTRY: dict[str, Detector] = {
-    "01_enthusiasm_naming_no_item": _not_written("01", "regex composite"),
-    "02_repeated_formulas": _not_written("02", "duplicate measures in standardization.py, not a pattern"),
-    "03_recognition_resemblance": _not_written("03", "regex composite"),
-    "04_emotional_release": emotional_release,
-    "05_bodily_response": _not_written("05", "retrieve then verify every hit"),
-    "06_belonging_rollcalls": _not_written("06", "thread structure"),
-    "07_fans_promoting": _not_written("07", "regex"),
-    "08_part_over_whole": _not_written("08", "regex composite"),
-    "09_artist_is_different": _not_written("09", "regex composite"),
-    "10_turning_on_critics": _not_written("10", "thread structure"),
-    "11_ambivalence": _not_written("11", "retrieve then verify every hit"),
-    "12_voicing_standardization": _not_written("12", "retrieve then verify every hit"),
-    "13_voicing_pseudo_individualization": _not_written("13", "retrieve then verify every hit"),
-    "14_voicing_commodity_critique": _not_written("14", "retrieve then verify every hit"),
-    "15_analysing_the_music": _not_written("15", "retrieve then verify every hit"),
-    "16_harmony_or_form": _not_written("16", "retrieve then verify every hit"),
-    "17_elements_named": _not_written("17", "regex, one detector per element"),
-}
+def cue_hits(hits: Sequence[CueHit], name: str) -> list[CueHit]:
+    """The hits of one cue."""
+    return [hit for hit in hits if hit.cue == name]
+
+
+# The parts register their detectors when imported. They import the names above,
+# so these imports stay at the bottom.
+from detectors import concepts_part1, concepts_part2  # noqa: E402, F401

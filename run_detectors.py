@@ -25,7 +25,7 @@ import time
 from collections import Counter, defaultdict
 from pathlib import Path
 
-from detectors.composites import REGISTRY, NotWrittenYet
+from detectors.composites import NotWrittenYet, ordered
 from detectors.context import parent_cid
 from detectors.cues import CUES_DIR, load_cues, find_hits, opt_outs
 from detectors.normalize import listed_songs, mask_table, normalize
@@ -90,8 +90,9 @@ def main(argv: list[str] | None = None) -> None:
             "reply_rows": sum(bool(record["reply"]) for record in records),
         },
         "cue_files_sha256": {
-            cue.name: hashlib.sha256((args.cues / f"{cue.name}.yaml").read_bytes()).hexdigest()
+            path.name: hashlib.sha256(path.read_bytes()).hexdigest()
             for cue in cues.values()
+            for path in cue.paths
         },
         "cues": {
             cue.name: {
@@ -124,7 +125,7 @@ def _written_concepts() -> tuple[dict, dict]:
     """Split the registry into written detectors and skipped stubs (with their message)."""
     empty = normalize("")
     written, skipped = {}, {}
-    for key, detector in REGISTRY.items():
+    for key, detector in ordered().items():
         try:
             detector(empty, [], None, ())
         except NotWrittenYet as error:

@@ -161,12 +161,15 @@ ANALYSIS_NOTES = (
     "Consensus is per field; thread_critique and single_critique are decided code by code. A "
     "field the passes code differently is unresolved, and a thread missing from a pass is "
     "unresolved on every field.",
-    "Unresolved counted both ways (as estimates.py): for each estimate, each thread takes, over "
-    "every allowed value of the unresolved fields the estimate reads, the state that makes the "
-    "share smallest (unresolved_as_false) or largest (unresolved_as_true). Combinations the "
-    "codebook forbids (a thread-level code below its single-comment code, manner other than "
-    "NONE without disagreement) are not considered. The interval is the envelope of the two "
-    "scenarios, and the verdict is read from it.",
+    "Unresolved counted both ways, taking only the two values its raters gave "
+    "(docs/dialogue_rules.md): for each estimate, each thread takes, over those two values of "
+    "each unresolved field the estimate reads, the state that makes the share smallest "
+    "(unresolved_as_false) or largest (unresolved_as_true). Combinations the codebook forbids (a "
+    "thread-level code below its single-comment code, MUSIC 1 and 1L ranking equally; manner "
+    "other than NONE without disagreement) are not considered. The interval is the envelope of "
+    "the two scenarios, and the verdict is read from it.",
+    "A thread missing from a pass (labels still incomplete, or an invalid record dropped with "
+    "--allow-invalid) has no pair of rater values: its fields range over every allowed value.",
     "Weighted shares: estimates._Estimator over the thread strata (Dirichlet posterior with "
     "Jeffreys prior per sampled stratum; a stratum taken whole contributes its counts exactly). "
     "Its private _strata_in and _scenario methods are called directly so that the unresolved "
@@ -607,7 +610,8 @@ def _analysis(
     threads = [
         {"thread_id": row.thread_id, "stratum": row.stratum,
          "critical_parent": bool(row.critical_parent), "truncated": bool(row.truncated),
-         **_consensus(a.get(row.thread_id), b.get(row.thread_id))}
+         **_consensus(a.get(row.thread_id), b.get(row.thread_id)),
+         "candidates": _candidates(a.get(row.thread_id), b.get(row.thread_id))}
         for row in frame.itertuples()
     ]
     shares = _Shares(threads, design["strata"], seed, draws)
@@ -644,6 +648,15 @@ def _consensus(first: dict | None, second: dict | None) -> dict:
         return dict.fromkeys(CONSENSUS_FIELDS, UNRESOLVED)
     a, b = _flatten(first), _flatten(second)
     return {name: a[name] if a[name] == b[name] else UNRESOLVED for name in CONSENSUS_FIELDS}
+
+
+def _candidates(first: dict | None, second: dict | None) -> dict:
+    """Per field the passes code differently, the two values they gave; empty if a pass is
+    missing for the thread."""
+    if first is None or second is None:
+        return {}
+    a, b = _flatten(first), _flatten(second)
+    return {name: (a[name], b[name]) for name in CONSENSUS_FIELDS if a[name] != b[name]}
 
 
 def _flatten(record: dict) -> dict:
@@ -746,8 +759,8 @@ class _Shares:
 
 
 def _possible_states(thread: dict, domain, indicator) -> set:
-    """Every state the thread could be in over the allowed values of the unresolved fields the
-    predicates read, leaving out combinations the codebook forbids."""
+    """Every state the thread could be in over the values its unresolved fields may take
+    (those the predicates read), leaving out combinations the codebook forbids."""
     states, pending = set(), [{}]
     while pending:
         filled = pending.pop()
@@ -756,7 +769,8 @@ def _possible_states(thread: dict, domain, indicator) -> set:
         try:
             state = (_TRUE if indicator(view) else _FALSE) if domain(view) else _OUT
         except _NeedsValue as need:
-            pending += [{**filled, need.field: value} for value in _allowed(need.field)]
+            values_of_field = thread["candidates"].get(need.field) or _allowed(need.field)
+            pending += [{**filled, need.field: value} for value in values_of_field]
             continue
         if not _incoherences(values):
             states.add(state)
@@ -764,6 +778,7 @@ def _possible_states(thread: dict, domain, indicator) -> set:
 
 
 def _allowed(field: str) -> tuple:
+    """Every value a field may take: used only when no pair of rater values exists."""
     return CHOICE_FIELDS.get(field, _YES_NO)  # disagreement and each critique code are yes/no
 
 
