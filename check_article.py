@@ -1,14 +1,23 @@
-"""Check the article draft against its sources.
+"""Check a document against its sources.
 
-Reads article/adorno-culture-industry-youtube.md and article/numbers.json and checks that
-(a) every number in the article body is listed in numbers.json,
-(b) every listed number matches its source after the article's rounding,
+    python check_article.py                       # the article and article/numbers.json
+    python check_article.py DOCUMENT NUMBERS      # any document and its numbers file
+
+Reads the document and its numbers file and checks that
+(a) every number in the document body is listed in the numbers file,
+(b) every listed number matches its source after the document's rounding,
 (c) every Adorno quotation occurs verbatim in docs/adorno_claims.md,
 (d) every quoted comment occurs verbatim in the data under its recorded cid.
 Exits non-zero if any check fails.
+
+A listed number names its source by a JSON `key`, by a `line` of a text file, or, for a
+simple conversion of reported figures, by `keys` and `combine` ("sum", "product" or
+"ratio" of the first by the second), with `value` the list of the values at those keys.
 """
 
+import argparse
 import json
+import math
 import re
 import sys
 from decimal import ROUND_HALF_UP, Decimal
@@ -31,11 +40,17 @@ IGNORED = {
 }
 
 
-def main():
-    spec = json.loads(NUMBERS.read_text(encoding="utf-8"))
-    body = _article_body(ARTICLE.read_text(encoding="utf-8"))
+def main(argv=None):
+    parser = argparse.ArgumentParser(description="Check a document's numbers and quotations against their sources.")
+    parser.add_argument("document", nargs="?", type=Path, default=ARTICLE)
+    parser.add_argument("numbers", nargs="?", type=Path, default=NUMBERS)
+    args = parser.parse_args(argv)
+
+    spec = json.loads(args.numbers.read_text(encoding="utf-8"))
+    body = _document_body(args.document.read_text(encoding="utf-8"))
     quoted = [q["text"] for q in spec["quotes"]] + [c["text"] for c in spec["comments"]]
 
+    print(f"Checking {args.document.name} against {args.numbers.name}")
     failures = []
     failures += check_numbers_listed(body, quoted, spec["numbers"])
     failures += check_numbers_match_sources(spec["numbers"])
@@ -53,11 +68,11 @@ def main():
 
 
 def check_numbers_listed(body, quoted, numbers):
-    print("(a) Every number in the article body is listed in numbers.json")
+    print("(a) Every number in the document body is listed in the numbers file")
     tokens = _number_tokens(_strip_non_statistics(body, quoted))
     listed = {n["text"] for n in numbers}
-    failures = [f"number {t!r} in the article is not listed" for t in sorted(set(tokens) - listed)]
-    failures += [f"listed number {t!r} does not appear in the article" for t in sorted(listed - set(tokens))]
+    failures = [f"number {t!r} in the document is not listed" for t in sorted(set(tokens) - listed)]
+    failures += [f"listed number {t!r} does not appear in the document" for t in sorted(listed - set(tokens))]
     print(f"    {len(tokens)} number tokens, {len(set(tokens))} distinct, {len(listed)} listed")
     return failures
 
@@ -81,7 +96,7 @@ def check_adorno_quotes(body, quotes):
         if quote["text"] not in ledger:
             failures.append(f"quotation not in the ledger: {quote['text'][:60]!r}")
         if quote["text"] not in body:
-            failures.append(f"quotation not in the article: {quote['text'][:60]!r}")
+            failures.append(f"quotation not in the document: {quote['text'][:60]!r}")
     print(f"    {len(quotes)} quotations checked")
     return failures
 
@@ -94,14 +109,14 @@ def check_comment_quotes(body, comments):
         if comment["text"] not in texts.get(comment["cid"], ""):
             failures.append(f"comment {comment['cid']} does not contain {comment['text'][:60]!r}")
         if comment["text"] not in body:
-            failures.append(f"comment {comment['cid']} is not quoted in the article")
+            failures.append(f"comment {comment['cid']} is not quoted in the document")
     print(f"    {len(comments)} comments checked")
     return failures
 
 
-def _article_body(text):
-    """The Markdown after the frontmatter, without HTML comments (figure notes do not render)."""
-    body = text.split("\n---\n", 1)[1]
+def _document_body(text):
+    """The Markdown after any frontmatter, without HTML comments (figure notes do not render)."""
+    body = text.split("\n---\n", 1)[1] if text.startswith("---\n") else text
     return re.sub(r"<!--.*?-->", "", body, flags=re.S)
 
 
@@ -128,8 +143,15 @@ def _check_number(entry):
     if "key" in entry:
         actual = _lookup(json.loads(path.read_text(encoding="utf-8")), entry["key"])
         if actual != entry["value"]:
-            return f"source holds {actual!r} at {entry['key']}, numbers.json says {entry['value']!r}"
+            return f"source holds {actual!r} at {entry['key']}, the numbers file says {entry['value']!r}"
         expected = _rounded(entry["value"], entry.get("scale", 1), entry.get("decimals", 0))
+    elif "keys" in entry:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        actual = [_lookup(data, key) for key in entry["keys"]]
+        if actual != entry["value"]:
+            return f"source holds {actual!r} at {entry['keys']}, the numbers file says {entry['value']!r}"
+        combined = _combine(entry["combine"], entry["value"])
+        expected = _rounded(combined, entry.get("scale", 1), entry.get("decimals", 0))
     else:
         line = path.read_text(encoding="utf-8").splitlines()[entry["line"] - 1]
         expected = _plain(str(entry["value"]))
@@ -149,6 +171,17 @@ def _lookup(data, key):
     for part in key.split("."):
         data = data[int(part)] if isinstance(data, list) else data[part]
     return data
+
+
+def _combine(how, values):
+    if how == "sum":
+        return sum(values)
+    if how == "product":
+        return math.prod(values)
+    if how == "ratio":
+        numerator, denominator = values
+        return numerator / denominator
+    raise ValueError(f"unknown combine {how!r}")
 
 
 def _rounded(value, scale, decimals):
