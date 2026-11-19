@@ -1,0 +1,1134 @@
+{
+  "meta": {
+    "dataset_sha256": "5791c24f8f7c0d99fb15777f1aceb4275f0f4b23e6104bea954ab73a90aeb2bf",
+    "seed": 20261118,
+    "bootstrap_replicates": 2000,
+    "bootstrap_unit": "thread (top-level comment and its replies)",
+    "rows_read": {
+      "parents_frame": 3475,
+      "parents_b_frame": 513,
+      "replies_frame": 1534
+    },
+    "labels_read": {
+      "parents_a": {
+        "files": 18,
+        "records_read": 3475,
+        "valid_records": 3475
+      },
+      "parents_b": {
+        "files": 3,
+        "records_read": 513,
+        "valid_records": 513
+      },
+      "replies_a": {
+        "files": 13,
+        "records_read": 1534,
+        "valid_records": 1534
+      },
+      "replies_b": {
+        "files": 12,
+        "records_read": 1534,
+        "valid_records": 1534
+      }
+    },
+    "inputs_present": {
+      "parents_frame": true,
+      "parents_b_frame": true,
+      "replies_frame": true,
+      "labels_parents_a": true,
+      "labels_parents_b": true,
+      "labels_replies_a": true,
+      "labels_replies_b": true
+    },
+    "codebook_census_sha256": "9547ca206c5320ef9028b2e03a8985fae9eb792388d1c870277364c850128bdc",
+    "decision_rules_sha256": "155679fcf8f97a65e11f4fc1adc5b974f51189d1da1ccd22320943afe5828552",
+    "decision_rules_addendum_sha256": "820778d5ee5c3eb8904fd575235f0196c93ed3d75bd321484d7be0c079848965",
+    "interpretations": [
+      "Rule 4a groups replies by the census classification of their top-level comment (critical: NEG or MIXED in both Task P passes; control: matched POS or NONE parent), not by each reply's own parent_stance code. The rule's baseline 'replies to POS or NONE parents' is represented by the replies under the matched controls.",
+      "The sample-size guard ('fewer than 50 such replies') counts replies certainly in the domain (relation COUNTER, DISMISS or BOTH by consensus), as estimates.py does.",
+      "Unresolved codes are counted both ways as in estimates.py: each reply takes, over every allowed value of its unresolved fields, the state that makes the share smallest (unresolved_as_false) or largest (unresolved_as_true); the published interval is the envelope of the two scenarios.",
+      "The agreement gate of the addendum (human-versus-consensus kappa on the 110 probability items) is not applied: no human codes exist for census items. The verdict is the rule's verdict on the model consensus, before any gate.",
+      "Strict critical: both passes code FORM COPY or INDUSTRY (not necessarily the same one). Its baseline is the controls matched to strict critical parents.",
+      "Excluding main-sample parents drops every critical and control parent whose cid is in annotation/sample_frame.csv.",
+      "Excluding the largest threads drops the ceil(5%) census threads with the most reply items (after any cap), ties broken by thread_id (assigned after a seeded shuffle)."
+    ]
+  },
+  "validation": {
+    "violations": 0,
+    "messages": []
+  },
+  "parent_stage": {
+    "available": true,
+    "pass_a": {
+      "parents": 3475,
+      "coded": 3475,
+      "by_stance": {
+        "POS": 2202,
+        "NEG": 139,
+        "MIXED": 24,
+        "NONE": 1110,
+        "UNRESOLVED": 0
+      }
+    },
+    "pass_b": {
+      "available": true,
+      "selected": 513,
+      "coded": 513,
+      "doubly_coded": 513,
+      "agreement_note": "Doubly coded parents are all pass-A critical parents plus a random 350 of the others, so this set is enriched for critical parents.",
+      "agreement": {
+        "stance": {
+          "n_items": 513,
+          "excluded_unresolved": 0,
+          "raw_agreement": {
+            "estimate": 0.961014,
+            "lower": 0.94347,
+            "upper": 0.976608
+          },
+          "cohen_kappa": {
+            "estimate": 0.940747,
+            "lower": 0.913959,
+            "upper": 0.964972
+          },
+          "gwet_ac1": {
+            "estimate": 0.950061,
+            "lower": 0.927617,
+            "upper": 0.970198
+          },
+          "confusion_matrix": {
+            "POS": {
+              "POS": 232,
+              "NEG": 0,
+              "MIXED": 0,
+              "NONE": 8
+            },
+            "NEG": {
+              "POS": 0,
+              "NEG": 138,
+              "MIXED": 0,
+              "NONE": 1
+            },
+            "MIXED": {
+              "POS": 2,
+              "NEG": 1,
+              "MIXED": 21,
+              "NONE": 0
+            },
+            "NONE": {
+              "POS": 7,
+              "NEG": 1,
+              "MIXED": 0,
+              "NONE": 102
+            }
+          }
+        },
+        "stance_neg_or_mixed": {
+          "n_items": 513,
+          "excluded_unresolved": 0,
+          "raw_agreement": {
+            "estimate": 0.992203,
+            "lower": 0.984405,
+            "upper": 0.998051
+          },
+          "cohen_kappa": {
+            "estimate": 0.981957,
+            "lower": 0.962463,
+            "upper": 0.995715
+          },
+          "gwet_ac1": {
+            "estimate": 0.986269,
+            "lower": 0.971669,
+            "upper": 0.996773
+          },
+          "positive_specific_agreement": {
+            "estimate": 0.987654,
+            "lower": 0.974022,
+            "upper": 0.997214
+          },
+          "negative_specific_agreement": {
+            "estimate": 0.994302,
+            "lower": 0.988165,
+            "upper": 0.998661
+          },
+          "confusion_matrix": {
+            "false": {
+              "false": 349,
+              "true": 1
+            },
+            "true": {
+              "false": 3,
+              "true": 160
+            }
+          }
+        },
+        "form": {
+          "n_items": 160,
+          "excluded_unresolved": 0,
+          "raw_agreement": {
+            "estimate": 0.9375,
+            "lower": 0.9,
+            "upper": 0.96875
+          },
+          "cohen_kappa": {
+            "estimate": 0.895459,
+            "lower": 0.825578,
+            "upper": 0.952146
+          },
+          "gwet_ac1": {
+            "estimate": 0.930584,
+            "lower": 0.888357,
+            "upper": 0.965827
+          },
+          "confusion_matrix": {
+            "BARE": {
+              "BARE": 89,
+              "COPY": 0,
+              "DATED": 0,
+              "INDUSTRY": 0,
+              "CRAFT": 4,
+              "FATIGUE": 0,
+              "MORAL": 0
+            },
+            "COPY": {
+              "BARE": 0,
+              "COPY": 12,
+              "DATED": 0,
+              "INDUSTRY": 0,
+              "CRAFT": 0,
+              "FATIGUE": 0,
+              "MORAL": 0
+            },
+            "DATED": {
+              "BARE": 0,
+              "COPY": 0,
+              "DATED": 2,
+              "INDUSTRY": 0,
+              "CRAFT": 0,
+              "FATIGUE": 0,
+              "MORAL": 0
+            },
+            "INDUSTRY": {
+              "BARE": 1,
+              "COPY": 0,
+              "DATED": 0,
+              "INDUSTRY": 3,
+              "CRAFT": 0,
+              "FATIGUE": 0,
+              "MORAL": 0
+            },
+            "CRAFT": {
+              "BARE": 4,
+              "COPY": 0,
+              "DATED": 0,
+              "INDUSTRY": 0,
+              "CRAFT": 29,
+              "FATIGUE": 0,
+              "MORAL": 0
+            },
+            "FATIGUE": {
+              "BARE": 0,
+              "COPY": 0,
+              "DATED": 0,
+              "INDUSTRY": 0,
+              "CRAFT": 0,
+              "FATIGUE": 1,
+              "MORAL": 0
+            },
+            "MORAL": {
+              "BARE": 1,
+              "COPY": 0,
+              "DATED": 0,
+              "INDUSTRY": 0,
+              "CRAFT": 0,
+              "FATIGUE": 0,
+              "MORAL": 14
+            }
+          }
+        }
+      },
+      "miss_rate": {
+        "random_non_critical_coded_in_b": 350,
+        "coded_critical_by_b": 1,
+        "rate": 0.002857,
+        "interval": {
+          "lower": 7.2e-05,
+          "upper": 0.015815,
+          "method": "exact binomial (Clopper-Pearson), 95%"
+        },
+        "pass_a_non_critical_parents": 3312,
+        "implied_missed_critical_parents": {
+          "estimate": 9.462857,
+          "lower": 0.23957,
+          "upper": 52.380617
+        }
+      }
+    },
+    "classification": {
+      "critical": 160,
+      "strict_critical": 15,
+      "set_aside_critical_in_a_only": 3,
+      "control_eligible": 3311
+    }
+  },
+  "reply_stage": {
+    "available": true,
+    "reply_items": 1534,
+    "doubly_coded": 1534,
+    "agreement": {
+      "stance": {
+        "n_items": 1534,
+        "excluded_unresolved": 0,
+        "raw_agreement": {
+          "estimate": 0.924381,
+          "lower": 0.911343,
+          "upper": 0.937419
+        },
+        "cohen_kappa": {
+          "estimate": 0.834432,
+          "lower": 0.80523,
+          "upper": 0.862467
+        },
+        "gwet_ac1": {
+          "estimate": 0.910804,
+          "lower": 0.89533,
+          "upper": 0.925969
+        },
+        "confusion_matrix": {
+          "POS": {
+            "POS": 316,
+            "NEG": 0,
+            "MIXED": 1,
+            "NONE": 58
+          },
+          "NEG": {
+            "POS": 0,
+            "NEG": 83,
+            "MIXED": 1,
+            "NONE": 5
+          },
+          "MIXED": {
+            "POS": 0,
+            "NEG": 1,
+            "MIXED": 9,
+            "NONE": 1
+          },
+          "NONE": {
+            "POS": 37,
+            "NEG": 12,
+            "MIXED": 0,
+            "NONE": 1010
+          }
+        }
+      },
+      "form": {
+        "n_items": 94,
+        "excluded_unresolved": 0,
+        "raw_agreement": {
+          "estimate": 0.946809,
+          "lower": 0.893617,
+          "upper": 0.989362
+        },
+        "cohen_kappa": {
+          "estimate": 0.925562,
+          "lower": 0.853508,
+          "upper": 0.984787
+        },
+        "gwet_ac1": {
+          "estimate": 0.939625,
+          "lower": 0.87949,
+          "upper": 0.987967
+        },
+        "confusion_matrix": {
+          "BARE": {
+            "BARE": 29,
+            "COPY": 0,
+            "DATED": 0,
+            "INDUSTRY": 0,
+            "CRAFT": 0,
+            "FATIGUE": 0,
+            "MORAL": 0
+          },
+          "COPY": {
+            "BARE": 1,
+            "COPY": 8,
+            "DATED": 0,
+            "INDUSTRY": 1,
+            "CRAFT": 0,
+            "FATIGUE": 0,
+            "MORAL": 0
+          },
+          "DATED": {
+            "BARE": 0,
+            "COPY": 0,
+            "DATED": 2,
+            "INDUSTRY": 0,
+            "CRAFT": 0,
+            "FATIGUE": 0,
+            "MORAL": 0
+          },
+          "INDUSTRY": {
+            "BARE": 1,
+            "COPY": 0,
+            "DATED": 0,
+            "INDUSTRY": 0,
+            "CRAFT": 0,
+            "FATIGUE": 0,
+            "MORAL": 0
+          },
+          "CRAFT": {
+            "BARE": 2,
+            "COPY": 0,
+            "DATED": 0,
+            "INDUSTRY": 0,
+            "CRAFT": 15,
+            "FATIGUE": 0,
+            "MORAL": 0
+          },
+          "FATIGUE": {
+            "BARE": 0,
+            "COPY": 0,
+            "DATED": 0,
+            "INDUSTRY": 0,
+            "CRAFT": 0,
+            "FATIGUE": 0,
+            "MORAL": 0
+          },
+          "MORAL": {
+            "BARE": 0,
+            "COPY": 0,
+            "DATED": 0,
+            "INDUSTRY": 0,
+            "CRAFT": 0,
+            "FATIGUE": 0,
+            "MORAL": 35
+          }
+        }
+      },
+      "attacks_person": {
+        "n_items": 1534,
+        "excluded_unresolved": 0,
+        "raw_agreement": {
+          "estimate": 0.983051,
+          "lower": 0.976532,
+          "upper": 0.988918
+        },
+        "cohen_kappa": {
+          "estimate": 0.928567,
+          "lower": 0.89907,
+          "upper": 0.954638
+        },
+        "gwet_ac1": {
+          "estimate": 0.977779,
+          "lower": 0.968541,
+          "upper": 0.985749
+        },
+        "positive_specific_agreement": {
+          "estimate": 0.938389,
+          "lower": 0.912717,
+          "upper": 0.960924
+        },
+        "negative_specific_agreement": {
+          "estimate": 0.990174,
+          "lower": 0.986106,
+          "upper": 0.99365
+        },
+        "confusion_matrix": {
+          "false": {
+            "false": 1310,
+            "true": 9
+          },
+          "true": {
+            "false": 17,
+            "true": 198
+          }
+        }
+      },
+      "parent_stance": {
+        "n_items": 1534,
+        "excluded_unresolved": 0,
+        "raw_agreement": {
+          "estimate": 0.90678,
+          "lower": 0.891786,
+          "upper": 0.920469
+        },
+        "cohen_kappa": {
+          "estimate": 0.861626,
+          "lower": 0.840033,
+          "upper": 0.88232
+        },
+        "gwet_ac1": {
+          "estimate": 0.879914,
+          "lower": 0.860876,
+          "upper": 0.897629
+        },
+        "confusion_matrix": {
+          "POS": {
+            "POS": 446,
+            "NEG": 0,
+            "MIXED": 0,
+            "NONE": 5
+          },
+          "NEG": {
+            "POS": 0,
+            "NEG": 393,
+            "MIXED": 1,
+            "NONE": 4
+          },
+          "MIXED": {
+            "POS": 0,
+            "NEG": 1,
+            "MIXED": 24,
+            "NONE": 0
+          },
+          "NONE": {
+            "POS": 44,
+            "NEG": 88,
+            "MIXED": 0,
+            "NONE": 528
+          }
+        }
+      },
+      "relation": {
+        "n_items": 1534,
+        "excluded_unresolved": 0,
+        "raw_agreement": {
+          "estimate": 0.932855,
+          "lower": 0.920469,
+          "upper": 0.945241
+        },
+        "cohen_kappa": {
+          "estimate": 0.891407,
+          "lower": 0.871115,
+          "upper": 0.910956
+        },
+        "gwet_ac1": {
+          "estimate": 0.92058,
+          "lower": 0.905919,
+          "upper": 0.935286
+        },
+        "confusion_matrix": {
+          "AGREE": {
+            "AGREE": 361,
+            "COUNTER": 2,
+            "DISMISS": 2,
+            "BOTH": 0,
+            "OTHER": 35
+          },
+          "COUNTER": {
+            "AGREE": 4,
+            "COUNTER": 116,
+            "DISMISS": 0,
+            "BOTH": 1,
+            "OTHER": 6
+          },
+          "DISMISS": {
+            "AGREE": 0,
+            "COUNTER": 0,
+            "DISMISS": 138,
+            "BOTH": 2,
+            "OTHER": 9
+          },
+          "BOTH": {
+            "AGREE": 0,
+            "COUNTER": 2,
+            "DISMISS": 5,
+            "BOTH": 19,
+            "OTHER": 0
+          },
+          "OTHER": {
+            "AGREE": 20,
+            "COUNTER": 9,
+            "DISMISS": 6,
+            "BOTH": 0,
+            "OTHER": 797
+          }
+        }
+      },
+      "relation_dismiss_or_both": {
+        "n_items": 1534,
+        "excluded_unresolved": 0,
+        "raw_agreement": {
+          "estimate": 0.986962,
+          "lower": 0.981095,
+          "upper": 0.992177
+        },
+        "cohen_kappa": {
+          "estimate": 0.935176,
+          "lower": 0.905884,
+          "upper": 0.961687
+        },
+        "gwet_ac1": {
+          "estimate": 0.98368,
+          "lower": 0.975888,
+          "upper": 0.990283
+        },
+        "positive_specific_agreement": {
+          "estimate": 0.942529,
+          "lower": 0.916661,
+          "upper": 0.966103
+        },
+        "negative_specific_agreement": {
+          "estimate": 0.992647,
+          "lower": 0.989199,
+          "upper": 0.995608
+        },
+        "confusion_matrix": {
+          "false": {
+            "false": 1350,
+            "true": 9
+          },
+          "true": {
+            "false": 11,
+            "true": 164
+          }
+        }
+      },
+      "addressee": {
+        "n_items": 1534,
+        "excluded_unresolved": 0,
+        "raw_agreement": {
+          "estimate": 0.901565,
+          "lower": 0.887223,
+          "upper": 0.916558
+        },
+        "cohen_kappa": {
+          "estimate": 0.777218,
+          "lower": 0.745491,
+          "upper": 0.810465
+        },
+        "gwet_ac1": {
+          "estimate": 0.884598,
+          "lower": 0.866824,
+          "upper": 0.902096
+        },
+        "confusion_matrix": {
+          "PARENT": {
+            "PARENT": 1028,
+            "REPLIER": 0,
+            "ARTIST": 0,
+            "NOBODY": 41
+          },
+          "REPLIER": {
+            "PARENT": 3,
+            "REPLIER": 108,
+            "ARTIST": 0,
+            "NOBODY": 2
+          },
+          "ARTIST": {
+            "PARENT": 0,
+            "REPLIER": 0,
+            "ARTIST": 15,
+            "NOBODY": 1
+          },
+          "NOBODY": {
+            "PARENT": 99,
+            "REPLIER": 2,
+            "ARTIST": 3,
+            "NOBODY": 232
+          }
+        }
+      },
+      "side": {
+        "n_items": 1534,
+        "excluded_unresolved": 0,
+        "raw_agreement": {
+          "estimate": 0.958931,
+          "lower": 0.949136,
+          "upper": 0.969361
+        },
+        "cohen_kappa": {
+          "estimate": 0.9217,
+          "lower": 0.902091,
+          "upper": 0.941149
+        },
+        "gwet_ac1": {
+          "estimate": 0.944332,
+          "lower": 0.930611,
+          "upper": 0.958262
+        },
+        "confusion_matrix": {
+          "DEFENDS": {
+            "DEFENDS": 472,
+            "CRITICIZES": 0,
+            "NEITHER": 23
+          },
+          "CRITICIZES": {
+            "DEFENDS": 1,
+            "CRITICIZES": 102,
+            "NEITHER": 6
+          },
+          "NEITHER": {
+            "DEFENDS": 23,
+            "CRITICIZES": 10,
+            "NEITHER": 897
+          }
+        }
+      }
+    },
+    "consensus": {
+      "stance": {
+        "agreed": 1418,
+        "unresolved": 116
+      },
+      "form": {
+        "agreed": 1510,
+        "unresolved": 24
+      },
+      "attacks_person": {
+        "agreed": 1508,
+        "unresolved": 26
+      },
+      "parent_stance": {
+        "agreed": 1391,
+        "unresolved": 143
+      },
+      "relation": {
+        "agreed": 1431,
+        "unresolved": 103
+      },
+      "addressee": {
+        "agreed": 1383,
+        "unresolved": 151
+      },
+      "side": {
+        "agreed": 1471,
+        "unresolved": 63
+      }
+    },
+    "rule_4a": {
+      "interval_note": "The census covers every stored thread under the selected parents, so these intervals are not sampling intervals for a wider population: they reflect variation between threads (2.5 and 97.5 percentiles of a bootstrap that resamples threads with replacement).",
+      "agreement_gate": "not applied: no human codes on census items (see meta.interpretations)",
+      "all_critical": {
+        "critical_parents": 160,
+        "control_parents": 320,
+        "estimates": {
+          "dismiss_or_both": {
+            "definition": "Among replies under critical parents whose relation is COUNTER, DISMISS or BOTH: share DISMISS or BOTH",
+            "interval": {
+              "lower": 0.475245,
+              "upper": 0.800862
+            },
+            "unresolved_as_false": {
+              "estimate": 0.554622,
+              "numerator": 132,
+              "denominator": 238,
+              "lower": 0.475245,
+              "upper": 0.624065
+            },
+            "unresolved_as_true": {
+              "estimate": 0.735294,
+              "numerator": 175,
+              "denominator": 238,
+              "lower": 0.645739,
+              "upper": 0.800862
+            },
+            "threads": 160,
+            "uncertain_items": 43,
+            "denominator_certain": 195
+          },
+          "attacks_critical_parents": {
+            "definition": "attacks_person rate among all replies under critical parents",
+            "interval": {
+              "lower": 0.206373,
+              "upper": 0.478662
+            },
+            "unresolved_as_false": {
+              "estimate": 0.289062,
+              "numerator": 148,
+              "denominator": 512,
+              "lower": 0.206373,
+              "upper": 0.455846
+            },
+            "unresolved_as_true": {
+              "estimate": 0.310547,
+              "numerator": 159,
+              "denominator": 512,
+              "lower": 0.229822,
+              "upper": 0.478662
+            },
+            "threads": 160,
+            "uncertain_items": 11,
+            "denominator_certain": 512
+          },
+          "attacks_control_parents": {
+            "definition": "attacks_person rate among all replies under control parents (the rule's POS-or-NONE baseline)",
+            "interval": {
+              "lower": 0.018482,
+              "upper": 0.110485
+            },
+            "unresolved_as_false": {
+              "estimate": 0.048924,
+              "numerator": 50,
+              "denominator": 1022,
+              "lower": 0.018482,
+              "upper": 0.086066
+            },
+            "unresolved_as_true": {
+              "estimate": 0.063601,
+              "numerator": 65,
+              "denominator": 1022,
+              "lower": 0.021402,
+              "upper": 0.110485
+            },
+            "threads": 320,
+            "uncertain_items": 15,
+            "denominator_certain": 1022
+          }
+        },
+        "replies_in_domain": 195,
+        "verdict": "not informative"
+      },
+      "strict_critical": {
+        "critical_parents": 15,
+        "control_parents": 30,
+        "estimates": {
+          "dismiss_or_both": {
+            "definition": "Among replies under critical parents whose relation is COUNTER, DISMISS or BOTH: share DISMISS or BOTH",
+            "interval": {
+              "lower": 0.125,
+              "upper": 1.0
+            },
+            "unresolved_as_false": {
+              "estimate": 0.4,
+              "numerator": 4,
+              "denominator": 10,
+              "lower": 0.125,
+              "upper": 0.666667
+            },
+            "unresolved_as_true": {
+              "estimate": 0.7,
+              "numerator": 7,
+              "denominator": 10,
+              "lower": 0.363636,
+              "upper": 1.0
+            },
+            "threads": 15,
+            "uncertain_items": 3,
+            "denominator_certain": 7
+          },
+          "attacks_critical_parents": {
+            "definition": "attacks_person rate among all replies under critical parents",
+            "interval": {
+              "lower": 0.058824,
+              "upper": 0.411765
+            },
+            "unresolved_as_false": {
+              "estimate": 0.222222,
+              "numerator": 4,
+              "denominator": 18,
+              "lower": 0.058824,
+              "upper": 0.411765
+            },
+            "unresolved_as_true": {
+              "estimate": 0.222222,
+              "numerator": 4,
+              "denominator": 18,
+              "lower": 0.058824,
+              "upper": 0.411765
+            },
+            "threads": 15,
+            "uncertain_items": 0,
+            "denominator_certain": 18
+          },
+          "attacks_control_parents": {
+            "definition": "attacks_person rate among all replies under control parents (the rule's POS-or-NONE baseline)",
+            "interval": {
+              "lower": 0.0,
+              "upper": 0.088235
+            },
+            "unresolved_as_false": {
+              "estimate": 0.027778,
+              "numerator": 1,
+              "denominator": 36,
+              "lower": 0.0,
+              "upper": 0.088235
+            },
+            "unresolved_as_true": {
+              "estimate": 0.027778,
+              "numerator": 1,
+              "denominator": 36,
+              "lower": 0.0,
+              "upper": 0.088235
+            },
+            "threads": 30,
+            "uncertain_items": 0,
+            "denominator_certain": 36
+          }
+        },
+        "replies_in_domain": 7,
+        "verdict": "not informative"
+      },
+      "excluding_main_sample_parents": {
+        "critical_parents": 151,
+        "control_parents": 287,
+        "estimates": {
+          "dismiss_or_both": {
+            "definition": "Among replies under critical parents whose relation is COUNTER, DISMISS or BOTH: share DISMISS or BOTH",
+            "interval": {
+              "lower": 0.469978,
+              "upper": 0.806606
+            },
+            "unresolved_as_false": {
+              "estimate": 0.554585,
+              "numerator": 127,
+              "denominator": 229,
+              "lower": 0.469978,
+              "upper": 0.631151
+            },
+            "unresolved_as_true": {
+              "estimate": 0.737991,
+              "numerator": 169,
+              "denominator": 229,
+              "lower": 0.645499,
+              "upper": 0.806606
+            },
+            "threads": 151,
+            "uncertain_items": 42,
+            "denominator_certain": 187
+          },
+          "attacks_critical_parents": {
+            "definition": "attacks_person rate among all replies under critical parents",
+            "interval": {
+              "lower": 0.201245,
+              "upper": 0.480526
+            },
+            "unresolved_as_false": {
+              "estimate": 0.287726,
+              "numerator": 143,
+              "denominator": 497,
+              "lower": 0.201245,
+              "upper": 0.457771
+            },
+            "unresolved_as_true": {
+              "estimate": 0.309859,
+              "numerator": 154,
+              "denominator": 497,
+              "lower": 0.22509,
+              "upper": 0.480526
+            },
+            "threads": 151,
+            "uncertain_items": 11,
+            "denominator_certain": 497
+          },
+          "attacks_control_parents": {
+            "definition": "attacks_person rate among all replies under control parents (the rule's POS-or-NONE baseline)",
+            "interval": {
+              "lower": 0.020706,
+              "upper": 0.120536
+            },
+            "unresolved_as_false": {
+              "estimate": 0.05144,
+              "numerator": 50,
+              "denominator": 972,
+              "lower": 0.020706,
+              "upper": 0.092134
+            },
+            "unresolved_as_true": {
+              "estimate": 0.066872,
+              "numerator": 65,
+              "denominator": 972,
+              "lower": 0.025021,
+              "upper": 0.120536
+            },
+            "threads": 287,
+            "uncertain_items": 15,
+            "denominator_certain": 972
+          }
+        },
+        "replies_in_domain": 187,
+        "verdict": "not informative"
+      },
+      "excluding_largest_5pct_threads": {
+        "critical_parents": 151,
+        "control_parents": 305,
+        "estimates": {
+          "dismiss_or_both": {
+            "definition": "Among replies under critical parents whose relation is COUNTER, DISMISS or BOTH: share DISMISS or BOTH",
+            "interval": {
+              "lower": 0.469377,
+              "upper": 0.759747
+            },
+            "unresolved_as_false": {
+              "estimate": 0.550336,
+              "numerator": 82,
+              "denominator": 149,
+              "lower": 0.469377,
+              "upper": 0.629151
+            },
+            "unresolved_as_true": {
+              "estimate": 0.677852,
+              "numerator": 101,
+              "denominator": 149,
+              "lower": 0.586957,
+              "upper": 0.759747
+            },
+            "threads": 151,
+            "uncertain_items": 19,
+            "denominator_certain": 130
+          },
+          "attacks_critical_parents": {
+            "definition": "attacks_person rate among all replies under critical parents",
+            "interval": {
+              "lower": 0.344996,
+              "upper": 0.51003
+            },
+            "unresolved_as_false": {
+              "estimate": 0.418605,
+              "numerator": 90,
+              "denominator": 215,
+              "lower": 0.344996,
+              "upper": 0.493278
+            },
+            "unresolved_as_true": {
+              "estimate": 0.432558,
+              "numerator": 93,
+              "denominator": 215,
+              "lower": 0.354541,
+              "upper": 0.51003
+            },
+            "threads": 151,
+            "uncertain_items": 3,
+            "denominator_certain": 215
+          },
+          "attacks_control_parents": {
+            "definition": "attacks_person rate among all replies under control parents (the rule's POS-or-NONE baseline)",
+            "interval": {
+              "lower": 0.017659,
+              "upper": 0.051919
+            },
+            "unresolved_as_false": {
+              "estimate": 0.031746,
+              "numerator": 14,
+              "denominator": 441,
+              "lower": 0.017659,
+              "upper": 0.049147
+            },
+            "unresolved_as_true": {
+              "estimate": 0.034014,
+              "numerator": 15,
+              "denominator": 441,
+              "lower": 0.018957,
+              "upper": 0.051919
+            },
+            "threads": 305,
+            "uncertain_items": 1,
+            "denominator_certain": 441
+          }
+        },
+        "replies_in_domain": 130,
+        "verdict": "not informative"
+      }
+    },
+    "descriptive": {
+      "note": "Consensus codes; UNRESOLVED where the passes disagree.",
+      "side": {
+        "critical": {
+          "DEFENDS": 212,
+          "CRITICIZES": 62,
+          "NEITHER": 208,
+          "UNRESOLVED": 30
+        },
+        "control": {
+          "DEFENDS": 260,
+          "CRITICIZES": 40,
+          "NEITHER": 689,
+          "UNRESOLVED": 33
+        }
+      },
+      "addressee": {
+        "critical": {
+          "PARENT": 295,
+          "REPLIER": 41,
+          "ARTIST": 2,
+          "NOBODY": 105,
+          "UNRESOLVED": 69
+        },
+        "control": {
+          "PARENT": 733,
+          "REPLIER": 67,
+          "ARTIST": 13,
+          "NOBODY": 127,
+          "UNRESOLVED": 82
+        }
+      },
+      "parent_stance": {
+        "critical": {
+          "POS": 5,
+          "NEG": 393,
+          "MIXED": 23,
+          "NONE": 0,
+          "UNRESOLVED": 91
+        },
+        "control": {
+          "POS": 441,
+          "NEG": 0,
+          "MIXED": 1,
+          "NONE": 528,
+          "UNRESOLVED": 52
+        }
+      },
+      "side_by_attacks_person": {
+        "critical": {
+          "DEFENDS": {
+            "replies": 212,
+            "attacks_true": 136,
+            "attacks_false": 73,
+            "attacks_unresolved": 3,
+            "attack_rate_among_resolved": 0.650718
+          },
+          "CRITICIZES": {
+            "replies": 62,
+            "attacks_true": 6,
+            "attacks_false": 56,
+            "attacks_unresolved": 0,
+            "attack_rate_among_resolved": 0.096774
+          },
+          "NEITHER": {
+            "replies": 208,
+            "attacks_true": 5,
+            "attacks_false": 202,
+            "attacks_unresolved": 1,
+            "attack_rate_among_resolved": 0.024155
+          },
+          "UNRESOLVED": {
+            "replies": 30,
+            "attacks_true": 1,
+            "attacks_false": 22,
+            "attacks_unresolved": 7,
+            "attack_rate_among_resolved": 0.043478
+          }
+        },
+        "control": {
+          "DEFENDS": {
+            "replies": 260,
+            "attacks_true": 19,
+            "attacks_false": 238,
+            "attacks_unresolved": 3,
+            "attack_rate_among_resolved": 0.07393
+          },
+          "CRITICIZES": {
+            "replies": 40,
+            "attacks_true": 7,
+            "attacks_false": 33,
+            "attacks_unresolved": 0,
+            "attack_rate_among_resolved": 0.175
+          },
+          "NEITHER": {
+            "replies": 689,
+            "attacks_true": 21,
+            "attacks_false": 658,
+            "attacks_unresolved": 10,
+            "attack_rate_among_resolved": 0.030928
+          },
+          "UNRESOLVED": {
+            "replies": 33,
+            "attacks_true": 3,
+            "attacks_false": 28,
+            "attacks_unresolved": 2,
+            "attack_rate_among_resolved": 0.096774
+          }
+        }
+      }
+    }
+  }
+}
