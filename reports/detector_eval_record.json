@@ -1,0 +1,6 @@
+{
+  "tag": "detectors-v1",
+  "commit": "89b7135d10df062e12f24fa7251d67ee7bef6b8f",
+  "output": "reports/detector_eval.json",
+  "output_sha256": "e37718f0e09eb22cf089621e8a907f2c16b4715e91060ff081e95162ba750ba3"
+}
