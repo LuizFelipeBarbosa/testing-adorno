@@ -1,0 +1,13 @@
+thread_id,parent_cid,stratum,band,critical_parent,stored_replies,replies_shown,truncated
+DP01,Ugz1hFawU5Kc4vhcqMN4AaABAg,other_3-9,3-9,False,4,4,False
+DP02,Ugx-fZY0RGRTLMaAEbZ4AaABAg,other_10-29,10-29,False,13,13,False
+DP03,UgwcoU_5e6L0XMUClAd4AaABAg,other_10-29,10-29,False,12,12,False
+DP04,UgxG3vkFbVOqYB3fMLt4AaABAg,other_30+,30+,False,66,25,True
+DP05,Ugw6wIi_LRszS6Em7JV4AaABAg,other_30+,30+,False,30,25,True
+DP06,Ugx4VCQ3vWCzFpAxX0V4AaABAg,other_10-29,10-29,False,10,10,False
+DP07,Ugz0aqkAcMwx0WIEpQV4AaABAg,other_3-9,3-9,False,7,7,False
+DP08,UgwbyUebWhLIZB4twk14AaABAg,other_3-9,3-9,False,4,4,False
+DP09,Ugwq5JunAbIkwe68QWt4AaABAg,other_30+,30+,False,32,25,True
+DP10,UgzJuA58HlFAzCkE21B4AaABAg,other_3-9,3-9,False,9,9,False
+DP11,UgyUHyLlU6dANMSwHB54AaABAg,other_30+,30+,False,59,25,True
+DP12,Ugz_fpQgMoRbXb8WFp54AaABAg,other_10-29,10-29,False,10,10,False

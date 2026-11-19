@@ -20,7 +20,7 @@ A stratified probability sample of 200 threads, by number of stored replies (3â€
 
 Raters see the top-level comment and the first 25 stored replies, with speakers labelled by letter. Longer threads are cut there, and this is recorded.
 
-Two independent rater passes. A code on which they disagree is unresolved and counted both ways.
+Two independent rater passes. A code on which they disagree is unresolved and counted both ways, taking only the two values its raters gave.
 
 ## Definitions
 

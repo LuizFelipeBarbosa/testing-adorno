@@ -1,0 +1,224 @@
+{
+  "seed": 20261118,
+  "dataset": {
+    "file": "comments_merged.json",
+    "sha256": "5791c24f8f7c0d99fb15777f1aceb4275f0f4b23e6104bea954ab73a90aeb2bf"
+  },
+  "rules_sha256": "a833108beab8a99cef8befab221643ffd0ec5049d0d7a8a0fba0096729f420c0",
+  "population": 939,
+  "sample_size": 200,
+  "critical_parents": {
+    "critical_top_level_comments": 160,
+    "conversation_threads_with_critical_parent": 18,
+    "taken_whole": true
+  },
+  "strata": [
+    {
+      "stratum": "critical_3-9",
+      "band": "3-9",
+      "critical_parent": true,
+      "N_h": 15,
+      "n_h": 15,
+      "weight": 1.0,
+      "weight_exact": "1",
+      "census": true,
+      "N_h_untruncated": 15,
+      "n_h_untruncated": 15
+    },
+    {
+      "stratum": "critical_10-29",
+      "band": "10-29",
+      "critical_parent": true,
+      "N_h": 0,
+      "n_h": 0,
+      "weight": null,
+      "weight_exact": null,
+      "census": true,
+      "N_h_untruncated": 0,
+      "n_h_untruncated": 0
+    },
+    {
+      "stratum": "critical_30+",
+      "band": "30+",
+      "critical_parent": true,
+      "N_h": 3,
+      "n_h": 3,
+      "weight": 1.0,
+      "weight_exact": "1",
+      "census": true,
+      "N_h_untruncated": 0,
+      "n_h_untruncated": 0
+    },
+    {
+      "stratum": "other_3-9",
+      "band": "3-9",
+      "critical_parent": false,
+      "N_h": 281,
+      "n_h": 60,
+      "weight": 4.683333,
+      "weight_exact": "281/60",
+      "census": false,
+      "N_h_untruncated": 281,
+      "n_h_untruncated": 60
+    },
+    {
+      "stratum": "other_10-29",
+      "band": "10-29",
+      "critical_parent": false,
+      "N_h": 297,
+      "n_h": 61,
+      "weight": 4.868852,
+      "weight_exact": "297/61",
+      "census": false,
+      "N_h_untruncated": 262,
+      "n_h_untruncated": 53
+    },
+    {
+      "stratum": "other_30+",
+      "band": "30+",
+      "critical_parent": false,
+      "N_h": 343,
+      "n_h": 61,
+      "weight": 5.622951,
+      "weight_exact": "343/61",
+      "census": false,
+      "N_h_untruncated": 0,
+      "n_h_untruncated": 0
+    }
+  ],
+  "weight_total": 939.0,
+  "truncation": {
+    "replies_shown": 25,
+    "population_truncated": 381,
+    "sample_truncated": 72,
+    "pilot_truncated": 4
+  },
+  "reply_order": {
+    "threads": 939,
+    "threads_non_decreasing": 364,
+    "share_threads_non_decreasing": 0.387646,
+    "adjacent_reply_pairs": 56280,
+    "adjacent_pairs_decreasing": 2472,
+    "median_decrease_days": 61.041667,
+    "note": "time_parsed comes from relative times ('3 weeks ago'), so it is coarse; the stored order is used regardless."
+  },
+  "leading_handles": {
+    "sample": {
+      "leading_handle_not_a_shown_speaker": 13,
+      "no_leading_handle": 2556,
+      "rewritten": 469,
+      "rewritten_space_added": 11
+    },
+    "pilot": {
+      "leading_handle_not_a_shown_speaker": 2,
+      "no_leading_handle": 144,
+      "rewritten": 22,
+      "rewritten_space_added": 1
+    }
+  },
+  "batches": {
+    "limits": {
+      "threads": 12,
+      "comments": 220
+    },
+    "pass_a": {
+      "batches": 17,
+      "threads_per_batch": [
+        12,
+        11,
+        12,
+        12,
+        12,
+        12,
+        12,
+        11,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        11,
+        11
+      ],
+      "comments_per_batch": [
+        182,
+        220,
+        187,
+        205,
+        175,
+        196,
+        184,
+        213,
+        201,
+        170,
+        209,
+        179,
+        197,
+        181,
+        160,
+        204,
+        186
+      ]
+    },
+    "pass_b": {
+      "batches": 17,
+      "threads_per_batch": [
+        10,
+        12,
+        12,
+        12,
+        11,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        11,
+        12,
+        12,
+        12,
+        12
+      ],
+      "comments_per_batch": [
+        215,
+        142,
+        172,
+        208,
+        220,
+        203,
+        179,
+        191,
+        208,
+        141,
+        158,
+        187,
+        214,
+        196,
+        206,
+        189,
+        220
+      ]
+    }
+  },
+  "pilot": {
+    "threads": 12,
+    "by_stratum": {
+      "other_10-29": 4,
+      "other_3-9": 4,
+      "other_30+": 4
+    }
+  },
+  "notes": [
+    "People are identified by channel. 'Written by at least 2 different people' counts the authors of the stored replies; 'at least one person speaks more than once' counts the top-level comment and every stored reply.",
+    "Critical parent: the top-level comment is NEG or MIXED in both census Task P passes (critic_census._parent_status).",
+    "Allocation: if more than 60 critical-parent threads exist, 60 are spread over bands by largest remainders. The rest of the 200 is split equally over the three non-critical bands, a band no larger than its share being taken whole and the remainder re-split; units left over after equal division go to the bands with the largest populations (ties in band order). A stratum taken whole is a census (weight 1).",
+    "Pilot: threads outside the sample, drawn round-robin over the strata (one per stratum per round, seeded order within each stratum) until 12 are drawn. With every stratum able to give two this is exactly two per stratum; strata with no thread left outside the sample give none and the others make up the number.",
+    "Speakers are lettered over the comments shown (top-level comment and first 25 stored replies), in order of first appearance: A, B, ..., Z, AA, AB, ...",
+    "Leading handle: after any leading whitespace or zero-width characters, the longest author handle of a lettered speaker that the reply text starts with (exact, case-sensitive). No word boundary is required, because the stored texts often run the handle into the reply; when the handle is followed directly by a letter or digit, one space is put after the speaker letter. Handles of people who speak only after reply 25, and any other text, are left untouched.",
+    "Reply order is the stored order (file order of comments_merged.json)."
+  ]
+}
