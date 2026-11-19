@@ -17,6 +17,7 @@ import pytest
 from scipy.stats import beta
 
 import detector_estimates
+import evaluate_detectors
 import run_detectors
 from nlp_pipeline.tests.test_evaluate_detectors import _write_jsonl, _write_passes
 
@@ -408,3 +409,80 @@ def test_reruns_are_byte_identical(repository):
     first = output.read_bytes()
     _run(repository)
     assert output.read_bytes() == first
+
+
+# --- The yardstick gate ---------------------------------------------------------------------
+
+
+def _write_gate(root: Path, mode_kappa: float) -> None:
+    """reports/detector_yardstick_gate.json as evaluate_detectors.py writes it, from agreement
+    figures: MODE kappa ``mode_kappa`` for the Tier A concept 4, stance and FORM plain for 12."""
+    human = root / "annotation/human"
+    human.mkdir(parents=True)
+    (human / "blind_labels.csv").write_text("item_id\nI1\n", encoding="utf-8")
+    v1 = {"mode": {"cohen_kappa": {"estimate": mode_kappa}},
+          "stance": {"cohen_kappa": {"estimate": 0.8}},
+          "form": {"cohen_kappa": {"estimate": 0.7}}}
+    gates = {concept: evaluate_detectors._gate(concept, v1, {}) for concept in (TIER_A, TIER_C)}
+    reports = root / "reports"
+    sealed = json.loads((reports / "detector_eval.json").read_text(encoding="utf-8"))
+    sealed["concepts"] = {concept: {**entry, "yardstick": "synthetic"}
+                          for concept, entry in sealed["concepts"].items()}
+    names = ("reports/detector_eval.json", "reports/results.json",
+             "annotation/human/blind_labels.csv")
+    report = evaluate_detectors.gate_report(sealed, gates, {"commit": "x"},
+                                            {name: _sha256(root / name) for name in names})
+    evaluate_detectors._write_json(reports / "detector_yardstick_gate.json", report)
+
+
+def test_without_a_gate_file_the_gate_is_pending(repository, capsys):
+    report = _run(repository)
+    assert "yardstick_gate" not in report["meta"]
+    assert all("yardstick_gate" not in entry for entry in report["concepts"].values())
+    assert report["concepts"][TIER_A]["held_out_scores"]["yardstick_gate"] == "pending"
+    assert "yardstick gate pending" in capsys.readouterr().out
+
+
+def test_a_failed_yardstick_gate_withdraws_a_tier_a_concept(repository, capsys):
+    _write_gate(repository, mode_kappa=0.2)
+    report = _run(repository)
+    assert "yardstick gate applied" in capsys.readouterr().out
+    gate = report["meta"]["yardstick_gate"]
+    assert gate["applied"] is True
+    assert gate["by_gate_status"]["failed"] == [TIER_A]
+    assert gate["by_gate_status"]["passed"] == [TIER_C]
+
+    tier_a = report["concepts"][TIER_A]
+    assert tier_a["tier"] == "A"  # the sealed tier, as scored
+    assert tier_a["yardstick_gate"]["status"] == "failed"
+    assert tier_a["reportable"] is False
+    assert tier_a["what_may_be_reported"] == detector_estimates.GATE_FAILED
+    assert tier_a["held_out_scores"]["yardstick_gate"].startswith("not scored")
+    assert "tier_a_breakdowns" not in tier_a
+    tier_c = report["concepts"][TIER_C]
+    assert tier_c["yardstick_gate"]["status"] == "passed" and tier_c["reportable"] is False
+    assert tier_c["what_may_be_reported"] == detector_estimates.MAY_REPORT["C"]
+
+
+def test_a_gate_not_computable_by_the_rule_leaves_tier_a_reportable(repository):
+    _write_gate(repository, mode_kappa=0.9)  # MODE2 is not on the blind sheet
+    output = repository / "reports/detector_results.json"
+    report = _run(repository)
+    tier_a = report["concepts"][TIER_A]
+    assert tier_a["yardstick_gate"]["status"] == "not computable"
+    assert tier_a["reportable"] is True and "tier_a_breakdowns" in tier_a
+    assert tier_a["held_out_scores"]["yardstick_gate"] == (
+        "yardstick not human-validated (MODE2 is not on the blind sheet)")
+    assert report["meta"]["yardstick_gate"]["not_computable_by_the_rule"] == {
+        TIER_A: "yardstick not human-validated (MODE2 is not on the blind sheet)"}
+    first = output.read_bytes()
+    _run(repository)
+    assert output.read_bytes() == first
+
+
+def test_a_gate_file_from_other_inputs_is_refused(repository):
+    _write_gate(repository, mode_kappa=0.9)
+    results = repository / "reports/results.json"
+    results.write_text(results.read_text(encoding="utf-8") + " ", encoding="utf-8")
+    with pytest.raises(SystemExit, match=r"other versions of reports/results\.json"):
+        _run(repository)

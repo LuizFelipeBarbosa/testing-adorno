@@ -17,6 +17,13 @@ reports/detector_results.json:
   top-level comments (critic_census.py), with exact binomial intervals;
 * ``meta``: commit and tag state, hashes, seeds, counts and interpretations.
 
+Yardstick gate. Once ``evaluate_detectors.py --apply-yardstick-gate`` has
+written reports/detector_yardstick_gate.json, a concept is reportable only if
+its held-out tier allows it and the gate did not fail its yardstick; each
+concept then carries its gate status and ``meta.yardstick_gate`` says the gate
+was applied. Without that file the output is as before (every held-out score
+"yardstick not yet human-validated") and the run says the gate is pending.
+
 Difference estimate. Stratum R (the old-regex comments) is a census held
 entirely in development, so its yardstick values enter directly. Outside R the
 detector's hits are known for every comment and only held-out items correct
@@ -85,6 +92,19 @@ MAY_REPORT = {
          "publication.",
     None: "Not scored on held-out: nothing may be reported from this detector.",
 }
+GATE_FAILED = (
+    "Not scored: the author's agreement with the yardstick is below kappa 0.4 "
+    "(docs/detector_rules.md, 'Yardstick'), so the held-out scores and tier no longer count and "
+    "nothing may be reported from this detector. The raw hits and the difference estimate here "
+    "are not for publication."
+)
+GATE_READING = (
+    "The yardstick gate is applied from reports/detector_yardstick_gate.json "
+    "(evaluate_detectors.py --apply-yardstick-gate): a concept is reportable only if its held-out "
+    "tier is A and the gate did not fail its yardstick. A gate that is 'not computable' by the "
+    "rule (a field too rare, not on the blind sheet, or with a kappa that cannot be computed) "
+    "leaves the tier as it is, and its label goes with every figure."
+)
 
 
 @dataclass(frozen=True)
@@ -219,15 +239,17 @@ def main(argv: list[str] | None = None) -> None:
     detected, written, skipped = _detect_corpus(records, args.jobs)
     items = evaluate_detectors._load_main_sample(paths.annotation)
     evaluation = _read_json(paths.detector_eval)
+    gate = _read_yardstick_gate(paths)
 
     report = build_report(
         detected, written, skipped, items, load_strata(paths.annotation), evaluation,
         _read_json(paths.results), _load_census(paths.census, items), args.seed,
-        args.replicates,
+        args.replicates, gate,
     )
     report["meta"].update(_provenance(paths, records, evaluation))
     evaluate_detectors._write_json(paths.output, report)
     print(f"wrote {paths.output}")
+    print(_gate_note(paths, report, gate))
 
 
 def _parse_args(argv: list[str] | None) -> argparse.Namespace:
@@ -269,8 +291,46 @@ class _Paths:
         return self.root / "reports" / "results.json"
 
     @property
+    def yardstick_gate(self) -> Path:
+        return self.root / "reports" / "detector_yardstick_gate.json"
+
+    @property
     def output(self) -> Path:
         return self.root / "reports" / "detector_results.json"
+
+
+# --- The yardstick gate --------------------------------------------------------------
+
+
+def _read_yardstick_gate(paths: _Paths) -> dict | None:
+    """The applied yardstick gate, or None while it is pending; refused if its inputs changed."""
+    if not paths.yardstick_gate.exists():
+        return None
+    gate = _read_json(paths.yardstick_gate)
+    changed = [
+        name for name, digest in gate["meta"]["inputs_sha256"].items()
+        if not (paths.root / name).exists() or _sha256(paths.root / name) != digest
+    ]
+    if changed:
+        raise SystemExit(
+            f"{paths.yardstick_gate} was written from other versions of {', '.join(changed)}. "
+            "Rerun `python evaluate_detectors.py --apply-yardstick-gate` (after "
+            "`python estimates.py` if the blind sheet changed), then this command."
+        )
+    return gate
+
+
+def _gate_note(paths: _Paths, report: dict, gate: dict | None) -> str:
+    """What the run says about the yardstick gate."""
+    if gate is None:
+        return (f"yardstick gate pending: {paths.yardstick_gate} does not exist, so every "
+                f"held-out score is still '{evaluate_detectors.NOT_YET_VALIDATED}'. Once the blind "
+                "sheet is in, run `python estimates.py` and "
+                "`python evaluate_detectors.py --apply-yardstick-gate`, then this command again.")
+    reportable = [concept for concept, entry in report["concepts"].items()
+                  if entry.get("reportable")]
+    return (f"yardstick gate applied from {paths.yardstick_gate}; reportable: "
+            f"{', '.join(reportable) or 'none'}")
 
 
 # --- Detectors on the corpus ---------------------------------------------------------
@@ -332,8 +392,12 @@ def _detect_thread(members: list[dict]) -> list[tuple[str, dict, str | None]]:
 def build_report(
     detected: list[_Detected], written: list[str], skipped: dict, items: list, design: dict,
     evaluation: dict, results: dict, census_parents: list, seed: int, replicates: int,
+    gate: dict | None = None,
 ) -> dict:
-    """Everything but provenance, from the detector run and the loaded inputs."""
+    """Everything but provenance, from the detector run and the loaded inputs.
+
+    ``gate`` is reports/detector_yardstick_gate.json, or None while the gate is pending.
+    """
     held_out = [item for item in items if item.half == HELD_OUT]
     population = {
         stratum["stratum"]: stratum["N_h"]
@@ -352,7 +416,9 @@ def build_report(
         concepts[concept] = _concept_entry(
             concept, detected, hits_of, census_cids, census_stratum, held_out, population,
             evaluation, results, seed, replicates,
+            gate["concepts"].get(concept) if gate else None,
         )
+    applied = {"yardstick_gate": _applied_gate(gate)} if gate else {}
     return {
         "meta": {
             "corpus_rows": len(detected),
@@ -370,6 +436,7 @@ def build_report(
             "bootstrap_replicates": replicates,
             "difference_estimate_reading": DIFFERENCE_READING,
             "interpretations": list(INTERPRETATIONS),
+            **applied,
         },
         "concepts": concepts,
         "census_criticism": _census_section(census_parents, hits_of, written),
@@ -406,16 +473,16 @@ def _checked_census_stratum(
 def _concept_entry(
     concept: str, detected: list[_Detected], hits_of: dict, census_cids: set,
     census_stratum: list, held_out: list, population: dict, evaluation: dict, results: dict,
-    seed: int, replicates: int,
+    seed: int, replicates: int, gated: dict | None,
 ) -> dict:
+    """One concept; ``gated`` is its entry in the yardstick gate file, None while pending."""
     scored = evaluation["concepts"].get(concept, {}).get("tier")
     tier = scored["tier"] if scored else None
     entry = {
         "yardstick": yardstick.DEFINITIONS.get(concept),
         "tier": tier,
-        "reportable": tier == "A",
-        "what_may_be_reported": MAY_REPORT[tier],
-        "held_out_scores": _held_out_scores(evaluation, concept) if scored else None,
+        **_reporting(tier, gated),
+        "held_out_scores": _held_out_scores(evaluation, concept, gated) if scored else None,
         "raw_hits": {
             "reading": "Description only: detector hits, not an estimate of the yardstick.",
             **_hit_shares(detected, concept),
@@ -447,18 +514,44 @@ def _concept_entry(
     entry["difference_estimate"] = difference
     entry["interval_width_ratio"] = _width_ratio(difference,
                                                  direct["as_corpus_total"]["interval"])
-    if tier == "A":
+    if entry["reportable"]:
         entry["tier_a_breakdowns"] = _tier_a_breakdowns(detected, concept, evaluation)
     return entry
 
 
-def _held_out_scores(evaluation: dict, concept: str) -> dict:
+def _reporting(tier: str | None, gated: dict | None) -> dict:
+    """Whether the concept's corpus figures may be published: its tier and, once applied, the
+    yardstick gate (a failed gate means the concept is not scored)."""
+    if gated is None:
+        return {"reportable": tier == "A", "what_may_be_reported": MAY_REPORT[tier]}
+    gate = gated["yardstick_gate"]
+    return {
+        "yardstick_gate": {"status": gated["gate_status"], "label": gate["label"],
+                           "source": "reports/detector_yardstick_gate.json"},
+        "reportable": tier == "A" and gate["scored"],
+        "what_may_be_reported": MAY_REPORT[tier] if gate["scored"] else GATE_FAILED,
+    }
+
+
+def _applied_gate(gate: dict) -> dict:
+    summary = gate["meta"]["summary"]
+    return {
+        "applied": True,
+        "source": "reports/detector_yardstick_gate.json",
+        "reading": GATE_READING,
+        "by_gate_status": summary["by_gate_status"],
+        "not_computable_by_the_rule": summary["not_computable_by_the_rule"],
+    }
+
+
+def _held_out_scores(evaluation: dict, concept: str, gated: dict | None) -> dict:
     scores = evaluation["concepts"][concept]
     overall = scores["groups"]["all"]
+    gate = gated["yardstick_gate"] if gated else scores["yardstick_gate"]
     return {
         "source": f"reports/detector_eval.json concepts.{concept} (groups.all), scored once at "
                   f"{SEAL_TAG}",
-        "yardstick_gate": scores["yardstick_gate"].get("label"),
+        "yardstick_gate": gate.get("label"),
         "precision": overall["precision"],
         "recall": overall["recall"],
         "yardstick_positives": overall["yardstick_positives"],

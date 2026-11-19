@@ -113,7 +113,8 @@ python estimates.py                  # reports/results.json; reads standardizati
 python critic_census.py analyze      # reports/census_results.json
 python dialogue_threads.py analyze   # reports/dialogue_results.json
 python retrieval_verify.py analyze   # reports/retrieval_results.json, annotation/retrieval/to_confirm.csv
-python detector_estimates.py         # reports/detector_results.json; reads results.json and detector_eval.json
+python evaluate_detectors.py --apply-yardstick-gate   # reports/detector_yardstick_gate.json once the blind sheet is in; writes nothing before
+python detector_estimates.py         # reports/detector_results.json; reads results.json, detector_eval.json and the gate file
 python check_article.py reports/findings.md reports/findings_numbers.json   # safe, read-only
 jupyter nbconvert --to notebook --execute --inplace testing-adorno.ipynb
 ```
@@ -156,10 +157,13 @@ It needs passes A and B; pass C, the owner's blind labels and the MUSIC audit ar
 python run_detectors.py              # safe: reports/generated/detectors/ (--jobs sets worker processes)
 python evaluate_detectors.py --half development   # safe: reports/generated/detector_eval_development.json and error lists
 python make_detector_workspace.py    # safe: detector_workspace/ (ignored), what pattern writers may see
+python evaluate_detectors.py --apply-yardstick-gate   # re-run: reports/detector_yardstick_gate.json (after the blind sheet and estimates.py)
 python detector_estimates.py         # re-run: reports/detector_results.json
 ```
 
 `python evaluate_detectors.py --half held_out --unseal` is **sealed**. It ran once, on a clean tree at tag `detectors-v1`, and wrote `reports/detector_eval.json` and `reports/detector_eval_record.json` (the commit and the output's hash). It refuses to run again; do not try to make it.
+
+It ran before the owner's blind sheet existed, so every yardstick there is "not yet human-validated". `--apply-yardstick-gate` applies the yardstick gate of `docs/detector_rules.md` to those stored scores afterwards, without scoring again: it checks `reports/detector_eval.json` against the hash in its record, refuses a `reports/results.json` that does not reflect the current `annotation/human/blind_labels.csv`, and writes `reports/detector_yardstick_gate.json` (per concept: the gate and the agreement behind it, the sealed tier, and whether the concept is still reportable). It never changes the sealed files, and without the blind sheet it writes nothing. When the gate file exists, `detector_estimates.py` treats a concept as reportable only if its tier allows it and its yardstick did not fail the gate, and refuses a gate file written from other inputs.
 
 **Rare concepts: retrieve then verify.**
 
@@ -211,7 +215,7 @@ In this order (details and allowed values in [`annotation/human/README.md`](anno
 
 1. **Blind sheet.** Copy `annotation/human/blind_sheet.csv` to `annotation/human/blind_labels.csv` and fill every code column, the v1 codes of `docs/codebook.md` and the supplement codes of `docs/codebook_v2_supplement.md`, for all 150 comments. Until it is done, do not open `blind_key.csv`, any `annotation/labels*` or `annotation/batches*` folder, or `reports/`.
 2. **MUSIC audit**, not blind. Copy `annotation/human/music_audit_sheet.csv` to `annotation/human/music_audit.csv` and fill `confirmed` with `yes` or `no`.
-3. Run `python estimates.py`, then the rest of the re-run sequence above. Every verdict is then re-read through the agreement gate, and `reports/findings.md` must be updated. The detector yardstick gate is computed inside held-out scoring, which is sealed; no script yet applies it to the stored held-out scores once the blind labels exist.
+3. Run `python estimates.py`, then `python evaluate_detectors.py --apply-yardstick-gate`, then the rest of the re-run sequence above. Every verdict is then re-read through the agreement gate; the second command applies the detector yardstick gate to the sealed held-out scores (`reports/detector_yardstick_gate.json`), and `detector_estimates.py` then marks a concept reportable only if its tier allows it and its yardstick did not fail the gate. `reports/findings.md` must be updated.
 4. **Circularity check**, blind. Copy `annotation/human/circularity_sheet.csv` (132 comments) to `annotation/human/circularity_answers.csv`, answer `yes` or `no` for each, then run `python circularity_sheet.py analyze`. Only then may the roll-call figures be called validated.
 5. **Retrieval confirmation**, not blind. Confirm the 823 verified instances in `annotation/retrieval/to_confirm.csv`, save them as `annotation/retrieval/human_confirmed.csv` (columns `item_id`, `concept`, `confirmed`), then run `python retrieval_verify.py analyze`.
 6. **Radio-essay quotations.** The six quotations from "A Social Critique of Radio Music" were recovered from a web page in fragments; check each against the 1945 print text and add page numbers (`docs/adorno_claims.md`, "Sources and conventions").

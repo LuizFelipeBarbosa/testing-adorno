@@ -2,6 +2,7 @@
 
     python evaluate_detectors.py --half development
     python evaluate_detectors.py --half held_out --unseal
+    python evaluate_detectors.py --apply-yardstick-gate
 
 Development scoring uses the development items of annotation/split.csv (all of
 stratum R plus the development half of every other stratum), weighted with
@@ -17,6 +18,16 @@ with ``--unseal``, on a clean working tree whose HEAD carries the tag
 ``detectors-v1``, and only once. It writes reports/detector_eval.json and
 reports/detector_eval_record.json (the commit and the output's sha256). No error
 lists are ever written for held-out items.
+
+The yardstick gate (docs/detector_rules.md, "Yardstick") needs the author's blind
+codes, which did not exist when held-out scoring ran, so the sealed output marks
+every yardstick "not yet human-validated". ``--apply-yardstick-gate`` applies the
+gate to the stored held-out scores once annotation/human/blind_labels.csv exists
+and estimates.py has been rerun: it checks reports/detector_eval.json against its
+record, refuses a reports/results.json that does not reflect the current sheet,
+and writes reports/detector_yardstick_gate.json (per concept: the gate with the
+agreement behind it, the sealed tier and what may be reported once the gate is
+applied). It never re-scores and never rewrites the sealed files.
 
 Detector output is computed here, by running the detectors on the sampled
 comments the way run_detectors.py does (thread by thread, so a reply sees its
@@ -93,6 +104,15 @@ YARDSTICK_FIELDS: dict[str, tuple[str, ...]] = {
     },
 }
 
+YARDSTICK_GATE_INTERPRETATION = (
+    "Yardstick gate: unweighted Cohen's kappa of the author against consensus on the blind "
+    "sheet's probability items (reports/results.json), per field the yardstick reads; for a "
+    "composite yardstick the worst field decides. A yes/no field with fewer than 10 human "
+    "positives is 'too rare' (estimates.py's test); MODE2 is not on the blind sheet; either way "
+    "the scores are labelled 'yardstick not human-validated'. A kappa that cannot be computed "
+    "for another reason is labelled the same way. Below kappa 0.4 the concept is not scored."
+)
+
 # How docs/detector_rules.md is read where it leaves a choice. Written into every output.
 INTERPRETATIONS = (
     "Unresolved yardstick: an item whose yardstick is unresolved for a concept (its raters' "
@@ -126,12 +146,7 @@ INTERPRETATIONS = (
     "0.45) and 'not estimable' (fewer than 10 positives) are shown for information. A value that "
     "cannot be computed fails its condition. On development the tier is a guide only: the "
     "reporting tier is the held-out one.",
-    "Yardstick gate: unweighted Cohen's kappa of the author against consensus on the blind "
-    "sheet's probability items (reports/results.json), per field the yardstick reads; for a "
-    "composite yardstick the worst field decides. A yes/no field with fewer than 10 human "
-    "positives is 'too rare' (estimates.py's test); MODE2 is not on the blind sheet; either way "
-    "the scores are labelled 'yardstick not human-validated'. A kappa that cannot be computed "
-    "for another reason is labelled the same way. Below kappa 0.4 the concept is not scored.",
+    YARDSTICK_GATE_INTERPRETATION,
     "Supplement (Portuguese, Korean): unweighted counts, Clopper-Pearson 95% intervals for "
     "precision, recall and J (F1 from J as above); only items whose consensus language matches "
     "the frame are scored. Consensus there is A = B (no third pass).",
@@ -141,6 +156,9 @@ INTERPRETATIONS = (
 def main(argv: list[str] | None = None) -> None:
     args = _parse_args(argv)
     paths = _Paths(args.root)
+    if args.apply_yardstick_gate:
+        _apply_yardstick_gate(paths)
+        return
     commit = None
     if args.half == HELD_OUT:
         commit = _check_seal(args.root, paths.held_out_output, args.unseal)
@@ -170,7 +188,13 @@ def main(argv: list[str] | None = None) -> None:
 
 def _parse_args(argv: list[str] | None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--half", choices=(DEVELOPMENT, HELD_OUT), required=True)
+    task = parser.add_mutually_exclusive_group(required=True)
+    task.add_argument("--half", choices=(DEVELOPMENT, HELD_OUT))
+    task.add_argument(
+        "--apply-yardstick-gate", action="store_true",
+        help="apply the human yardstick gate to the sealed held-out scores "
+             "(writes reports/detector_yardstick_gate.json; never re-scores)",
+    )
     parser.add_argument("--unseal", action="store_true", help="required for held-out scoring")
     parser.add_argument("--root", type=Path, default=ROOT, help="repository root (for tests)")
     parser.add_argument("--seed", type=int, default=estimates.DEFAULT_SEED)
@@ -213,6 +237,10 @@ class _Paths:
     @property
     def held_out_record(self) -> Path:
         return self.root / "reports" / "detector_eval_record.json"
+
+    @property
+    def yardstick_gate_output(self) -> Path:
+        return self.root / "reports" / "detector_yardstick_gate.json"
 
 
 # --- The seal ----------------------------------------------------------------------
@@ -786,16 +814,20 @@ def _yardstick_gates(paths: _Paths, detectors: dict) -> dict[str, dict]:
 def _gate(concept: str, v1_agreement: dict, supplement_agreement: dict) -> dict:
     fields = {}
     for field in YARDSTICK_FIELDS[concept]:
-        if field == "mode2":
+        dimension = _blind_sheet_dimension(field)
+        if dimension is None:
             fields[field] = {"dimension": None, "outcome": "not on the blind sheet"}
             continue
-        dimension = f"element_{field[3:]}" if field.startswith("el_") else field
         source = supplement_agreement if field in SUPPLEMENT_FIELDS else v1_agreement
-        kappa = source[dimension]["cohen_kappa"]["estimate"]
-        positives = source[dimension].get("human_positives")
+        agreement = source[dimension]
+        kappa = agreement["cohen_kappa"]["estimate"]
+        positives = agreement.get("human_positives")
         fields[field] = {
             "dimension": dimension,
             "kappa": kappa,
+            "kappa_interval": {"lower": agreement["cohen_kappa"].get("lower"),
+                               "upper": agreement["cohen_kappa"].get("upper")},
+            "items_compared": agreement.get("n_items"),
             "human_positives": positives,
             "outcome": estimates._gate_outcome(kappa, positives),
         }
@@ -809,11 +841,219 @@ def _gate(concept: str, v1_agreement: dict, supplement_agreement: dict) -> dict:
     }
 
 
+def _blind_sheet_dimension(field: str) -> str | None:
+    """The agreement dimension in reports/results.json of a yardstick field; None for MODE2."""
+    if field == "mode2":
+        return None
+    return f"element_{field[3:]}" if field.startswith("el_") else field
+
+
 def _validation_summary(gates: dict[str, dict]) -> str:
     if all(gate["outcome"] == "pending" for gate in gates.values()):
         return (f"annotation/human/blind_labels.csv does not exist: every score is marked "
                 f"'{NOT_YET_VALIDATED}'")
     return "yardstick gate applied from the human-vs-consensus agreement in reports/results.json"
+
+
+# --- The yardstick gate on the sealed scores, after the fact ---------------------------
+
+GATE_STATUS = {
+    "plain": "passed",
+    "caveat": "passed with caveat",
+    "agreement too low": "failed",
+    "agreement undefined": "not computable",
+    "not on the blind sheet": "not computable",
+    "too rare": "not computable",
+}
+_TIER_ALLOWS = {
+    "A": "corpus-wide prevalence and comparisons by song and by language may be reported",
+    "B": "only counts of verified hits may be reported, as lower bounds",
+    "C": "nothing beyond its held-out scores may be reported",
+    None: "not scored on held-out: nothing may be reported",
+}
+GATE_APPLICATION_INTERPRETATIONS = (
+    "Applied after the fact: held-out scoring ran once, at the tag detectors-v1, before the blind "
+    "sheet existed, so reports/detector_eval.json marks every yardstick 'yardstick not yet "
+    "human-validated'. This file applies the same gate (the functions held-out scoring uses) to "
+    "the stored scores. reports/detector_eval.json is checked against the sha256 in "
+    "reports/detector_eval_record.json and read; it is never re-scored or rewritten.",
+    "Freshness: reports/results.json is used only if it reflects annotation/human/blind_labels.csv "
+    "as it is now: the number of rows read matches, and for every dimension the gate reads the "
+    "confusion matrix of the author against consensus on the probability items, recomputed from "
+    "the sheet and the rater passes, equals the recorded one (unweighted kappa is a function of "
+    "that matrix).",
+    "Gate status: 'passed' (every field kappa at least 0.6); 'passed with caveat' (the worst field "
+    "between 0.4 and 0.6); 'failed' (a field below 0.4: docs/detector_rules.md says the concept is "
+    "then not scored, so its sealed tier no longer counts and nothing may be reported); 'not "
+    "computable' (a field too rare, not on the blind sheet, or with a kappa that cannot be "
+    "computed: as held-out scoring's gate does, the scores stand with the label 'yardstick not "
+    "human-validated' and the tier is unchanged).",
+    "Reportable: the effective tier is A, that is the sealed tier is A and the gate did not fail. "
+    "A 'not computable' gate does not block reporting (docs/detector_rules.md: such scores 'are "
+    "reported and labelled'), but its label goes with every figure.",
+    "Yardsticks that read MODE2 (concepts 3, 4, 5, 6 and 8) cannot pass: MODE2 is not on the "
+    "blind sheet, so their best outcome is 'not computable'. Their fields that are on the sheet "
+    "(MODE, social_kind, form_talk) can still fail the gate.",
+)
+
+
+def _apply_yardstick_gate(paths: _Paths) -> None:
+    """Gate the sealed held-out scores with the author's agreement now in reports/results.json."""
+    sealed, record = _verified_sealed_scores(paths)
+    if not paths.blind_labels.exists():
+        print(f"{paths.blind_labels} does not exist: the yardstick gate stays pending; "
+              "nothing was written.")
+        return
+    gates = _yardstick_gates(paths, sealed["concepts"])
+    results = json.loads(paths.results.read_text(encoding="utf-8"))
+    _check_agreement_reflects_sheet(paths, results, sealed["concepts"])
+
+    inputs = {
+        str(path.relative_to(paths.root)): _sha256(path)
+        for path in (paths.held_out_output, paths.results, paths.blind_labels)
+    }
+    report = gate_report(sealed, gates, record, inputs)
+    _write_json(paths.yardstick_gate_output, report)
+    summary = report["meta"]["summary"]
+    counts = ", ".join(f"{status} {len(concepts)}"
+                       for status, concepts in summary["by_gate_status"].items())
+    print(f"wrote {paths.yardstick_gate_output}\n"
+          f"yardstick gate: {counts}; reportable: {', '.join(summary['reportable']) or 'none'}")
+
+
+def _verified_sealed_scores(paths: _Paths) -> tuple[dict, dict]:
+    """The sealed held-out report and its record, once the report's sha256 matches the record."""
+    for path in (paths.held_out_output, paths.held_out_record):
+        if not path.exists():
+            raise SystemExit(f"Yardstick gate refused: {path} not found. The gate is applied to "
+                             "the sealed held-out scores.")
+    record = json.loads(paths.held_out_record.read_text(encoding="utf-8"))
+    digest = _sha256(paths.held_out_output)
+    if digest != record["output_sha256"]:
+        raise SystemExit(
+            f"Yardstick gate refused: {paths.held_out_output} has sha256 {digest}, but "
+            f"{paths.held_out_record} records {record['output_sha256']}. The sealed scores have "
+            "changed since held-out scoring; restore them with "
+            "`git checkout -- reports/detector_eval.json`."
+        )
+    return json.loads(paths.held_out_output.read_text(encoding="utf-8")), record
+
+
+def _check_agreement_reflects_sheet(paths: _Paths, results: dict, concepts) -> None:
+    """Stop unless the agreement the gate reads is what the blind sheet gives as it is now.
+
+    For every dimension the gate reads, the author-against-consensus confusion matrix on
+    the probability items is recomputed from blind_labels.csv and the rater passes and
+    compared with reports/results.json. Kappa is a function of that matrix.
+    """
+    frame = load_frame(paths.annotation)
+    is_reply = dict(zip(frame.item_id, frame.is_reply))
+    item_ids = list(frame.item_id)
+    v1_consensus, _ = consensus(item_ids, *_read_passes(paths.annotation / "labels", is_reply,
+                                                       load_pass))
+    supplement_codes, _ = supplement_consensus(
+        item_ids, *_read_passes(paths.annotation / "labels_v2", is_reply, load_supplement_pass))
+    gated = {_blind_sheet_dimension(field) for concept in concepts
+             for field in YARDSTICK_FIELDS[concept]} - {None}
+    human_dir = paths.annotation / "human"
+    sources = (
+        (estimates._load_human(human_dir, frame), v1_consensus, estimates.DIMENSIONS,
+         results["agreement"]["human_vs_consensus"]),
+        (estimates._load_human_supplement(human_dir, frame), supplement_codes,
+         estimates.SUPPLEMENT_DIMENSIONS, results["supplement"]["agreement"]["human_vs_consensus"]),
+    )
+    stale = [
+        dimension
+        for human, codes, dimensions, recorded in sources
+        for dimension in sorted(gated & set(dimensions))
+        if _probability_confusion(human, codes, dimensions[dimension])
+        != recorded["probability"][dimension]["confusion_matrix"]
+    ]
+    if stale:
+        raise SystemExit(
+            f"Yardstick gate refused: {paths.results} does not reflect {paths.blind_labels} as it "
+            f"is now (the agreement on {', '.join(stale)} differs). Rerun "
+            "`python estimates.py`, then this command."
+        )
+
+
+def _probability_confusion(human, codes: dict, dimension) -> dict:
+    """The author (rows) against consensus (columns) on the probability items, as estimates.py
+    records it: items where either value is not applicable or unresolved are left out."""
+    names = [estimates._category_name(category) for category in dimension.categories]
+    matrix = {row: {column: 0 for column in names} for row in names}
+    key = human.key
+    for item_id in key[key.group == "probability"].item_id:
+        if item_id not in human.labels:
+            continue
+        pair = (dimension.value(human.labels[item_id]), dimension.value(codes[item_id]))
+        if None in pair or UNRESOLVED in pair:
+            continue
+        author, model = (estimates._category_name(value) for value in pair)
+        matrix[author][model] += 1
+    return matrix
+
+
+def gate_report(sealed: dict, gates: dict[str, dict], record: dict, inputs_sha256: dict) -> dict:
+    """The contents of reports/detector_yardstick_gate.json, from the sealed report and gates."""
+    concepts = {
+        concept: _gated_concept(entry, gates[concept])
+        for concept, entry in sealed["concepts"].items()
+    }
+    return {
+        "meta": {
+            "reading": "The yardstick gate of docs/detector_rules.md ('Yardstick') applied to the "
+                       "sealed held-out scores of reports/detector_eval.json, which are not "
+                       "recomputed or changed. Per concept: the gate and the agreement behind "
+                       "it, the sealed tier, and what may be reported once the gate is applied.",
+            "sealed_record": record,
+            "inputs_sha256": inputs_sha256,
+            "agreement_source": "reports/results.json: agreement.human_vs_consensus.probability "
+                                "(v1 codes) and supplement.agreement.human_vs_consensus."
+                                "probability (supplement codes), the author against the model "
+                                "consensus on the blind sheet's probability items",
+            "interpretations": [YARDSTICK_GATE_INTERPRETATION, *GATE_APPLICATION_INTERPRETATIONS],
+            "summary": _gate_summary(concepts),
+        },
+        "concepts": concepts,
+    }
+
+
+def _gated_concept(sealed_entry: dict, gate: dict) -> dict:
+    tier = sealed_entry.get("tier", {}).get("tier")
+    effective_tier = tier if gate["scored"] else None
+    return {
+        "yardstick": sealed_entry["yardstick"],
+        "gate_status": GATE_STATUS[gate["outcome"]],
+        "yardstick_gate": gate,
+        "sealed_tier": tier,
+        "sealed_yardstick_gate": sealed_entry["yardstick_gate"]["label"],
+        "effective_tier": effective_tier,
+        "reportable": effective_tier == "A",
+        "reporting_status": _reporting_status(tier, gate),
+    }
+
+
+def _reporting_status(tier: str | None, gate: dict) -> str:
+    if not gate["scored"]:
+        return (f"Not scored: {gate['label']}. Its sealed held-out scores (Tier {tier}) no longer "
+                "count and nothing may be reported from this detector.")
+    return f"Tier {tier}: {_TIER_ALLOWS[tier]}. Its scores carry the label '{gate['label']}'."
+
+
+def _gate_summary(concepts: dict[str, dict]) -> dict:
+    return {
+        "by_gate_status": {
+            status: [concept for concept, entry in concepts.items()
+                     if entry["gate_status"] == status]
+            for status in dict.fromkeys(GATE_STATUS.values())
+        },
+        "reportable": [concept for concept, entry in concepts.items() if entry["reportable"]],
+        "not_computable_by_the_rule": {
+            concept: entry["yardstick_gate"]["label"] for concept, entry in concepts.items()
+            if entry["gate_status"] == "not computable"
+        },
+    }
 
 
 # --- Outputs -----------------------------------------------------------------------
@@ -922,6 +1162,10 @@ def _provenance(paths: _Paths, detectors: dict, unscorable: dict) -> dict:
             if path.is_file() and "__pycache__" not in path.parts
         },
     }
+
+
+def _sha256(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
 def _write_json(path: Path, content: dict) -> None:

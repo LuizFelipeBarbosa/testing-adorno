@@ -44,13 +44,13 @@ Only after step 1 is saved: copy `music_audit_sheet.csv` to **`annotation/human/
 
 ## Then run
 
-From the repository root:
-
+From the repository root, in this order:
 ```
 .venv/bin/python estimates.py
+.venv/bin/python evaluate_detectors.py --apply-yardstick-gate
 ```
 
-It checks both files and stops with a list of problems (file, line, item and the offending column and value) if any cell is invalid, an item is missing or repeated, or an item is not in the blind set; fix them and run it again. `--allow-invalid` drops and reports bad rows instead of stopping. If it stops because the model raters' supplement labels (`annotation/labels_v2`) are incomplete, that is not a problem with your files; `--skip-supplement` runs the v1 part alone. When it succeeds, `reports/results.json` has `meta.inputs_present.human_blind_labels` and `meta.inputs_present.music_audit` set to true, and human agreement under `agreement.human_vs_consensus` (v1 codes) and `supplement.agreement.human_vs_consensus` (supplement codes).
+It checks both files and stops with a list of problems (file, line, item and the offending column and value) if any cell is invalid, an item is missing or repeated, or an item is not in the blind set; fix them and run it again. `--allow-invalid` drops and reports bad rows instead of stopping. If it stops because the model raters' supplement labels (`annotation/labels_v2`) are incomplete, that is not a problem with your files; `--skip-supplement` runs the v1 part alone. When it succeeds, `reports/results.json` has `meta.inputs_present.human_blind_labels` and `meta.inputs_present.music_audit` set to true, and human agreement under `agreement.human_vs_consensus` (v1 codes) and `supplement.agreement.human_vs_consensus` (supplement codes). The second command, `evaluate_detectors.py --apply-yardstick-gate`, then applies your agreement to the detectors: it applies the yardstick gate of `docs/detector_rules.md` to the held-out detector scores sealed in `reports/detector_eval.json` (nothing is scored again and that file is not changed), writes `reports/detector_yardstick_gate.json` and prints how many concepts passed, failed or could not be judged. It stops if `reports/results.json` does not match your sheet as it is now, for example after you corrected a cell: run `estimates.py` again, then the second command. After both, run `.venv/bin/python detector_estimates.py` (or the rest of the re-run sequence in the main `README.md`): a detector's corpus figures then count as reportable only if its tier allows it and its yardstick did not fail the gate.
 
 ## Circularity check
 
