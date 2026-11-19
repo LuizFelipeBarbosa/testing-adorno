@@ -1,0 +1,37 @@
+# Spanish context lexicon, used by detectors/context.py. SEED LISTS: extend them.
+# See en.yaml for what each key means. Accents are folded by the loader, so
+# "jamás" and "jamas" are the same entry; ñ stays ñ.
+
+negators:
+  - "no"
+  - "nunca"
+  - "jamás"
+  - "ni"
+  - "tampoco"
+
+clause_breaks:
+  - "pero"
+  - "sino"
+  - "aunque"
+
+idioms:
+  - "no me canso de"
+  - "no puedo dejar de"
+  - "no par(a|o) de"
+
+exemption:
+  - "a diferencia de"
+  - "no como"
+  - "diferente a"
+
+attribution:
+  - "los que dicen"
+  - "la gente que dice"
+  - "quienes dicen"
+
+second_person:
+  - "tú"
+  - "tu"
+  - "te"
+  - "ti"
+  - "usted"

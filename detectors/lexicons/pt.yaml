@@ -1,0 +1,35 @@
+# Portuguese context lexicon, used by detectors/context.py. SEED LISTS: extend them.
+# See en.yaml for what each key means. Accents are folded by the loader ("não"
+# matches "nao"); ç stays ç.
+
+negators:
+  - "não"
+  - "nunca"
+  - "jamais"
+  - "nem"
+
+clause_breaks:
+  - "mas"
+  - "porém"
+  - "embora"
+
+idioms:
+  - "não canso de"
+  - "não consigo parar de"
+  - "não para de"
+
+exemption:
+  - "diferente de"
+  - "ao contrário de"
+  - "não como"
+
+attribution:
+  - "quem diz"
+  - "quem fala"
+  - "as pessoas que (dizem|falam)"
+
+second_person:
+  - "você"
+  - "vc"
+  - "tu"
+  - "te"

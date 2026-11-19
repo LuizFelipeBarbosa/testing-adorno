@@ -1,0 +1,46 @@
+# English context lexicon, used by detectors/context.py. SEED LISTS: extend them.
+# Entries are regex patterns written like cue patterns (lower case, no \b; a
+# trailing * marks a stem). Quote entries YAML would read as booleans (no, yes, on).
+
+# Each negator must match one whole token of the folded view. Apostrophes are
+# already unified to ' and may be missing ("dont").
+negators:
+  - "not"
+  - "no"
+  - "never"
+  - "(do|does|did|is|are|was|were|ca|could|would|should|wo|have|has|had)n'?t"
+  - "cannot"
+
+# Contrastive conjunctions: a clause ends before them (as it does at . ! ? ; : and newlines).
+clause_breaks:
+  - "but"
+  - "however"
+  - "though"
+
+# Positive idioms that contain a negator. Their tokens are masked before negation is checked.
+idioms:
+  - "never gets? old"
+  - "can'?t stop"
+  - "can'?t get enough"
+
+# Exemption frames: the text after the trigger, up to the end of the clause
+# (commas end it here), is set apart from this song.
+exemption:
+  - "unlike"
+  - "not like"
+  - "different from"
+
+# Attribution frames: the text after the trigger, to the end of the clause, is
+# what other people say or do.
+attribution:
+  - "people (who|that) (say|says|call|think)"
+  - "(those|anyone|everyone) (who|that) (say|says|call|calls)"
+  - "everyone (saying|calling)"
+
+# Second-person words, each matching one whole token.
+second_person:
+  - "you"
+  - "your"
+  - "you're"
+  - "u"
+  - "ur"

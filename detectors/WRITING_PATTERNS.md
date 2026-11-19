@@ -1,0 +1,186 @@
+# Writing detector patterns
+
+How to add cue patterns and concept detectors. The machinery is in `detectors/`:
+`normalize.py` (text to views), `cues.py` (pattern store and loader), `context.py`
+(negation, frames, address, threads), `composites.py` (concepts). Read
+`docs/concepts.md` for what each concept counts and does not count.
+
+## What your patterns see
+
+Patterns never run on the raw comment. They run on its normalised views:
+
+- `folded` (the default): case-folded; accents removed from Latin letters but
+  `ñ` and `ç` kept (`canción` → `cancion`, `não` → `nao`); runs of 3+ equal
+  characters squeezed to 2 (`sooooo` → `soo`, `!!!!` → `!!`); curly apostrophes
+  turned into `'`.
+- `plain`: the same without accent folding and squeezing.
+
+Both views replace things with placeholder tokens. Match the token, not the
+original:
+
+| Token | Replaces |
+|---|---|
+| `<laugh>`, `<cry>` | Korean ㅋㅋ / ㅎㅎ and ㅠㅠ / ㅜㅜ runs |
+| `<emoji_pos>` | any heart, 🔥 😍 🥰 🤩 😘 👏 🙌 💯 👑 (codebook rule 6) |
+| `<emoji_neg>` | 🤮 🤢 👎 💩 😴 🗑️ |
+| `<emoji_cry>` | 😭 😢 🥹 😿 🥲 |
+| `<emoji_laugh>` | 😂 🤣 😹 😆 💀 ☠️ |
+| `<emoji_flag>` | flags |
+| `<emoji_other>` | every other emoji |
+| `<time>` | timestamps such as `1:23`, `01:02:03` |
+| `<url>`, `<mention>` | links; an @handle inside the text |
+| `<title>`, `<artist>` | this song's own title and artist names (see `title_artist_masks.csv`) |
+
+A reply's leading @handle is removed (and remembered as `comment.addressed`).
+Title masking means `golden` in a comment on "Golden" reads `<title>`; on any
+other song it stays `golden`.
+
+## The YAML format
+
+One file per atomic cue in `detectors/cues/`, named after the cue
+(`sameness_word.yaml`). Under each language key (`en`, `es`, `pt`, `ko`, and
+`any` for language-independent cues such as emoji tokens) a list of entries.
+Each entry needs a `pattern`, at least one `match` and at least one `no_match`
+example, written as raw comment text:
+
+```yaml
+description: The commenter reports crying or tears.
+
+en:
+  - pattern: cr(y|ies|ied|ying)
+    match: ["I cried through the whole thing", "crying rn"]
+    no_match: ["crystal clear vocals"]
+es:
+  - pattern: llor*                 # a * ending a word is a stem: llorar, lloré, llorando
+    match: ["Lloré con esta canción"]
+    no_match: ["la lluvia no para"]
+ko:
+  - pattern: 울(었|어|면서|컥|지)   # Korean matches as a substring
+    match: ["이 노래 들으면서 펑펑 울었어요"]
+    no_match: ["어울려요"]
+any:
+  - pattern: <emoji_cry>
+    view: plain                   # optional: run on the plain view
+    match: ["😭"]
+    no_match: ["😂"]
+    note: optional free text
+```
+
+Optional keys: `view` (`folded` or `plain`), `note`, `no_boundary: <reason>`,
+`context: <reason>` (Korean only), and `status:` at file level (e.g. `draft`).
+
+## What the loader enforces
+
+`python -m detectors.cues` loads every file and stops at the first broken rule,
+naming the file and entry (`detectors/cues/weeping.yaml, en[2] 'tears': ...`).
+
+- **Whole words, always.** Do not write `\b`. Every en/es/pt/any pattern (and any
+  ko pattern without Hangul) is wrapped so that no letter, combining mark, digit
+  or underscore touches it, and nothing matches inside a placeholder:
+  `basic` does not match `basically`, `art` not `artist`, `like` not `likes`.
+- **Stems are explicit.** `llor*` means "llor plus any letters". The `*` after a
+  letter is never the regex star; a stem needs at least 3 letters. Beware stems
+  that cross languages: `chor*` would match English "chorus".
+- **A space matches any whitespace**, including the newline that ends a line.
+- **Korean** patterns match as substrings (particles attach to words) and must
+  contain at least two syllables in every match. A one-syllable pattern needs
+  `context: <why it is safe>`.
+- **Opting out of the boundary** needs `no_boundary: <reason>`. Every opt-out
+  and every Korean `context` is listed by `python -m detectors.cues` and in
+  `summary.json`.
+- **Examples are tested.** Every `match` example must match and every
+  `no_match` example must not, after normalisation.
+- **Rejected outright:** invalid regex (the old loader skipped them silently);
+  a pattern that can match the empty string; a duplicate pattern within one cue
+  and language; upper-case letters (text is case-folded); inline flags such as
+  `(?i)`, named groups, backreferences; emoji or ㅋ/ㅠ characters (use the
+  tokens); unknown `<placeholders>`; three repeated letters on the folded view
+  (write `so+`); unknown keys (a typo like `no_mach` fails); unquoted
+  `no`/`yes`/`on` (YAML reads them as booleans).
+
+## Turning cues into a concept
+
+A concept is a plain function in `detectors/composites.py`, registered in
+`REGISTRY` under its key (`04_emotional_release`). It gets the normalised
+comment, its cue hits, and for a reply the parent's comment and hits. Each hit
+carries `cue`, `language`, `index`, `view`, character offsets and a token span.
+The worked example:
+
+```python
+def emotional_release(comment, hits, parent=None, parent_hits=()):
+    weeping = _cue(hits, "weeping")
+    if not weeping:
+        return False
+    attributed = attribution_spans(comment)
+    laughter = _cue(hits, "laughter")
+    return any(
+        not is_negated(comment, hit)                                   # "I didn't cry"
+        and not inside(hit, attributed)                                # "people who say they cried"
+        and not any(same_clause(comment, hit, l) for l in laughter)    # "I'm crying 💀 these comments"
+        for hit in weeping
+    )
+```
+
+Helpers in `detectors/context.py`:
+
+- `is_negated(comment, hit)`: en/es/pt, a negator at most three tokens before the
+  hit in the same clause (a clause ends at `. ! ? ; :`, a newline, or before
+  "but / pero / mas / porém"); Korean, `지 않` / `지 못` after the stem or `안` /
+  `못` before the predicate. Positive idioms (`never gets old`, `can't stop`,
+  `no me canso de`, `não canso de`) are masked first.
+- `attribution_spans(comment)`, `exemption_spans(comment)` and `inside(hit, spans)`:
+  is the cue inside "people who call this …" / "los que dicen …" / "…라는 사람",
+  or inside "unlike …" / "a diferencia de …" / "…와 달리"?
+- `same_clause(comment, hit, other)`, `clause_bounds(...)`.
+- `addresses_second_person(comment)`: you / tú / você / 너…, or a reply's leading mention.
+- `parent_cid(cid)`, `is_short_reply(comment)` for thread structure.
+
+The word lists are seeds in `detectors/lexicons/<lang>.yaml`; extend them there.
+A detector must return False for an empty comment with no hits. Replace the
+`_not_written(...)` stub of your concept with the function; the runner skips
+stubs.
+
+## Running
+
+```
+.venv/bin/python -m detectors.cues            # loader checks and opt-out list
+.venv/bin/python run_detectors.py             # whole corpus, ~10 s
+.venv/bin/python -m pytest nlp_pipeline/tests/test_detectors.py -q
+```
+
+`run_detectors.py` writes `reports/generated/detectors/pattern_counts.csv` (one
+row per pattern with its corpus hit count; dead patterns show 0),
+`comment_concepts.csv` and `summary.json`. Read your dead patterns: a pattern
+that never fires is either wrong or not how people write.
+
+## What the framework prevents, and what it cannot
+
+From `reports/pipeline_defects.md`:
+
+| Old defect | Now |
+|---|---|
+| Patterns matched inside words (§7, §9: "true art" in "true artist", `likes?` on "like") | Prevented: one boundary wrapper on every pattern |
+| "Optional" suffixes still demanded trailing whitespace (§8) | Prevented in the common case: no trailing-space idiom is needed when the boundary is implicit |
+| Invalid regexes dropped silently, `(?-i)` documented but invalid (§20) | Prevented: load fails, naming the entry; inline flags rejected |
+| 119 of 178 patterns never matched and nobody noticed (§10) | Made loud: per-pattern corpus counts, zeros included |
+| Handle fragments and zero-width characters left in the text (§12, §13) | Prevented: handle cut using thread authors; format characters removed |
+| Curly apostrophes defeated patterns (§16) | Prevented: apostrophes unified |
+| English only (§2) | Each language has its own list, and Korean is normalised safely |
+| Comment-wide negation, literal negation strings (§5, §18) | Replaced by clause-scoped negation; the lexicons are still yours to extend |
+
+What it cannot do for you:
+
+- **Meaning.** A cue word that fits a concept but means something else
+  ("mid 00s", "crying" meaning laughing) is caught only if you write the
+  exclusion. Run your patterns and read the hits.
+- **Target.** Whether "generic" is about this song or about a commenter, a city
+  or a film is judgement. The frames and second-person helpers are aids, with
+  seed lists only; most target errors in the old rules (§6) had no frame word.
+- **Negation beyond the window.** "It's not the typical cookie-cutter pop" is
+  caught (the negator is three tokens before the hit); "not exactly what I'd call cookie-cutter"
+  is not. Concessions and irony are not modelled.
+- **Spam and templates** (§1) are counted as what they say; repetition is
+  measured separately (concept 2).
+- **Language of the comment** is not detected: a pattern runs on every comment,
+  and Spanish and Portuguese share words. The hit's language is the language
+  the pattern is filed under.

@@ -22,3 +22,6 @@ venv/
 # Rebuilt analysis artifacts
 reports/generated/
 .ruff_cache/
+
+# Pattern writers' workspace (rebuilt by make_detector_workspace.py)
+detector_workspace/

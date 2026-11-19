@@ -1,0 +1,41 @@
+# Korean context lexicon, used by detectors/context.py. SEED LISTS: extend them.
+# Korean negation follows the stem, so it has its own keys. Hangul entries match
+# as substrings; frames govern the text BEFORE the trigger (…와 달리, …라는 사람).
+
+# 안 / 못 directly before a predicate: as their own token, or glued to its front.
+negators_before:
+  - "안"
+  - "못"
+
+# Searched from the start of the hit's token through the next two tokens.
+negators_after:
+  - "지 ?않"
+  - "지 ?못"
+  - "지 ?마"
+  - "지 ?말"
+
+clause_breaks:
+  - "근데"
+  - "그래도"
+  - "하지만"
+
+idioms:
+  - "안 울 수가? 없"
+  - "못 참"
+
+exemption:
+  - "[와과] 달리"
+  - "랑 달리"
+  - "[와과] 다르게"
+
+attribution:
+  - "[라다]는 사람"
+  - "라고 하는 사람"
+
+# Matched at the start of a token (so 너무 "very" is not 너).
+second_person:
+  - "너는"
+  - "너가"
+  - "니가"
+  - "넌"
+  - "당신"
