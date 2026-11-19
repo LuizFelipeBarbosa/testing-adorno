@@ -13,10 +13,15 @@ three stages run at different times as rater labels arrive:
     After pass B: critical parents (NEG or MIXED in both passes), two matched
     controls per critical parent, and every stored reply under them become the
     Task R batches for passes A and B (``replies_frame.csv``).
+``replies --third-pass-batches``
+    After reply passes A and B: the reply items on which they disagree, with
+    thread context, become optional pass C batches (``replies_c_frame.csv``).
+    This step was added after the two-pass result had been seen.
 ``analyze``
     Validates the labels, measures agreement, applies rule 4a of
     docs/decision_rules.md as clarified in docs/decision_rules_addendum.md four
-    ways, and writes ``reports/census_results.json``.
+    ways, and writes ``reports/census_results.json``. With pass C labels, every
+    reply-stage result is reported a second time, next to the two-pass one.
 
 Everything is deterministic given the corpus, the labels and the seed. Rule 4a
 itself (its verdict function and the "unresolved counted both ways" envelope)
@@ -44,6 +49,7 @@ from annotation_data import (
     STANCE_CODES,
     UNRESOLVED,
     PassLabels,
+    _MISSING,
 )
 from estimates import (
     _FALSE,
@@ -75,6 +81,12 @@ RANDOM_SECOND_PASS = 350
 CONTROLS_PER_CRITICAL = 2
 STRICT_FORMS = ("COPY", "INDUSTRY")
 LARGEST_THREADS_SHARE = 0.05
+THIRD_PASS_ITEM_LIMIT = 600
+THIRD_PASS_SHORT_THREAD = 20
+THIRD_PASS_NOTE = (
+    "Third pass added after the two-pass result was computed; the two-pass result under "
+    "reply_stage is the pre-specified one."
+)
 
 ADDRESSEE_CODES = ("PARENT", "REPLIER", "ARTIST", "NOBODY")
 SIDE_CODES = ("DEFENDS", "CRITICIZES", "NEITHER")
@@ -157,6 +169,7 @@ def _parse_args(argv: list[str] | None) -> argparse.Namespace:
     replies.add_argument("--second-pass-batches", action="store_true")
     replies.add_argument("--reply-batches", action="store_true")
     replies.add_argument("--max-replies-per-thread", type=int, default=None)
+    replies.add_argument("--third-pass-batches", action="store_true")
 
     analyze = stages.add_parser("analyze", help="validate labels and apply rule 4a")
     analyze.add_argument("--output", type=Path, default=ROOT / "reports/census_results.json")
@@ -210,17 +223,22 @@ def _parent_frame(records: list[dict], main_sample: set[str], seed: int) -> pd.D
 
 
 def run_replies(args: argparse.Namespace) -> None:
-    if not (args.second_pass_batches or args.reply_batches):
-        raise SystemExit("replies: give --second-pass-batches and/or --reply-batches")
-    parents = _read_csv(args.census_dir / "parents_frame.csv")
-    pass_a = _require_complete(
-        _load_labels(args.census_dir / "labels/parents_a", PARENT_TASK, set(parents.item_id)),
-        "labels/parents_a", set(parents.item_id),
-    )
-    if args.second_pass_batches:
-        build_second_pass(args, parents, pass_a)
-    if args.reply_batches:
-        build_reply_batches(args, parents, pass_a)
+    if not (args.second_pass_batches or args.reply_batches or args.third_pass_batches):
+        raise SystemExit(
+            "replies: give --second-pass-batches, --reply-batches and/or --third-pass-batches"
+        )
+    if args.second_pass_batches or args.reply_batches:
+        parents = _read_csv(args.census_dir / "parents_frame.csv")
+        pass_a = _require_complete(
+            _load_labels(args.census_dir / "labels/parents_a", PARENT_TASK, set(parents.item_id)),
+            "labels/parents_a", set(parents.item_id),
+        )
+        if args.second_pass_batches:
+            build_second_pass(args, parents, pass_a)
+        if args.reply_batches:
+            build_reply_batches(args, parents, pass_a)
+    if args.third_pass_batches:
+        build_third_pass(args)
 
 
 def build_second_pass(args: argparse.Namespace, parents: pd.DataFrame, pass_a: dict) -> None:
@@ -454,6 +472,87 @@ def _reply_selection_summary(
     }
 
 
+def build_third_pass(args: argparse.Namespace) -> None:
+    """Reply items disputed between passes A and B, with thread context, as pass C batches.
+
+    Nothing in the batches marks which items are disputed: the rater codes every
+    item, and ``analyze`` uses pass C only where A and B disagree.
+    """
+    frame = _read_csv(args.census_dir / "replies_frame.csv")
+    expected = set(frame.item_id)
+    pass_a, pass_b = (
+        _require_complete(_load_labels(args.census_dir / "labels" / name, REPLY_TASK, expected),
+                          f"labels/{name}", expected)
+        for name in ("replies_a", "replies_b")
+    )
+    disputed = {i for i in expected if _disputed(pass_a[i], pass_b[i])}
+    selected, rule, totals = _third_pass_items(frame, disputed)
+    selected = selected.assign(disputed=selected.item_id.isin(disputed))
+    selected[["item_id", "thread_id", "disputed"]].to_csv(
+        args.census_dir / "replies_c_frame.csv", index=False, lineterminator="\n"
+    )
+
+    by_cid = {record["cid"]: record for record in _load_corpus(args.dataset)}
+    threads = [
+        [_reply_rater_record(by_cid, row) for row in group.itertuples()]
+        for _, group in selected.groupby("thread_id", sort=True)
+    ]
+    order = _rng(args.seed, "replies_c.order").permutation(len(threads))
+    batches = _pack_threads([threads[k] for k in order], REPLY_BATCH_TARGET)
+    _write_batches(args.census_dir / "batches/replies_c", batches)
+
+    summary = {
+        "note": "Third pass added after the two-pass result was computed.",
+        "seed": args.seed,
+        "disputed_items": len(disputed),
+        "threads_with_disputed_items": len(threads),
+        "candidate_totals": totals,
+        "item_limit": THIRD_PASS_ITEM_LIMIT,
+        "short_thread_limit": THIRD_PASS_SHORT_THREAD,
+        "inclusion_rule": rule,
+        "third_pass_items": len(selected),
+        "batches": len(batches),
+        "batch_sizes": [len(batch) for batch in batches],
+    }
+    if len(selected) > THIRD_PASS_ITEM_LIMIT:
+        summary["warning"] = "both inclusion rules exceed the item limit; the smaller was used"
+    _write_json(args.census_dir / "replies_c_selection.json", summary)
+    print(json.dumps(summary, indent=2))
+
+
+def _disputed(first: dict, second: dict) -> bool:
+    return any(first[name] != second[name] for name in REPLY_FIELDS)
+
+
+def _third_pass_items(
+    frame: pd.DataFrame, disputed: set[str]
+) -> tuple[pd.DataFrame, str, dict]:
+    """Rows for pass C, the rule that chose them, and the totals under both rules.
+
+    Whole threads that contain a disputed item, if that stays within
+    THIRD_PASS_ITEM_LIMIT. Otherwise, per thread: in a thread of at most
+    THIRD_PASS_SHORT_THREAD replies, every reply up to its last disputed one;
+    in a longer thread, only the disputed replies. Stored order throughout.
+    """
+    threads = [thread for _, thread in frame.groupby("thread_id", sort=True)
+               if thread.item_id.isin(disputed).any()]
+    if not threads:
+        return frame.iloc[:0], "whole_threads", {"whole_threads": 0, "preceding_context": 0}
+    whole = pd.concat(threads)
+    context = pd.concat([_preceding_context(thread, disputed) for thread in threads])
+    totals = {"whole_threads": len(whole), "preceding_context": len(context)}
+    if len(whole) <= THIRD_PASS_ITEM_LIMIT:
+        return whole, "whole_threads", totals
+    return context, "preceding_context", totals
+
+
+def _preceding_context(thread: pd.DataFrame, disputed: set[str]) -> pd.DataFrame:
+    is_disputed = thread.item_id.isin(disputed).to_numpy()
+    if len(thread) <= THIRD_PASS_SHORT_THREAD:
+        return thread.iloc[: np.flatnonzero(is_disputed)[-1] + 1]
+    return thread[is_disputed]
+
+
 # --- Stage: analyze ----------------------------------------------------------
 
 
@@ -463,23 +562,29 @@ def run_analyze(args: argparse.Namespace) -> None:
     parents = _read_csv_if_present(census / "parents_frame.csv")
     second = _read_csv_if_present(census / "parents_b_frame.csv")
     replies = _read_csv_if_present(census / "replies_frame.csv")
+    third = _read_csv_if_present(census / "replies_c_frame.csv")
     labels = {
         "parents_a": _load_labels_if_frame(census, "parents_a", PARENT_TASK, parents),
         "parents_b": _load_labels_if_frame(census, "parents_b", PARENT_TASK, second),
         "replies_a": _load_labels_if_frame(census, "replies_a", REPLY_TASK, replies),
         "replies_b": _load_labels_if_frame(census, "replies_b", REPLY_TASK, replies),
+        "replies_c": _load_labels_if_frame(census, "replies_c", REPLY_TASK, third),
     }
     violations = [v for passed in labels.values() if passed for v in passed.violations]
     if violations and not args.allow_invalid:
         print("\n".join(violations[:50]), file=sys.stderr)
         raise SystemExit(f"{len(violations)} label violations; fix them or pass --allow-invalid")
 
-    frames = {"parents_frame": parents, "parents_b_frame": second, "replies_frame": replies}
+    frames = {"parents_frame": parents, "parents_b_frame": second, "replies_frame": replies,
+              "replies_c_frame": third}
     report = {
         "meta": _meta(args, frames, labels),
         "validation": {"violations": len(violations), "messages": violations},
         "parent_stage": _parent_stage(parents, second, labels, args.seed, args.bootstrap),
         "reply_stage": _reply_stage(replies, parents, labels, args.seed, args.bootstrap),
+        "reply_stage_with_third_pass": _reply_stage_with_third_pass(
+            replies, parents, labels, args.seed, args.bootstrap
+        ),
     }
     args.output.parent.mkdir(parents=True, exist_ok=True)
     _write_json(args.output, report)
@@ -571,8 +676,8 @@ def _reply_stage(
             labels_replies_b=pass_b)}
     a, b = pass_a.records, pass_b.records
     both = sorted(set(a) & set(b))
-    items = _reply_items(replies, parents, a, b)
-    groups = _analysis_groups(items)
+    codes = {i: _consensus_codes(a.get(i), b.get(i)) for i in replies.item_id}
+    items = _reply_items(replies, parents, codes)
     return {
         "available": True,
         "reply_items": len(items),
@@ -583,6 +688,56 @@ def _reply_stage(
                    "unresolved": sum(item[name] is UNRESOLVED for item in items)}
             for name in REPLY_FIELDS
         },
+        **_reply_results(items, seed, replicates),
+    }
+
+
+def _reply_stage_with_third_pass(
+    replies: pd.DataFrame | None, parents: pd.DataFrame | None, labels: dict,
+    seed: int, replicates: int,
+) -> dict:
+    """Every reply-stage result again, with pass C resolving A-B disagreements (an addition)."""
+    pass_a, pass_b, pass_c = labels["replies_a"], labels["replies_b"], labels["replies_c"]
+    if any(part is None for part in (replies, parents, pass_a, pass_b, pass_c)):
+        return {"note": THIRD_PASS_NOTE, "available": False, "missing": _missing(
+            replies_frame=replies, parents_frame=parents, labels_replies_a=pass_a,
+            labels_replies_b=pass_b, labels_replies_c=pass_c)}
+    a, b, c = pass_a.records, pass_b.records, pass_c.records
+    both = sorted(set(a) & set(b))
+    two_pass = {i: _consensus_codes(a.get(i), b.get(i)) for i in replies.item_id}
+    codes = {i: _consensus_codes(a.get(i), b.get(i), c.get(i)) for i in replies.item_id}
+    items = _reply_items(replies, parents, codes)
+    disputed = {i for i in replies.item_id
+                if any(value is UNRESOLVED for value in two_pass[i].values())}
+    return {
+        "note": THIRD_PASS_NOTE,
+        "available": True,
+        "reply_items": len(items),
+        "doubly_coded": len(both),
+        "third_pass": {
+            "disputed_items": len(disputed),
+            "disputed_items_coded_in_c": len(disputed & set(c)),
+            "context_items_coded_in_c": len(set(c) - disputed),
+        },
+        "agreement": _reply_agreement([(a[i], b[i]) for i in both], seed, replicates),
+        "consensus": {
+            name: {
+                "agreed": sum(two_pass[i][name] is not UNRESOLVED for i in codes),
+                "resolved_by_third_pass": sum(two_pass[i][name] is UNRESOLVED
+                                              and codes[i][name] is not UNRESOLVED
+                                              for i in codes),
+                "unresolved": sum(codes[i][name] is UNRESOLVED for i in codes),
+            }
+            for name in REPLY_FIELDS
+        },
+        **_reply_results(items, seed, replicates),
+    }
+
+
+def _reply_results(items: list[dict], seed: int, replicates: int) -> dict:
+    """Rule 4a four ways and the descriptive tables, from consensus-coded reply items."""
+    groups = _analysis_groups(items)
+    return {
         "rule_4a": {
             "interval_note": INTERVAL_NOTE,
             "agreement_gate": "not applied: no human codes on census items "
@@ -594,7 +749,7 @@ def _reply_stage(
     }
 
 
-def _reply_items(replies: pd.DataFrame, parents: pd.DataFrame, a: dict, b: dict) -> list[dict]:
+def _reply_items(replies: pd.DataFrame, parents: pd.DataFrame, codes: dict) -> list[dict]:
     """One dict per reply item: its thread, role, parent flags and consensus codes."""
     in_main = dict(zip(parents.item_id, parents.in_main_sample))
     thread_items = replies.groupby("thread_id").item_id.transform("size")
@@ -602,17 +757,25 @@ def _reply_items(replies: pd.DataFrame, parents: pd.DataFrame, a: dict, b: dict)
         {"item_id": row.item_id, "thread_id": row.thread_id, "role": row.role,
          "parent_item_id": row.parent_item_id, "matched_to": row.matched_to,
          "in_main_sample": bool(in_main[row.parent_item_id]), "thread_items": int(size),
-         "is_reply": True, **_consensus_codes(a.get(row.item_id), b.get(row.item_id))}
+         "is_reply": True, **codes[row.item_id]}
         for row, size in zip(replies.itertuples(), thread_items)
     ]
 
 
-def _consensus_codes(first: dict | None, second: dict | None) -> dict:
-    """Both passes agree -> that value; otherwise (or a pass missing) UNRESOLVED."""
-    if first is None or second is None:
-        return {name: UNRESOLVED for name in REPLY_FIELDS}
-    return {name: first[name] if first[name] == second[name] else UNRESOLVED
-            for name in REPLY_FIELDS}
+def _consensus_codes(first: dict | None, second: dict | None, third: dict | None = None) -> dict:
+    """Per field: A = B gives that value; otherwise a pass C value that agrees with A or B;
+    otherwise UNRESOLVED. A pass missing for the item never agrees with anything."""
+    codes = {}
+    for name in REPLY_FIELDS:
+        a, b, c = (_MISSING if labels is None else labels[name]
+                   for labels in (first, second, third))
+        if a is not _MISSING and a == b:
+            codes[name] = a
+        elif c is not _MISSING and (c == a or c == b):
+            codes[name] = c
+        else:
+            codes[name] = UNRESOLVED
+    return codes
 
 
 def _analysis_groups(items: list[dict]) -> dict[str, tuple[list, list]]:
@@ -789,13 +952,15 @@ def _side_by_attacks(items: list[dict]) -> dict:
 
 
 def _headline(report: dict) -> dict:
-    replies = report["reply_stage"]
-    rule = replies.get("rule_4a", {})
+    def verdicts(stage: dict) -> dict:
+        return {name: entry["verdict"] for name, entry in stage.get("rule_4a", {}).items()
+                if isinstance(entry, dict) and "verdict" in entry}
+
     return {
         "inputs_present": report["meta"]["inputs_present"],
         "violations": report["validation"]["violations"],
-        "verdicts": {name: entry["verdict"] for name, entry in rule.items()
-                     if isinstance(entry, dict) and "verdict" in entry},
+        "verdicts": verdicts(report["reply_stage"]),
+        "verdicts_with_third_pass": verdicts(report["reply_stage_with_third_pass"]),
     }
 
 

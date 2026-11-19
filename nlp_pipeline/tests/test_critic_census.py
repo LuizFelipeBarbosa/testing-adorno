@@ -447,9 +447,131 @@ def test_reruns_are_byte_identical(tmp_path):
     for run in ("first", "second"):
         root = tmp_path / run
         frames = _build(root)
-        _with_reply_labels(root, frames)
+        disputed = _thread_with(frames["replies"], 5).item_id.iloc[1]
+        _with_reply_labels(root, frames, {disputed: {"side": "CRITICIZES"}})
+        _run(root, "replies", "--third-pass-batches")
+        _write_third_pass_labels(root, frames)
         _analyze(root)
         outputs.append({path.relative_to(root): path.read_bytes()
                         for path in sorted(root.rglob("*")) if path.is_file()})
     assert outputs[0].keys() == outputs[1].keys()
     assert outputs[0] == outputs[1]
+
+
+# --- Optional third pass on replies --------------------------------------------------
+
+
+def _thread_with(replies: pd.DataFrame, min_items: int, max_items: int = 99) -> pd.DataFrame:
+    """The first thread (by thread_id) whose item count is in the given range."""
+    for _, thread in replies.groupby("thread_id", sort=True):
+        if min_items <= len(thread) <= max_items:
+            return thread
+    raise AssertionError(f"no thread with {min_items}-{max_items} items")
+
+
+def _write_third_pass_labels(root, frames, overrides=None) -> None:
+    """Pass C codes every selected item as pass A did, except ``overrides``."""
+    selected = set(pd.read_csv(root / "census/replies_c_frame.csv").item_id)
+    by_rule = [label for label in _reply_labels_by_rule(frames["replies"])
+               if label["item_id"] in selected]
+    overrides = overrides or {}
+    _write_jsonl(root / "census/labels/replies_c/batch_01.jsonl",
+                 [{**label, **overrides.get(label["item_id"], {})} for label in by_rule])
+
+
+def test_third_pass_takes_whole_threads_with_a_disputed_item(tmp_path):
+    frames = _build(tmp_path)
+    replies = frames["replies"]
+    long_thread, short_thread = _thread_with(replies, 5), _thread_with(replies, 2, 3)
+    disputed = {long_thread.item_id.iloc[1], short_thread.item_id.iloc[0]}
+    unsure_only = _thread_with(replies, 1, 1).item_id.iloc[0]
+    _with_reply_labels(tmp_path, frames, {
+        **{item: {"side": "CRITICIZES"} for item in disputed},
+        unsure_only: {"unsure": True},  # not a coded field: no dispute
+    })
+    _run(tmp_path, "replies", "--third-pass-batches")
+
+    selected = pd.read_csv(tmp_path / "census/replies_c_frame.csv")
+    expected = list(long_thread.item_id) + list(short_thread.item_id)
+    assert sorted(selected.item_id) == sorted(expected)
+    assert set(selected[selected.disputed].item_id) == disputed
+    summary = json.loads((tmp_path / "census/replies_c_selection.json").read_text())
+    assert summary["inclusion_rule"] == "whole_threads"
+    assert summary["disputed_items"] == 2 and summary["third_pass_items"] == len(expected)
+
+    batches = _batches(tmp_path / "census/batches/replies_c")
+    assert summary["batch_sizes"] == [len(batch) for batch in batches]
+    records = [record for batch in batches for record in batch]
+    assert all(list(record) == list(critic_census.REPLY_RATER_KEYS) for record in records)
+    for thread in (long_thread, short_thread):
+        in_batches = [(k, r["item_id"]) for k, batch in enumerate(batches) for r in batch
+                      if r["thread_id"] == thread.thread_id.iloc[0]]
+        assert len({k for k, _ in in_batches}) == 1  # never split
+        assert [item for _, item in in_batches] == list(thread.item_id)  # stored order
+
+
+def test_third_pass_falls_back_to_preceding_context_above_the_limit(tmp_path, monkeypatch):
+    monkeypatch.setattr(critic_census, "THIRD_PASS_ITEM_LIMIT", 3)
+    monkeypatch.setattr(critic_census, "THIRD_PASS_SHORT_THREAD", 4)
+    frames = _build(tmp_path)
+    replies = frames["replies"]
+    long_thread, short_thread = _thread_with(replies, 5), _thread_with(replies, 3, 4)
+    long_disputed = [long_thread.item_id.iloc[1], long_thread.item_id.iloc[3]]
+    short_disputed = short_thread.item_id.iloc[1]
+    _with_reply_labels(tmp_path, frames, {
+        item: {"relation": "OTHER"} for item in [*long_disputed, short_disputed]
+    })
+    _run(tmp_path, "replies", "--third-pass-batches")
+
+    selected = pd.read_csv(tmp_path / "census/replies_c_frame.csv")
+    by_thread = selected.groupby("thread_id").item_id.apply(list)
+    assert by_thread[long_thread.thread_id.iloc[0]] == long_disputed  # long: disputed only
+    assert by_thread[short_thread.thread_id.iloc[0]] == list(short_thread.item_id.iloc[:2])
+    summary = json.loads((tmp_path / "census/replies_c_selection.json").read_text())
+    assert summary["inclusion_rule"] == "preceding_context"
+    assert summary["candidate_totals"] == {
+        "whole_threads": len(long_thread) + len(short_thread), "preceding_context": 4}
+    assert summary["warning"]  # 4 items still exceed the patched limit of 3
+
+
+def test_consensus_with_a_third_pass():
+    a = _reply_label("T1", relation="DISMISS", side="DEFENDS", stance="POS")
+    b = _reply_label("T1", relation="COUNTER", side="NEITHER", stance="POS")
+    c = _reply_label("T1", relation="COUNTER", side="CRITICIZES", stance="NONE")
+    codes = critic_census._consensus_codes(a, b, c)
+    assert codes["relation"] == "COUNTER"  # C sides with B
+    assert codes["side"] is UNRESOLVED  # C agrees with neither
+    assert codes["stance"] == "POS"  # A = B; C is not consulted
+    assert critic_census._consensus_codes(a, b)["relation"] is UNRESOLVED
+    assert critic_census._consensus_codes(a, None, a)["relation"] == "DISMISS"
+
+
+def test_analyze_reports_the_third_pass_alongside_the_unchanged_two_pass_result(tmp_path):
+    frames = _build(tmp_path)
+    replies = frames["replies"]
+    critical = replies[replies.role.isin(critic_census.CRITICAL_ROLES)]
+    first_reply = critical[critical.position_in_thread == 1].item_id.iloc[0]  # A: DISMISS
+    other = critical[critical.position_in_thread == 1].item_id.iloc[1]
+    _with_reply_labels(tmp_path, frames, {first_reply: {"relation": "OTHER"},
+                                          other: {"side": "CRITICIZES"}})
+    without_c = _analyze(tmp_path)
+    assert without_c["reply_stage_with_third_pass"]["available"] is False
+
+    _run(tmp_path, "replies", "--third-pass-batches")
+    _write_third_pass_labels(tmp_path, frames, {other: {"side": "NEITHER"}})
+    report = _analyze(tmp_path)
+    assert json.dumps(report["reply_stage"]) == json.dumps(without_c["reply_stage"])
+
+    third = report["reply_stage_with_third_pass"]
+    assert third["note"] == critic_census.THIRD_PASS_NOTE
+    assert third["third_pass"]["disputed_items"] == 2
+    assert third["consensus"]["relation"] == {
+        "agreed": len(replies) - 1, "resolved_by_third_pass": 1, "unresolved": 0}
+    assert third["consensus"]["side"]["unresolved"] == 1  # C sided with neither pass
+    size = critical.groupby("thread_id").size()
+    dismiss = third["rule_4a"]["all_critical"]["estimates"]["dismiss_or_both"]
+    for scenario in ("unresolved_as_false", "unresolved_as_true"):
+        assert dismiss[scenario]["numerator"] == len(size)
+        assert dismiss[scenario]["denominator"] == len(size) + int((size >= 2).sum())
+    two_pass = report["reply_stage"]["rule_4a"]["all_critical"]["estimates"]["dismiss_or_both"]
+    assert two_pass["uncertain_items"] == 1 and dismiss["uncertain_items"] == 0

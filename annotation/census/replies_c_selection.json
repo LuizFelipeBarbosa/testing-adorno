@@ -1,0 +1,20 @@
+{
+  "note": "Third pass added after the two-pass result was computed.",
+  "seed": 20261118,
+  "disputed_items": 386,
+  "threads_with_disputed_items": 145,
+  "candidate_totals": {
+    "whole_threads": 1067,
+    "preceding_context": 437
+  },
+  "item_limit": 600,
+  "short_thread_limit": 20,
+  "inclusion_rule": "preceding_context",
+  "third_pass_items": 437,
+  "batches": 3,
+  "batch_sizes": [
+    149,
+    150,
+    138
+  ]
+}
