@@ -1,0 +1,114 @@
+# Rule that defines the Portuguese frame of the language supplement
+# (see supplement_sampling.py).
+#
+# The frame is a sampling frame, not a language label: it only has to be a
+# clearly written, mostly-Portuguese set of comments from which a random draw
+# is taken. Raters record each drawn comment's language, so the frame's purity
+# is measured afterwards. No language-detection library is used.
+#
+# Rule (implemented in supplement_sampling.py):
+#   - Only non-trivial comments are eligible (at least one letter after URLs
+#     and @mentions are removed) that are in neither the main sample nor the
+#     pilot.
+#   - The comment's dominant script group, as computed by sampling.py, must be
+#     Latin.
+#   - Tokens: after removing URLs and @mentions, the text is NFKC-normalised
+#     and case-folded and split into maximal runs of letters and combining
+#     marks (so apostrophes, digits, punctuation and emoji separate tokens).
+#   - A comment is in the frame if it contains at least one `strong` token, or
+#     at least two distinct `supporting` tokens.
+#   - Tokens match exactly. Accented and unaccented spellings are listed
+#     separately on purpose; there is no accent folding, so e.g. "musica" or
+#     "esta" never match anything here.
+#
+# How the lists were built: every candidate was counted on the Latin-script,
+# non-trivial corpus rows outside the main sample and pilot, together with the
+# share of its hits that also contained a Spanish-only word (el, los, muy,
+# pero, gracias, y, yo, ...) or an English function word (the, and, is, ...).
+# Candidates whose hits mostly carried Spanish or English words were dropped;
+# candidates that are good evidence only in combination were made
+# `supporting`.
+#
+# Dropped as shared with Spanish (or English) or firing mostly on it:
+#   que, de, no, do, da, dos, das, na, nos, mas, q, pq, tb, porque, nunca,
+#   gente, voz, aqui, amo, anos, música/musica, linda, lindo, sempre, esta,
+#   este, kkk (also an English acronym), tbm (used in Spanish too).
+
+strong:
+  # Each of these is close to unambiguous Portuguese on its own.
+  - não
+  - nao
+  - você
+  - voce
+  - vc
+  - vcs
+  - também
+  - tambem
+  - obrigado
+  - obrigada
+  - ouvindo
+  - escutando
+  - alguém
+  - alguem
+  - muito
+  - muita
+  - isso
+  - essa
+  - melhor
+  - uma
+  - são
+  - pra
+  - já
+  - só
+  - até
+  - quem
+  - coração
+  - demais
+
+supporting:
+  # Portuguese words that are short, also English or Spanish strings in some
+  # uses (um, em, com, ao, eu), or that a Spanish or English commenter may
+  # quote (brasil, saudade), so they count only in pairs.
+  - eu
+  - é
+  - ele
+  - ela
+  - dele
+  - dela
+  - esse
+  - mais
+  - tem
+  - têm
+  - fez
+  - faz
+  - foi
+  - vai
+  - vou
+  - sou
+  - estou
+  - meu
+  - minha
+  - um
+  - em
+  - com
+  - ao
+  - agora
+  - hoje
+  - brasil
+  - amei
+  - perfeita
+  - perfeito
+  - maravilhosa
+  - maravilhoso
+  - tá
+  - tô
+  - né
+  - saudade
+  - saudades
+
+summary: >-
+  Latin-script comment containing at least one strong Portuguese token, or at
+  least two distinct supporting Portuguese tokens, from the lists in
+  annotation/supplement/portuguese_frame_rule.yaml (exact match on
+  NFKC-normalised, case-folded runs of letters and combining marks, after
+  removing URLs and @mentions).

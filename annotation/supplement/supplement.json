@@ -1,0 +1,84 @@
+{
+  "seed": 20261121,
+  "seed_streams": {
+    "draw_pt": 0,
+    "draw_ko": 1,
+    "halves": 2,
+    "item_ids": 3,
+    "pass_a": 4,
+    "pass_b": 5
+  },
+  "dataset": {
+    "file": "comments_merged.json",
+    "sha256": "5791c24f8f7c0d99fb15777f1aceb4275f0f4b23e6104bea954ab73a90aeb2bf"
+  },
+  "excluded_keys": {
+    "main_sample": {
+      "file": "sample_frame.csv",
+      "sha256": "a2d3a223753a4dad8885d71412af92b78e2038aa5eb42567d9ac04ad44439964"
+    },
+    "pilot": {
+      "file": "pilot_frame.csv",
+      "sha256": "09cc9c59c42e5cbd206a5dd8633c22f14efd01d76d9f5a9c0f262ef15414f438"
+    }
+  },
+  "frame_rules": {
+    "common": "Both frames contain only non-trivial comments (at least one letter after removing URLs and @mentions) that are in neither annotation/sample_frame.csv nor annotation/pilot/pilot_frame.csv.",
+    "pt": "Latin-script comment containing at least one strong Portuguese token, or at least two distinct supporting Portuguese tokens, from the lists in annotation/supplement/portuguese_frame_rule.yaml (exact match on NFKC-normalised, case-folded runs of letters and combining marks, after removing URLs and @mentions).",
+    "ko": "Comment whose dominant script group (the script holding the most letters, as computed by sampling.py after removing URLs and @mentions) is Hangul.",
+    "portuguese_rule_file": {
+      "file": "portuguese_frame_rule.yaml",
+      "sha256": "f03f6e291132225a73e41518936b364f2121cd656786bfb872a12817f3517ce9"
+    }
+  },
+  "frames": {
+    "pt": {
+      "top": 190,
+      "reply": 329,
+      "total": 519
+    },
+    "ko": {
+      "top": 120,
+      "reply": 1038,
+      "total": 1158
+    }
+  },
+  "draws": {
+    "pt": {
+      "top": {
+        "allocated": 150,
+        "drawn": 150,
+        "development": 75,
+        "held_out": 75
+      },
+      "reply": {
+        "allocated": 150,
+        "drawn": 150,
+        "development": 75,
+        "held_out": 75
+      }
+    },
+    "ko": {
+      "top": {
+        "allocated": 120,
+        "drawn": 120,
+        "development": 60,
+        "held_out": 60
+      },
+      "reply": {
+        "allocated": 180,
+        "drawn": 180,
+        "development": 90,
+        "held_out": 90
+      }
+    }
+  },
+  "allocation_rule": "300 per language (or the whole frame): half top-level and half replies; a level with fewer rows than its half is taken whole and the other level fills the remainder; systematic selection with a seeded random start after sorting by song title then cid",
+  "halving_rule": "each language x level cell shuffled with a seeded generator and split in half; an odd cell's extra item goes to either half by a seeded coin",
+  "supplement_size": 600,
+  "batches": {
+    "batch_size": 100,
+    "pass_a": 6,
+    "pass_b": 6
+  }
+}
