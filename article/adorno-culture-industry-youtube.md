@@ -9,7 +9,7 @@ author: "Luiz Felipe Barbosa"
 
 In 1941 Theodor Adorno described how people listen to hit songs. I wanted to know how much of that shows up in what people write under hits today, so I took 84,816 comments posted under the YouTube videos of 15 hit songs of 2025, defined each of his claims about listeners from his own sentences, and counted.
 
-The comment sections look a lot like his account. About half of top-level comments praise the song without naming anything in the music, more than a quarter of all comments are roll-calls and fan talk, and about one top-level comment in two hundred says something specific about how the music sounds. A small minority also says what Adorno said: that the song is samey, that the star's image is manufactured, that marketing made the hit. Replies to critics attack the person far more often than replies to other comments, although the test I set in advance did not reach a verdict. My own hypothesis, that conversations turn critical where single comments do not, found argument but no new critique. None of this shows that Adorno was right: his account has room for almost any pattern of comments.
+The comment sections look a lot like his account. About half of top-level comments praise the song without naming anything in the music, more than a quarter of all comments are roll-calls and fan talk, and about one top-level comment in two hundred says something specific about how the music sounds. A small minority also says what Adorno said: that the song is samey, that the star's image is manufactured, that marketing made the hit. Replies to critics attack the person far more often than replies to other comments, although the test I set in advance did not reach a verdict. My own hypothesis, that conversations turn critical where single comments do not, found argument but no new critique; where critique does appear, a second commenter adds to it in a minority of exchanges. None of this shows that Adorno was right: his account has room for almost any pattern of comments.
 
 ## What Adorno claims, and what he does not
 
@@ -126,6 +126,24 @@ Emergent threads of any kind are 3.4–4.5% (1.8–8.7%): "indeterminate". Leavi
 
 So the strong form of my idea fails: in this sample, conversations debate but do not build a critique.
 
+## When critique appears, is it built together?
+
+Where critique of the music or the industry appears, a second commenter adds to it in a minority of cases. Most of it is one voice.
+
+I added this second test after reading the first, so it is post hoc. The first test had two gaps. It counted three critiques, sameness, false difference and promotion, while Adorno's target is also the system the music is made in. And it counted only critique that no single comment contains, which leaves out a critique one commenter starts and others extend.
+
+I searched the whole corpus for exchanges likely to hold critique: every thread containing a comment already verified as critical, plus threads matching a broad search for talk about the industry, music as a product, the treatment of artists and listeners' taste. That gave 359 exchanges in 288 threads, with long threads read in stretches around the comments that were found. Two passes coded each exchange for seven critiques: the earlier three, plus music as a commodity, control by a few companies, listeners' dependence, and the treatment of artists, which is not in Adorno's two texts. They also recorded whether a later speaker adds a ground, an example or a further critique. I call a critique built in dialogue when a second speaker supplies part of it. The rule, set before coding: more than half of critical exchanges built in dialogue supports the idea, and fewer than a fifth goes against it.
+
+Critique of the system is present and rare. At least 211 exchanges voice some critique. At least 70 of them, in 64 threads, criticise the system: promotion (24), commodity (20), control (20), dependence (14) and the treatment of artists (6).
+
+Again, no exchange voiced a critique that a single comment in it had not already stated. That held under either pass, including the exchanges found only by the word search.
+
+A second speaker added to the critique in 46 to 55 exchanges. That is 20.6–31.4% of critical exchanges (15.3–37.6%): "indeterminate", and far from a majority. For critique of the system the share is 27.3–46.2% (16.9–56.8%), also "indeterminate". In at least 148 critical exchanges one speaker voices the critique alone. Those who reject it go after the critic in at least 45 exchanges and answer with reasons alone in at least 16.
+
+Joint critique looks like this. Under a comment that begins "The originality in her videos is astounding.", one reply says "You you think she makes the videos by herself? Major Label decides everything.", others name earlier videos it resembles, and another adds the comment on her record label quoted above. Under a comment glad that a singer's mother was on set, one reply says "The industry was, is and will always be the ones running the show." and three more supply cases of other artists.
+
+Two cautions. The search favours single comments: 191 of the critical exchanges were found through a comment already coded critical on its own. The 145 exchanges found only by the word search held few critical ones. And "built in dialogue" means a second person added something, which need not make the critique better.
+
 ## What regex could and could not find
 
 Patterns found one kind of comment reliably: roll-calls. For every other kind they failed.
@@ -166,7 +184,7 @@ The two model passes agree closely: Cohen's κ, a measure of agreement corrected
 2. **The coder is one language model.** Agreement between its passes shows consistency, not correctness, and the patterns were tuned to and scored on its codes. The human check rests on one coder, me, who knows the hypotheses.
 3. **The corpus is a truncated scrape.** Each main video stops between 977 and 1,258 top-level comments, deleted comments are missing, and there is one snapshot. The figures describe these 84,816 comments and nothing wider.
 4. **There is no comparison corpus.** Nothing here can be attributed to popular music rather than to YouTube comment sections in general.
-5. **The definitions came after a first look.** I chose the seventeen definitions and the detector bars after seeing the first round of results. The held-out scoring and the census, conversation and search procedures were fixed before their data were coded.
+5. **The definitions came after a first look.** I chose the seventeen definitions and the detector bars after seeing the first round of results. The held-out scoring and the census, conversation and search procedures were fixed before their data were coded. The second conversation test was added after the first had been read.
 6. **Floors have unknown recall, and "verified" means two model passes agreed.** Some verified comments would fail a strict reading, such as praise of this song that calls other music a money grab, counted as commodity critique.
 7. **The interval method is harsh on rare kinds.** It pushes their upper bounds up. I report verdicts as the rules give them.
 
@@ -174,7 +192,7 @@ The two model passes agree closely: Cohen's κ, a measure of agreement corrected
 
 Under these videos, people use the comment box to praise, to belong and to feel. Almost nobody describes how the music works, and a small minority says what Adorno said about it. That is close to the listeners he described and to the fan mail he read in 1945. His account would also have explained most other patterns, so the match confirms little.
 
-The narrower findings say more. These commenters rarely talk about harmony or form, but they do not talk mainly about melody. Replies to critics attack the person, though my pre-set test could not confirm it. Conversations argue without arriving at critique. Testing Adorno rather than illustrating him would take a comparison corpus and evidence about listening, which comments cannot supply.
+The narrower findings say more. These commenters rarely talk about harmony or form, but they do not talk mainly about melody. Replies to critics attack the person, though my pre-set test could not confirm it. Conversations argue without arriving at critique, and the critique that does appear is mostly one commenter's. Testing Adorno rather than illustrating him would take a comparison corpus and evidence about listening, which comments cannot supply.
 
 ## Appendix: the seventeen definitions
 

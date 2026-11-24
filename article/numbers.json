@@ -1219,6 +1219,181 @@
       "decimals": 1,
       "note": "old critique labels recall",
       "value": 0.048919
+    },
+    {
+      "text": "359",
+      "source": "reports/exchange_results.json",
+      "key": "counts.exchanges",
+      "value": 359,
+      "note": "exchanges read"
+    },
+    {
+      "text": "288",
+      "source": "reports/exchange_results.json",
+      "key": "counts.threads",
+      "value": 288,
+      "note": "threads the exchanges come from"
+    },
+    {
+      "text": "211",
+      "source": "reports/exchange_results.json",
+      "key": "counts.indicators.critical_exchange.exchanges_both_passes",
+      "value": 211,
+      "note": "critical exchanges, both passes"
+    },
+    {
+      "text": "70",
+      "source": "reports/exchange_results.json",
+      "key": "counts.indicators.system_critique.exchanges_both_passes",
+      "value": 70,
+      "note": "system-critique exchanges, both passes"
+    },
+    {
+      "text": "64",
+      "source": "reports/exchange_results.json",
+      "key": "counts.indicators.system_critique.threads_both_passes",
+      "value": 64,
+      "note": "threads with a system critique, both passes"
+    },
+    {
+      "text": "24",
+      "source": "reports/exchange_results.json",
+      "key": "counts.indicators.critique_PROMOTION.exchanges_both_passes",
+      "value": 24,
+      "note": "promotion critique exchanges"
+    },
+    {
+      "text": "14",
+      "source": "reports/exchange_results.json",
+      "key": "counts.indicators.critique_DEPENDENCE.exchanges_both_passes",
+      "value": 14,
+      "note": "dependence critique exchanges"
+    },
+    {
+      "text": "6",
+      "source": "reports/exchange_results.json",
+      "key": "counts.indicators.critique_LABOUR.exchanges_both_passes",
+      "value": 6,
+      "note": "treatment-of-artists critique exchanges"
+    },
+    {
+      "text": "46",
+      "source": "reports/exchange_results.json",
+      "key": "counts.indicators.built_in_dialogue.exchanges_both_passes",
+      "value": 46,
+      "note": "built in dialogue, both passes"
+    },
+    {
+      "text": "55",
+      "source": "reports/exchange_results.json",
+      "key": "counts.indicators.built_in_dialogue.exchanges_either_pass",
+      "value": 55,
+      "note": "built in dialogue, either pass"
+    },
+    {
+      "text": "31.4%",
+      "source": "reports/exchange_results.json",
+      "key": "shares.critical_exchange.built_in_dialogue.unresolved_as_true.estimate",
+      "scale": 100,
+      "decimals": 1,
+      "value": 0.313901,
+      "note": "built in dialogue share, unresolved counted in"
+    },
+    {
+      "text": "15.3",
+      "source": "reports/exchange_results.json",
+      "key": "shares.critical_exchange.built_in_dialogue.interval.lower",
+      "scale": 100,
+      "decimals": 1,
+      "value": 0.152625,
+      "note": "built in dialogue share, lower bound"
+    },
+    {
+      "text": "37.6%",
+      "source": "reports/exchange_results.json",
+      "key": "shares.critical_exchange.built_in_dialogue.interval.upper",
+      "scale": 100,
+      "decimals": 1,
+      "value": 0.375544,
+      "note": "built in dialogue share, upper bound"
+    },
+    {
+      "text": "27.3",
+      "source": "reports/exchange_results.json",
+      "key": "shares.system_critique.built_in_dialogue.unresolved_as_false.estimate",
+      "scale": 100,
+      "decimals": 1,
+      "value": 0.272727,
+      "note": "system critique built in dialogue, unresolved out"
+    },
+    {
+      "text": "46.2%",
+      "source": "reports/exchange_results.json",
+      "key": "shares.system_critique.built_in_dialogue.unresolved_as_true.estimate",
+      "scale": 100,
+      "decimals": 1,
+      "value": 0.461538,
+      "note": "system critique built in dialogue, unresolved in"
+    },
+    {
+      "text": "16.9",
+      "source": "reports/exchange_results.json",
+      "key": "shares.system_critique.built_in_dialogue.interval.lower",
+      "scale": 100,
+      "decimals": 1,
+      "value": 0.169485,
+      "note": "system critique built in dialogue, lower bound"
+    },
+    {
+      "text": "56.8%",
+      "source": "reports/exchange_results.json",
+      "key": "shares.system_critique.built_in_dialogue.interval.upper",
+      "scale": 100,
+      "decimals": 1,
+      "value": 0.567576,
+      "note": "system critique built in dialogue, upper bound"
+    },
+    {
+      "text": "148",
+      "source": "reports/exchange_results.json",
+      "key": "counts.indicators.critics_1.exchanges_both_passes",
+      "value": 148,
+      "note": "critical exchanges with one critic, both passes"
+    },
+    {
+      "text": "16",
+      "source": "reports/exchange_results.json",
+      "key": "counts.indicators.response_REASONS.exchanges_both_passes",
+      "value": 16,
+      "note": "critique answered with reasons alone"
+    },
+    {
+      "text": "191",
+      "source": "reports/exchange_results.json",
+      "key": "by_candidate_group.contains_a_or_c.critical_exchange.exchanges_both_passes",
+      "value": 191,
+      "note": "critical exchanges found through an already-critical comment"
+    },
+    {
+      "text": "145",
+      "source": "reports/exchange_results.json",
+      "key": "by_candidate_group.only_b_or_d.exchanges",
+      "value": 145,
+      "note": "exchanges found only by the word search"
+    },
+    {
+      "text": "45",
+      "source": "reports/exchange_results.json",
+      "keys": [
+        "counts.indicators.response_PERSONAL.exchanges_both_passes",
+        "counts.indicators.response_BOTH.exchanges_both_passes"
+      ],
+      "combine": "sum",
+      "value": [
+        25,
+        20
+      ],
+      "note": "critic attacked (personal, or personal and reasons)"
     }
   ],
   "quotes": [
@@ -1438,6 +1613,21 @@
       "cid": "UgxOL5moRBW5xUXbdYp4AaABAg",
       "text": "This song is underrated, ngl",
       "note": "Sports car, top-level; matched by the old formal-resistance label"
+    },
+    {
+      "cid": "UgyajoPyYJjpDupCi6t4AaABAg",
+      "text": "The originality in her videos is astounding.",
+      "note": "Sports car, top-level; praise that draws the control critique"
+    },
+    {
+      "cid": "UgyajoPyYJjpDupCi6t4AaABAg.AEXahlnU-hQAEkIWzpm2OW",
+      "text": "You you think she makes the videos by herself? Major Label decides everything.",
+      "note": "Sports car, reply; control critique"
+    },
+    {
+      "cid": "Ugwg5_m-PGOJDvGiNEt4AaABAg.AKXXDgXcX6aALKcsUHMunO",
+      "text": "The industry was, is and will always be the ones running the show.",
+      "note": "Sports car, reply; control critique"
     }
   ]
 }

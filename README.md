@@ -29,6 +29,7 @@ docs/                            What is measured and how it is judged:
   decision_rules.md (+ _addendum)  first-round rules and verdict thresholds, fixed before coding
   detector_rules.md (+ _addendum)  how detectors are written, scored, tiered and reported; census rules
   dialogue_rules.md                the conversation hypothesis and its decision rule (tag dialogue-v1)
+  exchange_rules.md                post hoc follow-up: is critique built between speakers? (tag exchanges-v1)
 
 Sample and first-round estimates
   sampling.py                    stratified probability sample, pilot set and rater batches -> annotation/
@@ -53,6 +54,7 @@ Rare concepts, census, conversations
   retrieval_verify.py            "retrieve then verify" counts -> reports/retrieval_results.json
   critic_census.py               threads under critical comments, rule 4a -> reports/census_results.json
   dialogue_threads.py            whole-conversation analysis -> reports/dialogue_results.json
+  critical_exchanges.py          critical-exchanges follow-up -> reports/exchange_results.json
 
 Human checks and documents
   blind_set.py                   the blind sheet and the MUSIC audit sheet -> annotation/human/
@@ -112,6 +114,7 @@ python standardization.py --cluster-labels annotation/cluster_labels.json   # sa
 python estimates.py                  # reports/results.json; reads standardization.json for rule 5c
 python critic_census.py analyze      # reports/census_results.json
 python dialogue_threads.py analyze   # reports/dialogue_results.json
+python critical_exchanges.py analyze # reports/exchange_results.json
 python retrieval_verify.py analyze   # reports/retrieval_results.json, annotation/retrieval/to_confirm.csv
 python evaluate_detectors.py --apply-yardstick-gate   # reports/detector_yardstick_gate.json once the blind sheet is in; writes nothing before
 python detector_estimates.py         # reports/detector_results.json; reads results.json, detector_eval.json and the gate file
@@ -188,6 +191,8 @@ python critic_census.py analyze                          # re-run: reports/censu
 ```bash
 python dialogue_threads.py sample    # one-off: thread sample, pilot and rater batches -> annotation/dialogue/
 python dialogue_threads.py analyze   # re-run: reports/dialogue_results.json
+python critical_exchanges.py frame   # one-off: candidate exchanges, pilot and rater batches -> annotation/exchange/
+python critical_exchanges.py analyze # re-run: reports/exchange_results.json
 ```
 
 **Human sheets.**

@@ -200,6 +200,27 @@ What this cannot show: that the hostility is hatred turned away from "those who 
 
 Neither measure could read "against": their upper bounds, 8.7% and 3.57%, are above the 2% bar. Emergent critique alone has no rule of its own, and even there none in 200 sampled threads gives an upper bound of 2.43% under the interval method (see the limits). The rule is not retuned here.
 
+## Critical exchanges: is critique built between speakers? (post hoc)
+
+**Why it was added.** The conversation analysis counted three critiques (sameness, false difference, promotion) and only critique that no single comment contains. The owner pointed out that Adorno's target is also the system the music is made in, and that a critique one commenter starts and others extend was counted as nothing new. This test (`docs/exchange_rules.md`, `docs/codebook_exchange.md`, tag `exchanges-v1`) was written after the conversation result had been read. Its rules were fixed before any exchange was coded.
+
+**Design.** A search of the whole corpus, then coding of everything found: threads containing a comment both retrieval passes accepted for concepts 12 to 14, threads matching a broad search for talk about the industry, music as a product, the treatment of artists and listeners' taste, critical census parents on the ground of copying or the industry, and conversation-sample threads with a critique. That gave 359 exchanges in 288 threads; long threads were read in windows around the candidate comments. Two passes coded seven critiques (the three above plus commodity, control, dependence and the treatment of artists, which is not in Adorno's two texts) and whether a later speaker adds a ground, an example or a further critique. "Built in dialogue" means a second speaker supplies part of the critique. The reading: a lower bound above one half supports the hypothesis, an upper bound below one fifth goes against it.
+
+| | Exchanges, both passes | Reading |
+|---|---|---|
+| Voicing any critique | 211 | |
+| Voicing a critique of the system | 70, in 64 threads | |
+| of which promotion / commodity / control / dependence / treatment of artists | 24 / 20 / 20 / 14 / 6 | |
+| A critique no single comment states (emergent) | none, in either pass | |
+| Built in dialogue | 46 to 55; 20.6–31.4% of critical exchanges (15.3–37.6%) | Indeterminate |
+| Built in dialogue, critique of the system | 27.3–46.2% (16.9–56.8%) | Indeterminate |
+| One speaker voices the critique alone | 148 | |
+| Rejected by going after the critic / with reasons alone | 45 / 16 | |
+
+**The verdict is "indeterminate" on both measures, and well short of a majority.** No exchange voiced a critique that a single comment had not already stated, including among the 145 exchanges found only by the word search. Where critique appears it is mostly one commenter's; a second speaker adds to it in roughly a fifth to a third of critical exchanges.
+
+**Cautions.** The search favours single comments: 191 of the critical exchanges were found through a comment already coded critical on its own. Recall is unknown, so the counts are floors. Both passes are the same language model and no person has coded any exchange.
+
 ## How far regex got
 
 **Method.** Patterns in English, Spanish, Portuguese and Korean were written on the development half of the sample, which includes all 269 comments the old regex matched. They were scored once, at tag `detectors-v1`, on the 865 held-out comments. The output hash is recorded in `reports/detector_eval_record.json`, and the detectors have not changed since. Portuguese and Korean patterns were also scored on a separate held-out sample of 150 comments per language.
@@ -340,6 +361,7 @@ Each is recorded in the doc named; results that depend on one are marked where t
 8. **Census without a human gate:** the agreement gate cannot be applied, since no census item has human codes.
 9. **No criticism detector:** the one the rules said would be scored against the census was never built; three concept detectors were scored instead, one against an approximate code.
 10. **Retrieval, partial second pass:** the second pass coded the first pass's instances plus a random 300, not every candidate. This was recorded before any search was run. The owner's confirmation of verified instances is not blind, as the rules say.
+11. **Critical-exchanges test, post hoc:** added after the conversation result had been read, with a wider list of critiques and a weaker measure (`docs/exchange_rules.md`). Its rules were fixed before any exchange was coded.
 
 ## Limits, in order of importance
 

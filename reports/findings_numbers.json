@@ -5547,6 +5547,109 @@
       "source": "reports/retrieval_results.json",
       "key": "lower_bounds.11_ambivalence.other_searches_only",
       "value": 74
+    },
+    {
+      "text": "359",
+      "source": "reports/exchange_results.json",
+      "key": "counts.exchanges",
+      "value": 359,
+      "note": "exchanges read"
+    },
+    {
+      "text": "288",
+      "source": "reports/exchange_results.json",
+      "key": "counts.threads",
+      "value": 288,
+      "note": "threads the exchanges come from"
+    },
+    {
+      "text": "46",
+      "source": "reports/exchange_results.json",
+      "key": "counts.indicators.built_in_dialogue.exchanges_both_passes",
+      "value": 46,
+      "note": "built in dialogue, both passes"
+    },
+    {
+      "text": "15.3",
+      "source": "reports/exchange_results.json",
+      "key": "shares.critical_exchange.built_in_dialogue.interval.lower",
+      "scale": 100,
+      "decimals": 1,
+      "value": 0.152625,
+      "note": "built in dialogue share, lower bound"
+    },
+    {
+      "text": "37.6%",
+      "source": "reports/exchange_results.json",
+      "key": "shares.critical_exchange.built_in_dialogue.interval.upper",
+      "scale": 100,
+      "decimals": 1,
+      "value": 0.375544,
+      "note": "built in dialogue share, upper bound"
+    },
+    {
+      "text": "27.3",
+      "source": "reports/exchange_results.json",
+      "key": "shares.system_critique.built_in_dialogue.unresolved_as_false.estimate",
+      "scale": 100,
+      "decimals": 1,
+      "value": 0.272727,
+      "note": "system critique built in dialogue, unresolved out"
+    },
+    {
+      "text": "46.2%",
+      "source": "reports/exchange_results.json",
+      "key": "shares.system_critique.built_in_dialogue.unresolved_as_true.estimate",
+      "scale": 100,
+      "decimals": 1,
+      "value": 0.461538,
+      "note": "system critique built in dialogue, unresolved in"
+    },
+    {
+      "text": "16.9",
+      "source": "reports/exchange_results.json",
+      "key": "shares.system_critique.built_in_dialogue.interval.lower",
+      "scale": 100,
+      "decimals": 1,
+      "value": 0.169485,
+      "note": "system critique built in dialogue, lower bound"
+    },
+    {
+      "text": "56.8%",
+      "source": "reports/exchange_results.json",
+      "key": "shares.system_critique.built_in_dialogue.interval.upper",
+      "scale": 100,
+      "decimals": 1,
+      "value": 0.567576,
+      "note": "system critique built in dialogue, upper bound"
+    },
+    {
+      "text": "148",
+      "source": "reports/exchange_results.json",
+      "key": "counts.indicators.critics_1.exchanges_both_passes",
+      "value": 148,
+      "note": "critical exchanges with one critic, both passes"
+    },
+    {
+      "text": "145",
+      "source": "reports/exchange_results.json",
+      "key": "by_candidate_group.only_b_or_d.exchanges",
+      "value": 145,
+      "note": "exchanges found only by the word search"
+    },
+    {
+      "text": "45",
+      "source": "reports/exchange_results.json",
+      "keys": [
+        "counts.indicators.response_PERSONAL.exchanges_both_passes",
+        "counts.indicators.response_BOTH.exchanges_both_passes"
+      ],
+      "combine": "sum",
+      "value": [
+        25,
+        20
+      ],
+      "note": "critic attacked (personal, or personal and reasons)"
     }
   ],
   "quotes": [
