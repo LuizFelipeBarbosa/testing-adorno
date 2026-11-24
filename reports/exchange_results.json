@@ -1,0 +1,3001 @@
+{
+  "meta": {
+    "analysis_commit": "75f540ee177be103faf5cd113115922814acf053",
+    "analysis_head_tagged": false,
+    "analysis_clean_tree": true,
+    "release_tag": "exchanges-v1",
+    "frame": {
+      "final": true,
+      "release": {
+        "commit": "33c4e3d957c5978ed0c562a482b66afb8a39ca44",
+        "head_tagged": true,
+        "clean_tree": true,
+        "tag": "exchanges-v1",
+        "allow_untagged": false,
+        "final": true
+      },
+      "seed": 20261118,
+      "dataset": {
+        "file": "comments_merged.json",
+        "sha256": "5791c24f8f7c0d99fb15777f1aceb4275f0f4b23e6104bea954ab73a90aeb2bf"
+      },
+      "patterns_sha256": "365e0cad97a816f1cac59857f3e9fd297b483f29e6375929c942f8412f8649ef",
+      "rules_sha256": "d356de41cead49414ee5213c1481707cd647702373371cb0331ecd6effe4be44",
+      "codebook_sha256": "a67edd8729809ea369387771ca26ee6f8395ae329c27d9190d33126ea4b07215"
+    },
+    "seed": 20261118,
+    "bootstrap_replicates": 2000,
+    "bootstrap_unit": "thread (parent_cid)",
+    "dataset_sha256": "5791c24f8f7c0d99fb15777f1aceb4275f0f4b23e6104bea954ab73a90aeb2bf",
+    "dataset_matches_frame": true,
+    "rules_sha256": "d356de41cead49414ee5213c1481707cd647702373371cb0331ecd6effe4be44",
+    "codebook_sha256": "a67edd8729809ea369387771ca26ee6f8395ae329c27d9190d33126ea4b07215",
+    "patterns_sha256": "365e0cad97a816f1cac59857f3e9fd297b483f29e6375929c942f8412f8649ef",
+    "hashes_match_frame": {
+      "rules_sha256": true,
+      "codebook_sha256": true,
+      "patterns_sha256": true
+    },
+    "exchanges_in_frame": 359,
+    "labels_read": {
+      "pass_a": {
+        "files": 41,
+        "records_read": 359,
+        "valid_records": 359
+      },
+      "pass_b": {
+        "files": 41,
+        "records_read": 359,
+        "valid_records": 359
+      }
+    },
+    "interpretations": [
+      "Only exchanges validly coded in both passes are analysed; exchanges missing from a pass are listed under validation.missing and left out (labels incomplete), not counted both ways.",
+      "Counts: an indicator is computed on each pass's own record; 'both passes' counts exchanges where it holds in both, 'either pass' where it holds in at least one.",
+      "Shares: consensus is per field, critique and single_critique code by code. A field the passes code differently is unresolved; for each share each exchange takes, over the two rater values of each unresolved field the share reads, the state that makes the share smallest (unresolved_as_false) or largest (unresolved_as_true). Being outside the denominator is one of the states, as in dialogue_threads.py. Combinations the codebook's consistency rules forbid are not considered. The interval is the envelope of the two scenarios, and the reading is taken from it.",
+      "Because consensus is per field, a share's per-field bounds can be wider than the per-pass counts (e.g. two raters who both call an exchange critical, on different codes).",
+      "Intervals: 2.5 and 97.5 percentiles of a bootstrap that resamples threads (parent_cid) with replacement; the exchanges found are a search, not a probability sample, so the interval describes variation between threads among the exchanges found.",
+      "LABOUR alone: critique contains LABOUR (docs/exchange_rules.md reports it on its own because it is not a claim of Adorno's two texts).",
+      "Repeated only: development REPEATED. Exchange shape (PARALLEL, RESPONSIVE, SUSTAINED) is counted among critical exchanges.",
+      "By candidate group: an exchange is in 'contains (a) or (c)' when a group (a) or (c) candidate is shown in it, otherwise in 'only (b) or (d)'.",
+      "Agreement is unweighted over exchanges coded in both passes; 'unsure' is reported, not used."
+    ]
+  },
+  "validation": {
+    "violations": 0,
+    "messages": [],
+    "complete": true,
+    "missing": {
+      "pass_a": [],
+      "pass_b": []
+    }
+  },
+  "frame": {
+    "candidates": {
+      "a": 272,
+      "b": 254,
+      "c": 15,
+      "d": 15
+    },
+    "candidates_total": 502,
+    "exchanges": 359,
+    "threads": 288,
+    "conversation_thread_exchanges": 245,
+    "conversation_threads": 174,
+    "split_parts": 32
+  },
+  "available": true,
+  "coverage": {
+    "exchanges": 359,
+    "coded_in_pass_a": 359,
+    "coded_in_pass_b": 359,
+    "analysed_coded_in_both": 359,
+    "threads_analysed": 288
+  },
+  "agreement": {
+    "exchanges": 359,
+    "fields": {
+      "exchange": {
+        "n_items": 359,
+        "excluded_unresolved": 0,
+        "raw_agreement": {
+          "estimate": 0.922006,
+          "lower": 0.89415,
+          "upper": 0.947075
+        },
+        "cohen_kappa": {
+          "estimate": 0.847577,
+          "lower": 0.794294,
+          "upper": 0.896155
+        },
+        "gwet_ac1": {
+          "estimate": 0.895193,
+          "lower": 0.856465,
+          "upper": 0.929339
+        },
+        "confusion_matrix": {
+          "PARALLEL": {
+            "PARALLEL": 108,
+            "RESPONSIVE": 6,
+            "SUSTAINED": 0
+          },
+          "RESPONSIVE": {
+            "PARALLEL": 3,
+            "RESPONSIVE": 209,
+            "SUSTAINED": 11
+          },
+          "SUSTAINED": {
+            "PARALLEL": 0,
+            "RESPONSIVE": 8,
+            "SUSTAINED": 14
+          }
+        }
+      },
+      "first_in": {
+        "n_items": 359,
+        "excluded_unresolved": 0,
+        "raw_agreement": {
+          "estimate": 0.966574,
+          "lower": 0.947075,
+          "upper": 0.983287
+        },
+        "cohen_kappa": {
+          "estimate": 0.936708,
+          "lower": 0.900139,
+          "upper": 0.968751
+        },
+        "gwet_ac1": {
+          "estimate": 0.954581,
+          "lower": 0.928139,
+          "upper": 0.977513
+        },
+        "confusion_matrix": {
+          "NONE": {
+            "NONE": 136,
+            "TOP": 0,
+            "REPLY": 4
+          },
+          "TOP": {
+            "NONE": 2,
+            "TOP": 15,
+            "REPLY": 0
+          },
+          "REPLY": {
+            "NONE": 6,
+            "TOP": 0,
+            "REPLY": 196
+          }
+        }
+      },
+      "development": {
+        "n_items": 359,
+        "excluded_unresolved": 0,
+        "raw_agreement": {
+          "estimate": 0.969359,
+          "lower": 0.949861,
+          "upper": 0.986072
+        },
+        "cohen_kappa": {
+          "estimate": 0.895335,
+          "lower": 0.83253,
+          "upper": 0.951038
+        },
+        "gwet_ac1": {
+          "estimate": 0.966047,
+          "lower": 0.944138,
+          "upper": 0.98458
+        },
+        "confusion_matrix": {
+          "NONE": {
+            "NONE": 294,
+            "REPEATED": 2,
+            "EXTENDED_SAME": 0,
+            "EXTENDED_OTHER": 3
+          },
+          "REPEATED": {
+            "NONE": 0,
+            "REPEATED": 7,
+            "EXTENDED_SAME": 0,
+            "EXTENDED_OTHER": 1
+          },
+          "EXTENDED_SAME": {
+            "NONE": 0,
+            "REPEATED": 0,
+            "EXTENDED_SAME": 1,
+            "EXTENDED_OTHER": 0
+          },
+          "EXTENDED_OTHER": {
+            "NONE": 2,
+            "REPEATED": 3,
+            "EXTENDED_SAME": 0,
+            "EXTENDED_OTHER": 46
+          }
+        }
+      },
+      "response": {
+        "n_items": 359,
+        "excluded_unresolved": 0,
+        "raw_agreement": {
+          "estimate": 0.955432,
+          "lower": 0.933078,
+          "upper": 0.97493
+        },
+        "cohen_kappa": {
+          "estimate": 0.873891,
+          "lower": 0.808651,
+          "upper": 0.928693
+        },
+        "gwet_ac1": {
+          "estimate": 0.949481,
+          "lower": 0.922011,
+          "upper": 0.971918
+        },
+        "confusion_matrix": {
+          "NONE": {
+            "NONE": 282,
+            "REASONS": 2,
+            "PERSONAL": 0,
+            "BOTH": 0
+          },
+          "REASONS": {
+            "NONE": 1,
+            "REASONS": 16,
+            "PERSONAL": 0,
+            "BOTH": 3
+          },
+          "PERSONAL": {
+            "NONE": 3,
+            "REASONS": 0,
+            "PERSONAL": 25,
+            "BOTH": 2
+          },
+          "BOTH": {
+            "NONE": 1,
+            "REASONS": 3,
+            "PERSONAL": 1,
+            "BOTH": 20
+          }
+        }
+      },
+      "critics": {
+        "n_items": 359,
+        "excluded_unresolved": 0,
+        "raw_agreement": {
+          "estimate": 0.933148,
+          "lower": 0.908078,
+          "upper": 0.958217
+        },
+        "cohen_kappa": {
+          "estimate": 0.895467,
+          "lower": 0.855533,
+          "upper": 0.933082
+        },
+        "gwet_ac1": {
+          "estimate": 0.915044,
+          "lower": 0.882481,
+          "upper": 0.946782
+        },
+        "quadratic_weighted_kappa": {
+          "estimate": 0.9521,
+          "lower": 0.928374,
+          "upper": 0.971957
+        },
+        "confusion_matrix": {
+          "0": {
+            "0": 136,
+            "1": 3,
+            "2": 1,
+            "3": 0
+          },
+          "1": {
+            "0": 8,
+            "1": 148,
+            "2": 4,
+            "3": 0
+          },
+          "2": {
+            "0": 0,
+            "1": 2,
+            "2": 25,
+            "3": 1
+          },
+          "3": {
+            "0": 0,
+            "1": 0,
+            "2": 5,
+            "3": 26
+          }
+        }
+      },
+      "critique.SAMENESS": {
+        "n_items": 359,
+        "excluded_unresolved": 0,
+        "raw_agreement": {
+          "estimate": 0.986072,
+          "lower": 0.974861,
+          "upper": 0.997214
+        },
+        "cohen_kappa": {
+          "estimate": 0.971976,
+          "lower": 0.947793,
+          "upper": 0.994352
+        },
+        "gwet_ac1": {
+          "estimate": 0.972313,
+          "lower": 0.949758,
+          "upper": 0.994446
+        },
+        "positive_specific_agreement": {
+          "estimate": 0.984894,
+          "lower": 0.970588,
+          "upper": 0.996846
+        },
+        "negative_specific_agreement": {
+          "estimate": 0.98708,
+          "lower": 0.975205,
+          "upper": 0.997361
+        },
+        "confusion_matrix": {
+          "false": {
+            "false": 191,
+            "true": 1
+          },
+          "true": {
+            "false": 4,
+            "true": 163
+          }
+        }
+      },
+      "critique.FALSE_DIFFERENCE": {
+        "n_items": 359,
+        "excluded_unresolved": 0,
+        "raw_agreement": {
+          "estimate": 0.988858,
+          "lower": 0.977716,
+          "upper": 0.997214
+        },
+        "cohen_kappa": {
+          "estimate": 0.840409,
+          "lower": 0.655205,
+          "upper": 0.968239
+        },
+        "gwet_ac1": {
+          "estimate": 0.988022,
+          "lower": 0.975233,
+          "upper": 0.997112
+        },
+        "positive_specific_agreement": {
+          "estimate": 0.846154,
+          "lower": 0.666667,
+          "upper": 0.969697
+        },
+        "negative_specific_agreement": {
+          "estimate": 0.99422,
+          "lower": 0.988235,
+          "upper": 0.998582
+        },
+        "confusion_matrix": {
+          "false": {
+            "false": 344,
+            "true": 1
+          },
+          "true": {
+            "false": 3,
+            "true": 11
+          }
+        }
+      },
+      "critique.PROMOTION": {
+        "n_items": 359,
+        "excluded_unresolved": 0,
+        "raw_agreement": {
+          "estimate": 0.977716,
+          "lower": 0.961003,
+          "upper": 0.991643
+        },
+        "cohen_kappa": {
+          "estimate": 0.845058,
+          "lower": 0.721589,
+          "upper": 0.938887
+        },
+        "gwet_ac1": {
+          "estimate": 0.973973,
+          "lower": 0.954702,
+          "upper": 0.990373
+        },
+        "positive_specific_agreement": {
+          "estimate": 0.857143,
+          "lower": 0.739114,
+          "upper": 0.943396
+        },
+        "negative_specific_agreement": {
+          "estimate": 0.987915,
+          "lower": 0.978977,
+          "upper": 0.995502
+        },
+        "confusion_matrix": {
+          "false": {
+            "false": 327,
+            "true": 4
+          },
+          "true": {
+            "false": 4,
+            "true": 24
+          }
+        }
+      },
+      "critique.COMMODITY": {
+        "n_items": 359,
+        "excluded_unresolved": 0,
+        "raw_agreement": {
+          "estimate": 0.994429,
+          "lower": 0.986072,
+          "upper": 1.0
+        },
+        "cohen_kappa": {
+          "estimate": 0.949429,
+          "lower": 0.864559,
+          "upper": 1.0
+        },
+        "gwet_ac1": {
+          "estimate": 0.993739,
+          "lower": 0.984043,
+          "upper": 1.0
+        },
+        "positive_specific_agreement": {
+          "estimate": 0.952381,
+          "lower": 0.871795,
+          "upper": 1.0
+        },
+        "negative_specific_agreement": {
+          "estimate": 0.997041,
+          "lower": 0.992526,
+          "upper": 1.0
+        },
+        "confusion_matrix": {
+          "false": {
+            "false": 337,
+            "true": 0
+          },
+          "true": {
+            "false": 2,
+            "true": 20
+          }
+        }
+      },
+      "critique.CONTROL": {
+        "n_items": 359,
+        "excluded_unresolved": 0,
+        "raw_agreement": {
+          "estimate": 0.988858,
+          "lower": 0.977716,
+          "upper": 0.997214
+        },
+        "cohen_kappa": {
+          "estimate": 0.903169,
+          "lower": 0.791286,
+          "upper": 0.979629
+        },
+        "gwet_ac1": {
+          "estimate": 0.987409,
+          "lower": 0.974115,
+          "upper": 0.996964
+        },
+        "positive_specific_agreement": {
+          "estimate": 0.909091,
+          "lower": 0.8,
+          "upper": 0.981132
+        },
+        "negative_specific_agreement": {
+          "estimate": 0.994065,
+          "lower": 0.987952,
+          "upper": 0.998544
+        },
+        "confusion_matrix": {
+          "false": {
+            "false": 335,
+            "true": 3
+          },
+          "true": {
+            "false": 1,
+            "true": 20
+          }
+        }
+      },
+      "critique.LABOUR": {
+        "n_items": 359,
+        "excluded_unresolved": 0,
+        "raw_agreement": {
+          "estimate": 0.994429,
+          "lower": 0.986072,
+          "upper": 1.0
+        },
+        "cohen_kappa": {
+          "estimate": 0.854361,
+          "lower": 0.539862,
+          "upper": 1.0
+        },
+        "gwet_ac1": {
+          "estimate": 0.994207,
+          "lower": 0.985234,
+          "upper": 1.0
+        },
+        "positive_specific_agreement": {
+          "estimate": 0.857143,
+          "lower": 0.545455,
+          "upper": 1.0
+        },
+        "negative_specific_agreement": {
+          "estimate": 0.997159,
+          "lower": 0.992826,
+          "upper": 1.0
+        },
+        "confusion_matrix": {
+          "false": {
+            "false": 351,
+            "true": 2
+          },
+          "true": {
+            "false": 0,
+            "true": 6
+          }
+        }
+      },
+      "critique.DEPENDENCE": {
+        "n_items": 359,
+        "excluded_unresolved": 0,
+        "raw_agreement": {
+          "estimate": 0.983287,
+          "lower": 0.969359,
+          "upper": 0.994429
+        },
+        "cohen_kappa": {
+          "estimate": 0.814885,
+          "lower": 0.650985,
+          "upper": 0.944427
+        },
+        "gwet_ac1": {
+          "estimate": 0.981629,
+          "lower": 0.965083,
+          "upper": 0.99411
+        },
+        "positive_specific_agreement": {
+          "estimate": 0.823529,
+          "lower": 0.666667,
+          "upper": 0.947368
+        },
+        "negative_specific_agreement": {
+          "estimate": 0.991228,
+          "lower": 0.983605,
+          "upper": 0.997135
+        },
+        "confusion_matrix": {
+          "false": {
+            "false": 339,
+            "true": 1
+          },
+          "true": {
+            "false": 5,
+            "true": 14
+          }
+        }
+      },
+      "single_critique.SAMENESS": {
+        "n_items": 359,
+        "excluded_unresolved": 0,
+        "raw_agreement": {
+          "estimate": 0.986072,
+          "lower": 0.972145,
+          "upper": 0.997214
+        },
+        "cohen_kappa": {
+          "estimate": 0.971976,
+          "lower": 0.944148,
+          "upper": 0.994344
+        },
+        "gwet_ac1": {
+          "estimate": 0.972313,
+          "lower": 0.944755,
+          "upper": 0.994443
+        },
+        "positive_specific_agreement": {
+          "estimate": 0.984894,
+          "lower": 0.970238,
+          "upper": 0.996826
+        },
+        "negative_specific_agreement": {
+          "estimate": 0.98708,
+          "lower": 0.974356,
+          "upper": 0.997347
+        },
+        "confusion_matrix": {
+          "false": {
+            "false": 191,
+            "true": 1
+          },
+          "true": {
+            "false": 4,
+            "true": 163
+          }
+        }
+      },
+      "single_critique.FALSE_DIFFERENCE": {
+        "n_items": 359,
+        "excluded_unresolved": 0,
+        "raw_agreement": {
+          "estimate": 0.988858,
+          "lower": 0.977716,
+          "upper": 0.997214
+        },
+        "cohen_kappa": {
+          "estimate": 0.840409,
+          "lower": 0.653936,
+          "upper": 0.966288
+        },
+        "gwet_ac1": {
+          "estimate": 0.988022,
+          "lower": 0.97523,
+          "upper": 0.997079
+        },
+        "positive_specific_agreement": {
+          "estimate": 0.846154,
+          "lower": 0.666129,
+          "upper": 0.967742
+        },
+        "negative_specific_agreement": {
+          "estimate": 0.99422,
+          "lower": 0.988234,
+          "upper": 0.998573
+        },
+        "confusion_matrix": {
+          "false": {
+            "false": 344,
+            "true": 1
+          },
+          "true": {
+            "false": 3,
+            "true": 11
+          }
+        }
+      },
+      "single_critique.PROMOTION": {
+        "n_items": 359,
+        "excluded_unresolved": 0,
+        "raw_agreement": {
+          "estimate": 0.977716,
+          "lower": 0.961003,
+          "upper": 0.991643
+        },
+        "cohen_kappa": {
+          "estimate": 0.845058,
+          "lower": 0.728969,
+          "upper": 0.941152
+        },
+        "gwet_ac1": {
+          "estimate": 0.973973,
+          "lower": 0.954446,
+          "upper": 0.990479
+        },
+        "positive_specific_agreement": {
+          "estimate": 0.857143,
+          "lower": 0.745098,
+          "upper": 0.945982
+        },
+        "negative_specific_agreement": {
+          "estimate": 0.987915,
+          "lower": 0.978852,
+          "upper": 0.995529
+        },
+        "confusion_matrix": {
+          "false": {
+            "false": 327,
+            "true": 4
+          },
+          "true": {
+            "false": 4,
+            "true": 24
+          }
+        }
+      },
+      "single_critique.COMMODITY": {
+        "n_items": 359,
+        "excluded_unresolved": 0,
+        "raw_agreement": {
+          "estimate": 0.994429,
+          "lower": 0.986072,
+          "upper": 1.0
+        },
+        "cohen_kappa": {
+          "estimate": 0.949429,
+          "lower": 0.864469,
+          "upper": 1.0
+        },
+        "gwet_ac1": {
+          "estimate": 0.993739,
+          "lower": 0.984043,
+          "upper": 1.0
+        },
+        "positive_specific_agreement": {
+          "estimate": 0.952381,
+          "lower": 0.869565,
+          "upper": 1.0
+        },
+        "negative_specific_agreement": {
+          "estimate": 0.997041,
+          "lower": 0.992526,
+          "upper": 1.0
+        },
+        "confusion_matrix": {
+          "false": {
+            "false": 337,
+            "true": 0
+          },
+          "true": {
+            "false": 2,
+            "true": 20
+          }
+        }
+      },
+      "single_critique.CONTROL": {
+        "n_items": 359,
+        "excluded_unresolved": 0,
+        "raw_agreement": {
+          "estimate": 0.988858,
+          "lower": 0.977716,
+          "upper": 0.997214
+        },
+        "cohen_kappa": {
+          "estimate": 0.903169,
+          "lower": 0.800601,
+          "upper": 0.979629
+        },
+        "gwet_ac1": {
+          "estimate": 0.987409,
+          "lower": 0.973973,
+          "upper": 0.996964
+        },
+        "positive_specific_agreement": {
+          "estimate": 0.909091,
+          "lower": 0.812458,
+          "upper": 0.981132
+        },
+        "negative_specific_agreement": {
+          "estimate": 0.994065,
+          "lower": 0.987915,
+          "upper": 0.998544
+        },
+        "confusion_matrix": {
+          "false": {
+            "false": 335,
+            "true": 3
+          },
+          "true": {
+            "false": 1,
+            "true": 20
+          }
+        }
+      },
+      "single_critique.LABOUR": {
+        "n_items": 359,
+        "excluded_unresolved": 0,
+        "raw_agreement": {
+          "estimate": 0.994429,
+          "lower": 0.986072,
+          "upper": 1.0
+        },
+        "cohen_kappa": {
+          "estimate": 0.854361,
+          "lower": 0.56799,
+          "upper": 1.0
+        },
+        "gwet_ac1": {
+          "estimate": 0.994207,
+          "lower": 0.985234,
+          "upper": 1.0
+        },
+        "positive_specific_agreement": {
+          "estimate": 0.857143,
+          "lower": 0.571429,
+          "upper": 1.0
+        },
+        "negative_specific_agreement": {
+          "estimate": 0.997159,
+          "lower": 0.992826,
+          "upper": 1.0
+        },
+        "confusion_matrix": {
+          "false": {
+            "false": 351,
+            "true": 2
+          },
+          "true": {
+            "false": 0,
+            "true": 6
+          }
+        }
+      },
+      "single_critique.DEPENDENCE": {
+        "n_items": 359,
+        "excluded_unresolved": 0,
+        "raw_agreement": {
+          "estimate": 0.983287,
+          "lower": 0.969359,
+          "upper": 0.994429
+        },
+        "cohen_kappa": {
+          "estimate": 0.814885,
+          "lower": 0.648596,
+          "upper": 0.944436
+        },
+        "gwet_ac1": {
+          "estimate": 0.981629,
+          "lower": 0.965088,
+          "upper": 0.994044
+        },
+        "positive_specific_agreement": {
+          "estimate": 0.823529,
+          "lower": 0.666667,
+          "upper": 0.947368
+        },
+        "negative_specific_agreement": {
+          "estimate": 0.991228,
+          "lower": 0.983607,
+          "upper": 0.997118
+        },
+        "confusion_matrix": {
+          "false": {
+            "false": 339,
+            "true": 1
+          },
+          "true": {
+            "false": 5,
+            "true": 14
+          }
+        }
+      }
+    },
+    "indicators": {
+      "critical_exchange": {
+        "n_items": 359,
+        "excluded_unresolved": 0,
+        "raw_agreement": {
+          "estimate": 0.966574,
+          "lower": 0.947075,
+          "upper": 0.983287
+        },
+        "cohen_kappa": {
+          "estimate": 0.930106,
+          "lower": 0.888397,
+          "upper": 0.965513
+        },
+        "gwet_ac1": {
+          "estimate": 0.935943,
+          "lower": 0.898243,
+          "upper": 0.968193
+        },
+        "positive_specific_agreement": {
+          "estimate": 0.97235,
+          "lower": 0.9555,
+          "upper": 0.986364
+        },
+        "negative_specific_agreement": {
+          "estimate": 0.957746,
+          "lower": 0.931808,
+          "upper": 0.97973
+        },
+        "confusion_matrix": {
+          "false": {
+            "false": 136,
+            "true": 4
+          },
+          "true": {
+            "false": 8,
+            "true": 211
+          }
+        }
+      },
+      "critique_SAMENESS": {
+        "n_items": 359,
+        "excluded_unresolved": 0,
+        "raw_agreement": {
+          "estimate": 0.986072,
+          "lower": 0.972145,
+          "upper": 0.997214
+        },
+        "cohen_kappa": {
+          "estimate": 0.971976,
+          "lower": 0.944199,
+          "upper": 0.994408
+        },
+        "gwet_ac1": {
+          "estimate": 0.972313,
+          "lower": 0.94465,
+          "upper": 0.994454
+        },
+        "positive_specific_agreement": {
+          "estimate": 0.984894,
+          "lower": 0.9701,
+          "upper": 0.99705
+        },
+        "negative_specific_agreement": {
+          "estimate": 0.98708,
+          "lower": 0.974054,
+          "upper": 0.997389
+        },
+        "confusion_matrix": {
+          "false": {
+            "false": 191,
+            "true": 1
+          },
+          "true": {
+            "false": 4,
+            "true": 163
+          }
+        }
+      },
+      "critique_FALSE_DIFFERENCE": {
+        "n_items": 359,
+        "excluded_unresolved": 0,
+        "raw_agreement": {
+          "estimate": 0.988858,
+          "lower": 0.977716,
+          "upper": 0.997214
+        },
+        "cohen_kappa": {
+          "estimate": 0.840409,
+          "lower": 0.652375,
+          "upper": 0.964068
+        },
+        "gwet_ac1": {
+          "estimate": 0.988022,
+          "lower": 0.974951,
+          "upper": 0.997079
+        },
+        "positive_specific_agreement": {
+          "estimate": 0.846154,
+          "lower": 0.666667,
+          "upper": 0.965517
+        },
+        "negative_specific_agreement": {
+          "estimate": 0.99422,
+          "lower": 0.988164,
+          "upper": 0.998573
+        },
+        "confusion_matrix": {
+          "false": {
+            "false": 344,
+            "true": 1
+          },
+          "true": {
+            "false": 3,
+            "true": 11
+          }
+        }
+      },
+      "critique_PROMOTION": {
+        "n_items": 359,
+        "excluded_unresolved": 0,
+        "raw_agreement": {
+          "estimate": 0.977716,
+          "lower": 0.961003,
+          "upper": 0.991643
+        },
+        "cohen_kappa": {
+          "estimate": 0.845058,
+          "lower": 0.731432,
+          "upper": 0.938887
+        },
+        "gwet_ac1": {
+          "estimate": 0.973973,
+          "lower": 0.954695,
+          "upper": 0.990373
+        },
+        "positive_specific_agreement": {
+          "estimate": 0.857143,
+          "lower": 0.75,
+          "upper": 0.944444
+        },
+        "negative_specific_agreement": {
+          "estimate": 0.987915,
+          "lower": 0.978914,
+          "upper": 0.995502
+        },
+        "confusion_matrix": {
+          "false": {
+            "false": 327,
+            "true": 4
+          },
+          "true": {
+            "false": 4,
+            "true": 24
+          }
+        }
+      },
+      "critique_COMMODITY": {
+        "n_items": 359,
+        "excluded_unresolved": 0,
+        "raw_agreement": {
+          "estimate": 0.994429,
+          "lower": 0.986072,
+          "upper": 1.0
+        },
+        "cohen_kappa": {
+          "estimate": 0.949429,
+          "lower": 0.86096,
+          "upper": 1.0
+        },
+        "gwet_ac1": {
+          "estimate": 0.993739,
+          "lower": 0.983777,
+          "upper": 1.0
+        },
+        "positive_specific_agreement": {
+          "estimate": 0.952381,
+          "lower": 0.869565,
+          "upper": 1.0
+        },
+        "negative_specific_agreement": {
+          "estimate": 0.997041,
+          "lower": 0.992459,
+          "upper": 1.0
+        },
+        "confusion_matrix": {
+          "false": {
+            "false": 337,
+            "true": 0
+          },
+          "true": {
+            "false": 2,
+            "true": 20
+          }
+        }
+      },
+      "critique_CONTROL": {
+        "n_items": 359,
+        "excluded_unresolved": 0,
+        "raw_agreement": {
+          "estimate": 0.988858,
+          "lower": 0.97493,
+          "upper": 0.997214
+        },
+        "cohen_kappa": {
+          "estimate": 0.903169,
+          "lower": 0.784883,
+          "upper": 0.978894
+        },
+        "gwet_ac1": {
+          "estimate": 0.987409,
+          "lower": 0.97221,
+          "upper": 0.996964
+        },
+        "positive_specific_agreement": {
+          "estimate": 0.909091,
+          "lower": 0.799792,
+          "upper": 0.980392
+        },
+        "negative_specific_agreement": {
+          "estimate": 0.994065,
+          "lower": 0.986783,
+          "upper": 0.998544
+        },
+        "confusion_matrix": {
+          "false": {
+            "false": 335,
+            "true": 3
+          },
+          "true": {
+            "false": 1,
+            "true": 20
+          }
+        }
+      },
+      "critique_LABOUR": {
+        "n_items": 359,
+        "excluded_unresolved": 0,
+        "raw_agreement": {
+          "estimate": 0.994429,
+          "lower": 0.986072,
+          "upper": 1.0
+        },
+        "cohen_kappa": {
+          "estimate": 0.854361,
+          "lower": 0.56799,
+          "upper": 1.0
+        },
+        "gwet_ac1": {
+          "estimate": 0.994207,
+          "lower": 0.985152,
+          "upper": 1.0
+        },
+        "positive_specific_agreement": {
+          "estimate": 0.857143,
+          "lower": 0.571429,
+          "upper": 1.0
+        },
+        "negative_specific_agreement": {
+          "estimate": 0.997159,
+          "lower": 0.992806,
+          "upper": 1.0
+        },
+        "confusion_matrix": {
+          "false": {
+            "false": 351,
+            "true": 2
+          },
+          "true": {
+            "false": 0,
+            "true": 6
+          }
+        }
+      },
+      "critique_DEPENDENCE": {
+        "n_items": 359,
+        "excluded_unresolved": 0,
+        "raw_agreement": {
+          "estimate": 0.983287,
+          "lower": 0.969359,
+          "upper": 0.994429
+        },
+        "cohen_kappa": {
+          "estimate": 0.814885,
+          "lower": 0.630741,
+          "upper": 0.934596
+        },
+        "gwet_ac1": {
+          "estimate": 0.981629,
+          "lower": 0.966035,
+          "upper": 0.994012
+        },
+        "positive_specific_agreement": {
+          "estimate": 0.823529,
+          "lower": 0.649966,
+          "upper": 0.938776
+        },
+        "negative_specific_agreement": {
+          "estimate": 0.991228,
+          "lower": 0.983846,
+          "upper": 0.99711
+        },
+        "confusion_matrix": {
+          "false": {
+            "false": 339,
+            "true": 1
+          },
+          "true": {
+            "false": 5,
+            "true": 14
+          }
+        }
+      },
+      "system_critique": {
+        "n_items": 359,
+        "excluded_unresolved": 0,
+        "raw_agreement": {
+          "estimate": 0.977716,
+          "lower": 0.961003,
+          "upper": 0.991643
+        },
+        "cohen_kappa": {
+          "estimate": 0.931911,
+          "lower": 0.880035,
+          "upper": 0.974842
+        },
+        "gwet_ac1": {
+          "estimate": 0.966875,
+          "lower": 0.942877,
+          "upper": 0.987851
+        },
+        "positive_specific_agreement": {
+          "estimate": 0.945946,
+          "lower": 0.901961,
+          "upper": 0.980132
+        },
+        "negative_specific_agreement": {
+          "estimate": 0.985965,
+          "lower": 0.976019,
+          "upper": 0.994819
+        },
+        "confusion_matrix": {
+          "false": {
+            "false": 281,
+            "true": 4
+          },
+          "true": {
+            "false": 4,
+            "true": 70
+          }
+        }
+      },
+      "system_critique_excluding_labour": {
+        "n_items": 359,
+        "excluded_unresolved": 0,
+        "raw_agreement": {
+          "estimate": 0.97493,
+          "lower": 0.958217,
+          "upper": 0.988858
+        },
+        "cohen_kappa": {
+          "estimate": 0.920573,
+          "lower": 0.864687,
+          "upper": 0.964508
+        },
+        "gwet_ac1": {
+          "estimate": 0.963368,
+          "lower": 0.936529,
+          "upper": 0.984163
+        },
+        "positive_specific_agreement": {
+          "estimate": 0.93617,
+          "lower": 0.888889,
+          "upper": 0.971429
+        },
+        "negative_specific_agreement": {
+          "estimate": 0.984402,
+          "lower": 0.973166,
+          "upper": 0.993198
+        },
+        "confusion_matrix": {
+          "false": {
+            "false": 284,
+            "true": 4
+          },
+          "true": {
+            "false": 5,
+            "true": 66
+          }
+        }
+      },
+      "labour": {
+        "n_items": 359,
+        "excluded_unresolved": 0,
+        "raw_agreement": {
+          "estimate": 0.994429,
+          "lower": 0.986072,
+          "upper": 1.0
+        },
+        "cohen_kappa": {
+          "estimate": 0.854361,
+          "lower": 0.56799,
+          "upper": 1.0
+        },
+        "gwet_ac1": {
+          "estimate": 0.994207,
+          "lower": 0.985234,
+          "upper": 1.0
+        },
+        "positive_specific_agreement": {
+          "estimate": 0.857143,
+          "lower": 0.571429,
+          "upper": 1.0
+        },
+        "negative_specific_agreement": {
+          "estimate": 0.997159,
+          "lower": 0.992826,
+          "upper": 1.0
+        },
+        "confusion_matrix": {
+          "false": {
+            "false": 351,
+            "true": 2
+          },
+          "true": {
+            "false": 0,
+            "true": 6
+          }
+        }
+      },
+      "emergent": {
+        "n_items": 359,
+        "excluded_unresolved": 0,
+        "raw_agreement": {
+          "estimate": 1.0,
+          "lower": 1.0,
+          "upper": 1.0
+        },
+        "cohen_kappa": {
+          "estimate": null,
+          "lower": null,
+          "upper": null
+        },
+        "gwet_ac1": {
+          "estimate": 1.0,
+          "lower": 1.0,
+          "upper": 1.0
+        },
+        "positive_specific_agreement": {
+          "estimate": null,
+          "lower": null,
+          "upper": null
+        },
+        "negative_specific_agreement": {
+          "estimate": 1.0,
+          "lower": 1.0,
+          "upper": 1.0
+        },
+        "confusion_matrix": {
+          "false": {
+            "false": 359,
+            "true": 0
+          },
+          "true": {
+            "false": 0,
+            "true": 0
+          }
+        }
+      },
+      "built_in_dialogue": {
+        "n_items": 359,
+        "excluded_unresolved": 0,
+        "raw_agreement": {
+          "estimate": 0.97493,
+          "lower": 0.958217,
+          "upper": 0.988858
+        },
+        "cohen_kappa": {
+          "estimate": 0.896306,
+          "lower": 0.825447,
+          "upper": 0.955027
+        },
+        "gwet_ac1": {
+          "estimate": 0.966937,
+          "lower": 0.94284,
+          "upper": 0.985729
+        },
+        "positive_specific_agreement": {
+          "estimate": 0.910891,
+          "lower": 0.847826,
+          "upper": 0.961538
+        },
+        "negative_specific_agreement": {
+          "estimate": 0.985413,
+          "lower": 0.975124,
+          "upper": 0.993631
+        },
+        "confusion_matrix": {
+          "false": {
+            "false": 304,
+            "true": 4
+          },
+          "true": {
+            "false": 5,
+            "true": 46
+          }
+        }
+      },
+      "developed": {
+        "n_items": 359,
+        "excluded_unresolved": 0,
+        "raw_agreement": {
+          "estimate": 0.97493,
+          "lower": 0.955432,
+          "upper": 0.988858
+        },
+        "cohen_kappa": {
+          "estimate": 0.897989,
+          "lower": 0.822887,
+          "upper": 0.960517
+        },
+        "gwet_ac1": {
+          "estimate": 0.966762,
+          "lower": 0.941994,
+          "upper": 0.986408
+        },
+        "positive_specific_agreement": {
+          "estimate": 0.912621,
+          "lower": 0.846154,
+          "upper": 0.966676
+        },
+        "negative_specific_agreement": {
+          "estimate": 0.985366,
+          "lower": 0.974357,
+          "upper": 0.993809
+        },
+        "confusion_matrix": {
+          "false": {
+            "false": 303,
+            "true": 4
+          },
+          "true": {
+            "false": 5,
+            "true": 47
+          }
+        }
+      },
+      "repeated_only": {
+        "n_items": 359,
+        "excluded_unresolved": 0,
+        "raw_agreement": {
+          "estimate": 0.983287,
+          "lower": 0.969359,
+          "upper": 0.994429
+        },
+        "cohen_kappa": {
+          "estimate": 0.691757,
+          "lower": 0.389997,
+          "upper": 0.897164
+        },
+        "gwet_ac1": {
+          "estimate": 0.98233,
+          "lower": 0.966785,
+          "upper": 0.994207
+        },
+        "positive_specific_agreement": {
+          "estimate": 0.7,
+          "lower": 0.4,
+          "upper": 0.9
+        },
+        "negative_specific_agreement": {
+          "estimate": 0.991404,
+          "lower": 0.984035,
+          "upper": 0.997159
+        },
+        "confusion_matrix": {
+          "false": {
+            "false": 346,
+            "true": 5
+          },
+          "true": {
+            "false": 1,
+            "true": 7
+          }
+        }
+      },
+      "arises_in_reply": {
+        "n_items": 359,
+        "excluded_unresolved": 0,
+        "raw_agreement": {
+          "estimate": 0.972145,
+          "lower": 0.955432,
+          "upper": 0.988858
+        },
+        "cohen_kappa": {
+          "estimate": 0.943481,
+          "lower": 0.908876,
+          "upper": 0.977053
+        },
+        "gwet_ac1": {
+          "estimate": 0.945078,
+          "lower": 0.911228,
+          "upper": 0.977951
+        },
+        "positive_specific_agreement": {
+          "estimate": 0.975124,
+          "lower": 0.959182,
+          "upper": 0.9899
+        },
+        "negative_specific_agreement": {
+          "estimate": 0.968354,
+          "lower": 0.947735,
+          "upper": 0.986577
+        },
+        "confusion_matrix": {
+          "false": {
+            "false": 153,
+            "true": 4
+          },
+          "true": {
+            "false": 6,
+            "true": 196
+          }
+        }
+      },
+      "critics_1": {
+        "n_items": 359,
+        "excluded_unresolved": 0,
+        "raw_agreement": {
+          "estimate": 0.952646,
+          "lower": 0.930362,
+          "upper": 0.97493
+        },
+        "cohen_kappa": {
+          "estimate": 0.903749,
+          "lower": 0.858062,
+          "upper": 0.947883
+        },
+        "gwet_ac1": {
+          "estimate": 0.906822,
+          "lower": 0.86226,
+          "upper": 0.949988
+        },
+        "positive_specific_agreement": {
+          "estimate": 0.945687,
+          "lower": 0.918567,
+          "upper": 0.97069
+        },
+        "negative_specific_agreement": {
+          "estimate": 0.958025,
+          "lower": 0.9375,
+          "upper": 0.977101
+        },
+        "confusion_matrix": {
+          "false": {
+            "false": 194,
+            "true": 5
+          },
+          "true": {
+            "false": 12,
+            "true": 148
+          }
+        }
+      },
+      "critics_2": {
+        "n_items": 359,
+        "excluded_unresolved": 0,
+        "raw_agreement": {
+          "estimate": 0.963788,
+          "lower": 0.94429,
+          "upper": 0.983287
+        },
+        "cohen_kappa": {
+          "estimate": 0.774072,
+          "lower": 0.644938,
+          "upper": 0.882395
+        },
+        "gwet_ac1": {
+          "estimate": 0.956886,
+          "lower": 0.931654,
+          "upper": 0.979281
+        },
+        "positive_specific_agreement": {
+          "estimate": 0.793651,
+          "lower": 0.666667,
+          "upper": 0.892904
+        },
+        "negative_specific_agreement": {
+          "estimate": 0.980153,
+          "lower": 0.968942,
+          "upper": 0.990627
+        },
+        "confusion_matrix": {
+          "false": {
+            "false": 321,
+            "true": 10
+          },
+          "true": {
+            "false": 3,
+            "true": 25
+          }
+        }
+      },
+      "critics_3": {
+        "n_items": 359,
+        "excluded_unresolved": 0,
+        "raw_agreement": {
+          "estimate": 0.983287,
+          "lower": 0.969359,
+          "upper": 0.994429
+        },
+        "cohen_kappa": {
+          "estimate": 0.887508,
+          "lower": 0.786967,
+          "upper": 0.961269
+        },
+        "gwet_ac1": {
+          "estimate": 0.980372,
+          "lower": 0.962917,
+          "upper": 0.993635
+        },
+        "positive_specific_agreement": {
+          "estimate": 0.896552,
+          "lower": 0.8,
+          "upper": 0.964286
+        },
+        "negative_specific_agreement": {
+          "estimate": 0.990909,
+          "lower": 0.983051,
+          "upper": 0.997015
+        },
+        "confusion_matrix": {
+          "false": {
+            "false": 327,
+            "true": 1
+          },
+          "true": {
+            "false": 5,
+            "true": 26
+          }
+        }
+      },
+      "response_REASONS": {
+        "n_items": 359,
+        "excluded_unresolved": 0,
+        "raw_agreement": {
+          "estimate": 0.97493,
+          "lower": 0.958217,
+          "upper": 0.988858
+        },
+        "cohen_kappa": {
+          "estimate": 0.767202,
+          "lower": 0.587976,
+          "upper": 0.903157
+        },
+        "gwet_ac1": {
+          "estimate": 0.971905,
+          "lower": 0.952386,
+          "upper": 0.98789
+        },
+        "positive_specific_agreement": {
+          "estimate": 0.780488,
+          "lower": 0.606061,
+          "upper": 0.909091
+        },
+        "negative_specific_agreement": {
+          "estimate": 0.986706,
+          "lower": 0.977644,
+          "upper": 0.994186
+        },
+        "confusion_matrix": {
+          "false": {
+            "false": 334,
+            "true": 5
+          },
+          "true": {
+            "false": 4,
+            "true": 16
+          }
+        }
+      },
+      "response_PERSONAL": {
+        "n_items": 359,
+        "excluded_unresolved": 0,
+        "raw_agreement": {
+          "estimate": 0.983287,
+          "lower": 0.969359,
+          "upper": 0.994429
+        },
+        "cohen_kappa": {
+          "estimate": 0.883844,
+          "lower": 0.778011,
+          "upper": 0.963631
+        },
+        "gwet_ac1": {
+          "estimate": 0.980479,
+          "lower": 0.963118,
+          "upper": 0.993739
+        },
+        "positive_specific_agreement": {
+          "estimate": 0.892857,
+          "lower": 0.793087,
+          "upper": 0.966667
+        },
+        "negative_specific_agreement": {
+          "estimate": 0.990937,
+          "lower": 0.983103,
+          "upper": 0.997041
+        },
+        "confusion_matrix": {
+          "false": {
+            "false": 328,
+            "true": 1
+          },
+          "true": {
+            "false": 5,
+            "true": 25
+          }
+        }
+      },
+      "response_BOTH": {
+        "n_items": 359,
+        "excluded_unresolved": 0,
+        "raw_agreement": {
+          "estimate": 0.972145,
+          "lower": 0.955432,
+          "upper": 0.988858
+        },
+        "cohen_kappa": {
+          "estimate": 0.78503,
+          "lower": 0.644446,
+          "upper": 0.901552
+        },
+        "gwet_ac1": {
+          "estimate": 0.967998,
+          "lower": 0.947371,
+          "upper": 0.987059
+        },
+        "positive_specific_agreement": {
+          "estimate": 0.8,
+          "lower": 0.666667,
+          "upper": 0.909091
+        },
+        "negative_specific_agreement": {
+          "estimate": 0.98503,
+          "lower": 0.975684,
+          "upper": 0.993976
+        },
+        "confusion_matrix": {
+          "false": {
+            "false": 329,
+            "true": 5
+          },
+          "true": {
+            "false": 5,
+            "true": 20
+          }
+        }
+      },
+      "exchange_PARALLEL_among_critical": {
+        "n_items": 359,
+        "excluded_unresolved": 0,
+        "raw_agreement": {
+          "estimate": 0.97493,
+          "lower": 0.958217,
+          "upper": 0.988858
+        },
+        "cohen_kappa": {
+          "estimate": 0.892726,
+          "lower": 0.815388,
+          "upper": 0.957067
+        },
+        "gwet_ac1": {
+          "estimate": 0.967285,
+          "lower": 0.945122,
+          "upper": 0.986109
+        },
+        "positive_specific_agreement": {
+          "estimate": 0.907216,
+          "lower": 0.83871,
+          "upper": 0.963636
+        },
+        "negative_specific_agreement": {
+          "estimate": 0.985507,
+          "lower": 0.975921,
+          "upper": 0.993731
+        },
+        "confusion_matrix": {
+          "false": {
+            "false": 306,
+            "true": 4
+          },
+          "true": {
+            "false": 5,
+            "true": 44
+          }
+        }
+      },
+      "exchange_RESPONSIVE_among_critical": {
+        "n_items": 359,
+        "excluded_unresolved": 0,
+        "raw_agreement": {
+          "estimate": 0.938719,
+          "lower": 0.910864,
+          "upper": 0.961003
+        },
+        "cohen_kappa": {
+          "estimate": 0.874742,
+          "lower": 0.819957,
+          "upper": 0.920785
+        },
+        "gwet_ac1": {
+          "estimate": 0.880052,
+          "lower": 0.827015,
+          "upper": 0.92406
+        },
+        "positive_specific_agreement": {
+          "estimate": 0.928105,
+          "lower": 0.894564,
+          "upper": 0.955421
+        },
+        "negative_specific_agreement": {
+          "estimate": 0.946602,
+          "lower": 0.921658,
+          "upper": 0.966667
+        },
+        "confusion_matrix": {
+          "false": {
+            "false": 195,
+            "true": 8
+          },
+          "true": {
+            "false": 14,
+            "true": 142
+          }
+        }
+      },
+      "exchange_SUSTAINED_among_critical": {
+        "n_items": 359,
+        "excluded_unresolved": 0,
+        "raw_agreement": {
+          "estimate": 0.963788,
+          "lower": 0.94429,
+          "upper": 0.980501
+        },
+        "cohen_kappa": {
+          "estimate": 0.561907,
+          "lower": 0.320749,
+          "upper": 0.753426
+        },
+        "gwet_ac1": {
+          "estimate": 0.960527,
+          "lower": 0.937394,
+          "upper": 0.979556
+        },
+        "positive_specific_agreement": {
+          "estimate": 0.580645,
+          "lower": 0.347751,
+          "upper": 0.764706
+        },
+        "negative_specific_agreement": {
+          "estimate": 0.981077,
+          "lower": 0.970414,
+          "upper": 0.990014
+        },
+        "confusion_matrix": {
+          "false": {
+            "false": 337,
+            "true": 8
+          },
+          "true": {
+            "false": 5,
+            "true": 9
+          }
+        }
+      }
+    }
+  },
+  "consensus": {
+    "exchange": {
+      "agreed": 331,
+      "unresolved": 28
+    },
+    "first_in": {
+      "agreed": 347,
+      "unresolved": 12
+    },
+    "critics": {
+      "agreed": 335,
+      "unresolved": 24
+    },
+    "development": {
+      "agreed": 348,
+      "unresolved": 11
+    },
+    "response": {
+      "agreed": 343,
+      "unresolved": 16
+    },
+    "critique.SAMENESS": {
+      "agreed": 354,
+      "unresolved": 5
+    },
+    "critique.FALSE_DIFFERENCE": {
+      "agreed": 355,
+      "unresolved": 4
+    },
+    "critique.PROMOTION": {
+      "agreed": 351,
+      "unresolved": 8
+    },
+    "critique.COMMODITY": {
+      "agreed": 357,
+      "unresolved": 2
+    },
+    "critique.CONTROL": {
+      "agreed": 355,
+      "unresolved": 4
+    },
+    "critique.LABOUR": {
+      "agreed": 357,
+      "unresolved": 2
+    },
+    "critique.DEPENDENCE": {
+      "agreed": 353,
+      "unresolved": 6
+    },
+    "single_critique.SAMENESS": {
+      "agreed": 354,
+      "unresolved": 5
+    },
+    "single_critique.FALSE_DIFFERENCE": {
+      "agreed": 355,
+      "unresolved": 4
+    },
+    "single_critique.PROMOTION": {
+      "agreed": 351,
+      "unresolved": 8
+    },
+    "single_critique.COMMODITY": {
+      "agreed": 357,
+      "unresolved": 2
+    },
+    "single_critique.CONTROL": {
+      "agreed": 355,
+      "unresolved": 4
+    },
+    "single_critique.LABOUR": {
+      "agreed": 357,
+      "unresolved": 2
+    },
+    "single_critique.DEPENDENCE": {
+      "agreed": 353,
+      "unresolved": 6
+    }
+  },
+  "unsure": {
+    "pass_a": 125,
+    "pass_b": 129
+  },
+  "counts": {
+    "exchanges": 359,
+    "threads": 288,
+    "indicators": {
+      "critical_exchange": {
+        "definition": "critique not empty",
+        "exchanges_both_passes": 211,
+        "threads_both_passes": 174,
+        "exchanges_either_pass": 223,
+        "threads_either_pass": 184
+      },
+      "critique_SAMENESS": {
+        "definition": "critique contains SAMENESS",
+        "exchanges_both_passes": 163,
+        "threads_both_passes": 139,
+        "exchanges_either_pass": 168,
+        "threads_either_pass": 143
+      },
+      "critique_FALSE_DIFFERENCE": {
+        "definition": "critique contains FALSE_DIFFERENCE",
+        "exchanges_both_passes": 11,
+        "threads_both_passes": 11,
+        "exchanges_either_pass": 15,
+        "threads_either_pass": 15
+      },
+      "critique_PROMOTION": {
+        "definition": "critique contains PROMOTION",
+        "exchanges_both_passes": 24,
+        "threads_both_passes": 21,
+        "exchanges_either_pass": 32,
+        "threads_either_pass": 28
+      },
+      "critique_COMMODITY": {
+        "definition": "critique contains COMMODITY",
+        "exchanges_both_passes": 20,
+        "threads_both_passes": 18,
+        "exchanges_either_pass": 22,
+        "threads_either_pass": 20
+      },
+      "critique_CONTROL": {
+        "definition": "critique contains CONTROL",
+        "exchanges_both_passes": 20,
+        "threads_both_passes": 20,
+        "exchanges_either_pass": 24,
+        "threads_either_pass": 23
+      },
+      "critique_LABOUR": {
+        "definition": "critique contains LABOUR",
+        "exchanges_both_passes": 6,
+        "threads_both_passes": 6,
+        "exchanges_either_pass": 8,
+        "threads_either_pass": 8
+      },
+      "critique_DEPENDENCE": {
+        "definition": "critique contains DEPENDENCE",
+        "exchanges_both_passes": 14,
+        "threads_both_passes": 14,
+        "exchanges_either_pass": 20,
+        "threads_either_pass": 19
+      },
+      "system_critique": {
+        "definition": "critique contains PROMOTION, COMMODITY, CONTROL, LABOUR, DEPENDENCE",
+        "exchanges_both_passes": 70,
+        "threads_both_passes": 64,
+        "exchanges_either_pass": 78,
+        "threads_either_pass": 70
+      },
+      "system_critique_excluding_labour": {
+        "definition": "critique contains PROMOTION, COMMODITY, CONTROL or DEPENDENCE",
+        "exchanges_both_passes": 66,
+        "threads_both_passes": 60,
+        "exchanges_either_pass": 75,
+        "threads_either_pass": 67
+      },
+      "labour": {
+        "definition": "critique contains LABOUR (reported alone)",
+        "exchanges_both_passes": 6,
+        "threads_both_passes": 6,
+        "exchanges_either_pass": 8,
+        "threads_either_pass": 8
+      },
+      "emergent": {
+        "definition": "critique contains a code that single_critique does not",
+        "exchanges_both_passes": 0,
+        "threads_both_passes": 0,
+        "exchanges_either_pass": 0,
+        "threads_either_pass": 0
+      },
+      "built_in_dialogue": {
+        "definition": "emergent, or development EXTENDED_OTHER",
+        "exchanges_both_passes": 46,
+        "threads_both_passes": 40,
+        "exchanges_either_pass": 55,
+        "threads_either_pass": 46
+      },
+      "developed": {
+        "definition": "development EXTENDED_SAME or EXTENDED_OTHER",
+        "exchanges_both_passes": 47,
+        "threads_both_passes": 41,
+        "exchanges_either_pass": 56,
+        "threads_either_pass": 47
+      },
+      "repeated_only": {
+        "definition": "development REPEATED",
+        "exchanges_both_passes": 7,
+        "threads_both_passes": 7,
+        "exchanges_either_pass": 13,
+        "threads_either_pass": 13
+      },
+      "arises_in_reply": {
+        "definition": "first_in REPLY",
+        "exchanges_both_passes": 196,
+        "threads_both_passes": 159,
+        "exchanges_either_pass": 206,
+        "threads_either_pass": 167
+      },
+      "critics_1": {
+        "definition": "critics 1",
+        "exchanges_both_passes": 148,
+        "threads_both_passes": 133,
+        "exchanges_either_pass": 165,
+        "threads_either_pass": 145
+      },
+      "critics_2": {
+        "definition": "critics 2",
+        "exchanges_both_passes": 25,
+        "threads_both_passes": 23,
+        "exchanges_either_pass": 38,
+        "threads_either_pass": 34
+      },
+      "critics_3": {
+        "definition": "critics 3",
+        "exchanges_both_passes": 26,
+        "threads_both_passes": 24,
+        "exchanges_either_pass": 32,
+        "threads_either_pass": 27
+      },
+      "response_REASONS": {
+        "definition": "response REASONS",
+        "exchanges_both_passes": 16,
+        "threads_both_passes": 16,
+        "exchanges_either_pass": 25,
+        "threads_either_pass": 25
+      },
+      "response_PERSONAL": {
+        "definition": "response PERSONAL",
+        "exchanges_both_passes": 25,
+        "threads_both_passes": 25,
+        "exchanges_either_pass": 31,
+        "threads_either_pass": 31
+      },
+      "response_BOTH": {
+        "definition": "response BOTH",
+        "exchanges_both_passes": 20,
+        "threads_both_passes": 19,
+        "exchanges_either_pass": 30,
+        "threads_either_pass": 29
+      },
+      "exchange_PARALLEL_among_critical": {
+        "definition": "critical exchange with exchange PARALLEL",
+        "exchanges_both_passes": 44,
+        "threads_both_passes": 41,
+        "exchanges_either_pass": 53,
+        "threads_either_pass": 49
+      },
+      "exchange_RESPONSIVE_among_critical": {
+        "definition": "critical exchange with exchange RESPONSIVE",
+        "exchanges_both_passes": 142,
+        "threads_both_passes": 126,
+        "exchanges_either_pass": 164,
+        "threads_either_pass": 142
+      },
+      "exchange_SUSTAINED_among_critical": {
+        "definition": "critical exchange with exchange SUSTAINED",
+        "exchanges_both_passes": 9,
+        "threads_both_passes": 8,
+        "exchanges_either_pass": 22,
+        "threads_either_pass": 21
+      }
+    }
+  },
+  "shares": {
+    "critical_exchange": {
+      "built_in_dialogue": {
+        "definition": "Among exchanges with critique not empty: share with emergent, or development EXTENDED_OTHER",
+        "interval": {
+          "lower": 0.152625,
+          "upper": 0.375544
+        },
+        "unresolved_as_false": {
+          "estimate": 0.206278,
+          "numerator": 46,
+          "denominator": 223,
+          "lower": 0.152625,
+          "upper": 0.262449
+        },
+        "unresolved_as_true": {
+          "estimate": 0.313901,
+          "numerator": 70,
+          "denominator": 223,
+          "lower": 0.253803,
+          "upper": 0.375544
+        },
+        "threads": 288,
+        "uncertain_exchanges": 24,
+        "denominator_certain": 211
+      },
+      "emergent": {
+        "definition": "Among exchanges with critique not empty: share with critique contains a code that single_critique does not",
+        "interval": {
+          "lower": 0.0,
+          "upper": 0.164558
+        },
+        "unresolved_as_false": {
+          "estimate": 0.0,
+          "numerator": 0,
+          "denominator": 223,
+          "lower": 0.0,
+          "upper": 0.0
+        },
+        "unresolved_as_true": {
+          "estimate": 0.121076,
+          "numerator": 27,
+          "denominator": 223,
+          "lower": 0.080952,
+          "upper": 0.164558
+        },
+        "threads": 288,
+        "uncertain_exchanges": 27,
+        "denominator_certain": 211
+      },
+      "developed": {
+        "definition": "Among exchanges with critique not empty: share with development EXTENDED_SAME or EXTENDED_OTHER",
+        "interval": {
+          "lower": 0.157205,
+          "upper": 0.328573
+        },
+        "unresolved_as_false": {
+          "estimate": 0.210762,
+          "numerator": 47,
+          "denominator": 223,
+          "lower": 0.157205,
+          "upper": 0.267286
+        },
+        "unresolved_as_true": {
+          "estimate": 0.265403,
+          "numerator": 56,
+          "denominator": 211,
+          "lower": 0.202698,
+          "upper": 0.328573
+        },
+        "threads": 288,
+        "uncertain_exchanges": 21,
+        "denominator_certain": 211
+      },
+      "repeated_only": {
+        "definition": "Among exchanges with critique not empty: share with development REPEATED",
+        "interval": {
+          "lower": 0.010203,
+          "upper": 0.09292
+        },
+        "unresolved_as_false": {
+          "estimate": 0.03139,
+          "numerator": 7,
+          "denominator": 223,
+          "lower": 0.010203,
+          "upper": 0.054801
+        },
+        "unresolved_as_true": {
+          "estimate": 0.061321,
+          "numerator": 13,
+          "denominator": 212,
+          "lower": 0.031524,
+          "upper": 0.09292
+        },
+        "threads": 288,
+        "uncertain_exchanges": 17,
+        "denominator_certain": 211
+      },
+      "arises_in_reply": {
+        "definition": "Among exchanges with critique not empty: share with first_in REPLY",
+        "interval": {
+          "lower": 0.878917,
+          "upper": 0.964134
+        },
+        "unresolved_as_false": {
+          "estimate": 0.920188,
+          "numerator": 196,
+          "denominator": 213,
+          "lower": 0.878917,
+          "upper": 0.954752
+        },
+        "unresolved_as_true": {
+          "estimate": 0.932127,
+          "numerator": 206,
+          "denominator": 221,
+          "lower": 0.893876,
+          "upper": 0.964134
+        },
+        "threads": 288,
+        "uncertain_exchanges": 12,
+        "denominator_certain": 211
+      }
+    },
+    "system_critique": {
+      "built_in_dialogue": {
+        "definition": "Among exchanges with critique contains PROMOTION, COMMODITY, CONTROL, LABOUR, DEPENDENCE: share with emergent, or development EXTENDED_OTHER",
+        "interval": {
+          "lower": 0.169485,
+          "upper": 0.567576
+        },
+        "unresolved_as_false": {
+          "estimate": 0.272727,
+          "numerator": 21,
+          "denominator": 77,
+          "lower": 0.169485,
+          "upper": 0.378378
+        },
+        "unresolved_as_true": {
+          "estimate": 0.461538,
+          "numerator": 36,
+          "denominator": 78,
+          "lower": 0.356164,
+          "upper": 0.567576
+        },
+        "threads": 288,
+        "uncertain_exchanges": 15,
+        "denominator_certain": 69
+      },
+      "emergent": {
+        "definition": "Among exchanges with critique contains PROMOTION, COMMODITY, CONTROL, LABOUR, DEPENDENCE: share with critique contains a code that single_critique does not",
+        "interval": {
+          "lower": 0.0,
+          "upper": 0.358025
+        },
+        "unresolved_as_false": {
+          "estimate": 0.0,
+          "numerator": 0,
+          "denominator": 78,
+          "lower": 0.0,
+          "upper": 0.0
+        },
+        "unresolved_as_true": {
+          "estimate": 0.25641,
+          "numerator": 20,
+          "denominator": 78,
+          "lower": 0.162492,
+          "upper": 0.358025
+        },
+        "threads": 288,
+        "uncertain_exchanges": 20,
+        "denominator_certain": 69
+      },
+      "developed": {
+        "definition": "Among exchanges with critique contains PROMOTION, COMMODITY, CONTROL, LABOUR, DEPENDENCE: share with development EXTENDED_SAME or EXTENDED_OTHER",
+        "interval": {
+          "lower": 0.16901,
+          "upper": 0.484387
+        },
+        "unresolved_as_false": {
+          "estimate": 0.272727,
+          "numerator": 21,
+          "denominator": 77,
+          "lower": 0.16901,
+          "upper": 0.383562
+        },
+        "unresolved_as_true": {
+          "estimate": 0.375,
+          "numerator": 27,
+          "denominator": 72,
+          "lower": 0.268657,
+          "upper": 0.484387
+        },
+        "threads": 288,
+        "uncertain_exchanges": 12,
+        "denominator_certain": 69
+      },
+      "repeated_only": {
+        "definition": "Among exchanges with critique contains PROMOTION, COMMODITY, CONTROL, LABOUR, DEPENDENCE: share with development REPEATED",
+        "interval": {
+          "lower": 0.0,
+          "upper": 0.116883
+        },
+        "unresolved_as_false": {
+          "estimate": 0.025641,
+          "numerator": 2,
+          "denominator": 78,
+          "lower": 0.0,
+          "upper": 0.068493
+        },
+        "unresolved_as_true": {
+          "estimate": 0.057143,
+          "numerator": 4,
+          "denominator": 70,
+          "lower": 0.012195,
+          "upper": 0.116883
+        },
+        "threads": 288,
+        "uncertain_exchanges": 10,
+        "denominator_certain": 69
+      },
+      "arises_in_reply": {
+        "definition": "Among exchanges with critique contains PROMOTION, COMMODITY, CONTROL, LABOUR, DEPENDENCE: share with first_in REPLY",
+        "interval": {
+          "lower": 0.84507,
+          "upper": 0.987952
+        },
+        "unresolved_as_false": {
+          "estimate": 0.915493,
+          "numerator": 65,
+          "denominator": 71,
+          "lower": 0.84507,
+          "upper": 0.972232
+        },
+        "unresolved_as_true": {
+          "estimate": 0.947368,
+          "numerator": 72,
+          "denominator": 76,
+          "lower": 0.893924,
+          "upper": 0.987952
+        },
+        "threads": 288,
+        "uncertain_exchanges": 9,
+        "denominator_certain": 69
+      }
+    }
+  },
+  "decision": {
+    "built_in_dialogue_among_critical_exchange": "indeterminate",
+    "built_in_dialogue_among_system_critique": "indeterminate"
+  },
+  "conversation_threads_only": {
+    "counts": {
+      "exchanges": 245,
+      "threads": 174,
+      "indicators": {
+        "critical_exchange": {
+          "definition": "critique not empty",
+          "exchanges_both_passes": 144,
+          "threads_both_passes": 107,
+          "exchanges_either_pass": 152,
+          "threads_either_pass": 113
+        },
+        "critique_SAMENESS": {
+          "definition": "critique contains SAMENESS",
+          "exchanges_both_passes": 109,
+          "threads_both_passes": 85,
+          "exchanges_either_pass": 113,
+          "threads_either_pass": 88
+        },
+        "critique_FALSE_DIFFERENCE": {
+          "definition": "critique contains FALSE_DIFFERENCE",
+          "exchanges_both_passes": 7,
+          "threads_both_passes": 7,
+          "exchanges_either_pass": 10,
+          "threads_either_pass": 10
+        },
+        "critique_PROMOTION": {
+          "definition": "critique contains PROMOTION",
+          "exchanges_both_passes": 22,
+          "threads_both_passes": 19,
+          "exchanges_either_pass": 28,
+          "threads_either_pass": 24
+        },
+        "critique_COMMODITY": {
+          "definition": "critique contains COMMODITY",
+          "exchanges_both_passes": 12,
+          "threads_both_passes": 10,
+          "exchanges_either_pass": 14,
+          "threads_either_pass": 12
+        },
+        "critique_CONTROL": {
+          "definition": "critique contains CONTROL",
+          "exchanges_both_passes": 15,
+          "threads_both_passes": 15,
+          "exchanges_either_pass": 18,
+          "threads_either_pass": 17
+        },
+        "critique_LABOUR": {
+          "definition": "critique contains LABOUR",
+          "exchanges_both_passes": 5,
+          "threads_both_passes": 5,
+          "exchanges_either_pass": 7,
+          "threads_either_pass": 7
+        },
+        "critique_DEPENDENCE": {
+          "definition": "critique contains DEPENDENCE",
+          "exchanges_both_passes": 9,
+          "threads_both_passes": 9,
+          "exchanges_either_pass": 13,
+          "threads_either_pass": 12
+        },
+        "system_critique": {
+          "definition": "critique contains PROMOTION, COMMODITY, CONTROL, LABOUR, DEPENDENCE",
+          "exchanges_both_passes": 50,
+          "threads_both_passes": 44,
+          "exchanges_either_pass": 56,
+          "threads_either_pass": 48
+        },
+        "system_critique_excluding_labour": {
+          "definition": "critique contains PROMOTION, COMMODITY, CONTROL or DEPENDENCE",
+          "exchanges_both_passes": 46,
+          "threads_both_passes": 40,
+          "exchanges_either_pass": 53,
+          "threads_either_pass": 45
+        },
+        "labour": {
+          "definition": "critique contains LABOUR (reported alone)",
+          "exchanges_both_passes": 5,
+          "threads_both_passes": 5,
+          "exchanges_either_pass": 7,
+          "threads_either_pass": 7
+        },
+        "emergent": {
+          "definition": "critique contains a code that single_critique does not",
+          "exchanges_both_passes": 0,
+          "threads_both_passes": 0,
+          "exchanges_either_pass": 0,
+          "threads_either_pass": 0
+        },
+        "built_in_dialogue": {
+          "definition": "emergent, or development EXTENDED_OTHER",
+          "exchanges_both_passes": 37,
+          "threads_both_passes": 31,
+          "exchanges_either_pass": 44,
+          "threads_either_pass": 35
+        },
+        "developed": {
+          "definition": "development EXTENDED_SAME or EXTENDED_OTHER",
+          "exchanges_both_passes": 37,
+          "threads_both_passes": 31,
+          "exchanges_either_pass": 44,
+          "threads_either_pass": 35
+        },
+        "repeated_only": {
+          "definition": "development REPEATED",
+          "exchanges_both_passes": 5,
+          "threads_both_passes": 5,
+          "exchanges_either_pass": 10,
+          "threads_either_pass": 10
+        },
+        "arises_in_reply": {
+          "definition": "first_in REPLY",
+          "exchanges_both_passes": 143,
+          "threads_both_passes": 106,
+          "exchanges_either_pass": 150,
+          "threads_either_pass": 111
+        },
+        "critics_1": {
+          "definition": "critics 1",
+          "exchanges_both_passes": 94,
+          "threads_both_passes": 79,
+          "exchanges_either_pass": 106,
+          "threads_either_pass": 86
+        },
+        "critics_2": {
+          "definition": "critics 2",
+          "exchanges_both_passes": 16,
+          "threads_both_passes": 14,
+          "exchanges_either_pass": 28,
+          "threads_either_pass": 24
+        },
+        "critics_3": {
+          "definition": "critics 3",
+          "exchanges_both_passes": 23,
+          "threads_both_passes": 21,
+          "exchanges_either_pass": 29,
+          "threads_either_pass": 24
+        },
+        "response_REASONS": {
+          "definition": "response REASONS",
+          "exchanges_both_passes": 7,
+          "threads_both_passes": 7,
+          "exchanges_either_pass": 14,
+          "threads_either_pass": 14
+        },
+        "response_PERSONAL": {
+          "definition": "response PERSONAL",
+          "exchanges_both_passes": 15,
+          "threads_both_passes": 15,
+          "exchanges_either_pass": 19,
+          "threads_either_pass": 19
+        },
+        "response_BOTH": {
+          "definition": "response BOTH",
+          "exchanges_both_passes": 14,
+          "threads_both_passes": 13,
+          "exchanges_either_pass": 21,
+          "threads_either_pass": 20
+        },
+        "exchange_PARALLEL_among_critical": {
+          "definition": "critical exchange with exchange PARALLEL",
+          "exchanges_both_passes": 17,
+          "threads_both_passes": 14,
+          "exchanges_either_pass": 22,
+          "threads_either_pass": 18
+        },
+        "exchange_RESPONSIVE_among_critical": {
+          "definition": "critical exchange with exchange RESPONSIVE",
+          "exchanges_both_passes": 104,
+          "threads_both_passes": 88,
+          "exchanges_either_pass": 123,
+          "threads_either_pass": 101
+        },
+        "exchange_SUSTAINED_among_critical": {
+          "definition": "critical exchange with exchange SUSTAINED",
+          "exchanges_both_passes": 9,
+          "threads_both_passes": 8,
+          "exchanges_either_pass": 21,
+          "threads_either_pass": 20
+        }
+      }
+    },
+    "shares": {
+      "critical_exchange": {
+        "built_in_dialogue": {
+          "definition": "Among exchanges with critique not empty: share with emergent, or development EXTENDED_OTHER",
+          "interval": {
+            "lower": 0.171975,
+            "upper": 0.437882
+          },
+          "unresolved_as_false": {
+            "estimate": 0.243421,
+            "numerator": 37,
+            "denominator": 152,
+            "lower": 0.171975,
+            "upper": 0.316388
+          },
+          "unresolved_as_true": {
+            "estimate": 0.361842,
+            "numerator": 55,
+            "denominator": 152,
+            "lower": 0.285714,
+            "upper": 0.437882
+          },
+          "threads": 174,
+          "uncertain_exchanges": 18,
+          "denominator_certain": 144
+        },
+        "emergent": {
+          "definition": "Among exchanges with critique not empty: share with critique contains a code that single_critique does not",
+          "interval": {
+            "lower": 0.0,
+            "upper": 0.2
+          },
+          "unresolved_as_false": {
+            "estimate": 0.0,
+            "numerator": 0,
+            "denominator": 152,
+            "lower": 0.0,
+            "upper": 0.0
+          },
+          "unresolved_as_true": {
+            "estimate": 0.144737,
+            "numerator": 22,
+            "denominator": 152,
+            "lower": 0.092013,
+            "upper": 0.2
+          },
+          "threads": 174,
+          "uncertain_exchanges": 22,
+          "denominator_certain": 144
+        },
+        "developed": {
+          "definition": "Among exchanges with critique not empty: share with development EXTENDED_SAME or EXTENDED_OTHER",
+          "interval": {
+            "lower": 0.172175,
+            "upper": 0.382982
+          },
+          "unresolved_as_false": {
+            "estimate": 0.243421,
+            "numerator": 37,
+            "denominator": 152,
+            "lower": 0.172175,
+            "upper": 0.317838
+          },
+          "unresolved_as_true": {
+            "estimate": 0.305556,
+            "numerator": 44,
+            "denominator": 144,
+            "lower": 0.228336,
+            "upper": 0.382982
+          },
+          "threads": 174,
+          "uncertain_exchanges": 15,
+          "denominator_certain": 144
+        },
+        "repeated_only": {
+          "definition": "Among exchanges with critique not empty: share with development REPEATED",
+          "interval": {
+            "lower": 0.006897,
+            "upper": 0.114504
+          },
+          "unresolved_as_false": {
+            "estimate": 0.032895,
+            "numerator": 5,
+            "denominator": 152,
+            "lower": 0.006897,
+            "upper": 0.065693
+          },
+          "unresolved_as_true": {
+            "estimate": 0.068966,
+            "numerator": 10,
+            "denominator": 145,
+            "lower": 0.030671,
+            "upper": 0.114504
+          },
+          "threads": 174,
+          "uncertain_exchanges": 12,
+          "denominator_certain": 144
+        },
+        "arises_in_reply": {
+          "definition": "Among exchanges with critique not empty: share with first_in REPLY",
+          "interval": {
+            "lower": 0.963235,
+            "upper": 1.0
+          },
+          "unresolved_as_false": {
+            "estimate": 0.986207,
+            "numerator": 143,
+            "denominator": 145,
+            "lower": 0.963235,
+            "upper": 1.0
+          },
+          "unresolved_as_true": {
+            "estimate": 0.993377,
+            "numerator": 150,
+            "denominator": 151,
+            "lower": 0.978253,
+            "upper": 1.0
+          },
+          "threads": 174,
+          "uncertain_exchanges": 8,
+          "denominator_certain": 144
+        }
+      },
+      "system_critique": {
+        "built_in_dialogue": {
+          "definition": "Among exchanges with critique contains PROMOTION, COMMODITY, CONTROL, LABOUR, DEPENDENCE: share with emergent, or development EXTENDED_OTHER",
+          "interval": {
+            "lower": 0.181818,
+            "upper": 0.62
+          },
+          "unresolved_as_false": {
+            "estimate": 0.309091,
+            "numerator": 17,
+            "denominator": 55,
+            "lower": 0.181818,
+            "upper": 0.444494
+          },
+          "unresolved_as_true": {
+            "estimate": 0.5,
+            "numerator": 28,
+            "denominator": 56,
+            "lower": 0.375,
+            "upper": 0.62
+          },
+          "threads": 174,
+          "uncertain_exchanges": 11,
+          "denominator_certain": 50
+        },
+        "emergent": {
+          "definition": "Among exchanges with critique contains PROMOTION, COMMODITY, CONTROL, LABOUR, DEPENDENCE: share with critique contains a code that single_critique does not",
+          "interval": {
+            "lower": 0.0,
+            "upper": 0.423752
+          },
+          "unresolved_as_false": {
+            "estimate": 0.0,
+            "numerator": 0,
+            "denominator": 56,
+            "lower": 0.0,
+            "upper": 0.0
+          },
+          "unresolved_as_true": {
+            "estimate": 0.303571,
+            "numerator": 17,
+            "denominator": 56,
+            "lower": 0.189655,
+            "upper": 0.423752
+          },
+          "threads": 174,
+          "uncertain_exchanges": 17,
+          "denominator_certain": 50
+        },
+        "developed": {
+          "definition": "Among exchanges with critique contains PROMOTION, COMMODITY, CONTROL, LABOUR, DEPENDENCE: share with development EXTENDED_SAME or EXTENDED_OTHER",
+          "interval": {
+            "lower": 0.18,
+            "upper": 0.526316
+          },
+          "unresolved_as_false": {
+            "estimate": 0.309091,
+            "numerator": 17,
+            "denominator": 55,
+            "lower": 0.18,
+            "upper": 0.446429
+          },
+          "unresolved_as_true": {
+            "estimate": 0.403846,
+            "numerator": 21,
+            "denominator": 52,
+            "lower": 0.274988,
+            "upper": 0.526316
+          },
+          "threads": 174,
+          "uncertain_exchanges": 8,
+          "denominator_certain": 50
+        },
+        "repeated_only": {
+          "definition": "Among exchanges with critique contains PROMOTION, COMMODITY, CONTROL, LABOUR, DEPENDENCE: share with development REPEATED",
+          "interval": {
+            "lower": 0.0,
+            "upper": 0.105263
+          },
+          "unresolved_as_false": {
+            "estimate": 0.017857,
+            "numerator": 1,
+            "denominator": 56,
+            "lower": 0.0,
+            "upper": 0.058824
+          },
+          "unresolved_as_true": {
+            "estimate": 0.039216,
+            "numerator": 2,
+            "denominator": 51,
+            "lower": 0.0,
+            "upper": 0.105263
+          },
+          "threads": 174,
+          "uncertain_exchanges": 6,
+          "denominator_certain": 50
+        },
+        "arises_in_reply": {
+          "definition": "Among exchanges with critique contains PROMOTION, COMMODITY, CONTROL, LABOUR, DEPENDENCE: share with first_in REPLY",
+          "interval": {
+            "lower": 0.9,
+            "upper": 1.0
+          },
+          "unresolved_as_false": {
+            "estimate": 0.960784,
+            "numerator": 49,
+            "denominator": 51,
+            "lower": 0.9,
+            "upper": 1.0
+          },
+          "unresolved_as_true": {
+            "estimate": 0.981818,
+            "numerator": 54,
+            "denominator": 55,
+            "lower": 0.9375,
+            "upper": 1.0
+          },
+          "threads": 174,
+          "uncertain_exchanges": 6,
+          "denominator_certain": 50
+        }
+      }
+    },
+    "decision": {
+      "built_in_dialogue_among_critical_exchange": "indeterminate",
+      "built_in_dialogue_among_system_critique": "indeterminate"
+    }
+  },
+  "by_candidate_group": {
+    "contains_a_or_c": {
+      "exchanges": 214,
+      "critical_exchange": {
+        "exchanges_both_passes": 191,
+        "threads_both_passes": 157,
+        "exchanges_either_pass": 197,
+        "threads_either_pass": 162
+      },
+      "built_in_dialogue": {
+        "exchanges_both_passes": 44,
+        "threads_both_passes": 38,
+        "exchanges_either_pass": 53,
+        "threads_either_pass": 44
+      }
+    },
+    "only_b_or_d": {
+      "exchanges": 145,
+      "critical_exchange": {
+        "exchanges_both_passes": 20,
+        "threads_both_passes": 20,
+        "exchanges_either_pass": 26,
+        "threads_either_pass": 25
+      },
+      "built_in_dialogue": {
+        "exchanges_both_passes": 2,
+        "threads_both_passes": 2,
+        "exchanges_either_pass": 2,
+        "threads_either_pass": 2
+      }
+    }
+  },
+  "examples": {
+    "built_in_dialogue_both_passes": [
+      {
+        "exchange_id": "X010",
+        "parent_cid": "Ugz-pb8LUO5fOlh5qTR4AaABAg"
+      },
+      {
+        "exchange_id": "X033",
+        "parent_cid": "UgyME5Zk0btr7haXT994AaABAg"
+      },
+      {
+        "exchange_id": "X045",
+        "parent_cid": "UgzhQUFL1KVVPcGBW-N4AaABAg"
+      },
+      {
+        "exchange_id": "X051",
+        "parent_cid": "UgxSA8Gw__bIpDyLzKR4AaABAg"
+      },
+      {
+        "exchange_id": "X075",
+        "parent_cid": "UgxxOVNbkoYyD0eZ1HJ4AaABAg"
+      },
+      {
+        "exchange_id": "X078",
+        "parent_cid": "UgzrEX4hBTqkf6T6eol4AaABAg"
+      },
+      {
+        "exchange_id": "X081",
+        "parent_cid": "UgxaU1wQBRDZaR-c4m54AaABAg"
+      },
+      {
+        "exchange_id": "X083",
+        "parent_cid": "UgxYpuVhjS5YeG-aAwp4AaABAg"
+      },
+      {
+        "exchange_id": "X086",
+        "parent_cid": "UgwxkEhOu-N9i1T9Mjt4AaABAg"
+      },
+      {
+        "exchange_id": "X088",
+        "parent_cid": "UgxSA8Gw__bIpDyLzKR4AaABAg"
+      },
+      {
+        "exchange_id": "X093",
+        "parent_cid": "Ugzg4qciQBdrqFjvASV4AaABAg"
+      },
+      {
+        "exchange_id": "X095",
+        "parent_cid": "UgzkTUYfvJMlVtYmhr54AaABAg"
+      },
+      {
+        "exchange_id": "X109",
+        "parent_cid": "Ugy5t482VeZ68ixIE0l4AaABAg"
+      },
+      {
+        "exchange_id": "X110",
+        "parent_cid": "UgwmR9AUfJW4PK1Tjh54AaABAg"
+      },
+      {
+        "exchange_id": "X117",
+        "parent_cid": "UgzWsX-msr8ALZO9WOx4AaABAg"
+      },
+      {
+        "exchange_id": "X122",
+        "parent_cid": "UgzWN11eFBOhSJTzlyR4AaABAg"
+      },
+      {
+        "exchange_id": "X132",
+        "parent_cid": "UgxZ2bA9BV-t1zkwpH94AaABAg"
+      },
+      {
+        "exchange_id": "X134",
+        "parent_cid": "UgxL58RiaZtgFOgmwzR4AaABAg"
+      },
+      {
+        "exchange_id": "X137",
+        "parent_cid": "UgxwOlVl40L5cDXH8VB4AaABAg"
+      },
+      {
+        "exchange_id": "X156",
+        "parent_cid": "UgyajoPyYJjpDupCi6t4AaABAg"
+      },
+      {
+        "exchange_id": "X165",
+        "parent_cid": "UgwlXS6RZ1A1ns-q1Yd4AaABAg"
+      },
+      {
+        "exchange_id": "X172",
+        "parent_cid": "Ugyr-uHqQzgLQZQtpVV4AaABAg"
+      },
+      {
+        "exchange_id": "X181",
+        "parent_cid": "UgxL58RiaZtgFOgmwzR4AaABAg"
+      },
+      {
+        "exchange_id": "X184",
+        "parent_cid": "Ugwg5_m-PGOJDvGiNEt4AaABAg"
+      },
+      {
+        "exchange_id": "X189",
+        "parent_cid": "UgyQyU0NW34NO9kI-Zp4AaABAg"
+      },
+      {
+        "exchange_id": "X193",
+        "parent_cid": "UgzrEX4hBTqkf6T6eol4AaABAg"
+      },
+      {
+        "exchange_id": "X197",
+        "parent_cid": "UgwGW3MhcPF0Sb6Dv9l4AaABAg"
+      },
+      {
+        "exchange_id": "X201",
+        "parent_cid": "Ugx1trX1pVxib9pW5Jl4AaABAg"
+      },
+      {
+        "exchange_id": "X211",
+        "parent_cid": "Ugz5AwCM3gHM1j_oSSl4AaABAg"
+      },
+      {
+        "exchange_id": "X218",
+        "parent_cid": "Ugzc_iQlYW6SDYydH5N4AaABAg"
+      },
+      {
+        "exchange_id": "X222",
+        "parent_cid": "UgxFEIor6XJ6XPoVta94AaABAg"
+      },
+      {
+        "exchange_id": "X233",
+        "parent_cid": "UgwoWL19MScGsmi_0z94AaABAg"
+      },
+      {
+        "exchange_id": "X246",
+        "parent_cid": "Ugy2mdiv7iKcK7tjbvN4AaABAg"
+      },
+      {
+        "exchange_id": "X252",
+        "parent_cid": "Ugz5AwCM3gHM1j_oSSl4AaABAg"
+      },
+      {
+        "exchange_id": "X257",
+        "parent_cid": "UgzCpv02wBTaCh4rcd14AaABAg"
+      },
+      {
+        "exchange_id": "X279",
+        "parent_cid": "Ugw0tK6g7lgjB3CrR4B4AaABAg"
+      },
+      {
+        "exchange_id": "X295",
+        "parent_cid": "Ugw7_wzUtbYMRA3Enrt4AaABAg"
+      },
+      {
+        "exchange_id": "X296",
+        "parent_cid": "UgzVYuuJ9fLjhEW9J714AaABAg"
+      },
+      {
+        "exchange_id": "X301",
+        "parent_cid": "UgwsmFjohzlGJ_xaJ3l4AaABAg"
+      },
+      {
+        "exchange_id": "X309",
+        "parent_cid": "UgxxOVNbkoYyD0eZ1HJ4AaABAg"
+      },
+      {
+        "exchange_id": "X331",
+        "parent_cid": "Ugwlin8IHTpwRKbCDsV4AaABAg"
+      },
+      {
+        "exchange_id": "X332",
+        "parent_cid": "UgyQkoOM6MqJE94BT1p4AaABAg"
+      },
+      {
+        "exchange_id": "X335",
+        "parent_cid": "UgwM5ryyRG2X9FZu_Mx4AaABAg"
+      },
+      {
+        "exchange_id": "X344",
+        "parent_cid": "UgwiL2uVQ15T_CBvtA94AaABAg"
+      },
+      {
+        "exchange_id": "X347",
+        "parent_cid": "UgxYpuVhjS5YeG-aAwp4AaABAg"
+      },
+      {
+        "exchange_id": "X350",
+        "parent_cid": "UgwHZiBaqtivHDw5a554AaABAg"
+      }
+    ]
+  }
+}
