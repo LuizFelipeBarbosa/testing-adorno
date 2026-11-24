@@ -239,7 +239,7 @@ def run_batches(args: argparse.Namespace) -> None:
     print(json.dumps({"final": release["final"], **summary}, indent=2))
 
 
-def _git_state(repo: Path) -> dict:
+def _git_state(repo: Path, tag: str = SEAL_TAG) -> dict:
     """The HEAD commit, whether it carries the release tag and whether the tree is clean."""
     try:
         commit = _git(repo, "rev-parse", "HEAD").strip()
@@ -247,7 +247,7 @@ def _git_state(repo: Path) -> dict:
         status = _git(repo, "status", "--porcelain")
     except (subprocess.CalledProcessError, FileNotFoundError):
         return {"commit": None, "head_tagged": False, "clean_tree": False}
-    return {"commit": commit, "head_tagged": SEAL_TAG in tags, "clean_tree": not status.strip()}
+    return {"commit": commit, "head_tagged": tag in tags, "clean_tree": not status.strip()}
 
 
 def _release_state(repo: Path, allow_untagged: bool) -> dict:

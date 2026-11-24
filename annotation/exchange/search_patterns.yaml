@@ -1,0 +1,55 @@
+# Search patterns for candidate comments, group (b) of docs/exchange_rules.md.
+#
+# Deliberately broad: a match only puts the comment's exchange in front of the raters.
+# Latin-script patterns are matched case-insensitively as whole words or phrases,
+# wrapped as (?<!\w)(?:PATTERN)(?!\w). Korean patterns are matched as substrings.
+
+latin:
+  industry:
+    - music industry|the industry|industria musical|la industria|ind[uú]stria
+    - record labels?|labels?|disqueras?|discogr[aá]ficas?|gravadoras?
+    - corporate|corporations?|corporativ\w+|executives?
+    - capitalis\w+|consumeris\w+|commerciali[sz]\w+
+    - too commercial|muy comercial|comercial demais
+    - sell\s?outs?|sold (?:his|her|their) soul|vendid[oa]s?
+    - cash\s?grab|money\s?grab|for (?:the )?money|por (?:el )?dinero|por dinheiro
+    - profit\w*|negocio|neg[oó]cio|marketing|mercadotecnia
+    - payola|jab[aá]|industry plants?|plant|psyop|propaganda|agenda
+  made_as_product:
+    - manufactur\w+|fabricad[oa]s?|factory|f[aá]brica|mass[- ]produced|assembly line|en serie
+    - formula\w*|f[oó]rmulas?|product|productos?|produtos?
+    - algorithm\w*|algoritmos?
+    - ai[- ]generated|made (?:by|with) ai|ai (?:music|song|slop)|hech[oa] con ia|feit[oa] (?:por|com) ia
+  treatment_of_artists:
+    - exploit\w*|explotad\w+|explotan|explorad\w+
+    - contracts?|contratos?|trainees?|overwork\w*
+    - puppets?|t[ií]teres?|marionet\w+|fantoches?|controlled|controlad[oa]s?
+    - ghost\s?writ\w+|doesn'?t write|don'?t write|no escribe|n[aã]o escreve
+  listeners_taste:
+    - brainwash\w*|sheep|sheeple|borregos?|gado|npcs?|hive\s?mind|bandwagon\w*
+    - hype|overhyped|sobrevalorad\w+|superestimad\w+|told to like
+    - manipulat\w+|manipulad\w+
+    - shoved down|forced down|pushed (?:on|down)|being pushed|overplayed
+    - mainstream|modinha|moda pasajera
+  music_today:
+    - music (?:is|has) (?:dead|died|dying)|real music (?:is|died)
+    - music (?:these days|nowadays|today)|today'?s music|modern music
+    - la m[uú]sica de (?:hoy|ahora)|m[uú]sica actual|m[uú]sica de hoje|a m[uú]sica atual
+    - dumbed down|mind\s?rot|brain\s?rot|slop|lowest common denominator
+
+korean:
+  - 산업
+  - 소속사
+  - 기획사
+  - 자본
+  - 상업
+  - 마케팅
+  - 공장
+  - 양산형
+  - 조작
+  - 사재기
+  - 알고리즘
+  - 바이럴
+  - 상품
+  - 요즘 노래
+  - 요즘 음악
