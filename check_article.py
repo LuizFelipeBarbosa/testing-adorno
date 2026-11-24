@@ -121,8 +121,10 @@ def _document_body(text):
 
 
 def _strip_non_statistics(body, quoted):
-    """Remove URLs, footnote markers, quoted text and the IGNORED patterns, printing what was ignored."""
+    """Remove URLs, link and image targets, footnote markers, quoted text and the IGNORED patterns,
+    printing what was ignored."""
     body = re.sub(r"https?://\S+", " ", body)
+    body = re.sub(r"\]\([^)\s]+", "](", body)
     body = re.sub(r"\[\^\d+\]:?", " ", body)
     for text in sorted(quoted, key=len, reverse=True):
         body = body.replace(text, " ")

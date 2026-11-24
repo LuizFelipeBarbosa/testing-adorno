@@ -209,6 +209,8 @@ python circularity_sheet.py analyze      # after circularity_answers.csv exists:
 ```bash
 python check_article.py reports/findings.md reports/findings_numbers.json   # safe: every number and quotation in the findings against its source
 python check_article.py                                                      # safe: the draft article against article/numbers.json
+python check_article.py article/full-version.md article/full-version-numbers.json  # safe: the long version of the article
+python article_figures.py                                                    # re-run: the article's charts -> article/figures/
 jupyter nbconvert --to notebook --execute --inplace testing-adorno.ipynb    # reads reports/*.json only; runs in seconds
 ```
 
