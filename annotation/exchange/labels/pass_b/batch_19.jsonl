@@ -1,0 +1,8 @@
+{"exchange_id": "X246", "unsure": true, "exchange": "RESPONSIVE", "critique": ["FALSE_DIFFERENCE", "CONTROL"], "single_critique": ["FALSE_DIFFERENCE", "CONTROL"], "first_in": "REPLY", "critics": "3", "development": "EXTENDED_OTHER", "response": "NONE"}
+{"exchange_id": "X297", "unsure": false, "exchange": "RESPONSIVE", "critique": ["SAMENESS"], "single_critique": ["SAMENESS"], "first_in": "REPLY", "critics": "1", "development": "NONE", "response": "PERSONAL"}
+{"exchange_id": "X091", "unsure": false, "exchange": "PARALLEL", "critique": [], "single_critique": [], "first_in": "NONE", "critics": "0", "development": "NONE", "response": "NONE"}
+{"exchange_id": "X036", "unsure": true, "exchange": "RESPONSIVE", "critique": [], "single_critique": [], "first_in": "NONE", "critics": "0", "development": "NONE", "response": "NONE"}
+{"exchange_id": "X046", "unsure": false, "exchange": "RESPONSIVE", "critique": [], "single_critique": [], "first_in": "NONE", "critics": "0", "development": "NONE", "response": "NONE"}
+{"exchange_id": "X302", "unsure": false, "exchange": "PARALLEL", "critique": ["SAMENESS"], "single_critique": ["SAMENESS"], "first_in": "TOP", "critics": "1", "development": "NONE", "response": "NONE"}
+{"exchange_id": "X189", "unsure": true, "exchange": "RESPONSIVE", "critique": ["PROMOTION", "COMMODITY", "SAMENESS"], "single_critique": ["PROMOTION", "COMMODITY", "SAMENESS"], "first_in": "REPLY", "critics": "3", "development": "EXTENDED_OTHER", "response": "PERSONAL"}
+{"exchange_id": "X190", "unsure": false, "exchange": "PARALLEL", "critique": ["PROMOTION"], "single_critique": ["PROMOTION"], "first_in": "REPLY", "critics": "1", "development": "NONE", "response": "NONE"}

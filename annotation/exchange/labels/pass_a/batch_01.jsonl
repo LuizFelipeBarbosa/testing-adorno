@@ -1,0 +1,10 @@
+{"exchange_id": "X346", "unsure": false, "exchange": "RESPONSIVE", "critique": [], "single_critique": [], "first_in": "NONE", "critics": "0", "development": "NONE", "response": "NONE"}
+{"exchange_id": "X322", "unsure": true, "exchange": "SUSTAINED", "critique": [], "single_critique": [], "first_in": "NONE", "critics": "0", "development": "NONE", "response": "NONE"}
+{"exchange_id": "X106", "unsure": false, "exchange": "RESPONSIVE", "critique": ["FALSE_DIFFERENCE", "CONTROL"], "single_critique": ["FALSE_DIFFERENCE", "CONTROL"], "first_in": "REPLY", "critics": "1", "development": "NONE", "response": "REASONS"}
+{"exchange_id": "X262", "unsure": true, "exchange": "SUSTAINED", "critique": ["SAMENESS"], "single_critique": ["SAMENESS"], "first_in": "REPLY", "critics": "3", "development": "REPEATED", "response": "BOTH"}
+{"exchange_id": "X006", "unsure": false, "exchange": "RESPONSIVE", "critique": [], "single_critique": [], "first_in": "NONE", "critics": "0", "development": "NONE", "response": "NONE"}
+{"exchange_id": "X013", "unsure": false, "exchange": "PARALLEL", "critique": [], "single_critique": [], "first_in": "NONE", "critics": "0", "development": "NONE", "response": "NONE"}
+{"exchange_id": "X204", "unsure": false, "exchange": "RESPONSIVE", "critique": ["SAMENESS"], "single_critique": ["SAMENESS"], "first_in": "REPLY", "critics": "1", "development": "NONE", "response": "PERSONAL"}
+{"exchange_id": "X026", "unsure": false, "exchange": "RESPONSIVE", "critique": ["SAMENESS", "DEPENDENCE"], "single_critique": ["SAMENESS", "DEPENDENCE"], "first_in": "REPLY", "critics": "1", "development": "NONE", "response": "PERSONAL"}
+{"exchange_id": "X183", "unsure": false, "exchange": "RESPONSIVE", "critique": ["SAMENESS", "DEPENDENCE"], "single_critique": ["SAMENESS", "DEPENDENCE"], "first_in": "REPLY", "critics": "1", "development": "NONE", "response": "BOTH"}
+{"exchange_id": "X231", "unsure": false, "exchange": "RESPONSIVE", "critique": ["COMMODITY"], "single_critique": ["COMMODITY"], "first_in": "TOP", "critics": "1", "development": "NONE", "response": "NONE"}

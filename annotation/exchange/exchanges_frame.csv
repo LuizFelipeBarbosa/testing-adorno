@@ -1,0 +1,360 @@
+exchange_id,parent_cid,song_title,stored_replies,window_start,window_end,replies_shown,whole_thread,split,is_conversation_thread,group_a,group_b,group_c,group_d,candidates
+X001,Ugzsn-UvUIjLJw34Nll4AaABAg,The Fate of Ophelia,23,1,23,23,True,False,True,False,True,False,False,1
+X002,UgxpFYHGEYake-hiEyp4AaABAg,The Fate of Ophelia,76,18,53,36,False,False,True,False,True,False,False,1
+X003,UgxaOxtnWe997wuq2Jh4AaABAg,undressed,1,1,1,1,True,False,False,True,False,True,False,1
+X004,UgwySxAcZ-Q1ugXmq5x4AaABAg,EoO,73,4,39,36,False,False,True,False,True,False,False,1
+X005,Ugx9XA9qKoUokhXLS394AaABAg,Man I Need,8,1,8,8,True,False,True,True,False,False,False,1
+X006,UgwoiOulhqxuXFioRBt4AaABAg,Golden,83,72,83,12,False,False,True,False,True,False,False,1
+X007,Ugz4krx_6ogLwzooZhB4AaABAg,NUEVAYoL,2,1,2,2,True,False,False,True,False,True,False,1
+X008,Ugyk_pkujJ3jtTJfbwF4AaABAg,VOY A LLeVARTE PA PR,119,9,44,36,False,False,True,True,True,False,False,1
+X009,Ugz3faS8gcBCMRrZv1Z4AaABAg,like JENNIE,23,1,23,23,True,False,True,True,False,False,False,1
+X010,Ugz-pb8LUO5fOlh5qTR4AaABAg,Man I Need,11,1,11,11,True,False,False,True,False,False,False,2
+X011,UgwuW7mdT6sWTl7WQv94AaABAg,Golden,703,472,507,36,False,False,True,False,True,False,False,1
+X012,Ugw02Vh9UC2gskyx20l4AaABAg,NUEVAYoL,1,1,1,1,True,False,False,False,True,False,False,1
+X013,Ugzcq5SPZteUBvaw_LN4AaABAg,Ordinary,270,59,94,36,False,False,True,False,True,False,False,1
+X014,UgxSHHEjrPoZLqAJua54AaABAg,Man I Need,23,1,23,23,True,False,True,False,True,False,False,2
+X015,UgwcmSQTi1o7SFIZaTJ4AaABAg,The Fate of Ophelia,30,1,30,30,True,False,False,True,False,False,False,1
+X016,Ugz8Pe1oKY6moVx4pY54AaABAg,VeLDÁ,3,1,3,3,True,False,True,True,True,False,False,1
+X017,Ugz3-QDFD2i6BXjFnS54AaABAg,The Fate of Ophelia,9,1,9,9,True,False,True,True,False,False,False,2
+X018,UgwJD1mIcdIb7fHV8TN4AaABAg,Sports car,97,58,93,36,False,False,True,True,False,False,False,1
+X019,Ugwq5hJcMcOQP9ew0jZ4AaABAg,undressed,62,5,40,36,False,False,True,False,True,False,False,1
+X020,UgzLc_tHlJixjN3Vpnh4AaABAg,like JENNIE,10,1,10,10,True,False,True,True,False,False,False,1
+X021,UgxzS03t3sf7pnpmMDJ4AaABAg,The Fate of Ophelia,322,140,175,36,False,False,True,True,False,False,True,2
+X022,UgxZqim98_mcTJHg97p4AaABAg,Golden,16,1,16,16,True,False,True,False,True,False,False,2
+X023,Ugz5mwfwAbIpB25QNld4AaABAg,NUEVAYoL,8,1,8,8,True,False,True,False,True,False,False,1
+X024,UgzzrWIB_s8s4l-H7Ul4AaABAg,like JENNIE,2,1,2,2,True,False,False,True,False,True,False,2
+X025,UgxWiDAeZEqbu9b2Ekl4AaABAg,La Plena,87,59,87,29,False,False,True,False,True,False,False,1
+X026,Ugw76C-h6YRikgW1KnJ4AaABAg,VeLDÁ,10,1,10,10,True,False,True,True,True,False,False,1
+X027,UgzpBmmdWf2dyrg7YUJ4AaABAg,NUEVAYoL,11,1,11,11,True,False,False,False,True,False,False,1
+X028,UgyWeyhG_8Y1HjofqLh4AaABAg,VeLDÁ,55,43,55,13,False,False,True,False,True,False,False,1
+X029,UgyVPAj9lmZcWfY0jJt4AaABAg,Golden,308,277,308,32,False,False,True,False,True,False,False,1
+X030,UgxzS03t3sf7pnpmMDJ4AaABAg,The Fate of Ophelia,322,32,61,30,False,True,True,True,False,False,True,2
+X031,Ugz6NOcnDR48LCc8_qF4AaABAg,like JENNIE,44,10,44,35,False,False,True,False,True,False,False,1
+X032,UgwGW3MhcPF0Sb6Dv9l4AaABAg,The Fate of Ophelia,421,81,129,49,False,False,True,True,True,False,False,2
+X033,UgyME5Zk0btr7haXT994AaABAg,like JENNIE,32,1,32,32,True,False,True,True,False,False,False,3
+X034,UgyJout0_evC7C5mLbB4AaABAg,BAILE INoLVIDABLE,60,1,28,28,False,False,True,False,True,False,False,1
+X035,UgyS1CIWyWQkECpA_KJ4AaABAg,DtMF,5,1,5,5,True,False,False,True,False,False,False,1
+X036,UgwiKYLOvemzOXBqm3Z4AaABAg,Golden,5,1,5,5,True,False,False,True,False,False,False,1
+X037,UgxzUbXPqK3CnOpQjeN4AaABAg,undressed,1,1,1,1,True,False,False,False,True,False,False,1
+X038,UgxxOVNbkoYyD0eZ1HJ4AaABAg,like JENNIE,393,244,279,36,False,False,True,True,False,False,False,1
+X039,Ugxlq60YmEggOGUiy1F4AaABAg,DtMF,1,1,1,1,True,False,False,False,False,True,False,1
+X040,Ugy8YB4iYNz2uGaCvxZ4AaABAg,EoO,1,1,1,1,True,False,False,True,False,True,False,1
+X041,UgxTt6HoRBFt4kG1yE94AaABAg,Golden,425,260,318,59,False,False,True,False,True,False,False,2
+X042,UgweR5mnx3MXLD3IYsl4AaABAg,The Fate of Ophelia,8,1,8,8,True,False,True,True,False,False,False,1
+X043,Ugx-1xx1e2CgsR1ZD-t4AaABAg,Golden,254,145,191,47,False,False,True,True,True,False,False,2
+X044,UgzuVjPGRpeFhTZwTAF4AaABAg,Golden,234,139,174,36,False,False,True,False,True,False,False,1
+X045,UgzhQUFL1KVVPcGBW-N4AaABAg,Sports car,33,1,33,33,True,False,True,True,True,False,True,4
+X046,UgzQ7lnxhBh4VwFA-C94AaABAg,BAILE INoLVIDABLE,17,1,17,17,True,False,True,False,True,False,False,1
+X047,Ugz6tUlKr8b0c7NHrNR4AaABAg,VeLDÁ,1,1,1,1,True,False,False,False,True,False,False,1
+X048,Ugy-qb0uv82b7nhl3lp4AaABAg,La Plena,2,1,2,2,True,False,False,True,False,False,False,1
+X049,Ugx1trX1pVxib9pW5Jl4AaABAg,EoO,147,103,139,37,False,True,True,True,False,False,False,2
+X050,Ugw9LmEJhE_GN-F9nwV4AaABAg,DtMF,1,1,1,1,True,False,False,False,True,False,False,1
+X051,UgxSA8Gw__bIpDyLzKR4AaABAg,like JENNIE,886,856,886,31,False,False,True,True,True,False,False,4
+X052,UgzrEX4hBTqkf6T6eol4AaABAg,BAILE INoLVIDABLE,390,25,60,36,False,False,True,False,True,False,False,1
+X053,UgyUEOiC8JE_N6kTIul4AaABAg,The Fate of Ophelia,122,66,101,36,False,False,True,False,True,False,False,1
+X054,UgwDRC7M-m7dPCkF0QB4AaABAg,Man I Need,6,1,6,6,True,False,False,False,True,False,False,1
+X055,UgyCsl_w4BXH-K5E86F4AaABAg,BAILE INoLVIDABLE,272,165,200,36,False,False,True,True,False,False,False,1
+X056,UgwvEKI8iJIsET0KCNx4AaABAg,The Fate of Ophelia,579,473,508,36,False,False,True,True,False,False,False,1
+X057,UgwPE7ucXb1tYOp7rVV4AaABAg,VOY A LLeVARTE PA PR,1,1,1,1,True,False,False,True,False,False,False,1
+X058,UgzFY_rKXVYPNuxyEzl4AaABAg,BAILE INoLVIDABLE,89,71,89,19,False,False,True,True,True,False,False,1
+X059,UgwumRLI5aWYh9ufjP14AaABAg,Golden,818,491,522,32,False,True,True,False,True,False,False,2
+X060,UgzY8rNwxkkIk-whh6J4AaABAg,Golden,503,50,83,34,False,True,True,False,True,False,False,1
+X061,UgyPcTIv70CnLMdWZZN4AaABAg,Ordinary,4,1,4,4,True,False,False,False,True,False,False,1
+X062,Ugy8Jxeudsh34JpIo3l4AaABAg,Sports car,1,1,1,1,True,False,False,False,True,False,False,1
+X063,UgzGpOBiF_uM1rZGueB4AaABAg,VeLDÁ,4,1,4,4,True,False,False,True,True,False,False,1
+X064,UgwuW7mdT6sWTl7WQv94AaABAg,Golden,703,389,431,43,False,False,True,False,True,False,False,2
+X065,UgzrEX4hBTqkf6T6eol4AaABAg,BAILE INoLVIDABLE,390,157,194,38,False,True,True,True,False,False,False,1
+X066,UgwX_PG-V6WlubvcqCB4AaABAg,Golden,25,1,25,25,True,False,False,True,True,False,False,4
+X067,UgxIV7d_AOREedwstl94AaABAg,Don't Say You Love Me,616,401,436,36,False,False,True,False,True,False,False,1
+X068,UgzZ4MHohV6ELnxoR9J4AaABAg,Golden,75,2,38,37,False,True,True,True,True,False,False,2
+X069,UgzrEX4hBTqkf6T6eol4AaABAg,BAILE INoLVIDABLE,390,75,110,36,False,False,True,False,True,False,False,1
+X070,UgxwOlVl40L5cDXH8VB4AaABAg,Sports car,191,79,114,36,False,False,True,True,False,False,False,1
+X071,UgwaKgot1is2ZanGwvN4AaABAg,like JENNIE,10,1,10,10,True,False,True,True,False,False,False,2
+X072,UgwoWL19MScGsmi_0z94AaABAg,like JENNIE,115,1,29,29,False,False,True,True,False,False,False,1
+X073,UgzWYmBDI5HoaD0L8-R4AaABAg,Ordinary,150,102,134,33,False,True,True,False,True,False,False,1
+X074,UgzQXyJ9s9sYfb9ojBp4AaABAg,BAILE INoLVIDABLE,119,66,101,36,False,False,True,True,False,False,False,1
+X075,UgxxOVNbkoYyD0eZ1HJ4AaABAg,like JENNIE,393,294,343,50,False,True,True,True,True,False,False,4
+X076,UgwuW7mdT6sWTl7WQv94AaABAg,Golden,703,239,296,58,False,False,True,False,True,False,False,2
+X077,UgwjXIB6Fh02C5Pbzc14AaABAg,The Fate of Ophelia,103,61,103,43,False,False,True,False,True,False,False,3
+X078,UgzrEX4hBTqkf6T6eol4AaABAg,BAILE INoLVIDABLE,390,118,156,39,False,True,True,True,False,False,False,2
+X079,Ugzd5mr23r3bTwBbugF4AaABAg,La Plena,20,1,20,20,True,False,True,False,True,False,False,1
+X080,UgwMd_uKcitpZfGR8gZ4AaABAg,BAILE INoLVIDABLE,33,1,33,33,True,False,True,True,False,False,False,1
+X081,UgxaU1wQBRDZaR-c4m54AaABAg,VeLDÁ,6,1,6,6,True,False,False,True,True,False,False,1
+X082,UgwumRLI5aWYh9ufjP14AaABAg,Golden,818,213,247,35,False,True,True,False,True,False,False,1
+X083,UgxYpuVhjS5YeG-aAwp4AaABAg,Sports car,256,119,173,55,False,True,True,True,True,False,False,3
+X084,UgzscVBQrdXpdoomr614AaABAg,Sports car,11,1,11,11,True,False,True,True,True,False,False,1
+X085,UgyWGqbwHxgYotQ0Gz94AaABAg,BAILE INoLVIDABLE,10,1,10,10,True,False,False,True,False,False,False,1
+X086,UgwxkEhOu-N9i1T9Mjt4AaABAg,Man I Need,54,13,54,42,False,False,True,True,True,False,False,2
+X087,UgxYpuVhjS5YeG-aAwp4AaABAg,Sports car,256,174,228,55,False,True,True,True,False,False,False,1
+X088,UgxSA8Gw__bIpDyLzKR4AaABAg,like JENNIE,886,659,701,43,False,False,True,True,False,False,False,2
+X089,UgwSDiI-pqQWz7_rm4h4AaABAg,like JENNIE,8,1,8,8,True,False,True,True,False,False,False,1
+X090,UgyrG1IYg8AREusia294AaABAg,like JENNIE,5,1,5,5,True,False,True,True,False,False,False,1
+X091,UgxmLvj-k7hClJj3Bz54AaABAg,Golden,10,1,10,10,True,False,False,False,True,False,False,1
+X092,UgzZ4MHohV6ELnxoR9J4AaABAg,Golden,75,39,75,37,False,True,True,True,False,False,False,2
+X093,Ugzg4qciQBdrqFjvASV4AaABAg,Man I Need,79,41,79,39,False,False,True,True,False,False,True,3
+X094,Ugw5WTL1gLA6uM1USKl4AaABAg,BAILE INoLVIDABLE,185,66,101,36,False,False,True,False,True,False,False,1
+X095,UgzkTUYfvJMlVtYmhr54AaABAg,The Fate of Ophelia,53,19,53,35,False,False,True,True,False,False,False,1
+X096,Ugy7LJtnTm266OUhvAd4AaABAg,Golden,116,103,116,14,False,False,True,False,True,False,False,1
+X097,Ugyp-0a4izk_PFpP7Op4AaABAg,La Plena,16,1,16,16,True,False,True,True,False,False,False,1
+X098,UgzZp5jsaQKmKj59pRR4AaABAg,The Fate of Ophelia,82,65,82,18,False,False,True,True,False,False,False,1
+X099,UgwYUlwM2yyoNgHddTt4AaABAg,Man I Need,17,1,17,17,True,False,True,False,True,False,False,1
+X100,UgyvL63oXYrkx0vUh5F4AaABAg,EoO,26,1,26,26,True,False,True,False,True,False,False,1
+X101,UgwumRLI5aWYh9ufjP14AaABAg,Golden,818,459,490,32,False,True,True,False,True,False,False,1
+X102,UgwdNUGd3C1Xgh8PCbZ4AaABAg,undressed,139,90,139,50,False,False,True,True,True,False,False,3
+X103,UgyQkoOM6MqJE94BT1p4AaABAg,BAILE INoLVIDABLE,230,155,196,42,False,True,True,True,False,False,False,1
+X104,UgwvEKI8iJIsET0KCNx4AaABAg,The Fate of Ophelia,579,358,393,36,False,False,True,True,False,False,False,1
+X105,Ugyk_pkujJ3jtTJfbwF4AaABAg,VOY A LLeVARTE PA PR,119,86,119,34,False,False,True,True,False,False,False,1
+X106,UgxWAk3iDNprfcA6obF4AaABAg,NUEVAYoL,2,1,2,2,True,False,False,True,False,False,False,1
+X107,UgzP69WjUyLMEfKCNVB4AaABAg,like JENNIE,8,1,8,8,True,False,True,True,False,False,False,1
+X108,UgxSA8Gw__bIpDyLzKR4AaABAg,like JENNIE,886,540,575,36,False,False,True,True,False,False,False,1
+X109,Ugy5t482VeZ68ixIE0l4AaABAg,like JENNIE,10,1,10,10,True,False,True,True,False,False,False,1
+X110,UgwmR9AUfJW4PK1Tjh54AaABAg,like JENNIE,138,46,94,49,False,False,True,True,True,False,False,2
+X111,UgxL58RiaZtgFOgmwzR4AaABAg,The Fate of Ophelia,236,117,152,36,False,False,True,True,False,False,False,1
+X112,UgyTqfB-k00BO0jmNLF4AaABAg,NUEVAYoL,107,56,107,52,False,False,True,True,True,False,False,3
+X113,UgwUriX-rd8yhY968NJ4AaABAg,VOY A LLeVARTE PA PR,29,1,29,29,True,False,True,False,True,False,False,1
+X114,UgzD9xypSKn4leEw01t4AaABAg,like JENNIE,5,1,5,5,True,False,True,True,False,False,False,1
+X115,Ugw0R8ecMr5zpPXgD-t4AaABAg,undressed,1,1,1,1,True,False,False,True,False,False,False,1
+X116,UgxG3vkFbVOqYB3fMLt4AaABAg,like JENNIE,66,48,66,19,False,False,True,True,False,False,False,1
+X117,UgzWsX-msr8ALZO9WOx4AaABAg,VeLDÁ,5,1,5,5,True,False,False,True,True,False,False,1
+X118,UgyMhlpL-LCbMeZmqeh4AaABAg,like JENNIE,9,1,9,9,True,False,False,True,False,False,False,1
+X119,UgxxOVNbkoYyD0eZ1HJ4AaABAg,like JENNIE,393,55,90,36,False,False,True,True,False,False,False,1
+X120,Ugx9NMpvW0voxeT7Eq94AaABAg,Man I Need,3,1,3,3,True,False,False,False,True,False,False,1
+X121,UgytDnIGScdkBUC_wE54AaABAg,like JENNIE,10,1,10,10,True,False,True,False,True,False,False,1
+X122,UgzWN11eFBOhSJTzlyR4AaABAg,EoO,33,1,33,33,True,False,True,True,False,False,False,2
+X123,UgzZN7QYlouAsHlGu1F4AaABAg,Golden,2,1,2,2,True,False,False,False,True,False,False,1
+X124,UgzM2vOiPgpdDczK5JR4AaABAg,VeLDÁ,10,1,10,10,True,False,True,True,True,False,False,1
+X125,UgxL58RiaZtgFOgmwzR4AaABAg,The Fate of Ophelia,236,1,33,33,False,False,True,False,True,False,False,1
+X126,Ugx1trX1pVxib9pW5Jl4AaABAg,EoO,147,13,48,36,False,False,True,True,False,False,False,1
+X127,UgzrEX4hBTqkf6T6eol4AaABAg,BAILE INoLVIDABLE,390,372,390,19,False,False,True,True,False,False,False,1
+X128,UgwEkznLzXXUtRDqp3l4AaABAg,like JENNIE,7,1,7,7,True,False,True,True,False,False,False,1
+X129,UgxTt6HoRBFt4kG1yE94AaABAg,Golden,425,413,425,13,False,False,True,False,True,False,False,1
+X130,Ugwu31s6ydU1JWUDAx14AaABAg,Don't Say You Love Me,19,1,19,19,True,False,True,False,True,False,False,1
+X131,UgxYpuVhjS5YeG-aAwp4AaABAg,Sports car,256,74,109,36,False,False,True,True,False,False,False,1
+X132,UgxZ2bA9BV-t1zkwpH94AaABAg,like JENNIE,30,1,30,30,True,False,True,True,False,False,False,6
+X133,UgwM28vUIzHppmF9kYJ4AaABAg,The Fate of Ophelia,29,1,29,29,True,False,True,True,False,False,False,1
+X134,UgxL58RiaZtgFOgmwzR4AaABAg,The Fate of Ophelia,236,206,236,31,False,False,True,True,False,False,False,3
+X135,Ugx297IqtA2OgfRlCft4AaABAg,BAILE INoLVIDABLE,91,26,61,36,False,False,True,False,True,False,False,1
+X136,UgxpMoDS1OLYWVwtbZh4AaABAg,La Plena,4,1,4,4,True,False,False,True,False,False,False,1
+X137,UgxwOlVl40L5cDXH8VB4AaABAg,Sports car,191,154,191,38,False,True,True,True,True,False,False,4
+X138,UgxSA8Gw__bIpDyLzKR4AaABAg,like JENNIE,886,161,196,36,False,False,True,False,True,False,False,1
+X139,UgyzR7UCIAWu2fgrUI14AaABAg,BAILE INoLVIDABLE,3,1,3,3,True,False,False,True,False,False,False,1
+X140,Ugzc9eNe_2BXdFDim414AaABAg,like JENNIE,1,1,1,1,True,False,False,False,True,False,False,1
+X141,UgzrMeXkcLGYbq_VvLB4AaABAg,Golden,4,1,4,4,True,False,False,False,True,False,False,1
+X142,UgyQ5YR9dcShezEs4qN4AaABAg,BAILE INoLVIDABLE,968,129,164,36,False,False,True,False,True,False,False,1
+X143,Ugz_VH7OdvsGxXTE3Kt4AaABAg,NUEVAYoL,295,70,105,36,False,False,True,False,True,False,False,1
+X144,UgwIFz4c9xxqkLXJrT54AaABAg,Golden,524,120,155,36,False,False,True,True,True,False,False,1
+X145,UgzrMsFDP0nEXp3kx7F4AaABAg,La Plena,2,1,2,2,True,False,False,False,True,False,False,2
+X146,UgyYuUNbAmxgzr9_j_F4AaABAg,Sports car,2,1,2,2,True,False,False,True,False,False,False,1
+X147,UgzkRQtwN0gHuhbpvix4AaABAg,Man I Need,1,1,1,1,True,False,False,False,True,False,False,1
+X148,Ugz26dmvN85CxBkc_mh4AaABAg,La Plena,4,1,4,4,True,False,False,True,True,False,False,1
+X149,UgwumRLI5aWYh9ufjP14AaABAg,Golden,818,760,793,34,False,True,True,True,True,False,False,2
+X150,UgymJJO4palruvd6gTF4AaABAg,The Fate of Ophelia,1,1,1,1,True,False,False,False,False,True,False,1
+X151,UgxhMYEbB7kwse5kFNV4AaABAg,undressed,35,1,35,35,True,False,True,True,False,False,False,1
+X152,UgxpnHWLhQ76zAyziEZ4AaABAg,Ordinary,19,1,19,19,True,False,True,True,False,False,False,2
+X153,UgwY54S57Wn_7BGTsBN4AaABAg,Man I Need,59,1,31,31,False,False,True,False,True,False,False,1
+X154,Ugy0pItBJ0sb3S7wHjl4AaABAg,Sports car,9,1,9,9,True,False,False,True,False,False,False,1
+X155,UgwHC2ISQtlh5d4O-zR4AaABAg,BAILE INoLVIDABLE,1,1,1,1,True,False,False,True,True,True,False,1
+X156,UgyajoPyYJjpDupCi6t4AaABAg,Sports car,9,1,9,9,True,False,False,True,True,False,False,2
+X157,UgxMxjfZmFxOtvjP_zd4AaABAg,Man I Need,78,60,78,19,False,False,True,True,False,False,False,1
+X158,UgyOJQ8V6j2CaLX7wlt4AaABAg,Man I Need,2,1,2,2,True,False,False,False,True,False,False,1
+X159,UgxzS03t3sf7pnpmMDJ4AaABAg,The Fate of Ophelia,322,1,31,31,False,True,True,True,False,False,True,2
+X160,Ugz0FpG4effLYFGnngt4AaABAg,NUEVAYoL,22,1,22,22,True,False,False,False,True,False,False,1
+X161,Ugx1LlvDozNXp1iNbah4AaABAg,Don't Say You Love Me,12,1,12,12,True,False,False,False,True,False,False,1
+X162,UgzUlkLOplgmmRbifvV4AaABAg,The Fate of Ophelia,32,1,32,32,True,False,True,True,False,False,False,1
+X163,Ugxsz9DjfRzpAvbJrDV4AaABAg,EoO,3,1,3,3,True,False,True,False,True,False,False,1
+X164,Ugx_JbAS5L4WLr8M35h4AaABAg,EoO,10,1,10,10,True,False,False,True,False,False,False,1
+X165,UgwlXS6RZ1A1ns-q1Yd4AaABAg,The Fate of Ophelia,6,1,6,6,True,False,False,True,False,False,False,1
+X166,UgyVPAj9lmZcWfY0jJt4AaABAg,Golden,308,66,101,36,False,False,True,True,False,False,False,1
+X167,UgwumRLI5aWYh9ufjP14AaABAg,Golden,818,177,212,36,False,True,True,True,False,False,False,1
+X168,UgxbDY_sq1VFHaP-O0h4AaABAg,Golden,33,1,33,33,True,False,False,False,True,False,False,1
+X169,UgwXm_sZyFpKg0KfwgF4AaABAg,La Plena,77,24,59,36,False,False,True,False,True,False,False,1
+X170,UgwI_0PjR9XVkXnetmZ4AaABAg,Don't Say You Love Me,6,1,6,6,True,False,False,False,True,False,False,1
+X171,UgzMECwk6nB0aIwFTtd4AaABAg,NUEVAYoL,7,1,7,7,True,False,False,True,False,False,False,1
+X172,Ugyr-uHqQzgLQZQtpVV4AaABAg,Ordinary,63,1,32,32,False,True,True,True,True,False,False,5
+X173,UgwbyUebWhLIZB4twk14AaABAg,Golden,4,1,4,4,True,False,True,True,True,False,False,1
+X174,Ugws4J8Dn4IzAvY7mI94AaABAg,Sports car,6,1,6,6,True,False,False,True,False,False,False,1
+X175,UgxyVABZ-13hWKuff1R4AaABAg,Golden,8,1,8,8,True,False,True,False,True,False,False,2
+X176,UgxlKaQOtyrQfCltPbJ4AaABAg,The Fate of Ophelia,9,1,9,9,True,False,False,True,False,False,False,1
+X177,UgxFI9sHvlzf-E7cUdt4AaABAg,Golden,2,1,2,2,True,False,False,False,True,False,False,1
+X178,UgzQ-eSkd206UIvLGsN4AaABAg,La Plena,617,415,450,36,False,False,True,True,False,False,False,1
+X179,UgzhM7JOs_YkrDHNuS14AaABAg,like JENNIE,3,1,3,3,True,False,False,False,True,False,False,1
+X180,UgxgB23vIuPBOhmX_5d4AaABAg,BAILE INoLVIDABLE,5,1,5,5,True,False,False,True,False,False,False,1
+X181,UgxL58RiaZtgFOgmwzR4AaABAg,The Fate of Ophelia,236,157,192,36,False,False,True,True,False,False,False,1
+X182,Ugw9kB9Qmqr6ze053X94AaABAg,Sports car,17,1,17,17,True,False,True,False,False,False,True,1
+X183,Ugwuw4qp2s0iRhmWozR4AaABAg,VeLDÁ,5,1,5,5,True,False,False,True,True,False,False,2
+X184,Ugwg5_m-PGOJDvGiNEt4AaABAg,Sports car,11,1,11,11,True,False,False,True,True,False,False,4
+X185,UgyZFXPurkh2utE6P-J4AaABAg,undressed,1,1,1,1,True,False,False,True,False,False,False,1
+X186,UgxXJ7AHM9RY8takPEl4AaABAg,like JENNIE,3,1,3,3,True,False,True,False,False,False,True,1
+X187,Ugy9oMOGWaZMvudMVXF4AaABAg,Sports car,5,1,5,5,True,False,False,False,True,False,False,3
+X188,Ugw2GkAtTLNzAM2zjf54AaABAg,La Plena,4,1,4,4,True,False,False,False,True,False,False,1
+X189,UgyQyU0NW34NO9kI-Zp4AaABAg,BAILE INoLVIDABLE,53,1,53,53,False,False,True,True,False,False,False,3
+X190,UgxgmnVdubZM4WNuNiV4AaABAg,La Plena,919,154,189,36,False,False,True,True,False,False,False,1
+X191,UgyOlccUHNUI3XwaJMt4AaABAg,BAILE INoLVIDABLE,23,1,23,23,True,False,True,False,True,False,False,1
+X192,Ugz4VKHqVNF8bcpIXod4AaABAg,like JENNIE,4,1,4,4,True,False,True,True,False,False,False,1
+X193,UgzrEX4hBTqkf6T6eol4AaABAg,BAILE INoLVIDABLE,390,197,232,36,False,False,True,True,False,False,False,1
+X194,UgxSA8Gw__bIpDyLzKR4AaABAg,like JENNIE,886,228,263,36,False,False,True,False,True,False,False,1
+X195,Ugx6PDiPFB_ofNXlCsV4AaABAg,La Plena,17,1,17,17,True,False,True,True,False,False,False,1
+X196,Ugw3xu-EClYKbVzYD4V4AaABAg,Man I Need,3,1,3,3,True,False,True,False,True,False,False,1
+X197,UgwGW3MhcPF0Sb6Dv9l4AaABAg,The Fate of Ophelia,421,316,374,59,False,False,True,False,True,False,False,2
+X198,UgxIV7d_AOREedwstl94AaABAg,Don't Say You Love Me,616,182,217,36,False,False,True,False,True,False,False,1
+X199,UgwM4Pbt9WjEpL8uSrZ4AaABAg,Man I Need,1,1,1,1,True,False,False,False,True,False,False,1
+X200,UgxM01U_-l-M1iexVOR4AaABAg,like JENNIE,13,1,13,13,True,False,True,True,False,False,False,1
+X201,Ugx1trX1pVxib9pW5Jl4AaABAg,EoO,147,65,102,38,False,True,True,True,False,False,False,3
+X202,UgyraTg4Kb3RtdiXAgV4AaABAg,BAILE INoLVIDABLE,68,46,68,23,False,False,True,True,False,False,False,1
+X203,UgxG3vkFbVOqYB3fMLt4AaABAg,like JENNIE,66,4,39,36,False,False,True,False,True,False,False,1
+X204,UgxXYAEPyJfjcJIBi3p4AaABAg,DtMF,35,1,35,35,True,False,True,True,False,False,False,1
+X205,UgzG4afq_7e42MUuxZh4AaABAg,like JENNIE,5,1,5,5,True,False,False,True,False,False,False,1
+X206,UgwumRLI5aWYh9ufjP14AaABAg,Golden,818,612,647,36,False,False,True,False,True,False,False,1
+X207,Ugw3ObuI9B7dL2O6T414AaABAg,like JENNIE,85,1,36,36,False,False,True,False,True,False,False,1
+X208,UgxSA8Gw__bIpDyLzKR4AaABAg,like JENNIE,886,729,764,36,False,False,True,True,False,False,False,1
+X209,UgwumRLI5aWYh9ufjP14AaABAg,Golden,818,12,47,36,False,True,True,False,True,False,False,1
+X210,UgyCsl_w4BXH-K5E86F4AaABAg,BAILE INoLVIDABLE,272,112,161,50,False,False,True,True,True,False,False,2
+X211,Ugz5AwCM3gHM1j_oSSl4AaABAg,NUEVAYoL,160,47,103,57,False,True,True,True,True,False,False,7
+X212,Ugwlin8IHTpwRKbCDsV4AaABAg,The Fate of Ophelia,304,291,304,14,False,False,True,True,False,False,False,1
+X213,Ugy4uYYkCf0OYGwRlTh4AaABAg,Golden,6,1,6,6,True,False,False,False,True,False,False,1
+X214,UgyRyZviDBUnozxnVX54AaABAg,La Plena,7,1,7,7,True,False,True,True,True,False,True,2
+X215,UgzJZlCrF2O1tXeIRzd4AaABAg,La Plena,2,1,2,2,True,False,False,False,True,False,False,1
+X216,UgxzS03t3sf7pnpmMDJ4AaABAg,The Fate of Ophelia,322,83,135,53,False,False,True,True,False,False,True,3
+X217,Ugym4pl6CvLy1YpRQ7R4AaABAg,Don't Say You Love Me,2,1,2,2,True,False,False,False,True,False,False,1
+X218,Ugzc_iQlYW6SDYydH5N4AaABAg,The Fate of Ophelia,25,1,25,25,True,False,True,True,False,False,False,1
+X219,Ugxxr6zGeBSKjxBd-eR4AaABAg,BAILE INoLVIDABLE,178,102,137,36,False,False,True,True,False,False,False,1
+X220,UgydjefArW6eSiVXS-B4AaABAg,Golden,127,1,41,41,False,False,True,False,True,False,False,2
+X221,Ugw3c6gy0TSnpMyleO14AaABAg,Golden,3,1,3,3,True,False,False,False,True,False,False,1
+X222,UgxFEIor6XJ6XPoVta94AaABAg,Sports car,77,45,77,33,False,False,True,True,True,False,False,2
+X223,Ugzum3D-0FBTjn0wvWZ4AaABAg,The Fate of Ophelia,88,57,88,32,False,False,True,False,True,False,False,1
+X224,Ugx75mtGT31Ku6qRGVh4AaABAg,The Fate of Ophelia,311,286,311,26,False,False,True,False,True,False,False,1
+X225,UgxhhcLbjrDTWhk7r7x4AaABAg,like JENNIE,18,1,18,18,True,False,True,False,True,False,False,1
+X226,Ugyfq8kFy2rg1dzPODh4AaABAg,Golden,7,1,7,7,True,False,True,False,True,False,False,2
+X227,UgxjTeS_O-MtyyEDPxp4AaABAg,like JENNIE,34,1,34,34,True,False,True,True,False,False,False,1
+X228,UgzY8rNwxkkIk-whh6J4AaABAg,Golden,503,16,49,34,False,True,True,False,True,False,False,2
+X229,Ugz4R7oJ_VNDx_d0D9F4AaABAg,La Plena,2,1,2,2,True,False,False,True,False,False,False,1
+X230,UgxLQ0Dm0j4znYxtI2h4AaABAg,BAILE INoLVIDABLE,45,27,45,19,False,False,False,False,True,False,False,1
+X231,UgxAM3v6-se4VvVrDnd4AaABAg,Golden,7,1,7,7,True,False,False,True,False,False,False,1
+X232,UgyE36HIaGjQ0nHLEAF4AaABAg,NUEVAYoL,1,1,1,1,True,False,False,False,True,False,False,1
+X233,UgwoWL19MScGsmi_0z94AaABAg,like JENNIE,115,69,115,47,False,False,True,True,False,False,False,2
+X234,UgzKwnNxZyv3Sc-LCMJ4AaABAg,Golden,9,1,9,9,True,False,True,False,True,False,False,1
+X235,Ugwlf1t_X49zXEWO8uB4AaABAg,Golden,4,1,4,4,True,False,True,False,False,False,True,1
+X236,Ugw6pYPQ4grY7EBy7Wt4AaABAg,BAILE INoLVIDABLE,8,1,8,8,True,False,True,True,False,False,False,1
+X237,UgwAuddYivs73lF22n94AaABAg,Ordinary,41,1,31,31,False,False,True,False,True,False,False,1
+X238,UgxvL8sCAKmJFcr-zhV4AaABAg,La Plena,3,1,3,3,True,False,True,True,False,False,False,1
+X239,UgwumRLI5aWYh9ufjP14AaABAg,Golden,818,48,82,35,False,True,True,False,True,False,False,1
+X240,Ugym3WzS1wtNkXLWHJF4AaABAg,NUEVAYoL,8,1,8,8,True,False,True,False,False,False,True,1
+X241,UgzmT34Cng-CwatOK394AaABAg,VeLDÁ,3,1,3,3,True,False,False,True,True,False,False,1
+X242,UgzVaySlSZTcz28tJHd4AaABAg,like JENNIE,8,1,8,8,True,False,False,True,True,False,False,2
+X243,UgwJD1mIcdIb7fHV8TN4AaABAg,Sports car,97,1,31,31,False,False,True,False,True,False,False,1
+X244,Ugy_-1Iok3bCAXM79lB4AaABAg,like JENNIE,11,1,11,11,True,False,False,True,False,False,False,1
+X245,Ugy595ZZQ4GWTvCaZoR4AaABAg,NUEVAYoL,667,170,205,36,False,False,True,False,True,False,False,1
+X246,Ugy2mdiv7iKcK7tjbvN4AaABAg,NUEVAYoL,166,72,129,58,False,False,True,True,True,False,False,4
+X247,UgyW0H7uXAn7eMUqn4Z4AaABAg,like JENNIE,4,1,4,4,True,False,False,True,True,False,False,2
+X248,Ugxsy9UjCTOJmXjGKqx4AaABAg,BAILE INoLVIDABLE,24,1,24,24,True,False,True,True,False,False,True,2
+X249,Ugy-ZFhfyEpVXanlirF4AaABAg,La Plena,4,1,4,4,True,False,True,False,False,False,True,1
+X250,UgwE4b0QfEcJS2lamNZ4AaABAg,Man I Need,1,1,1,1,True,False,False,False,True,False,False,1
+X251,UgzY8rNwxkkIk-whh6J4AaABAg,Golden,503,489,503,15,False,False,True,False,True,False,False,1
+X252,Ugz5AwCM3gHM1j_oSSl4AaABAg,NUEVAYoL,160,104,160,57,False,True,True,True,True,False,False,2
+X253,UgxMxjfZmFxOtvjP_zd4AaABAg,Man I Need,78,17,52,36,False,False,True,True,False,False,False,1
+X254,Ugz72OrBSqGXpu_sVdF4AaABAg,Golden,260,231,260,30,False,False,True,True,True,False,False,2
+X255,Ugw2SQN8oK4x5WR9xHR4AaABAg,La Plena,8,1,8,8,True,False,True,True,False,False,True,2
+X256,UgwoiOulhqxuXFioRBt4AaABAg,Golden,83,2,37,36,False,False,True,True,True,False,False,1
+X257,UgzCpv02wBTaCh4rcd14AaABAg,like JENNIE,17,1,17,17,True,False,True,False,True,False,False,3
+X258,UgzXJ13YhYVSQyBQ8PV4AaABAg,like JENNIE,2,1,2,2,True,False,False,True,False,True,False,1
+X259,UgzWYmBDI5HoaD0L8-R4AaABAg,Ordinary,150,69,101,33,False,True,True,True,False,False,False,1
+X260,UgxOEg9isitLRrfoHJ94AaABAg,The Fate of Ophelia,57,1,44,44,False,False,True,True,True,False,True,2
+X261,UgzZzpknpUa0XKQabrh4AaABAg,like JENNIE,2,1,2,2,True,False,False,False,True,False,False,1
+X262,UgwGW3MhcPF0Sb6Dv9l4AaABAg,The Fate of Ophelia,421,404,421,18,False,False,True,True,True,False,False,3
+X263,UgxzS03t3sf7pnpmMDJ4AaABAg,The Fate of Ophelia,322,197,251,55,False,False,True,True,True,False,True,3
+X264,Ugxl9wIqAzxE9RhJDGp4AaABAg,Don't Say You Love Me,78,1,36,36,False,False,True,False,True,False,False,1
+X265,Ugzz2N1SApI8QXZqqqR4AaABAg,like JENNIE,69,7,42,36,False,False,True,True,False,False,False,1
+X266,UgwumRLI5aWYh9ufjP14AaABAg,Golden,818,726,759,34,False,True,True,False,True,False,False,1
+X267,UgxE03PV44bomZClVjF4AaABAg,undressed,10,1,10,10,True,False,False,True,False,False,False,2
+X268,Ugw9G6RiNSsqeFLSwIp4AaABAg,NUEVAYoL,35,1,35,35,True,False,True,False,True,False,False,2
+X269,UgzSIvsFYoM5h81n8Xx4AaABAg,NUEVAYoL,46,30,46,17,False,False,False,True,True,False,False,2
+X270,UgyUEOiC8JE_N6kTIul4AaABAg,The Fate of Ophelia,122,110,122,13,False,False,True,True,True,False,False,1
+X271,Ugy3lr2on94sMQpgzbp4AaABAg,like JENNIE,23,1,23,23,True,False,True,True,False,False,False,1
+X272,UgwvEKI8iJIsET0KCNx4AaABAg,The Fate of Ophelia,579,196,234,39,False,False,True,True,True,False,False,2
+X273,UgwumRLI5aWYh9ufjP14AaABAg,Golden,818,388,443,56,False,False,True,True,True,False,False,2
+X274,Ugw0nREeGWWQ0i_sX5B4AaABAg,The Fate of Ophelia,204,109,144,36,False,False,True,False,True,False,False,1
+X275,UgxwOlVl40L5cDXH8VB4AaABAg,Sports car,191,116,153,38,False,True,True,True,False,False,False,3
+X276,Ugxyv7aQo9dujn8HBlx4AaABAg,like JENNIE,3,1,3,3,True,False,False,True,False,False,False,1
+X277,Ugy7LJtnTm266OUhvAd4AaABAg,Golden,116,60,95,36,False,False,True,False,True,False,False,1
+X278,UgwT5mWigMpzVQatoAh4AaABAg,like JENNIE,3,1,3,3,True,False,False,True,False,False,False,1
+X279,Ugw0tK6g7lgjB3CrR4B4AaABAg,like JENNIE,19,1,19,19,True,False,True,True,False,False,False,4
+X280,UgyttqMRNoQQMpc7Ofd4AaABAg,BAILE INoLVIDABLE,5,1,5,5,True,False,False,False,True,False,False,1
+X281,UgxhpkQLBIDeAxwGMuR4AaABAg,like JENNIE,15,1,15,15,True,False,True,True,True,False,True,3
+X282,Ugz72OrBSqGXpu_sVdF4AaABAg,Golden,260,75,110,36,False,False,True,False,True,False,False,1
+X283,Ugzr5XQHKL3o8-R0-Lx4AaABAg,The Fate of Ophelia,2,1,2,2,True,False,False,True,False,False,False,1
+X284,UgzkUaST2fsryxn0cbF4AaABAg,like JENNIE,2,1,2,2,True,False,False,False,True,False,False,1
+X285,UgwjJzAOLN0WA3FGgO54AaABAg,EoO,134,82,128,47,False,False,True,False,True,False,False,2
+X286,UgwduG-Wo_-F2mBuS3l4AaABAg,Golden,1,1,1,1,True,False,False,False,False,True,False,1
+X287,UgyBQ0Tg9CFEqbAeZYN4AaABAg,Golden,6,1,6,6,True,False,True,False,True,False,False,2
+X288,Ugw5fSW16moFHIqBrXl4AaABAg,Sports car,4,1,4,4,True,False,False,True,False,False,False,1
+X289,Ugzg4qciQBdrqFjvASV4AaABAg,Man I Need,79,1,25,25,False,False,True,False,False,False,True,1
+X290,UgziiUmCV9VANwm25Hd4AaABAg,Golden,10,1,10,10,True,False,True,False,True,False,False,2
+X291,UgxO5IrYipvObsIgx6R4AaABAg,like JENNIE,11,1,11,11,True,False,False,True,False,False,False,2
+X292,Ugwu1llSeIcJAKT09Ad4AaABAg,like JENNIE,26,1,26,26,True,False,True,True,False,False,False,1
+X293,UgwbbtJ2wuLp4XpTRJF4AaABAg,like JENNIE,2,1,2,2,True,False,False,True,False,False,False,1
+X294,UgxtxTrhM_20KANelNV4AaABAg,Sports car,14,1,14,14,True,False,False,True,False,False,False,1
+X295,Ugw7_wzUtbYMRA3Enrt4AaABAg,like JENNIE,64,16,64,49,False,False,True,True,False,False,False,4
+X296,UgzVYuuJ9fLjhEW9J714AaABAg,The Fate of Ophelia,299,282,299,18,False,False,True,True,False,False,False,1
+X297,UgxFWrW7ZH2pGpXMOod4AaABAg,like JENNIE,11,1,11,11,True,False,True,True,False,False,False,1
+X298,UgyvF_sYzpNVP-8TrlR4AaABAg,like JENNIE,4,1,4,4,True,False,False,True,False,False,False,1
+X299,Ugz4d6C17dyZHv48sIh4AaABAg,The Fate of Ophelia,33,1,33,33,True,False,True,False,True,False,False,1
+X300,Ugyq-wb0ZzaaqzSWo_54AaABAg,Ordinary,398,381,398,18,False,False,True,False,True,False,False,1
+X301,UgwsmFjohzlGJ_xaJ3l4AaABAg,Golden,145,89,136,48,False,False,True,True,True,False,False,2
+X302,UgyjJkn4RALHxScaufR4AaABAg,like JENNIE,1,1,1,1,True,False,False,True,False,True,False,1
+X303,UgxrkQyxYkLBmAU0JUF4AaABAg,NUEVAYoL,39,1,39,39,True,False,True,False,True,False,False,1
+X304,UgwumRLI5aWYh9ufjP14AaABAg,Golden,818,349,384,36,False,False,True,True,True,False,False,1
+X305,Ugzw8M1DcjG0w_X9al54AaABAg,Golden,12,1,12,12,True,False,True,False,True,False,False,1
+X306,UgyfQGPzMOqLaN04mr94AaABAg,like JENNIE,187,175,187,13,False,False,True,True,False,False,False,1
+X307,UgyPpT0SkL8ArFYJzVd4AaABAg,Golden,8,1,8,8,True,False,False,False,True,False,False,4
+X308,Ugw2i_675U3raOOwvzF4AaABAg,La Plena,6,1,6,6,True,False,True,True,False,False,False,1
+X309,UgxxOVNbkoYyD0eZ1HJ4AaABAg,like JENNIE,393,344,393,50,False,True,True,True,True,False,False,5
+X310,Ugzji4LVHqijbYsSc4F4AaABAg,Ordinary,10,1,10,10,True,False,False,True,False,False,False,1
+X311,UgzgCB7Dqh1N1BzT1Jd4AaABAg,like JENNIE,4,1,4,4,True,False,False,True,False,False,False,1
+X312,UgwApxgyjqX05Wkzq6V4AaABAg,The Fate of Ophelia,81,10,54,45,False,False,True,True,True,False,False,2
+X313,UgwpDWcq675pvuPE9DB4AaABAg,The Fate of Ophelia,8,1,8,8,True,False,False,False,True,False,False,1
+X314,UgzY8rNwxkkIk-whh6J4AaABAg,Golden,503,85,120,36,False,False,True,False,True,False,False,1
+X315,UgxTt6HoRBFt4kG1yE94AaABAg,Golden,425,1,36,36,False,False,True,False,True,False,False,1
+X316,Ugza3AGnwRJYtfE2zDh4AaABAg,Man I Need,1,1,1,1,True,False,False,True,False,True,False,1
+X317,UgwFMKu7NzR6urqbFzt4AaABAg,Golden,20,1,20,20,True,False,True,True,True,False,False,1
+X318,UgwZXlaoAMuSBQhI4JF4AaABAg,La Plena,3,1,3,3,True,False,True,True,False,False,False,1
+X319,Ugyr-uHqQzgLQZQtpVV4AaABAg,Ordinary,63,33,63,31,False,True,True,True,False,False,False,1
+X320,Ugwq5JunAbIkwe68QWt4AaABAg,Golden,32,1,32,32,True,False,True,False,True,False,False,1
+X321,UgwEvp0G1uDDkkK6K3l4AaABAg,DtMF,18,1,18,18,True,False,False,False,True,False,False,1
+X322,UgwsOIeVkny3MYBUf-R4AaABAg,Don't Say You Love Me,33,1,33,33,True,False,True,False,True,False,False,1
+X323,UgyXKnAhW5bUIlV3PUB4AaABAg,Golden,9,1,9,9,True,False,True,True,True,False,True,4
+X324,UgzdvbEnqSjJPRBlkhl4AaABAg,DtMF,71,60,71,12,False,False,True,False,True,False,False,1
+X325,Ugx30zDQE-1hEnuwZqN4AaABAg,DtMF,1,1,1,1,True,False,False,False,False,True,False,1
+X326,Ugw41xrZaa1GYBdLNlt4AaABAg,undressed,1,1,1,1,True,False,False,False,True,False,False,1
+X327,UgxXoeiK-JCjw6T3enx4AaABAg,La Plena,49,14,49,36,False,False,False,False,True,False,False,1
+X328,UgwmTvW0dRAUiO_anj14AaABAg,NUEVAYoL,7,1,7,7,True,False,True,False,True,False,False,1
+X329,UgzayzJLZa8LVogp24F4AaABAg,like JENNIE,13,1,13,13,True,False,True,False,True,False,False,1
+X330,UgxD3VC2ia-WwBWYkq94AaABAg,Ordinary,418,316,351,36,False,False,True,False,True,False,False,1
+X331,Ugwlin8IHTpwRKbCDsV4AaABAg,The Fate of Ophelia,304,248,289,42,False,False,True,True,True,False,False,2
+X332,UgyQkoOM6MqJE94BT1p4AaABAg,BAILE INoLVIDABLE,230,112,154,43,False,True,True,True,False,False,False,3
+X333,Ugykrm_UVYXgVEb2p9d4AaABAg,NUEVAYoL,5,1,5,5,True,False,True,False,True,False,False,1
+X334,Ugws0_HYn-dS7n_ypaF4AaABAg,Man I Need,11,1,11,11,True,False,True,True,False,False,False,1
+X335,UgwM5ryyRG2X9FZu_Mx4AaABAg,The Fate of Ophelia,1,1,1,1,True,False,False,True,False,True,False,1
+X336,Ugx0r3zUq_dr-CKswrR4AaABAg,VeLDÁ,3,1,3,3,True,False,False,True,True,False,False,1
+X337,UgwSHAJ0UL_I2CpwBvF4AaABAg,Sports car,35,1,35,35,True,False,True,True,False,False,True,3
+X338,UgyY3UTGOYX1rySI8Zx4AaABAg,The Fate of Ophelia,5,1,5,5,True,False,False,True,True,False,False,1
+X339,UgwuW7mdT6sWTl7WQv94AaABAg,Golden,703,317,352,36,False,False,True,False,True,False,False,1
+X340,UgwH6dRyDKmeSe_X9Q14AaABAg,Sports car,3,1,3,3,True,False,True,True,False,False,False,1
+X341,Ugx96grhM6LjsaXul2d4AaABAg,La Plena,1,1,1,1,True,False,False,True,False,True,False,1
+X342,Ugz7ZyNigm-FXCRmEQB4AaABAg,The Fate of Ophelia,10,1,10,10,True,False,False,True,False,False,False,1
+X343,UgyGsDfNK2g0qCm1mUx4AaABAg,BAILE INoLVIDABLE,1,1,1,1,True,False,False,True,False,False,False,1
+X344,UgwiL2uVQ15T_CBvtA94AaABAg,The Fate of Ophelia,1,1,1,1,True,False,False,True,False,True,False,1
+X345,Ugxh0ZgaDFrLGfuYtIR4AaABAg,Man I Need,79,50,79,30,False,False,True,False,True,False,False,1
+X346,UgzuVjPGRpeFhTZwTAF4AaABAg,Golden,234,217,234,18,False,False,True,False,True,False,False,1
+X347,UgxYpuVhjS5YeG-aAwp4AaABAg,Sports car,256,33,68,36,False,False,True,True,False,False,False,1
+X348,UgzGQEViz5gZL8699E94AaABAg,Don't Say You Love Me,997,900,935,36,False,False,True,False,True,False,False,1
+X349,UgxpfKgxWQgyIEIKRpR4AaABAg,The Fate of Ophelia,6,1,6,6,True,False,False,True,False,False,False,1
+X350,UgwHZiBaqtivHDw5a554AaABAg,like JENNIE,20,1,20,20,True,False,False,True,False,False,False,4
+X351,Ugy4QMZvVGw64pZQsQZ4AaABAg,like JENNIE,12,1,12,12,True,False,False,True,False,False,False,1
+X352,UgzwX-Byka_2fBO9qZZ4AaABAg,NUEVAYoL,5,1,5,5,True,False,False,False,True,False,False,1
+X353,UgwuwG7GjgikMC4qVvd4AaABAg,undressed,21,1,21,21,True,False,True,False,True,False,False,1
+X354,UgxYpuVhjS5YeG-aAwp4AaABAg,Sports car,256,1,26,26,False,False,True,True,True,False,False,1
+X355,Ugx2nusrQRm1SSpxWkZ4AaABAg,The Fate of Ophelia,5,1,5,5,True,False,False,True,False,False,False,1
+X356,UgyQkoOM6MqJE94BT1p4AaABAg,BAILE INoLVIDABLE,230,210,230,21,False,False,True,True,True,False,False,2
+X357,Ugw1wYLDsxM6hgCHlyl4AaABAg,NUEVAYoL,1,1,1,1,True,False,False,False,True,False,False,1
+X358,UgzqVPST5i5CKLrCgJZ4AaABAg,like JENNIE,4,1,4,4,True,False,False,True,False,False,False,1
+X359,UgzZ34H6W5VqiTWaF0B4AaABAg,The Fate of Ophelia,69,46,69,24,False,False,True,True,False,False,False,1
