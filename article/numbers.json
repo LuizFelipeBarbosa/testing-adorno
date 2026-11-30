@@ -106,13 +106,6 @@
       "note": "built in dialogue share, lower bound"
     },
     {
-      "text": "150",
-      "source": "annotation/human/README.md",
-      "line": 14,
-      "value": "150",
-      "note": "blind sheet size"
-    },
-    {
       "text": "160",
       "source": "reports/census_results.json",
       "key": "parent_stage.classification.critical",

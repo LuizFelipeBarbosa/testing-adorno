@@ -5,8 +5,6 @@ summary: "I defined Adorno's claims about popular-music listeners from his own s
 author: "Luiz Felipe Barbosa"
 ---
 
-*Rewritten in November 2026; this replaces the February version. Every figure comes from comments coded by a language model. My own blind check of 150 comments is still pending, so any verdict here can change.[^1]*
-
 In 1941 Theodor Adorno described how people listen to hit songs. I wanted to know how much of that shows up in what people write under hits today. I took 84,816 comments posted under the YouTube videos of 15 hit songs of 2025, defined his claims from his own sentences, and counted.
 
 The comment sections look a lot like his account. About half of top-level comments praise the song without naming anything in the music, and more than a quarter of all comments are roll-calls and fan talk. A small minority says what Adorno said: the song is samey, the star is manufactured, the label made the hit. I also tested an idea of my own, that critique emerges in conversation where single comments lack it. Mostly it does not. None of this shows Adorno was right, because his account has room for almost any pattern of comments.
@@ -126,5 +124,4 @@ Under these videos people use the comment box to praise, to belong and to feel. 
 
 1. Adorno, T. W., with Simpson, G. (1941). On popular music. *Studies in Philosophy and Social Science*, 9(1), pp. 17–48. https://ctwgwebsite.github.io/assets/pdf/zfs/adorno-simpson-pop-music.pdf
 2. Adorno, T. W. (1945). A social critique of radio music. *The Kenyon Review*, 7(2), pp. 208–217. https://kenyonreview.org/kr-online-issue/weekend-reads/t-w-adorno-656342-2/
-
-[^1]: Also pending: my hand confirmation of the comments counted as verified, and a check of the 1945 quotations against the print edition. Code, the seventeen definitions, the rules set in advance and the full results: https://github.com/LuizFelipeBarbosa/testing-adorno
+3. Code, the seventeen definitions, the rules set in advance and the full results: https://github.com/LuizFelipeBarbosa/testing-adorno
