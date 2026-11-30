@@ -64,8 +64,60 @@
       "Census mappings: a detector is scored only where the census codes its yardstick or a close neighbour; a neighbour is flagged, and concepts without a census code are listed under `not_mapped` rather than forced.",
       "Code state: the detectors count as those scored at the tag if HEAD descends from detectors-v1, `git diff detectors-v1 HEAD -- detectors` is empty, the working tree has no change under detectors/, and every detectors/ file hashes as recorded in reports/detector_eval.json."
     ],
+    "yardstick_gate": {
+      "applied": true,
+      "source": "reports/detector_yardstick_gate.json",
+      "reading": "The yardstick gate is applied from reports/detector_yardstick_gate.json (evaluate_detectors.py --apply-yardstick-gate): a concept is reportable only if its held-out tier is A and the gate did not fail its yardstick. A gate that is 'not computable' by the rule (a field too rare, not on the blind sheet, or with a kappa that cannot be computed) leaves the tier as it is, and its label goes with every figure.",
+      "by_gate_status": {
+        "passed": [
+          "1_enthusiasm_no_musical_item",
+          "7_fans_promoting",
+          "11_ambivalence",
+          "12_voicing_standardization",
+          "14_voicing_commodity_critique",
+          "15_analysing_music",
+          "17_element_LYRICS"
+        ],
+        "passed with caveat": [
+          "16_harmony_or_form_talk"
+        ],
+        "failed": [
+          "10_turning_on_critics"
+        ],
+        "not computable": [
+          "3_recognition_resemblance",
+          "4_emotional_release",
+          "5_bodily_response",
+          "6_belonging_rollcalls",
+          "8_part_over_whole",
+          "9_asserting_difference",
+          "13_voicing_pseudo_individualization",
+          "17_element_VOICE",
+          "17_element_MELODY",
+          "17_element_RHYTHM",
+          "17_element_INSTR",
+          "17_element_HARMONY",
+          "17_element_FORM"
+        ]
+      },
+      "not_computable_by_the_rule": {
+        "3_recognition_resemblance": "yardstick not human-validated (MODE2 is not on the blind sheet)",
+        "4_emotional_release": "yardstick not human-validated (MODE2 is not on the blind sheet)",
+        "5_bodily_response": "yardstick not human-validated (MODE2 is not on the blind sheet)",
+        "6_belonging_rollcalls": "yardstick not human-validated (MODE2 is not on the blind sheet)",
+        "8_part_over_whole": "yardstick not human-validated (MODE2 is not on the blind sheet)",
+        "9_asserting_difference": "yardstick not human-validated",
+        "13_voicing_pseudo_individualization": "yardstick not human-validated",
+        "17_element_VOICE": "yardstick not human-validated",
+        "17_element_MELODY": "yardstick not human-validated",
+        "17_element_RHYTHM": "yardstick not human-validated",
+        "17_element_INSTR": "yardstick not human-validated",
+        "17_element_HARMONY": "yardstick not human-validated",
+        "17_element_FORM": "yardstick not human-validated"
+      }
+    },
     "code": {
-      "commit": "ded4f19991ef1e4a6cb830470025da8fc144b5bf",
+      "commit": "495cb2de3373aa798de9968e50adab11ea6e6ee9",
       "tag": "detectors-v1",
       "tag_commit": "89b7135d10df062e12f24fa7251d67ee7bef6b8f",
       "head_is_tag_commit": false,
@@ -711,7 +763,7 @@
       "sealed_commit": "89b7135d10df062e12f24fa7251d67ee7bef6b8f"
     },
     "inputs_sha256": {
-      "reports/results.json": "13548d3854b3a9a16f2b2aac1964c9cad64274e86ab0040b7c090ab6d1823342",
+      "reports/results.json": "82f7d35bda553b28c4d1f0bcdc2c9f4a888db24bbcc8e799452733345d78cc1f",
       "annotation/sample_frame.csv": "a2d3a223753a4dad8885d71412af92b78e2038aa5eb42567d9ac04ad44439964",
       "annotation/split.csv": "384adf5663f9eab686654239e8857b8763e3c72fdb0ab70ad788d5dfb8e7dee0",
       "annotation/strata.json": "b81dd915db057a2e7db8ecd26594cd74140a7857d572f1953d406f0956561a25",
@@ -729,11 +781,16 @@
     "1_enthusiasm_no_musical_item": {
       "yardstick": "STANCE = POS and MUSIC = 0.",
       "tier": "C",
+      "yardstick_gate": {
+        "status": "passed",
+        "label": "yardstick human-validated (kappa at least 0.6)",
+        "source": "reports/detector_yardstick_gate.json"
+      },
       "reportable": false,
       "what_may_be_reported": "Nothing beyond its held-out scores: the direct sample estimate stands alone. The raw hits and the difference estimate here were computed on request and are not for publication.",
       "held_out_scores": {
         "source": "reports/detector_eval.json concepts.1_enthusiasm_no_musical_item (groups.all), scored once at detectors-v1",
-        "yardstick_gate": "yardstick not yet human-validated",
+        "yardstick_gate": "yardstick human-validated (kappa at least 0.6)",
         "precision": {
           "estimate": 0.688641,
           "lower": 0.596172,
@@ -862,11 +919,16 @@
     "3_recognition_resemblance": {
       "yardstick": "MODE or MODE2 = RESEMBLE.",
       "tier": "C",
+      "yardstick_gate": {
+        "status": "not computable",
+        "label": "yardstick not human-validated (MODE2 is not on the blind sheet)",
+        "source": "reports/detector_yardstick_gate.json"
+      },
       "reportable": false,
       "what_may_be_reported": "Nothing beyond its held-out scores: the direct sample estimate stands alone. The raw hits and the difference estimate here were computed on request and are not for publication.",
       "held_out_scores": {
         "source": "reports/detector_eval.json concepts.3_recognition_resemblance (groups.all), scored once at detectors-v1",
-        "yardstick_gate": "yardstick not yet human-validated",
+        "yardstick_gate": "yardstick not human-validated (MODE2 is not on the blind sheet)",
         "precision": {
           "estimate": 0.479941,
           "lower": 0.248966,
@@ -991,11 +1053,16 @@
     "4_emotional_release": {
       "yardstick": "MODE or MODE2 = EMO.",
       "tier": "C",
+      "yardstick_gate": {
+        "status": "not computable",
+        "label": "yardstick not human-validated (MODE2 is not on the blind sheet)",
+        "source": "reports/detector_yardstick_gate.json"
+      },
       "reportable": false,
       "what_may_be_reported": "Nothing beyond its held-out scores: the direct sample estimate stands alone. The raw hits and the difference estimate here were computed on request and are not for publication.",
       "held_out_scores": {
         "source": "reports/detector_eval.json concepts.4_emotional_release (groups.all), scored once at detectors-v1",
-        "yardstick_gate": "yardstick not yet human-validated",
+        "yardstick_gate": "yardstick not human-validated (MODE2 is not on the blind sheet)",
         "precision": {
           "estimate": 0.598614,
           "lower": 0.343924,
@@ -1120,11 +1187,16 @@
     "5_bodily_response": {
       "yardstick": "MODE or MODE2 = BODY.",
       "tier": "C",
+      "yardstick_gate": {
+        "status": "not computable",
+        "label": "yardstick not human-validated (MODE2 is not on the blind sheet)",
+        "source": "reports/detector_yardstick_gate.json"
+      },
       "reportable": false,
       "what_may_be_reported": "Nothing beyond its held-out scores: the direct sample estimate stands alone. The raw hits and the difference estimate here were computed on request and are not for publication.",
       "held_out_scores": {
         "source": "reports/detector_eval.json concepts.5_bodily_response (groups.all), scored once at detectors-v1",
-        "yardstick_gate": "yardstick not yet human-validated",
+        "yardstick_gate": "yardstick not human-validated (MODE2 is not on the blind sheet)",
         "precision": {
           "estimate": 0.352192,
           "lower": 0.145279,
@@ -1249,11 +1321,16 @@
     "6_belonging_rollcalls": {
       "yardstick": "MODE or MODE2 = SOCIAL, and `social_kind` in ROLLCALL_PROMPT, ROLLCALL_ANSWER, ORIGIN, FANDOM.",
       "tier": "A",
+      "yardstick_gate": {
+        "status": "not computable",
+        "label": "yardstick not human-validated (MODE2 is not on the blind sheet)",
+        "source": "reports/detector_yardstick_gate.json"
+      },
       "reportable": true,
       "what_may_be_reported": "Corpus-wide prevalence and comparisons by song and by language. Three numbers side by side: the direct sample estimate (the anchor), the raw detector hits (description only) and the difference estimate.",
       "held_out_scores": {
         "source": "reports/detector_eval.json concepts.6_belonging_rollcalls (groups.all), scored once at detectors-v1",
-        "yardstick_gate": "yardstick not yet human-validated",
+        "yardstick_gate": "yardstick not human-validated (MODE2 is not on the blind sheet)",
         "precision": {
           "estimate": 0.824412,
           "lower": 0.747421,
@@ -1855,11 +1932,16 @@
     "7_fans_promoting": {
       "yardstick": "`social_kind` = CAMPAIGN.",
       "tier": "C",
+      "yardstick_gate": {
+        "status": "passed",
+        "label": "yardstick human-validated (kappa at least 0.6)",
+        "source": "reports/detector_yardstick_gate.json"
+      },
       "reportable": false,
       "what_may_be_reported": "Nothing beyond its held-out scores: the direct sample estimate stands alone. The raw hits and the difference estimate here were computed on request and are not for publication.",
       "held_out_scores": {
         "source": "reports/detector_eval.json concepts.7_fans_promoting (groups.all), scored once at detectors-v1",
-        "yardstick_gate": "yardstick not yet human-validated",
+        "yardstick_gate": "yardstick human-validated (kappa at least 0.6)",
         "precision": {
           "estimate": 0.616992,
           "lower": 0.401112,
@@ -1984,11 +2066,16 @@
     "8_part_over_whole": {
       "yardstick": "MODE or MODE2 = QUOTE, or `form_talk` = SECTION.",
       "tier": "C",
+      "yardstick_gate": {
+        "status": "not computable",
+        "label": "yardstick not human-validated (MODE2 is not on the blind sheet)",
+        "source": "reports/detector_yardstick_gate.json"
+      },
       "reportable": false,
       "what_may_be_reported": "Nothing beyond its held-out scores: the direct sample estimate stands alone. The raw hits and the difference estimate here were computed on request and are not for publication.",
       "held_out_scores": {
         "source": "reports/detector_eval.json concepts.8_part_over_whole (groups.all), scored once at detectors-v1",
-        "yardstick_gate": "yardstick not yet human-validated",
+        "yardstick_gate": "yardstick not human-validated (MODE2 is not on the blind sheet)",
         "precision": {
           "estimate": 0.907155,
           "lower": 0.650719,
@@ -2113,11 +2200,16 @@
     "9_asserting_difference": {
       "yardstick": "`distinct` = true.",
       "tier": "C",
+      "yardstick_gate": {
+        "status": "not computable",
+        "label": "yardstick not human-validated",
+        "source": "reports/detector_yardstick_gate.json"
+      },
       "reportable": false,
       "what_may_be_reported": "Nothing beyond its held-out scores: the direct sample estimate stands alone. The raw hits and the difference estimate here were computed on request and are not for publication.",
       "held_out_scores": {
         "source": "reports/detector_eval.json concepts.9_asserting_difference (groups.all), scored once at detectors-v1",
-        "yardstick_gate": "yardstick not yet human-validated",
+        "yardstick_gate": "yardstick not human-validated",
         "precision": {
           "estimate": 0.0,
           "lower": 0.093904,
@@ -2242,11 +2334,16 @@
     "10_turning_on_critics": {
       "yardstick": "Replies: RELATION in DISMISS, BOTH and PARENT_STANCE in NEG, MIXED. Top-level comments: `attacks_person` = true.",
       "tier": "C",
+      "yardstick_gate": {
+        "status": "failed",
+        "label": "not scored: the author's agreement with the yardstick is below kappa 0.4",
+        "source": "reports/detector_yardstick_gate.json"
+      },
       "reportable": false,
-      "what_may_be_reported": "Nothing beyond its held-out scores: the direct sample estimate stands alone. The raw hits and the difference estimate here were computed on request and are not for publication.",
+      "what_may_be_reported": "Not scored: the author's agreement with the yardstick is below kappa 0.4 (docs/detector_rules.md, 'Yardstick'), so the held-out scores and tier no longer count and nothing may be reported from this detector. The raw hits and the difference estimate here are not for publication.",
       "held_out_scores": {
         "source": "reports/detector_eval.json concepts.10_turning_on_critics (groups.all), scored once at detectors-v1",
-        "yardstick_gate": "yardstick not yet human-validated",
+        "yardstick_gate": "not scored: the author's agreement with the yardstick is below kappa 0.4",
         "precision": {
           "estimate": 0.0,
           "lower": 0.097237,
@@ -2371,11 +2468,16 @@
     "11_ambivalence": {
       "yardstick": "STANCE = MIXED.",
       "tier": "C",
+      "yardstick_gate": {
+        "status": "passed",
+        "label": "yardstick human-validated (kappa at least 0.6)",
+        "source": "reports/detector_yardstick_gate.json"
+      },
       "reportable": false,
       "what_may_be_reported": "Nothing beyond its held-out scores: the direct sample estimate stands alone. The raw hits and the difference estimate here were computed on request and are not for publication.",
       "held_out_scores": {
         "source": "reports/detector_eval.json concepts.11_ambivalence (groups.all), scored once at detectors-v1",
-        "yardstick_gate": "yardstick not yet human-validated",
+        "yardstick_gate": "yardstick human-validated (kappa at least 0.6)",
         "precision": {
           "estimate": 0.162033,
           "lower": 0.111314,
@@ -2500,11 +2602,16 @@
     "12_voicing_standardization": {
       "yardstick": "STANCE in NEG, MIXED and FORM = COPY.",
       "tier": "C",
+      "yardstick_gate": {
+        "status": "passed",
+        "label": "yardstick human-validated (kappa at least 0.6)",
+        "source": "reports/detector_yardstick_gate.json"
+      },
       "reportable": false,
       "what_may_be_reported": "Nothing beyond its held-out scores: the direct sample estimate stands alone. The raw hits and the difference estimate here were computed on request and are not for publication.",
       "held_out_scores": {
         "source": "reports/detector_eval.json concepts.12_voicing_standardization (groups.all), scored once at detectors-v1",
-        "yardstick_gate": "yardstick not yet human-validated",
+        "yardstick_gate": "yardstick human-validated (kappa at least 0.6)",
         "precision": {
           "estimate": 0.78763,
           "lower": 0.195865,
@@ -2629,11 +2736,16 @@
     "13_voicing_pseudo_individualization": {
       "yardstick": "`voices_pseudo` = true.",
       "tier": "C",
+      "yardstick_gate": {
+        "status": "not computable",
+        "label": "yardstick not human-validated",
+        "source": "reports/detector_yardstick_gate.json"
+      },
       "reportable": false,
       "what_may_be_reported": "Nothing beyond its held-out scores: the direct sample estimate stands alone. The raw hits and the difference estimate here were computed on request and are not for publication.",
       "held_out_scores": {
         "source": "reports/detector_eval.json concepts.13_voicing_pseudo_individualization (groups.all), scored once at detectors-v1",
-        "yardstick_gate": "yardstick not yet human-validated",
+        "yardstick_gate": "yardstick not human-validated",
         "precision": {
           "estimate": 0.0,
           "lower": 0.095773,
@@ -2758,11 +2870,16 @@
     "14_voicing_commodity_critique": {
       "yardstick": "`industry_talk` in CRITIQUE_THIS, CRITIQUE_GENERAL. CRITIQUE_OTHER is reported separately.",
       "tier": "C",
+      "yardstick_gate": {
+        "status": "passed",
+        "label": "yardstick human-validated (kappa at least 0.6)",
+        "source": "reports/detector_yardstick_gate.json"
+      },
       "reportable": false,
       "what_may_be_reported": "Nothing beyond its held-out scores: the direct sample estimate stands alone. The raw hits and the difference estimate here were computed on request and are not for publication.",
       "held_out_scores": {
         "source": "reports/detector_eval.json concepts.14_voicing_commodity_critique (groups.all), scored once at detectors-v1",
-        "yardstick_gate": "yardstick not yet human-validated",
+        "yardstick_gate": "yardstick human-validated (kappa at least 0.6)",
         "precision": {
           "estimate": 0.152827,
           "lower": 0.099964,
@@ -2887,11 +3004,16 @@
     "15_analysing_music": {
       "yardstick": "MUSIC in 2, 3.",
       "tier": "C",
+      "yardstick_gate": {
+        "status": "passed",
+        "label": "yardstick human-validated (kappa at least 0.6)",
+        "source": "reports/detector_yardstick_gate.json"
+      },
       "reportable": false,
       "what_may_be_reported": "Nothing beyond its held-out scores: the direct sample estimate stands alone. The raw hits and the difference estimate here were computed on request and are not for publication.",
       "held_out_scores": {
         "source": "reports/detector_eval.json concepts.15_analysing_music (groups.all), scored once at detectors-v1",
-        "yardstick_gate": "yardstick not yet human-validated",
+        "yardstick_gate": "yardstick human-validated (kappa at least 0.6)",
         "precision": {
           "estimate": 0.170762,
           "lower": 0.110838,
@@ -3016,11 +3138,16 @@
     "16_harmony_or_form_talk": {
       "yardstick": "`form_talk` in STRUCTURE, HARMONY.",
       "tier": "C",
+      "yardstick_gate": {
+        "status": "passed with caveat",
+        "label": "caveat: the author's agreement with the yardstick is between kappa 0.4 and 0.6",
+        "source": "reports/detector_yardstick_gate.json"
+      },
       "reportable": false,
       "what_may_be_reported": "Nothing beyond its held-out scores: the direct sample estimate stands alone. The raw hits and the difference estimate here were computed on request and are not for publication.",
       "held_out_scores": {
         "source": "reports/detector_eval.json concepts.16_harmony_or_form_talk (groups.all), scored once at detectors-v1",
-        "yardstick_gate": "yardstick not yet human-validated",
+        "yardstick_gate": "caveat: the author's agreement with the yardstick is between kappa 0.4 and 0.6",
         "precision": {
           "estimate": 0.738346,
           "lower": 0.125404,
@@ -3145,11 +3272,16 @@
     "17_element_VOICE": {
       "yardstick": "The ELEMENTS codes (VOICE, MELODY, RHYTHM, INSTR, HARMONY, FORM, LYRICS), one yes/no per element: VOICE.",
       "tier": "C",
+      "yardstick_gate": {
+        "status": "not computable",
+        "label": "yardstick not human-validated",
+        "source": "reports/detector_yardstick_gate.json"
+      },
       "reportable": false,
       "what_may_be_reported": "Nothing beyond its held-out scores: the direct sample estimate stands alone. The raw hits and the difference estimate here were computed on request and are not for publication.",
       "held_out_scores": {
         "source": "reports/detector_eval.json concepts.17_element_VOICE (groups.all), scored once at detectors-v1",
-        "yardstick_gate": "yardstick not yet human-validated",
+        "yardstick_gate": "yardstick not human-validated",
         "precision": {
           "estimate": 0.342753,
           "lower": 0.17426,
@@ -3274,11 +3406,16 @@
     "17_element_MELODY": {
       "yardstick": "The ELEMENTS codes (VOICE, MELODY, RHYTHM, INSTR, HARMONY, FORM, LYRICS), one yes/no per element: MELODY.",
       "tier": "C",
+      "yardstick_gate": {
+        "status": "not computable",
+        "label": "yardstick not human-validated",
+        "source": "reports/detector_yardstick_gate.json"
+      },
       "reportable": false,
       "what_may_be_reported": "Nothing beyond its held-out scores: the direct sample estimate stands alone. The raw hits and the difference estimate here were computed on request and are not for publication.",
       "held_out_scores": {
         "source": "reports/detector_eval.json concepts.17_element_MELODY (groups.all), scored once at detectors-v1",
-        "yardstick_gate": "yardstick not yet human-validated",
+        "yardstick_gate": "yardstick not human-validated",
         "precision": {
           "estimate": 1.0,
           "lower": 0.126802,
@@ -3403,11 +3540,16 @@
     "17_element_RHYTHM": {
       "yardstick": "The ELEMENTS codes (VOICE, MELODY, RHYTHM, INSTR, HARMONY, FORM, LYRICS), one yes/no per element: RHYTHM.",
       "tier": "C",
+      "yardstick_gate": {
+        "status": "not computable",
+        "label": "yardstick not human-validated",
+        "source": "reports/detector_yardstick_gate.json"
+      },
       "reportable": false,
       "what_may_be_reported": "Nothing beyond its held-out scores: the direct sample estimate stands alone. The raw hits and the difference estimate here were computed on request and are not for publication.",
       "held_out_scores": {
         "source": "reports/detector_eval.json concepts.17_element_RHYTHM (groups.all), scored once at detectors-v1",
-        "yardstick_gate": "yardstick not yet human-validated",
+        "yardstick_gate": "yardstick not human-validated",
         "precision": {
           "estimate": 0.902837,
           "lower": 0.304913,
@@ -3532,11 +3674,16 @@
     "17_element_INSTR": {
       "yardstick": "The ELEMENTS codes (VOICE, MELODY, RHYTHM, INSTR, HARMONY, FORM, LYRICS), one yes/no per element: INSTR.",
       "tier": "C",
+      "yardstick_gate": {
+        "status": "not computable",
+        "label": "yardstick not human-validated",
+        "source": "reports/detector_yardstick_gate.json"
+      },
       "reportable": false,
       "what_may_be_reported": "Nothing beyond its held-out scores: the direct sample estimate stands alone. The raw hits and the difference estimate here were computed on request and are not for publication.",
       "held_out_scores": {
         "source": "reports/detector_eval.json concepts.17_element_INSTR (groups.all), scored once at detectors-v1",
-        "yardstick_gate": "yardstick not yet human-validated",
+        "yardstick_gate": "yardstick not human-validated",
         "precision": {
           "estimate": 0.618636,
           "lower": 0.222124,
@@ -3661,11 +3808,16 @@
     "17_element_HARMONY": {
       "yardstick": "The ELEMENTS codes (VOICE, MELODY, RHYTHM, INSTR, HARMONY, FORM, LYRICS), one yes/no per element: HARMONY.",
       "tier": "C",
+      "yardstick_gate": {
+        "status": "not computable",
+        "label": "yardstick not human-validated",
+        "source": "reports/detector_yardstick_gate.json"
+      },
       "reportable": false,
       "what_may_be_reported": "Nothing beyond its held-out scores: the direct sample estimate stands alone. The raw hits and the difference estimate here were computed on request and are not for publication.",
       "held_out_scores": {
         "source": "reports/detector_eval.json concepts.17_element_HARMONY (groups.all), scored once at detectors-v1",
-        "yardstick_gate": "yardstick not yet human-validated",
+        "yardstick_gate": "yardstick not human-validated",
         "precision": {
           "estimate": 1.0,
           "lower": 0.12962,
@@ -3790,11 +3942,16 @@
     "17_element_FORM": {
       "yardstick": "The ELEMENTS codes (VOICE, MELODY, RHYTHM, INSTR, HARMONY, FORM, LYRICS), one yes/no per element: FORM.",
       "tier": "C",
+      "yardstick_gate": {
+        "status": "not computable",
+        "label": "yardstick not human-validated",
+        "source": "reports/detector_yardstick_gate.json"
+      },
       "reportable": false,
       "what_may_be_reported": "Nothing beyond its held-out scores: the direct sample estimate stands alone. The raw hits and the difference estimate here were computed on request and are not for publication.",
       "held_out_scores": {
         "source": "reports/detector_eval.json concepts.17_element_FORM (groups.all), scored once at detectors-v1",
-        "yardstick_gate": "yardstick not yet human-validated",
+        "yardstick_gate": "yardstick not human-validated",
         "precision": {
           "estimate": 0.479183,
           "lower": 0.196884,
@@ -3919,11 +4076,16 @@
     "17_element_LYRICS": {
       "yardstick": "The ELEMENTS codes (VOICE, MELODY, RHYTHM, INSTR, HARMONY, FORM, LYRICS), one yes/no per element: LYRICS.",
       "tier": "C",
+      "yardstick_gate": {
+        "status": "passed",
+        "label": "yardstick human-validated (kappa at least 0.6)",
+        "source": "reports/detector_yardstick_gate.json"
+      },
       "reportable": false,
       "what_may_be_reported": "Nothing beyond its held-out scores: the direct sample estimate stands alone. The raw hits and the difference estimate here were computed on request and are not for publication.",
       "held_out_scores": {
         "source": "reports/detector_eval.json concepts.17_element_LYRICS (groups.all), scored once at detectors-v1",
-        "yardstick_gate": "yardstick not yet human-validated",
+        "yardstick_gate": "yardstick human-validated (kappa at least 0.6)",
         "precision": {
           "estimate": 0.530027,
           "lower": 0.263161,

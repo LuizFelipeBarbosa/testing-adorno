@@ -1,6 +1,6 @@
 {
   "meta": {
-    "analysis_commit": "6a8cd5ed3e5b9d0787321c8feb564918518cb839",
+    "analysis_commit": "495cb2de3373aa798de9968e50adab11ea6e6ee9",
     "analysis_head_tagged": false,
     "analysis_clean_tree": false,
     "release_tag": "detectors-v1",
@@ -356,8 +356,8 @@
         "valid_records": 1096
       }
     },
-    "human_confirmed_present": false,
-    "results_sha256": "13548d3854b3a9a16f2b2aac1964c9cad64274e86ab0040b7c090ab6d1823342",
+    "human_confirmed_present": true,
+    "results_sha256": "82f7d35bda553b28c4d1f0bcdc2c9f4a888db24bbcc8e799452733345d78cc1f",
     "codebook_verification_sha256": "2aea63fde0c4714317019cb947bd076e7d1d04c6b296b3863c7d528c4fa614ed",
     "detector_rules_sha256": "8cf383783a6ad114ac49ea6c86a4c52aa67d51a516ef5a6040a60b20aa169cc1",
     "concepts_sha256": "2c0b2e8a378545fc8f84332edd5936d997f7e658bd098defc9ed58a7a41401f9",
@@ -1927,6 +1927,73 @@
     }
   },
   "human_confirmed": {
-    "available": false
+    "available": true,
+    "label": "Verified by both rater passes and confirmed by the author, who was not blind to the passes' codes.",
+    "rows_read": 823,
+    "concepts": {
+      "5_bodily_response": {
+        "verified": 191,
+        "confirmed": 143,
+        "rejected": 48,
+        "not_reviewed": 0,
+        "confirmed_own_search": 141,
+        "confirmed_own_search_outside_sample": 0,
+        "confirmed_other_searches_only": 2
+      },
+      "11_ambivalence": {
+        "verified": 164,
+        "confirmed": 145,
+        "rejected": 19,
+        "not_reviewed": 0,
+        "confirmed_own_search": 78,
+        "confirmed_own_search_outside_sample": 0,
+        "confirmed_other_searches_only": 67
+      },
+      "12_voicing_standardization": {
+        "verified": 261,
+        "confirmed": 238,
+        "rejected": 23,
+        "not_reviewed": 0,
+        "confirmed_own_search": 221,
+        "confirmed_own_search_outside_sample": 0,
+        "confirmed_other_searches_only": 17
+      },
+      "13_voicing_pseudo_individualization": {
+        "verified": 9,
+        "confirmed": 9,
+        "rejected": 0,
+        "not_reviewed": 0,
+        "confirmed_own_search": 1,
+        "confirmed_own_search_outside_sample": 0,
+        "confirmed_other_searches_only": 8
+      },
+      "14_voicing_commodity_critique": {
+        "verified": 72,
+        "confirmed": 61,
+        "rejected": 11,
+        "not_reviewed": 0,
+        "confirmed_own_search": 55,
+        "confirmed_own_search_outside_sample": 0,
+        "confirmed_other_searches_only": 6
+      },
+      "15_analysing_music": {
+        "verified": 93,
+        "confirmed": 83,
+        "rejected": 10,
+        "not_reviewed": 0,
+        "confirmed_own_search": 83,
+        "confirmed_own_search_outside_sample": 0,
+        "confirmed_other_searches_only": 0
+      },
+      "16_harmony_or_form_talk": {
+        "verified": 33,
+        "confirmed": 28,
+        "rejected": 5,
+        "not_reviewed": 0,
+        "confirmed_own_search": 15,
+        "confirmed_own_search_outside_sample": 0,
+        "confirmed_other_searches_only": 13
+      }
+    }
   }
 }

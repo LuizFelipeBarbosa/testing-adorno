@@ -1,0 +1,125 @@
+{
+  "meta": {
+    "rule": "docs/detector_rules.md, 'Circularity check': the author codes, without knowing which is which, the held-out items where detector and yardstick disagree, mixed with an equal number where they agree; the share of disagreements in which the author sides with the detector is reported.",
+    "items_answered": 132,
+    "interpretations": [
+      "Concepts: those whose held-out tier in reports/detector_eval.json is A or B, as docs/detector_rules.md ('Circularity check') says.",
+      "Items: the held-out half of the main sample (annotation/split.csv). The Portuguese and Korean supplement is left out: docs/detector_rules.md uses it only to score patterns in those languages.",
+      "Unresolved yardstick: listed in the key with cell 'unresolved_yardstick' and left off the sheet, as in held-out scoring.",
+      "Agreeing items: 'equal number' is read per concept. The agreeing-positive cell ('both') is drawn as large as the yardstick-only cell, the agreeing-negative cell ('neither') as large as the detector-only cell, each by simple random sampling without replacement (a cell too small is taken whole). The sheet is then exactly half detector-positive; it is half yardstick-positive only when the two disagreeing cells are the same size.",
+      "Answers: 'yes' means the comment is an instance as docs/concepts.md defines it. A disagreement is decided for the detector when the answer equals the detector's value. 'unsure' does not remove an answer; the disagreement shares are also given without the items marked unsure.",
+      "Intervals: Clopper-Pearson 95% on unweighted counts of sheet items.",
+      "Precision and recall with the human answer: Horvitz-Thompson ratios over the sheet items, each weighted by half_weight (to the comments outside stratum R, as held-out scoring is) times cell_items / cell_drawn (the inverse of its sampling fraction within its cell; 1 for disagreements, which are taken whole). Indicative only: the agreeing cells are a sample, and items whose yardstick is unresolved are left out. The same estimator with the yardstick in place of the human is given for comparison on the same items."
+    ]
+  },
+  "concepts": {
+    "6_belonging_rollcalls": {
+      "sheet_items": {
+        "detector_only": 43,
+        "yardstick_only": 23,
+        "both": 23,
+        "neither": 43
+      },
+      "marked_unsure": {
+        "detector_only": 15,
+        "yardstick_only": 8,
+        "both": 3,
+        "neither": 2
+      },
+      "unresolved_yardstick_left_out": 4,
+      "disagreements": {
+        "what": "share of disagreements in which the author's answer equals the detector's value (the rest side with the yardstick); detector_only: author says yes; yardstick_only: author says no",
+        "sides_with_detector": {
+          "detector_only": {
+            "estimate": 0.372093,
+            "lower": 0.229752,
+            "upper": 0.532749,
+            "numerator": 16,
+            "denominator": 43
+          },
+          "yardstick_only": {
+            "estimate": 0.043478,
+            "lower": 0.0011,
+            "upper": 0.219487,
+            "numerator": 1,
+            "denominator": 23
+          },
+          "all": {
+            "estimate": 0.257576,
+            "lower": 0.157766,
+            "upper": 0.380061,
+            "numerator": 17,
+            "denominator": 66
+          }
+        },
+        "sides_with_detector_excluding_unsure": {
+          "detector_only": {
+            "estimate": 0.321429,
+            "lower": 0.158776,
+            "upper": 0.523516,
+            "numerator": 9,
+            "denominator": 28
+          },
+          "yardstick_only": {
+            "estimate": 0.0,
+            "lower": 0.0,
+            "upper": 0.218019,
+            "numerator": 0,
+            "denominator": 15
+          },
+          "all": {
+            "estimate": 0.209302,
+            "lower": 0.100441,
+            "upper": 0.360425,
+            "numerator": 9,
+            "denominator": 43
+          }
+        }
+      },
+      "agreements": {
+        "what": "share of agreeing items on which the author's answer equals both sources' value",
+        "agrees_with_both": {
+          "both": {
+            "estimate": 1.0,
+            "lower": 0.851815,
+            "upper": 1.0,
+            "numerator": 23,
+            "denominator": 23
+          },
+          "neither": {
+            "estimate": 0.906977,
+            "lower": 0.778647,
+            "upper": 0.974069,
+            "numerator": 39,
+            "denominator": 43
+          },
+          "all": {
+            "estimate": 0.939394,
+            "lower": 0.852032,
+            "upper": 0.983242,
+            "numerator": 62,
+            "denominator": 66
+          }
+        }
+      },
+      "precision_recall_indicative": {
+        "label": "indicative: the agreeing items are a sample, weighted back by their sampling fraction; no interval is given",
+        "weighting": "half_weight x cell_items / cell_drawn (to the comments outside stratum R)",
+        "with_human_answer": {
+          "precision": 0.883421,
+          "recall": 0.831607
+        },
+        "with_yardstick_same_items": {
+          "precision": 0.842258,
+          "recall": 0.912075
+        }
+      },
+      "held_out_scores_at_tag": {
+        "source": "reports/detector_eval.json concepts.6_belonging_rollcalls.groups.all (detectors-v1)",
+        "tier": "A",
+        "precision": 0.824412,
+        "recall": 0.901201
+      }
+    }
+  }
+}

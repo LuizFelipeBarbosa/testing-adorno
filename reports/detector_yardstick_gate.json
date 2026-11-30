@@ -1,0 +1,781 @@
+{
+  "meta": {
+    "reading": "The yardstick gate of docs/detector_rules.md ('Yardstick') applied to the sealed held-out scores of reports/detector_eval.json, which are not recomputed or changed. Per concept: the gate and the agreement behind it, the sealed tier, and what may be reported once the gate is applied.",
+    "sealed_record": {
+      "tag": "detectors-v1",
+      "commit": "89b7135d10df062e12f24fa7251d67ee7bef6b8f",
+      "output": "reports/detector_eval.json",
+      "output_sha256": "e37718f0e09eb22cf089621e8a907f2c16b4715e91060ff081e95162ba750ba3"
+    },
+    "inputs_sha256": {
+      "reports/detector_eval.json": "e37718f0e09eb22cf089621e8a907f2c16b4715e91060ff081e95162ba750ba3",
+      "reports/results.json": "82f7d35bda553b28c4d1f0bcdc2c9f4a888db24bbcc8e799452733345d78cc1f",
+      "annotation/human/blind_labels.csv": "0262316eb4e44d355fc386e0efa798e6c94c4de9c038d94ffbbbbbec49f42482"
+    },
+    "agreement_source": "reports/results.json: agreement.human_vs_consensus.probability (v1 codes) and supplement.agreement.human_vs_consensus.probability (supplement codes), the author against the model consensus on the blind sheet's probability items",
+    "interpretations": [
+      "Yardstick gate: unweighted Cohen's kappa of the author against consensus on the blind sheet's probability items (reports/results.json), per field the yardstick reads; for a composite yardstick the worst field decides. A yes/no field with fewer than 10 human positives is 'too rare' (estimates.py's test); MODE2 is not on the blind sheet; either way the scores are labelled 'yardstick not human-validated'. A kappa that cannot be computed for another reason is labelled the same way. Below kappa 0.4 the concept is not scored.",
+      "Applied after the fact: held-out scoring ran once, at the tag detectors-v1, before the blind sheet existed, so reports/detector_eval.json marks every yardstick 'yardstick not yet human-validated'. This file applies the same gate (the functions held-out scoring uses) to the stored scores. reports/detector_eval.json is checked against the sha256 in reports/detector_eval_record.json and read; it is never re-scored or rewritten.",
+      "Freshness: reports/results.json is used only if it reflects annotation/human/blind_labels.csv as it is now: the number of rows read matches, and for every dimension the gate reads the confusion matrix of the author against consensus on the probability items, recomputed from the sheet and the rater passes, equals the recorded one (unweighted kappa is a function of that matrix).",
+      "Gate status: 'passed' (every field kappa at least 0.6); 'passed with caveat' (the worst field between 0.4 and 0.6); 'failed' (a field below 0.4: docs/detector_rules.md says the concept is then not scored, so its sealed tier no longer counts and nothing may be reported); 'not computable' (a field too rare, not on the blind sheet, or with a kappa that cannot be computed: as held-out scoring's gate does, the scores stand with the label 'yardstick not human-validated' and the tier is unchanged).",
+      "Reportable: the effective tier is A, that is the sealed tier is A and the gate did not fail. A 'not computable' gate does not block reporting (docs/detector_rules.md: such scores 'are reported and labelled'), but its label goes with every figure.",
+      "Yardsticks that read MODE2 (concepts 3, 4, 5, 6 and 8) cannot pass: MODE2 is not on the blind sheet, so their best outcome is 'not computable'. Their fields that are on the sheet (MODE, social_kind, form_talk) can still fail the gate."
+    ],
+    "summary": {
+      "by_gate_status": {
+        "passed": [
+          "1_enthusiasm_no_musical_item",
+          "7_fans_promoting",
+          "11_ambivalence",
+          "12_voicing_standardization",
+          "14_voicing_commodity_critique",
+          "15_analysing_music",
+          "17_element_LYRICS"
+        ],
+        "passed with caveat": [
+          "16_harmony_or_form_talk"
+        ],
+        "failed": [
+          "10_turning_on_critics"
+        ],
+        "not computable": [
+          "3_recognition_resemblance",
+          "4_emotional_release",
+          "5_bodily_response",
+          "6_belonging_rollcalls",
+          "8_part_over_whole",
+          "9_asserting_difference",
+          "13_voicing_pseudo_individualization",
+          "17_element_VOICE",
+          "17_element_MELODY",
+          "17_element_RHYTHM",
+          "17_element_INSTR",
+          "17_element_HARMONY",
+          "17_element_FORM"
+        ]
+      },
+      "reportable": [
+        "6_belonging_rollcalls"
+      ],
+      "not_computable_by_the_rule": {
+        "3_recognition_resemblance": "yardstick not human-validated (MODE2 is not on the blind sheet)",
+        "4_emotional_release": "yardstick not human-validated (MODE2 is not on the blind sheet)",
+        "5_bodily_response": "yardstick not human-validated (MODE2 is not on the blind sheet)",
+        "6_belonging_rollcalls": "yardstick not human-validated (MODE2 is not on the blind sheet)",
+        "8_part_over_whole": "yardstick not human-validated (MODE2 is not on the blind sheet)",
+        "9_asserting_difference": "yardstick not human-validated",
+        "13_voicing_pseudo_individualization": "yardstick not human-validated",
+        "17_element_VOICE": "yardstick not human-validated",
+        "17_element_MELODY": "yardstick not human-validated",
+        "17_element_RHYTHM": "yardstick not human-validated",
+        "17_element_INSTR": "yardstick not human-validated",
+        "17_element_HARMONY": "yardstick not human-validated",
+        "17_element_FORM": "yardstick not human-validated"
+      }
+    }
+  },
+  "concepts": {
+    "1_enthusiasm_no_musical_item": {
+      "yardstick": "STANCE = POS and MUSIC = 0.",
+      "gate_status": "passed",
+      "yardstick_gate": {
+        "outcome": "plain",
+        "label": "yardstick human-validated (kappa at least 0.6)",
+        "scored": true,
+        "decided_by": "the worst of its fields",
+        "fields": {
+          "stance": {
+            "dimension": "stance",
+            "kappa": 0.835037,
+            "kappa_interval": {
+              "lower": 0.735717,
+              "upper": 0.922296
+            },
+            "items_compared": 110,
+            "human_positives": null,
+            "outcome": "plain"
+          },
+          "music": {
+            "dimension": "music",
+            "kappa": 0.869085,
+            "kappa_interval": {
+              "lower": 0.74411,
+              "upper": 0.968094
+            },
+            "items_compared": 109,
+            "human_positives": null,
+            "outcome": "plain"
+          }
+        }
+      },
+      "sealed_tier": "C",
+      "sealed_yardstick_gate": "yardstick not yet human-validated",
+      "effective_tier": "C",
+      "reportable": false,
+      "reporting_status": "Tier C: nothing beyond its held-out scores may be reported. Its scores carry the label 'yardstick human-validated (kappa at least 0.6)'."
+    },
+    "3_recognition_resemblance": {
+      "yardstick": "MODE or MODE2 = RESEMBLE.",
+      "gate_status": "not computable",
+      "yardstick_gate": {
+        "outcome": "not on the blind sheet",
+        "label": "yardstick not human-validated (MODE2 is not on the blind sheet)",
+        "scored": true,
+        "decided_by": "the worst of its fields",
+        "fields": {
+          "mode": {
+            "dimension": "mode",
+            "kappa": 0.697185,
+            "kappa_interval": {
+              "lower": 0.591215,
+              "upper": 0.793523
+            },
+            "items_compared": 108,
+            "human_positives": null,
+            "outcome": "plain"
+          },
+          "mode2": {
+            "dimension": null,
+            "outcome": "not on the blind sheet"
+          }
+        }
+      },
+      "sealed_tier": "C",
+      "sealed_yardstick_gate": "yardstick not yet human-validated",
+      "effective_tier": "C",
+      "reportable": false,
+      "reporting_status": "Tier C: nothing beyond its held-out scores may be reported. Its scores carry the label 'yardstick not human-validated (MODE2 is not on the blind sheet)'."
+    },
+    "4_emotional_release": {
+      "yardstick": "MODE or MODE2 = EMO.",
+      "gate_status": "not computable",
+      "yardstick_gate": {
+        "outcome": "not on the blind sheet",
+        "label": "yardstick not human-validated (MODE2 is not on the blind sheet)",
+        "scored": true,
+        "decided_by": "the worst of its fields",
+        "fields": {
+          "mode": {
+            "dimension": "mode",
+            "kappa": 0.697185,
+            "kappa_interval": {
+              "lower": 0.591215,
+              "upper": 0.793523
+            },
+            "items_compared": 108,
+            "human_positives": null,
+            "outcome": "plain"
+          },
+          "mode2": {
+            "dimension": null,
+            "outcome": "not on the blind sheet"
+          }
+        }
+      },
+      "sealed_tier": "C",
+      "sealed_yardstick_gate": "yardstick not yet human-validated",
+      "effective_tier": "C",
+      "reportable": false,
+      "reporting_status": "Tier C: nothing beyond its held-out scores may be reported. Its scores carry the label 'yardstick not human-validated (MODE2 is not on the blind sheet)'."
+    },
+    "5_bodily_response": {
+      "yardstick": "MODE or MODE2 = BODY.",
+      "gate_status": "not computable",
+      "yardstick_gate": {
+        "outcome": "not on the blind sheet",
+        "label": "yardstick not human-validated (MODE2 is not on the blind sheet)",
+        "scored": true,
+        "decided_by": "the worst of its fields",
+        "fields": {
+          "mode": {
+            "dimension": "mode",
+            "kappa": 0.697185,
+            "kappa_interval": {
+              "lower": 0.591215,
+              "upper": 0.793523
+            },
+            "items_compared": 108,
+            "human_positives": null,
+            "outcome": "plain"
+          },
+          "mode2": {
+            "dimension": null,
+            "outcome": "not on the blind sheet"
+          }
+        }
+      },
+      "sealed_tier": "C",
+      "sealed_yardstick_gate": "yardstick not yet human-validated",
+      "effective_tier": "C",
+      "reportable": false,
+      "reporting_status": "Tier C: nothing beyond its held-out scores may be reported. Its scores carry the label 'yardstick not human-validated (MODE2 is not on the blind sheet)'."
+    },
+    "6_belonging_rollcalls": {
+      "yardstick": "MODE or MODE2 = SOCIAL, and `social_kind` in ROLLCALL_PROMPT, ROLLCALL_ANSWER, ORIGIN, FANDOM.",
+      "gate_status": "not computable",
+      "yardstick_gate": {
+        "outcome": "not on the blind sheet",
+        "label": "yardstick not human-validated (MODE2 is not on the blind sheet)",
+        "scored": true,
+        "decided_by": "the worst of its fields",
+        "fields": {
+          "mode": {
+            "dimension": "mode",
+            "kappa": 0.697185,
+            "kappa_interval": {
+              "lower": 0.591215,
+              "upper": 0.793523
+            },
+            "items_compared": 108,
+            "human_positives": null,
+            "outcome": "plain"
+          },
+          "mode2": {
+            "dimension": null,
+            "outcome": "not on the blind sheet"
+          },
+          "social_kind": {
+            "dimension": "social_kind",
+            "kappa": 0.90432,
+            "kappa_interval": {
+              "lower": 0.780271,
+              "upper": 1.0
+            },
+            "items_compared": 110,
+            "human_positives": null,
+            "outcome": "plain"
+          }
+        }
+      },
+      "sealed_tier": "A",
+      "sealed_yardstick_gate": "yardstick not yet human-validated",
+      "effective_tier": "A",
+      "reportable": true,
+      "reporting_status": "Tier A: corpus-wide prevalence and comparisons by song and by language may be reported. Its scores carry the label 'yardstick not human-validated (MODE2 is not on the blind sheet)'."
+    },
+    "7_fans_promoting": {
+      "yardstick": "`social_kind` = CAMPAIGN.",
+      "gate_status": "passed",
+      "yardstick_gate": {
+        "outcome": "plain",
+        "label": "yardstick human-validated (kappa at least 0.6)",
+        "scored": true,
+        "decided_by": "its one field",
+        "fields": {
+          "social_kind": {
+            "dimension": "social_kind",
+            "kappa": 0.90432,
+            "kappa_interval": {
+              "lower": 0.780271,
+              "upper": 1.0
+            },
+            "items_compared": 110,
+            "human_positives": null,
+            "outcome": "plain"
+          }
+        }
+      },
+      "sealed_tier": "C",
+      "sealed_yardstick_gate": "yardstick not yet human-validated",
+      "effective_tier": "C",
+      "reportable": false,
+      "reporting_status": "Tier C: nothing beyond its held-out scores may be reported. Its scores carry the label 'yardstick human-validated (kappa at least 0.6)'."
+    },
+    "8_part_over_whole": {
+      "yardstick": "MODE or MODE2 = QUOTE, or `form_talk` = SECTION.",
+      "gate_status": "not computable",
+      "yardstick_gate": {
+        "outcome": "not on the blind sheet",
+        "label": "yardstick not human-validated (MODE2 is not on the blind sheet)",
+        "scored": true,
+        "decided_by": "the worst of its fields",
+        "fields": {
+          "mode": {
+            "dimension": "mode",
+            "kappa": 0.697185,
+            "kappa_interval": {
+              "lower": 0.591215,
+              "upper": 0.793523
+            },
+            "items_compared": 108,
+            "human_positives": null,
+            "outcome": "plain"
+          },
+          "mode2": {
+            "dimension": null,
+            "outcome": "not on the blind sheet"
+          },
+          "form_talk": {
+            "dimension": "form_talk",
+            "kappa": 0.56,
+            "kappa_interval": {
+              "lower": 0.0,
+              "upper": 1.0
+            },
+            "items_compared": 110,
+            "human_positives": null,
+            "outcome": "caveat"
+          }
+        }
+      },
+      "sealed_tier": "C",
+      "sealed_yardstick_gate": "yardstick not yet human-validated",
+      "effective_tier": "C",
+      "reportable": false,
+      "reporting_status": "Tier C: nothing beyond its held-out scores may be reported. Its scores carry the label 'yardstick not human-validated (MODE2 is not on the blind sheet)'."
+    },
+    "9_asserting_difference": {
+      "yardstick": "`distinct` = true.",
+      "gate_status": "not computable",
+      "yardstick_gate": {
+        "outcome": "too rare",
+        "label": "yardstick not human-validated",
+        "scored": true,
+        "decided_by": "its one field",
+        "fields": {
+          "distinct": {
+            "dimension": "distinct",
+            "kappa": null,
+            "kappa_interval": {
+              "lower": null,
+              "upper": null
+            },
+            "items_compared": 110,
+            "human_positives": 0,
+            "outcome": "too rare"
+          }
+        }
+      },
+      "sealed_tier": "C",
+      "sealed_yardstick_gate": "yardstick not yet human-validated",
+      "effective_tier": "C",
+      "reportable": false,
+      "reporting_status": "Tier C: nothing beyond its held-out scores may be reported. Its scores carry the label 'yardstick not human-validated'."
+    },
+    "10_turning_on_critics": {
+      "yardstick": "Replies: RELATION in DISMISS, BOTH and PARENT_STANCE in NEG, MIXED. Top-level comments: `attacks_person` = true.",
+      "gate_status": "failed",
+      "yardstick_gate": {
+        "outcome": "agreement too low",
+        "label": "not scored: the author's agreement with the yardstick is below kappa 0.4",
+        "scored": false,
+        "decided_by": "the worst of its fields",
+        "fields": {
+          "relation": {
+            "dimension": "relation",
+            "kappa": 0.629676,
+            "kappa_interval": {
+              "lower": 0.431219,
+              "upper": 0.798079
+            },
+            "items_compared": 54,
+            "human_positives": null,
+            "outcome": "plain"
+          },
+          "parent_stance": {
+            "dimension": "parent_stance",
+            "kappa": 0.304217,
+            "kappa_interval": {
+              "lower": 0.222605,
+              "upper": 0.378738
+            },
+            "items_compared": 55,
+            "human_positives": null,
+            "outcome": "agreement too low"
+          },
+          "attacks_person": {
+            "dimension": "attacks_person",
+            "kappa": 0.918276,
+            "kappa_interval": {
+              "lower": 0.658385,
+              "upper": 1.0
+            },
+            "items_compared": 110,
+            "human_positives": 7,
+            "outcome": "too rare"
+          }
+        }
+      },
+      "sealed_tier": "C",
+      "sealed_yardstick_gate": "yardstick not yet human-validated",
+      "effective_tier": null,
+      "reportable": false,
+      "reporting_status": "Not scored: not scored: the author's agreement with the yardstick is below kappa 0.4. Its sealed held-out scores (Tier C) no longer count and nothing may be reported from this detector."
+    },
+    "11_ambivalence": {
+      "yardstick": "STANCE = MIXED.",
+      "gate_status": "passed",
+      "yardstick_gate": {
+        "outcome": "plain",
+        "label": "yardstick human-validated (kappa at least 0.6)",
+        "scored": true,
+        "decided_by": "its one field",
+        "fields": {
+          "stance": {
+            "dimension": "stance",
+            "kappa": 0.835037,
+            "kappa_interval": {
+              "lower": 0.735717,
+              "upper": 0.922296
+            },
+            "items_compared": 110,
+            "human_positives": null,
+            "outcome": "plain"
+          }
+        }
+      },
+      "sealed_tier": "C",
+      "sealed_yardstick_gate": "yardstick not yet human-validated",
+      "effective_tier": "C",
+      "reportable": false,
+      "reporting_status": "Tier C: nothing beyond its held-out scores may be reported. Its scores carry the label 'yardstick human-validated (kappa at least 0.6)'."
+    },
+    "12_voicing_standardization": {
+      "yardstick": "STANCE in NEG, MIXED and FORM = COPY.",
+      "gate_status": "passed",
+      "yardstick_gate": {
+        "outcome": "plain",
+        "label": "yardstick human-validated (kappa at least 0.6)",
+        "scored": true,
+        "decided_by": "the worst of its fields",
+        "fields": {
+          "stance": {
+            "dimension": "stance",
+            "kappa": 0.835037,
+            "kappa_interval": {
+              "lower": 0.735717,
+              "upper": 0.922296
+            },
+            "items_compared": 110,
+            "human_positives": null,
+            "outcome": "plain"
+          },
+          "form": {
+            "dimension": "form",
+            "kappa": 1.0,
+            "kappa_interval": {
+              "lower": 1.0,
+              "upper": 1.0
+            },
+            "items_compared": 13,
+            "human_positives": null,
+            "outcome": "plain"
+          }
+        }
+      },
+      "sealed_tier": "C",
+      "sealed_yardstick_gate": "yardstick not yet human-validated",
+      "effective_tier": "C",
+      "reportable": false,
+      "reporting_status": "Tier C: nothing beyond its held-out scores may be reported. Its scores carry the label 'yardstick human-validated (kappa at least 0.6)'."
+    },
+    "13_voicing_pseudo_individualization": {
+      "yardstick": "`voices_pseudo` = true.",
+      "gate_status": "not computable",
+      "yardstick_gate": {
+        "outcome": "too rare",
+        "label": "yardstick not human-validated",
+        "scored": true,
+        "decided_by": "its one field",
+        "fields": {
+          "voices_pseudo": {
+            "dimension": "voices_pseudo",
+            "kappa": null,
+            "kappa_interval": {
+              "lower": null,
+              "upper": null
+            },
+            "items_compared": 110,
+            "human_positives": 0,
+            "outcome": "too rare"
+          }
+        }
+      },
+      "sealed_tier": "C",
+      "sealed_yardstick_gate": "yardstick not yet human-validated",
+      "effective_tier": "C",
+      "reportable": false,
+      "reporting_status": "Tier C: nothing beyond its held-out scores may be reported. Its scores carry the label 'yardstick not human-validated'."
+    },
+    "14_voicing_commodity_critique": {
+      "yardstick": "`industry_talk` in CRITIQUE_THIS, CRITIQUE_GENERAL. CRITIQUE_OTHER is reported separately.",
+      "gate_status": "passed",
+      "yardstick_gate": {
+        "outcome": "plain",
+        "label": "yardstick human-validated (kappa at least 0.6)",
+        "scored": true,
+        "decided_by": "its one field",
+        "fields": {
+          "industry_talk": {
+            "dimension": "industry_talk",
+            "kappa": 1.0,
+            "kappa_interval": {
+              "lower": 1.0,
+              "upper": 1.0
+            },
+            "items_compared": 110,
+            "human_positives": null,
+            "outcome": "plain"
+          }
+        }
+      },
+      "sealed_tier": "C",
+      "sealed_yardstick_gate": "yardstick not yet human-validated",
+      "effective_tier": "C",
+      "reportable": false,
+      "reporting_status": "Tier C: nothing beyond its held-out scores may be reported. Its scores carry the label 'yardstick human-validated (kappa at least 0.6)'."
+    },
+    "15_analysing_music": {
+      "yardstick": "MUSIC in 2, 3.",
+      "gate_status": "passed",
+      "yardstick_gate": {
+        "outcome": "plain",
+        "label": "yardstick human-validated (kappa at least 0.6)",
+        "scored": true,
+        "decided_by": "its one field",
+        "fields": {
+          "music": {
+            "dimension": "music",
+            "kappa": 0.869085,
+            "kappa_interval": {
+              "lower": 0.74411,
+              "upper": 0.968094
+            },
+            "items_compared": 109,
+            "human_positives": null,
+            "outcome": "plain"
+          }
+        }
+      },
+      "sealed_tier": "C",
+      "sealed_yardstick_gate": "yardstick not yet human-validated",
+      "effective_tier": "C",
+      "reportable": false,
+      "reporting_status": "Tier C: nothing beyond its held-out scores may be reported. Its scores carry the label 'yardstick human-validated (kappa at least 0.6)'."
+    },
+    "16_harmony_or_form_talk": {
+      "yardstick": "`form_talk` in STRUCTURE, HARMONY.",
+      "gate_status": "passed with caveat",
+      "yardstick_gate": {
+        "outcome": "caveat",
+        "label": "caveat: the author's agreement with the yardstick is between kappa 0.4 and 0.6",
+        "scored": true,
+        "decided_by": "its one field",
+        "fields": {
+          "form_talk": {
+            "dimension": "form_talk",
+            "kappa": 0.56,
+            "kappa_interval": {
+              "lower": 0.0,
+              "upper": 1.0
+            },
+            "items_compared": 110,
+            "human_positives": null,
+            "outcome": "caveat"
+          }
+        }
+      },
+      "sealed_tier": "C",
+      "sealed_yardstick_gate": "yardstick not yet human-validated",
+      "effective_tier": "C",
+      "reportable": false,
+      "reporting_status": "Tier C: nothing beyond its held-out scores may be reported. Its scores carry the label 'caveat: the author's agreement with the yardstick is between kappa 0.4 and 0.6'."
+    },
+    "17_element_VOICE": {
+      "yardstick": "The ELEMENTS codes (VOICE, MELODY, RHYTHM, INSTR, HARMONY, FORM, LYRICS), one yes/no per element: VOICE.",
+      "gate_status": "not computable",
+      "yardstick_gate": {
+        "outcome": "too rare",
+        "label": "yardstick not human-validated",
+        "scored": true,
+        "decided_by": "its one field",
+        "fields": {
+          "el_VOICE": {
+            "dimension": "element_VOICE",
+            "kappa": 0.884211,
+            "kappa_interval": {
+              "lower": 0.485981,
+              "upper": 1.0
+            },
+            "items_compared": 110,
+            "human_positives": 5,
+            "outcome": "too rare"
+          }
+        }
+      },
+      "sealed_tier": "C",
+      "sealed_yardstick_gate": "yardstick not yet human-validated",
+      "effective_tier": "C",
+      "reportable": false,
+      "reporting_status": "Tier C: nothing beyond its held-out scores may be reported. Its scores carry the label 'yardstick not human-validated'."
+    },
+    "17_element_MELODY": {
+      "yardstick": "The ELEMENTS codes (VOICE, MELODY, RHYTHM, INSTR, HARMONY, FORM, LYRICS), one yes/no per element: MELODY.",
+      "gate_status": "not computable",
+      "yardstick_gate": {
+        "outcome": "too rare",
+        "label": "yardstick not human-validated",
+        "scored": true,
+        "decided_by": "its one field",
+        "fields": {
+          "el_MELODY": {
+            "dimension": "element_MELODY",
+            "kappa": 0.662577,
+            "kappa_interval": {
+              "lower": 0.0,
+              "upper": 1.0
+            },
+            "items_compared": 110,
+            "human_positives": 2,
+            "outcome": "too rare"
+          }
+        }
+      },
+      "sealed_tier": "C",
+      "sealed_yardstick_gate": "yardstick not yet human-validated",
+      "effective_tier": "C",
+      "reportable": false,
+      "reporting_status": "Tier C: nothing beyond its held-out scores may be reported. Its scores carry the label 'yardstick not human-validated'."
+    },
+    "17_element_RHYTHM": {
+      "yardstick": "The ELEMENTS codes (VOICE, MELODY, RHYTHM, INSTR, HARMONY, FORM, LYRICS), one yes/no per element: RHYTHM.",
+      "gate_status": "not computable",
+      "yardstick_gate": {
+        "outcome": "too rare",
+        "label": "yardstick not human-validated",
+        "scored": true,
+        "decided_by": "its one field",
+        "fields": {
+          "el_RHYTHM": {
+            "dimension": "element_RHYTHM",
+            "kappa": 0.884211,
+            "kappa_interval": {
+              "lower": 0.493088,
+              "upper": 1.0
+            },
+            "items_compared": 110,
+            "human_positives": 5,
+            "outcome": "too rare"
+          }
+        }
+      },
+      "sealed_tier": "C",
+      "sealed_yardstick_gate": "yardstick not yet human-validated",
+      "effective_tier": "C",
+      "reportable": false,
+      "reporting_status": "Tier C: nothing beyond its held-out scores may be reported. Its scores carry the label 'yardstick not human-validated'."
+    },
+    "17_element_INSTR": {
+      "yardstick": "The ELEMENTS codes (VOICE, MELODY, RHYTHM, INSTR, HARMONY, FORM, LYRICS), one yes/no per element: INSTR.",
+      "gate_status": "not computable",
+      "yardstick_gate": {
+        "outcome": "too rare",
+        "label": "yardstick not human-validated",
+        "scored": true,
+        "decided_by": "its one field",
+        "fields": {
+          "el_INSTR": {
+            "dimension": "element_INSTR",
+            "kappa": 0.918276,
+            "kappa_interval": {
+              "lower": 0.662577,
+              "upper": 1.0
+            },
+            "items_compared": 110,
+            "human_positives": 7,
+            "outcome": "too rare"
+          }
+        }
+      },
+      "sealed_tier": "C",
+      "sealed_yardstick_gate": "yardstick not yet human-validated",
+      "effective_tier": "C",
+      "reportable": false,
+      "reporting_status": "Tier C: nothing beyond its held-out scores may be reported. Its scores carry the label 'yardstick not human-validated'."
+    },
+    "17_element_HARMONY": {
+      "yardstick": "The ELEMENTS codes (VOICE, MELODY, RHYTHM, INSTR, HARMONY, FORM, LYRICS), one yes/no per element: HARMONY.",
+      "gate_status": "not computable",
+      "yardstick_gate": {
+        "outcome": "too rare",
+        "label": "yardstick not human-validated",
+        "scored": true,
+        "decided_by": "its one field",
+        "fields": {
+          "el_HARMONY": {
+            "dimension": "element_HARMONY",
+            "kappa": null,
+            "kappa_interval": {
+              "lower": null,
+              "upper": null
+            },
+            "items_compared": 110,
+            "human_positives": 0,
+            "outcome": "too rare"
+          }
+        }
+      },
+      "sealed_tier": "C",
+      "sealed_yardstick_gate": "yardstick not yet human-validated",
+      "effective_tier": "C",
+      "reportable": false,
+      "reporting_status": "Tier C: nothing beyond its held-out scores may be reported. Its scores carry the label 'yardstick not human-validated'."
+    },
+    "17_element_FORM": {
+      "yardstick": "The ELEMENTS codes (VOICE, MELODY, RHYTHM, INSTR, HARMONY, FORM, LYRICS), one yes/no per element: FORM.",
+      "gate_status": "not computable",
+      "yardstick_gate": {
+        "outcome": "too rare",
+        "label": "yardstick not human-validated",
+        "scored": true,
+        "decided_by": "its one field",
+        "fields": {
+          "el_FORM": {
+            "dimension": "element_FORM",
+            "kappa": 0.0,
+            "kappa_interval": {
+              "lower": 0.0,
+              "upper": 0.0
+            },
+            "items_compared": 110,
+            "human_positives": 2,
+            "outcome": "too rare"
+          }
+        }
+      },
+      "sealed_tier": "C",
+      "sealed_yardstick_gate": "yardstick not yet human-validated",
+      "effective_tier": "C",
+      "reportable": false,
+      "reporting_status": "Tier C: nothing beyond its held-out scores may be reported. Its scores carry the label 'yardstick not human-validated'."
+    },
+    "17_element_LYRICS": {
+      "yardstick": "The ELEMENTS codes (VOICE, MELODY, RHYTHM, INSTR, HARMONY, FORM, LYRICS), one yes/no per element: LYRICS.",
+      "gate_status": "passed",
+      "yardstick_gate": {
+        "outcome": "plain",
+        "label": "yardstick human-validated (kappa at least 0.6)",
+        "scored": true,
+        "decided_by": "its one field",
+        "fields": {
+          "el_LYRICS": {
+            "dimension": "element_LYRICS",
+            "kappa": 0.842407,
+            "kappa_interval": {
+              "lower": 0.630872,
+              "upper": 1.0
+            },
+            "items_compared": 110,
+            "human_positives": 12,
+            "outcome": "plain"
+          }
+        }
+      },
+      "sealed_tier": "C",
+      "sealed_yardstick_gate": "yardstick not yet human-validated",
+      "effective_tier": "C",
+      "reportable": false,
+      "reporting_status": "Tier C: nothing beyond its held-out scores may be reported. Its scores carry the label 'yardstick human-validated (kappa at least 0.6)'."
+    }
+  }
+}
