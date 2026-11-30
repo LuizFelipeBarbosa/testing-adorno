@@ -37,10 +37,12 @@ I wrote seventeen definitions, one for each kind of comment, each tied to a sent
 | Method | What was read | Used for |
 |---|---|---|
 | Coded sample | 1,999 comments drawn at random, weighted back to the corpus | The shares below, each with a 95% interval in brackets |
-| Search and verify | 2,779 candidates pulled from the whole corpus by broad searches | Rare kinds; a comment counts only if both passes accept it, so counts are floors |
+| Search and verify | 2,779 candidates pulled from the whole corpus by broad searches | Rare kinds; a comment counts only if both passes accept it and I confirm it, so counts are floors |
 | Whole threads | Every thread in scope | Replies to critics, and conversations |
 
 Where two figures come before a bracket, the second counts in the comments the passes disagreed on. I also wrote regex patterns for every kind, in four languages. Only one was accurate enough to count with, so almost nothing here comes from regex.
+
+Then I checked the model myself. I coded 150 comments without seeing its codes. Mine agreed closely with it on stance toward the song and on how specific a comment is about the music: Cohen's κ, a measure of agreement corrected for chance, was 0.84 and 0.87. I also read all 823 comments that search and verify had accepted, and confirmed 707.
 
 ## What the comment sections are made of
 
@@ -54,18 +56,18 @@ The music itself is rarely described. Saying something specific that another lis
 
 ![Bar chart of which parts of the music commenters name](/articles/adorno-culture-industry-youtube/02_parts_of_the_music.png "Which parts of the music commenters name.")
 
-His remark about harmony and form holds, with at least 33 such comments in the whole corpus. But he expected listeners to speak mainly about melody and rhythm, and these commenters almost never name the melody.
+His remark about harmony and form holds: I confirmed only 28 such comments in the whole corpus. But he expected listeners to speak mainly about melody and rhythm, and these commenters almost never name the melody.
 
 ## Commenters who voice his critique
 
-A small minority says what Adorno said. These counts are floors.
+A small minority says what Adorno said. These counts are floors: comments both passes accepted and I confirmed by hand.
 
-| Kind of comment | Verified, at least |
+| Kind of comment | Confirmed, at least |
 |---|---|
-| Standardization: the song or current music is samey or copied | 261 |
-| Commodity critique: objecting to labels, marketing, promotion | 72 |
+| Standardization: the song or current music is samey or copied | 238 |
+| Commodity critique: objecting to labels, marketing, promotion | 61 |
 | Pseudo-individualization: a star's distinctiveness is manufactured | 9 |
-| Analysing the music: something specific and checkable | 93 |
+| Analysing the music: something specific and checkable | 83 |
 
 Standardization is the critique voiced most. Some state it as a law: "Every song literally sounds the same." Many, though, accuse one song of copying another, which is a plagiarism charge more than his point. Others see the formula and enjoy it anyway: "Derivative, not quite original, familiar, comforting, but oh, so good." That is close to his thin veil. Critique of the industry is rarer: "Solo un producto de marketing, de musica y cantante nada de nada" [Just a marketing product; as music and as a singer, nothing at all].
 
@@ -98,7 +100,7 @@ So critique here is mostly one voice, usually in a reply, and more often answere
 
 ## What regex could and could not do
 
-The roll-call pattern passed. On unseen comments, 0.82 of what it flagged was right and it found 0.90 of the real cases. It flags 24,164 comments, 28.5% of the corpus, in line with the sample. Every other pattern missed the bar I had set, 0.80 and 0.60.
+The roll-call pattern passed. On unseen comments, 0.82 of what it flagged was right and it found 0.90 of the real cases. Against my own reading of 132 of its decisions the figures are about 0.88 and 0.83. It flags 24,164 comments, 28.5% of the corpus, in line with the sample. Every other pattern missed the bar I had set, 0.80 and 0.60.
 
 ![Scatter chart of regex detector scores on unseen comments](/articles/adorno-culture-industry-youtube/05_regex_scores.png "Regex detectors scored on comments their writers never saw.")
 
@@ -110,7 +112,7 @@ The promotion pattern fell from 0.92 right on the comments its writer saw to 0.6
 |---|---|
 | His account fits almost anything | His claims are hedged, and comments full of criticism would have fit too, as spite or as humour that neutralises. Only where he commits to something checkable, as with harmony and form, can comments contradict him. |
 | Comments are not listening | His claims are about how people hear and feel. Comments are public text from a self-selected minority. A lack of analysis fits inattentive listeners, and it fits attentive ones who do not write analysis under music videos. |
-| One model did the coding | Agreement between its passes shows consistency, not correctness. |
+| A model did the coding | My blind check supports its codes for stance and for music. It agreed poorly on the stance of the comment a reply answers, and no person has checked the thread and conversation codings. |
 | One truncated corpus, no comparison | The comments are one popularity-sorted snapshot, and nothing here separates popular music from YouTube comment sections in general. |
 | Some choices came late | The definitions and the second conversation test were chosen after a first look at the data. |
 

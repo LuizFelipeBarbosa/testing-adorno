@@ -49,6 +49,38 @@
       "note": "roll-call precision"
     },
     {
+      "text": "0.83",
+      "source": "reports/circularity_results.json",
+      "key": "concepts.6_belonging_rollcalls.precision_recall_indicative.with_human_answer.recall",
+      "decimals": 2,
+      "value": 0.831607,
+      "note": "roll-call recall against the author's answers"
+    },
+    {
+      "text": "0.84",
+      "source": "reports/results.json",
+      "key": "agreement.human_vs_consensus.probability.stance.cohen_kappa.estimate",
+      "decimals": 2,
+      "value": 0.835037,
+      "note": "kappa, author vs model, stance"
+    },
+    {
+      "text": "0.87",
+      "source": "reports/results.json",
+      "key": "agreement.human_vs_consensus.probability.music.cohen_kappa.estimate",
+      "decimals": 2,
+      "value": 0.869085,
+      "note": "kappa, author vs model, music"
+    },
+    {
+      "text": "0.88",
+      "source": "reports/circularity_results.json",
+      "key": "concepts.6_belonging_rollcalls.precision_recall_indicative.with_human_answer.precision",
+      "decimals": 2,
+      "value": 0.883421,
+      "note": "roll-call precision against the author's answers"
+    },
+    {
       "text": "0.90",
       "source": "reports/detector_eval.json",
       "key": "concepts.6_belonging_rollcalls.groups.all.recall.estimate",
@@ -90,6 +122,13 @@
       "note": "attacks under controls, two passes"
     },
     {
+      "text": "132",
+      "source": "reports/retrieval_results.json",
+      "key": "lower_bounds.14_voicing_commodity_critique.ceiling.count_interval.lower",
+      "value": 131.549616,
+      "note": "concept 14 sample range"
+    },
+    {
       "text": "15",
       "source": "reports/generated/standardization.json",
       "key": "dataset.songs",
@@ -104,6 +143,13 @@
       "decimals": 1,
       "value": 0.152625,
       "note": "built in dialogue share, lower bound"
+    },
+    {
+      "text": "150",
+      "source": "annotation/human/README.md",
+      "line": 14,
+      "value": "150",
+      "note": "blind sheet size"
     },
     {
       "text": "160",
@@ -145,6 +191,13 @@
       "note": "threads sampled"
     },
     {
+      "text": "238",
+      "source": "reports/retrieval_results.json",
+      "key": "human_confirmed.concepts.12_voicing_standardization.confirmed",
+      "value": 238,
+      "note": "standardization, confirmed by the author"
+    },
+    {
       "text": "24,164",
       "source": "reports/detector_results.json",
       "key": "concepts.6_belonging_rollcalls.raw_hits.all.hits",
@@ -159,13 +212,6 @@
       "decimals": 1,
       "value": 0.249772,
       "note": "concept 6 all comments"
-    },
-    {
-      "text": "261",
-      "source": "reports/retrieval_results.json",
-      "key": "lower_bounds.12_voicing_standardization.verified",
-      "value": 261,
-      "note": "concept 12 verified"
     },
     {
       "text": "269",
@@ -191,6 +237,13 @@
       "decimals": 1,
       "value": 0.276742,
       "note": "concept 6 all comments"
+    },
+    {
+      "text": "28",
+      "source": "reports/retrieval_results.json",
+      "key": "human_confirmed.concepts.16_harmony_or_form_talk.confirmed",
+      "value": 28,
+      "note": "harmony or form talk, confirmed"
     },
     {
       "text": "28.5%",
@@ -243,13 +296,6 @@
       "decimals": 1,
       "value": 0.313901,
       "note": "built in dialogue share, unresolved counted in"
-    },
-    {
-      "text": "33",
-      "source": "reports/retrieval_results.json",
-      "key": "lower_bounds.16_harmony_or_form_talk.verified",
-      "value": 33,
-      "note": "concept 16 verified"
     },
     {
       "text": "359",
@@ -346,11 +392,35 @@
       "note": "condition (i), two passes"
     },
     {
-      "text": "72",
+      "text": "61",
       "source": "reports/retrieval_results.json",
-      "key": "lower_bounds.14_voicing_commodity_critique.verified",
-      "value": 72,
-      "note": "concept 14 verified"
+      "key": "human_confirmed.concepts.14_voicing_commodity_critique.confirmed",
+      "value": 61,
+      "note": "commodity critique, confirmed"
+    },
+    {
+      "text": "707",
+      "source": "reports/retrieval_results.json",
+      "keys": [
+        "human_confirmed.concepts.5_bodily_response.confirmed",
+        "human_confirmed.concepts.11_ambivalence.confirmed",
+        "human_confirmed.concepts.12_voicing_standardization.confirmed",
+        "human_confirmed.concepts.13_voicing_pseudo_individualization.confirmed",
+        "human_confirmed.concepts.14_voicing_commodity_critique.confirmed",
+        "human_confirmed.concepts.15_analysing_music.confirmed",
+        "human_confirmed.concepts.16_harmony_or_form_talk.confirmed"
+      ],
+      "combine": "sum",
+      "value": [
+        143,
+        145,
+        238,
+        9,
+        61,
+        83,
+        28
+      ],
+      "note": "search-and-verify comments confirmed by the author"
     },
     {
       "text": "73.5%",
@@ -380,6 +450,37 @@
       "note": "condition (i), two passes"
     },
     {
+      "text": "823",
+      "source": "reports/retrieval_results.json",
+      "keys": [
+        "lower_bounds.5_bodily_response.verified",
+        "lower_bounds.11_ambivalence.verified",
+        "lower_bounds.12_voicing_standardization.verified",
+        "lower_bounds.13_voicing_pseudo_individualization.verified",
+        "lower_bounds.14_voicing_commodity_critique.verified",
+        "lower_bounds.15_analysing_music.verified",
+        "lower_bounds.16_harmony_or_form_talk.verified"
+      ],
+      "combine": "sum",
+      "value": [
+        191,
+        164,
+        261,
+        9,
+        72,
+        93,
+        33
+      ],
+      "note": "verified instances awaiting confirmation"
+    },
+    {
+      "text": "83",
+      "source": "reports/retrieval_results.json",
+      "key": "human_confirmed.concepts.15_analysing_music.confirmed",
+      "value": 83,
+      "note": "analysing the music, confirmed"
+    },
+    {
       "text": "84,816",
       "source": "reports/results.json",
       "key": "meta.corpus_rows",
@@ -389,16 +490,9 @@
     {
       "text": "9",
       "source": "reports/retrieval_results.json",
-      "key": "lower_bounds.13_voicing_pseudo_individualization.verified",
+      "key": "human_confirmed.concepts.13_voicing_pseudo_individualization.confirmed",
       "value": 9,
-      "note": "concept 13 verified"
-    },
-    {
-      "text": "93",
-      "source": "reports/retrieval_results.json",
-      "key": "lower_bounds.15_analysing_music.verified",
-      "value": 93,
-      "note": "concept 15 verified"
+      "note": "pseudo-individualization, confirmed"
     },
     {
       "text": "939",

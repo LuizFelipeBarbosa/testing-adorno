@@ -1,11 +1,1243 @@
 {
   "numbers": [
     {
+      "text": "0.03",
+      "source": "reports/results.json",
+      "key": "supplement.concept_yardsticks.concepts.16_harmony_or_form_talk.top_level_non_trivial.interval.lower",
+      "scale": 100,
+      "decimals": 2,
+      "value": 0.000299,
+      "note": "concept 16 TLNT"
+    },
+    {
+      "text": "0.06%",
+      "source": "reports/results.json",
+      "key": "supplement.concept_yardsticks.concepts.16_harmony_or_form_talk.top_level_non_trivial.unresolved_as_false.ht_estimate",
+      "scale": 100,
+      "decimals": 2,
+      "value": 0.000624,
+      "note": "concept 16 TLNT"
+    },
+    {
+      "text": "0.12%",
+      "source": "reports/results.json",
+      "key": "supplement.concept_yardsticks.concepts.17_element_MELODY.top_level_non_trivial.unresolved_as_false.ht_estimate",
+      "scale": 100,
+      "decimals": 2,
+      "value": 0.001186,
+      "note": "melody TLNT"
+    },
+    {
+      "text": "0.22",
+      "source": "reports/results.json",
+      "key": "supplement.concept_yardsticks.concepts.15_analysing_music.top_level_non_trivial.interval.lower",
+      "scale": 100,
+      "decimals": 2,
+      "value": 0.002151,
+      "note": "concept 15 TLNT"
+    },
+    {
+      "text": "0.29",
+      "source": "reports/results.json",
+      "key": "supplement.concept_yardsticks.concepts.5_bodily_response.top_level_non_trivial.interval.lower",
+      "scale": 100,
+      "decimals": 2,
+      "value": 0.002931,
+      "note": "concept 5 TLNT"
+    },
+    {
+      "text": "0.45",
+      "source": "docs/detector_rules.md",
+      "line": 43,
+      "value": "0.45",
+      "note": "Tier A recall lower-bound bar"
+    },
+    {
+      "text": "0.52%",
+      "source": "reports/results.json",
+      "key": "supplement.concept_yardsticks.concepts.15_analysing_music.top_level_non_trivial.unresolved_as_false.ht_estimate",
+      "scale": 100,
+      "decimals": 2,
+      "value": 0.005158,
+      "note": "concept 15 TLNT"
+    },
+    {
+      "text": "0.54%",
+      "source": "reports/results.json",
+      "key": "supplement.concept_yardsticks.concepts.16_harmony_or_form_talk.top_level_non_trivial.interval.upper",
+      "scale": 100,
+      "decimals": 2,
+      "value": 0.005388,
+      "note": "concept 16 TLNT"
+    },
+    {
+      "text": "0.60",
+      "source": "docs/detector_rules.md",
+      "line": 43,
+      "value": "0.60",
+      "note": "Tier A recall bar"
+    },
+    {
+      "text": "0.62",
+      "source": "reports/detector_eval.json",
+      "key": "concepts.7_fans_promoting.groups.all.precision.estimate",
+      "decimals": 2,
+      "value": 0.616992,
+      "note": "promotion precision, held-out"
+    },
+    {
+      "text": "0.69",
+      "source": "reports/results.json",
+      "key": "supplement.concept_yardsticks.concepts.5_bodily_response.top_level_non_trivial.unresolved_as_false.ht_estimate",
+      "scale": 100,
+      "decimals": 2,
+      "value": 0.006912,
+      "note": "concept 5 TLNT"
+    },
+    {
+      "text": "0.7",
+      "source": "reports/results.json",
+      "key": "supplement.concept_yardsticks.concepts.17_element_RHYTHM.top_level_non_trivial.interval.lower",
+      "scale": 100,
+      "decimals": 1,
+      "value": 0.007266,
+      "note": "rhythm TLNT"
+    },
+    {
+      "text": "0.70",
+      "source": "docs/detector_rules.md",
+      "line": 43,
+      "value": "0.70",
+      "note": "Tier A precision lower-bound bar"
+    },
+    {
+      "text": "0.72%",
+      "source": "reports/results.json",
+      "key": "supplement.concept_yardsticks.concepts.5_bodily_response.top_level_non_trivial.unresolved_as_true.ht_estimate",
+      "scale": 100,
+      "decimals": 2,
+      "value": 0.007194,
+      "note": "concept 5 TLNT"
+    },
+    {
+      "text": "0.77",
+      "source": "reports/detector_eval.json",
+      "key": "concepts.6_belonging_rollcalls.groups.excluding_duplicates_of_development.precision.estimate",
+      "decimals": 2,
+      "value": 0.766313,
+      "note": "roll-call precision without duplicates"
+    },
+    {
+      "text": "0.8",
+      "source": "reports/results.json",
+      "key": "supplement.concept_yardsticks.concepts.9_asserting_difference.top_level_non_trivial.interval.lower",
+      "scale": 100,
+      "decimals": 1,
+      "value": 0.00768,
+      "note": "concept 9 TLNT"
+    },
+    {
+      "text": "0.80",
+      "source": "docs/detector_rules.md",
+      "line": 43,
+      "value": "0.80",
+      "note": "Tier A precision bar"
+    },
+    {
+      "text": "0.82",
+      "source": "reports/detector_eval.json",
+      "key": "concepts.6_belonging_rollcalls.groups.all.precision.estimate",
+      "decimals": 2,
+      "value": 0.824412,
+      "note": "roll-call precision"
+    },
+    {
+      "text": "0.88",
+      "source": "reports/results.json",
+      "key": "agreement.a_vs_b.mode.cohen_kappa.estimate",
+      "decimals": 2,
+      "value": 0.878822,
+      "note": "kappa, primary mode"
+    },
+    {
+      "text": "0.90",
+      "source": "reports/detector_eval.json",
+      "key": "concepts.6_belonging_rollcalls.groups.all.recall.estimate",
+      "decimals": 2,
+      "value": 0.901201,
+      "note": "roll-call recall"
+    },
+    {
+      "text": "0.92",
+      "source": "reports/generated/detector_eval_development.json",
+      "key": "concepts.7_fans_promoting.groups.all.precision.estimate",
+      "decimals": 2,
+      "value": 0.915501,
+      "note": "promotion precision, development half"
+    },
+    {
+      "text": "0.95",
+      "source": "reports/results.json",
+      "key": "agreement.a_vs_b.stance.cohen_kappa.estimate",
+      "decimals": 2,
+      "value": 0.951581,
+      "note": "kappa, stance"
+    },
+    {
+      "text": "1,258",
+      "source": "reports/claims_ledger.md",
+      "line": 26,
+      "value": "1,258",
+      "note": "most top-level comments per main video"
+    },
+    {
+      "text": "1,534",
+      "source": "reports/census_results.json",
+      "key": "reply_stage.reply_items",
+      "value": 1534,
+      "note": "replies coded"
+    },
+    {
+      "text": "1,999",
+      "source": "reports/results.json",
+      "key": "meta.sample_items",
+      "value": 1999,
+      "note": "sample size"
+    },
+    {
+      "text": "1.0%",
+      "source": "reports/results.json",
+      "key": "supplement.concept_yardsticks.concepts.17_element_RHYTHM.top_level_non_trivial.unresolved_as_false.ht_estimate",
+      "scale": 100,
+      "decimals": 1,
+      "value": 0.010375,
+      "note": "rhythm TLNT"
+    },
+    {
+      "text": "1.3%",
+      "source": "reports/results.json",
+      "key": "supplement.concept_yardsticks.concepts.9_asserting_difference.top_level_non_trivial.unresolved_as_false.ht_estimate",
+      "scale": 100,
+      "decimals": 1,
+      "value": 0.013166,
+      "note": "concept 9 TLNT"
+    },
+    {
+      "text": "1.33%",
+      "source": "reports/results.json",
+      "key": "supplement.concept_yardsticks.concepts.15_analysing_music.top_level_non_trivial.interval.upper",
+      "scale": 100,
+      "decimals": 2,
+      "value": 0.013324,
+      "note": "concept 15 TLNT"
+    },
+    {
+      "text": "1.4%",
+      "source": "reports/results.json",
+      "key": "supplement.concept_yardsticks.concepts.11_ambivalence.top_level_non_trivial.unresolved_as_false.ht_estimate",
+      "scale": 100,
+      "decimals": 1,
+      "value": 0.013538,
+      "note": "concept 11 TLNT"
+    },
+    {
+      "text": "1.66%",
+      "source": "reports/results.json",
+      "key": "supplement.concept_yardsticks.concepts.5_bodily_response.top_level_non_trivial.interval.upper",
+      "scale": 100,
+      "decimals": 2,
+      "value": 0.016563,
+      "note": "concept 5 TLNT"
+    },
+    {
+      "text": "1.8",
+      "source": "reports/dialogue_results.json",
+      "key": "headline.estimates.emergent.interval.lower",
+      "scale": 100,
+      "decimals": 1,
+      "value": 0.018072,
+      "note": "emergent, any kind"
+    },
+    {
+      "text": "1.8%",
+      "source": "reports/results.json",
+      "key": "supplement.concept_yardsticks.concepts.17_element_RHYTHM.top_level_non_trivial.interval.upper",
+      "scale": 100,
+      "decimals": 1,
+      "value": 0.017637,
+      "note": "rhythm TLNT"
+    },
+    {
+      "text": "10%",
+      "source": "docs/dialogue_rules.md",
+      "line": 43,
+      "value": "10%",
+      "note": "dialogue consistent bar"
+    },
+    {
+      "text": "10.0%",
+      "source": "reports/results.json",
+      "key": "supplement.concept_yardsticks.concepts.4_emotional_release.top_level_non_trivial.interval.upper",
+      "scale": 100,
+      "decimals": 1,
+      "value": 0.100192,
+      "note": "concept 4 TLNT"
+    },
+    {
+      "text": "10.9%",
+      "source": "reports/results.json",
+      "key": "supplement.concept_yardsticks.concepts.8_part_over_whole.top_level_non_trivial.interval.upper",
+      "scale": 100,
+      "decimals": 1,
+      "value": 0.109003,
+      "note": "concept 8 TLNT"
+    },
+    {
+      "text": "104",
+      "source": "reports/results.json",
+      "key": "regex_baseline.precision.critique_pooled.unresolved_as_false.denominator",
+      "value": 104,
+      "note": "old critique label matches coded"
+    },
+    {
+      "text": "11.0%",
+      "source": "reports/census_results.json",
+      "key": "reply_stage.rule_4a.all_critical.estimates.attacks_control_parents.interval.upper",
+      "scale": 100,
+      "decimals": 1,
+      "value": 0.110485,
+      "note": "attacks under controls, two passes"
+    },
+    {
+      "text": "11.1",
+      "source": "reports/results.json",
+      "key": "supplement.concept_yardsticks.concepts.6_belonging_rollcalls.top_level_non_trivial.interval.lower",
+      "scale": 100,
+      "decimals": 1,
+      "value": 0.111338,
+      "note": "concept 6 TLNT"
+    },
+    {
+      "text": "113",
+      "source": "reports/retrieval_results.json",
+      "key": "lower_bounds.15_analysing_music.ceiling.count_interval.lower",
+      "value": 112.550832,
+      "note": "concept 15 sample range"
+    },
+    {
+      "text": "13.7",
+      "source": "reports/results.json",
+      "key": "supplement.concept_yardsticks.concepts.6_belonging_rollcalls.top_level_non_trivial.unresolved_as_false.ht_estimate",
+      "scale": 100,
+      "decimals": 1,
+      "value": 0.137394,
+      "note": "concept 6 TLNT"
+    },
+    {
+      "text": "132",
+      "source": "reports/retrieval_results.json",
+      "key": "lower_bounds.14_voicing_commodity_critique.ceiling.count_interval.lower",
+      "value": 131.549616,
+      "note": "concept 14 sample range"
+    },
+    {
+      "text": "138",
+      "source": "reports/pipeline_defects.md",
+      "line": 18,
+      "value": "138",
+      "note": "matches resting on five praise phrases"
+    },
+    {
+      "text": "14",
+      "source": "reports/exchange_results.json",
+      "key": "counts.indicators.critique_DEPENDENCE.exchanges_both_passes",
+      "value": 14,
+      "note": "dependence critique exchanges"
+    },
+    {
+      "text": "14.1%",
+      "source": "reports/results.json",
+      "key": "supplement.concept_yardsticks.concepts.6_belonging_rollcalls.top_level_non_trivial.unresolved_as_true.ht_estimate",
+      "scale": 100,
+      "decimals": 1,
+      "value": 0.140897,
+      "note": "concept 6 TLNT"
+    },
+    {
+      "text": "145",
+      "source": "reports/exchange_results.json",
+      "key": "by_candidate_group.only_b_or_d.exchanges",
+      "value": 145,
+      "note": "exchanges found only by the word search"
+    },
+    {
+      "text": "148",
+      "source": "reports/exchange_results.json",
+      "key": "counts.indicators.critics_1.exchanges_both_passes",
+      "value": 148,
+      "note": "critical exchanges with one critic, both passes"
+    },
+    {
+      "text": "15",
+      "source": "reports/census_results.json",
+      "key": "parent_stage.classification.strict_critical",
+      "value": 15,
+      "note": "critics pointing to dependence"
+    },
+    {
+      "text": "15.3",
+      "source": "reports/exchange_results.json",
+      "key": "shares.critical_exchange.built_in_dialogue.interval.lower",
+      "scale": 100,
+      "decimals": 1,
+      "value": 0.152625,
+      "note": "built in dialogue share, lower bound"
+    },
+    {
       "text": "150",
       "source": "annotation/human/README.md",
       "line": 14,
       "value": "150",
       "note": "blind sheet size"
+    },
+    {
+      "text": "16",
+      "source": "reports/exchange_results.json",
+      "key": "counts.indicators.response_REASONS.exchanges_both_passes",
+      "value": 16,
+      "note": "critique answered with reasons alone"
+    },
+    {
+      "text": "16.9",
+      "source": "reports/exchange_results.json",
+      "key": "shares.system_critique.built_in_dialogue.interval.lower",
+      "scale": 100,
+      "decimals": 1,
+      "value": 0.169485,
+      "note": "system critique built in dialogue, lower bound"
+    },
+    {
+      "text": "160",
+      "source": "reports/census_results.json",
+      "key": "parent_stage.classification.critical",
+      "value": 160,
+      "note": "critical parents"
+    },
+    {
+      "text": "164",
+      "source": "reports/retrieval_results.json",
+      "key": "lower_bounds.11_ambivalence.verified",
+      "value": 164,
+      "note": "ambivalence verified"
+    },
+    {
+      "text": "166",
+      "source": "reports/generated/summary.json",
+      "key": "per_label.FORMAL_RESISTANCE",
+      "value": 166,
+      "note": "old counter-evidence label matches"
+    },
+    {
+      "text": "17.1%",
+      "source": "reports/results.json",
+      "key": "supplement.concept_yardsticks.concepts.6_belonging_rollcalls.top_level_non_trivial.interval.upper",
+      "scale": 100,
+      "decimals": 1,
+      "value": 0.170713,
+      "note": "concept 6 TLNT"
+    },
+    {
+      "text": "175",
+      "source": "reports/retrieval_results.json",
+      "key": "lower_bounds.12_voicing_standardization.ceiling.count_interval.lower",
+      "value": 175.14504,
+      "note": "concept 12 sample range"
+    },
+    {
+      "text": "191",
+      "source": "reports/exchange_results.json",
+      "key": "by_candidate_group.contains_a_or_c.critical_exchange.exchanges_both_passes",
+      "value": 191,
+      "note": "critical exchanges found through an already-critical comment"
+    },
+    {
+      "text": "2%",
+      "source": "docs/dialogue_rules.md",
+      "line": 44,
+      "value": "2%",
+      "note": "dialogue against bar"
+    },
+    {
+      "text": "2,779",
+      "source": "reports/retrieval_results.json",
+      "key": "meta.counts.candidates",
+      "value": 2779,
+      "note": "retrieval candidates"
+    },
+    {
+      "text": "2.0",
+      "source": "reports/census_results.json",
+      "key": "reply_stage_with_third_pass.rule_4a.all_critical.estimates.attacks_control_parents.interval.lower",
+      "scale": 100,
+      "decimals": 1,
+      "value": 0.020339,
+      "note": "attacks under controls, third pass"
+    },
+    {
+      "text": "2.4%",
+      "source": "reports/results.json",
+      "key": "supplement.concept_yardsticks.concepts.9_asserting_difference.top_level_non_trivial.interval.upper",
+      "scale": 100,
+      "decimals": 1,
+      "value": 0.024066,
+      "note": "concept 9 TLNT"
+    },
+    {
+      "text": "2.43%",
+      "source": "reports/dialogue_results.json",
+      "key": "headline.estimates.emergent_critique.interval.upper",
+      "scale": 100,
+      "decimals": 2,
+      "value": 0.024349,
+      "note": "emergent critique upper bound"
+    },
+    {
+      "text": "2.5",
+      "source": "reports/results.json",
+      "key": "rules.rule_4c.estimates.neg_or_mixed.interval.lower",
+      "scale": 100,
+      "decimals": 1,
+      "value": 0.024758,
+      "note": "negative or mixed TLNT"
+    },
+    {
+      "text": "2.5%",
+      "source": "reports/results.json",
+      "key": "supplement.concept_yardsticks.concepts.11_ambivalence.top_level_non_trivial.interval.upper",
+      "scale": 100,
+      "decimals": 1,
+      "value": 0.024582,
+      "note": "concept 11 TLNT"
+    },
+    {
+      "text": "2.7%",
+      "source": "reports/results.json",
+      "key": "supplement.concept_yardsticks.concepts.17_element_LYRICS.top_level_non_trivial.unresolved_as_false.ht_estimate",
+      "scale": 100,
+      "decimals": 1,
+      "value": 0.026914,
+      "note": "lyrics TLNT"
+    },
+    {
+      "text": "2.8%",
+      "source": "reports/results.json",
+      "key": "supplement.concept_yardsticks.concepts.17_element_VOICE.top_level_non_trivial.unresolved_as_false.ht_estimate",
+      "scale": 100,
+      "decimals": 1,
+      "value": 0.02845,
+      "note": "voice TLNT"
+    },
+    {
+      "text": "20",
+      "source": "reports/generated/standardization.json",
+      "key": "dataset.videos",
+      "value": 20,
+      "note": "videos"
+    },
+    {
+      "text": "20.6",
+      "source": "reports/census_results.json",
+      "key": "reply_stage.rule_4a.all_critical.estimates.attacks_critical_parents.interval.lower",
+      "scale": 100,
+      "decimals": 1,
+      "value": 0.206373,
+      "note": "attacks under critics, two passes"
+    },
+    {
+      "text": "20.9",
+      "source": "reports/census_results.json",
+      "key": "reply_stage_with_third_pass.rule_4a.all_critical.estimates.attacks_critical_parents.interval.lower",
+      "scale": 100,
+      "decimals": 1,
+      "value": 0.20864,
+      "note": "attacks under critics, third pass"
+    },
+    {
+      "text": "200",
+      "source": "reports/dialogue_results.json",
+      "key": "headline.estimates.emergent_critique.unresolved_as_false.denominator",
+      "value": 200,
+      "note": "zero emergent critiques in 200"
+    },
+    {
+      "text": "211",
+      "source": "reports/exchange_results.json",
+      "key": "counts.indicators.critical_exchange.exchanges_both_passes",
+      "value": 211,
+      "note": "critical exchanges, both passes"
+    },
+    {
+      "text": "24",
+      "source": "reports/exchange_results.json",
+      "key": "counts.indicators.critique_PROMOTION.exchanges_both_passes",
+      "value": 24,
+      "note": "promotion critique exchanges"
+    },
+    {
+      "text": "24,164",
+      "source": "reports/detector_results.json",
+      "key": "concepts.6_belonging_rollcalls.raw_hits.all.hits",
+      "value": 24164,
+      "note": "roll-call raw hits"
+    },
+    {
+      "text": "25",
+      "source": "docs/dialogue_rules.md",
+      "line": 21,
+      "value": "25",
+      "note": "replies read per thread"
+    },
+    {
+      "text": "25.0",
+      "source": "reports/results.json",
+      "key": "supplement.concept_yardsticks.concepts.6_belonging_rollcalls.all_rows.interval.lower",
+      "scale": 100,
+      "decimals": 1,
+      "value": 0.249772,
+      "note": "concept 6 all comments"
+    },
+    {
+      "text": "261",
+      "source": "reports/retrieval_results.json",
+      "key": "lower_bounds.12_voicing_standardization.verified",
+      "value": 261,
+      "note": "concept 12 verified"
+    },
+    {
+      "text": "269",
+      "source": "reports/generated/summary.json",
+      "key": "any_label",
+      "value": 269,
+      "note": "old label matches"
+    },
+    {
+      "text": "27.3",
+      "source": "reports/exchange_results.json",
+      "key": "shares.system_critique.built_in_dialogue.unresolved_as_false.estimate",
+      "scale": 100,
+      "decimals": 1,
+      "value": 0.272727,
+      "note": "system critique built in dialogue, unresolved out"
+    },
+    {
+      "text": "27.6",
+      "source": "reports/results.json",
+      "key": "supplement.concept_yardsticks.concepts.6_belonging_rollcalls.all_rows.unresolved_as_false.ht_estimate",
+      "scale": 100,
+      "decimals": 1,
+      "value": 0.276065,
+      "note": "concept 6 all comments"
+    },
+    {
+      "text": "27.7%",
+      "source": "reports/results.json",
+      "key": "supplement.concept_yardsticks.concepts.6_belonging_rollcalls.all_rows.unresolved_as_true.ht_estimate",
+      "scale": 100,
+      "decimals": 1,
+      "value": 0.276742,
+      "note": "concept 6 all comments"
+    },
+    {
+      "text": "28.5%",
+      "source": "reports/detector_results.json",
+      "key": "concepts.6_belonging_rollcalls.raw_hits.all.share",
+      "scale": 100,
+      "decimals": 1,
+      "value": 0.284899,
+      "note": "roll-call raw hit share"
+    },
+    {
+      "text": "28.9",
+      "source": "reports/census_results.json",
+      "key": "reply_stage.rule_4a.all_critical.estimates.attacks_critical_parents.unresolved_as_false.estimate",
+      "scale": 100,
+      "decimals": 1,
+      "value": 0.289062,
+      "note": "attacks under critics, two passes"
+    },
+    {
+      "text": "288",
+      "source": "reports/exchange_results.json",
+      "key": "counts.threads",
+      "value": 288,
+      "note": "threads the exchanges come from"
+    },
+    {
+      "text": "29.5%",
+      "source": "reports/census_results.json",
+      "key": "reply_stage_with_third_pass.rule_4a.all_critical.estimates.attacks_critical_parents.unresolved_as_false.estimate",
+      "scale": 100,
+      "decimals": 1,
+      "value": 0.294922,
+      "note": "attacks under critics, third pass"
+    },
+    {
+      "text": "3",
+      "source": "reports/results.json",
+      "key": "supplement.concept_yardsticks.concepts.16_harmony_or_form_talk.top_level_non_trivial.unresolved_as_false.numerator",
+      "value": 3,
+      "note": "concept 16 sampled TLNT"
+    },
+    {
+      "text": "3,475",
+      "source": "reports/census_results.json",
+      "key": "parent_stage.pass_a.parents",
+      "value": 3475,
+      "note": "reply-bearing top-level comments"
+    },
+    {
+      "text": "3.2",
+      "source": "reports/results.json",
+      "key": "supplement.concept_yardsticks.concepts.7_fans_promoting.top_level_non_trivial.interval.lower",
+      "scale": 100,
+      "decimals": 1,
+      "value": 0.031824,
+      "note": "concept 7 TLNT"
+    },
+    {
+      "text": "3.4",
+      "source": "reports/dialogue_results.json",
+      "key": "headline.estimates.emergent.unresolved_as_false.ht_estimate",
+      "scale": 100,
+      "decimals": 1,
+      "value": 0.033584,
+      "note": "emergent, any kind"
+    },
+    {
+      "text": "3.6%",
+      "source": "reports/results.json",
+      "key": "rules.rule_4c.estimates.neg_or_mixed.unresolved_as_false.ht_estimate",
+      "scale": 100,
+      "decimals": 1,
+      "value": 0.036114,
+      "note": "negative or mixed TLNT"
+    },
+    {
+      "text": "30",
+      "source": "docs/detector_rules.md",
+      "line": 43,
+      "value": "30",
+      "note": "Tier A positives"
+    },
+    {
+      "text": "30.7%",
+      "source": "reports/results.json",
+      "key": "supplement.concept_yardsticks.concepts.6_belonging_rollcalls.all_rows.interval.upper",
+      "scale": 100,
+      "decimals": 1,
+      "value": 0.306572,
+      "note": "concept 6 all comments"
+    },
+    {
+      "text": "31.1%",
+      "source": "reports/census_results.json",
+      "key": "reply_stage.rule_4a.all_critical.estimates.attacks_critical_parents.unresolved_as_true.estimate",
+      "scale": 100,
+      "decimals": 1,
+      "value": 0.310547,
+      "note": "attacks under critics, two passes"
+    },
+    {
+      "text": "31.4%",
+      "source": "reports/exchange_results.json",
+      "key": "shares.critical_exchange.built_in_dialogue.unresolved_as_true.estimate",
+      "scale": 100,
+      "decimals": 1,
+      "value": 0.313901,
+      "note": "built in dialogue share, unresolved counted in"
+    },
+    {
+      "text": "33",
+      "source": "reports/retrieval_results.json",
+      "key": "lower_bounds.16_harmony_or_form_talk.verified",
+      "value": 33,
+      "note": "concept 16 verified"
+    },
+    {
+      "text": "359",
+      "source": "reports/exchange_results.json",
+      "key": "counts.exchanges",
+      "value": 359,
+      "note": "exchanges read"
+    },
+    {
+      "text": "37.6%",
+      "source": "reports/exchange_results.json",
+      "key": "shares.critical_exchange.built_in_dialogue.interval.upper",
+      "scale": 100,
+      "decimals": 1,
+      "value": 0.375544,
+      "note": "built in dialogue share, upper bound"
+    },
+    {
+      "text": "386",
+      "source": "reports/census_results.json",
+      "key": "reply_stage_with_third_pass.third_pass.disputed_items",
+      "value": 386,
+      "note": "replies given a third pass"
+    },
+    {
+      "text": "4.5%",
+      "source": "reports/dialogue_results.json",
+      "key": "headline.estimates.emergent.unresolved_as_true.ht_estimate",
+      "scale": 100,
+      "decimals": 1,
+      "value": 0.044758,
+      "note": "emergent, any kind"
+    },
+    {
+      "text": "4.7%",
+      "source": "reports/results.json",
+      "key": "supplement.concept_yardsticks.concepts.7_fans_promoting.top_level_non_trivial.unresolved_as_false.ht_estimate",
+      "scale": 100,
+      "decimals": 1,
+      "value": 0.046745,
+      "note": "concept 7 TLNT"
+    },
+    {
+      "text": "4.8",
+      "source": "reports/results.json",
+      "key": "supplement.concept_yardsticks.concepts.3_recognition_resemblance.top_level_non_trivial.unresolved_as_false.ht_estimate",
+      "scale": 100,
+      "decimals": 1,
+      "value": 0.048488,
+      "note": "concept 3 TLNT"
+    },
+    {
+      "text": "4.9",
+      "source": "reports/census_results.json",
+      "key": "reply_stage.rule_4a.all_critical.estimates.attacks_control_parents.unresolved_as_false.estimate",
+      "scale": 100,
+      "decimals": 1,
+      "value": 0.048924,
+      "note": "attacks under controls, two passes"
+    },
+    {
+      "text": "4.9%",
+      "source": "reports/results.json",
+      "key": "regex_baseline.recall.critique_pooled.unresolved_as_false.ht_estimate",
+      "scale": 100,
+      "decimals": 1,
+      "note": "old critique labels recall",
+      "value": 0.048919
+    },
+    {
+      "text": "41",
+      "source": "reports/retrieval_results.json",
+      "key": "lower_bounds.13_voicing_pseudo_individualization.ceiling.count_interval.lower",
+      "value": 40.626864,
+      "note": "concept 13 sample range"
+    },
+    {
+      "text": "42",
+      "source": "reports/retrieval_results.json",
+      "key": "lower_bounds.16_harmony_or_form_talk.ceiling.count_interval.lower",
+      "value": 42.492816,
+      "note": "concept 16 sample range"
+    },
+    {
+      "text": "45",
+      "source": "reports/exchange_results.json",
+      "keys": [
+        "counts.indicators.response_PERSONAL.exchanges_both_passes",
+        "counts.indicators.response_BOTH.exchanges_both_passes"
+      ],
+      "combine": "sum",
+      "value": [
+        25,
+        20
+      ],
+      "note": "critic attacked (personal, or personal and reasons)"
+    },
+    {
+      "text": "45.2",
+      "source": "reports/results.json",
+      "key": "supplement.concept_yardsticks.concepts.1_enthusiasm_no_musical_item.top_level_non_trivial.interval.lower",
+      "scale": 100,
+      "decimals": 1,
+      "value": 0.451877,
+      "note": "concept 1 TLNT"
+    },
+    {
+      "text": "46",
+      "source": "reports/exchange_results.json",
+      "key": "counts.indicators.built_in_dialogue.exchanges_both_passes",
+      "value": 46,
+      "note": "built in dialogue, both passes"
+    },
+    {
+      "text": "46.2%",
+      "source": "reports/exchange_results.json",
+      "key": "shares.system_critique.built_in_dialogue.unresolved_as_true.estimate",
+      "scale": 100,
+      "decimals": 1,
+      "value": 0.461538,
+      "note": "system critique built in dialogue, unresolved in"
+    },
+    {
+      "text": "46.9%",
+      "source": "reports/census_results.json",
+      "key": "reply_stage_with_third_pass.rule_4a.all_critical.estimates.attacks_critical_parents.interval.upper",
+      "scale": 100,
+      "decimals": 1,
+      "value": 0.468858,
+      "note": "attacks under critics, third pass"
+    },
+    {
+      "text": "47.5",
+      "source": "reports/census_results.json",
+      "key": "reply_stage.rule_4a.all_critical.estimates.dismiss_or_both.interval.lower",
+      "scale": 100,
+      "decimals": 1,
+      "value": 0.475245,
+      "note": "condition (i), two passes"
+    },
+    {
+      "text": "47.9%",
+      "source": "reports/census_results.json",
+      "key": "reply_stage.rule_4a.all_critical.estimates.attacks_critical_parents.interval.upper",
+      "scale": 100,
+      "decimals": 1,
+      "value": 0.478662,
+      "note": "attacks under critics, two passes"
+    },
+    {
+      "text": "486",
+      "source": "reports/retrieval_results.json",
+      "key": "lower_bounds.13_voicing_pseudo_individualization.ceiling.count_interval.upper",
+      "value": 485.5716,
+      "note": "concept 13 sample range"
+    },
+    {
+      "text": "487",
+      "source": "reports/retrieval_results.json",
+      "key": "lower_bounds.16_harmony_or_form_talk.ceiling.count_interval.upper",
+      "value": 486.674208,
+      "note": "concept 16 sample range"
+    },
+    {
+      "text": "49.2%",
+      "source": "reports/results.json",
+      "key": "supplement.concept_yardsticks.concepts.1_enthusiasm_no_musical_item.top_level_non_trivial.unresolved_as_false.ht_estimate",
+      "scale": 100,
+      "decimals": 1,
+      "value": 0.491752,
+      "note": "concept 1 TLNT"
+    },
+    {
+      "text": "5%",
+      "source": "docs/decision_rules.md",
+      "line": 27,
+      "value": "5%",
+      "note": "rule 1 bar"
+    },
+    {
+      "text": "5.3%",
+      "source": "reports/results.json",
+      "key": "rules.rule_4c.estimates.neg_or_mixed.interval.upper",
+      "scale": 100,
+      "decimals": 1,
+      "value": 0.052703,
+      "note": "negative or mixed TLNT"
+    },
+    {
+      "text": "5.5%",
+      "source": "reports/census_results.json",
+      "key": "reply_stage_with_third_pass.rule_4a.all_critical.estimates.attacks_control_parents.unresolved_as_false.estimate",
+      "scale": 100,
+      "decimals": 1,
+      "value": 0.054795,
+      "note": "attacks under controls, third pass"
+    },
+    {
+      "text": "5.7",
+      "source": "reports/results.json",
+      "key": "supplement.concept_yardsticks.concepts.4_emotional_release.top_level_non_trivial.interval.lower",
+      "scale": 100,
+      "decimals": 1,
+      "value": 0.056767,
+      "note": "concept 4 TLNT"
+    },
+    {
+      "text": "50%",
+      "source": "docs/decision_rules.md",
+      "line": 31,
+      "value": "50%",
+      "note": "rule 4a bar"
+    },
+    {
+      "text": "53.2%",
+      "source": "reports/results.json",
+      "key": "supplement.concept_yardsticks.concepts.1_enthusiasm_no_musical_item.top_level_non_trivial.interval.upper",
+      "scale": 100,
+      "decimals": 1,
+      "value": 0.531581,
+      "note": "concept 1 TLNT"
+    },
+    {
+      "text": "55",
+      "source": "reports/exchange_results.json",
+      "key": "counts.indicators.built_in_dialogue.exchanges_either_pass",
+      "value": 55,
+      "note": "built in dialogue, either pass"
+    },
+    {
+      "text": "55%",
+      "source": "reports/results.json",
+      "key": "regex_baseline.precision.critique_pooled.unresolved_as_false.ht_estimate",
+      "scale": 100,
+      "value": 0.548077,
+      "note": "old critique labels precision"
+    },
+    {
+      "text": "55.5",
+      "source": "reports/census_results.json",
+      "key": "reply_stage.rule_4a.all_critical.estimates.dismiss_or_both.unresolved_as_false.estimate",
+      "scale": 100,
+      "decimals": 1,
+      "value": 0.554622,
+      "note": "condition (i), two passes"
+    },
+    {
+      "text": "56.8%",
+      "source": "reports/exchange_results.json",
+      "key": "shares.system_critique.built_in_dialogue.interval.upper",
+      "scale": 100,
+      "decimals": 1,
+      "value": 0.567576,
+      "note": "system critique built in dialogue, upper bound"
+    },
+    {
+      "text": "57",
+      "source": "reports/results.json",
+      "key": "regex_baseline.precision.critique_pooled.unresolved_as_false.numerator",
+      "value": 57,
+      "note": "old critique labels correct"
+    },
+    {
+      "text": "58.2",
+      "source": "reports/census_results.json",
+      "key": "reply_stage_with_third_pass.rule_4a.all_critical.estimates.dismiss_or_both.interval.lower",
+      "scale": 100,
+      "decimals": 1,
+      "value": 0.58192,
+      "note": "condition (i), third pass"
+    },
+    {
+      "text": "589",
+      "source": "reports/retrieval_results.json",
+      "key": "lower_bounds.15_analysing_music.ceiling.count_interval.upper",
+      "value": 589.4712,
+      "note": "concept 15 sample range"
+    },
+    {
+      "text": "6",
+      "source": "reports/exchange_results.json",
+      "key": "counts.indicators.critique_LABOUR.exchanges_both_passes",
+      "value": 6,
+      "note": "treatment-of-artists critique exchanges"
+    },
+    {
+      "text": "6.4",
+      "source": "reports/results.json",
+      "key": "supplement.concept_yardsticks.concepts.8_part_over_whole.top_level_non_trivial.interval.lower",
+      "scale": 100,
+      "decimals": 1,
+      "value": 0.063523,
+      "note": "concept 8 TLNT"
+    },
+    {
+      "text": "6.4%",
+      "source": "reports/census_results.json",
+      "key": "reply_stage.rule_4a.all_critical.estimates.attacks_control_parents.unresolved_as_true.estimate",
+      "scale": 100,
+      "decimals": 1,
+      "value": 0.063601,
+      "note": "attacks under controls, two passes"
+    },
+    {
+      "text": "6.7%",
+      "source": "reports/results.json",
+      "key": "supplement.concept_yardsticks.concepts.7_fans_promoting.top_level_non_trivial.interval.upper",
+      "scale": 100,
+      "decimals": 1,
+      "value": 0.066564,
+      "note": "concept 7 TLNT"
+    },
+    {
+      "text": "64",
+      "source": "reports/exchange_results.json",
+      "key": "counts.indicators.system_critique.threads_both_passes",
+      "value": 64,
+      "note": "threads with a system critique, both passes"
+    },
+    {
+      "text": "66.8",
+      "source": "reports/census_results.json",
+      "key": "reply_stage_with_third_pass.rule_4a.all_critical.estimates.dismiss_or_both.unresolved_as_false.estimate",
+      "scale": 100,
+      "decimals": 1,
+      "value": 0.668224,
+      "note": "condition (i), third pass"
+    },
+    {
+      "text": "68.2%",
+      "source": "reports/census_results.json",
+      "key": "reply_stage_with_third_pass.rule_4a.all_critical.estimates.dismiss_or_both.unresolved_as_true.estimate",
+      "scale": 100,
+      "decimals": 1,
+      "value": 0.682243,
+      "note": "condition (i), third pass"
+    },
+    {
+      "text": "7.3%",
+      "source": "reports/results.json",
+      "key": "supplement.concept_yardsticks.concepts.3_recognition_resemblance.top_level_non_trivial.interval.upper",
+      "scale": 100,
+      "decimals": 1,
+      "value": 0.073297,
+      "note": "concept 3 TLNT"
+    },
+    {
+      "text": "7.4",
+      "source": "reports/results.json",
+      "key": "supplement.concept_yardsticks.concepts.4_emotional_release.top_level_non_trivial.unresolved_as_false.ht_estimate",
+      "scale": 100,
+      "decimals": 1,
+      "value": 0.07413,
+      "note": "concept 4 TLNT"
+    },
+    {
+      "text": "7.8%",
+      "source": "reports/results.json",
+      "key": "supplement.concept_yardsticks.concepts.4_emotional_release.top_level_non_trivial.unresolved_as_true.ht_estimate",
+      "scale": 100,
+      "decimals": 1,
+      "value": 0.078195,
+      "note": "concept 4 TLNT"
+    },
+    {
+      "text": "70",
+      "source": "reports/exchange_results.json",
+      "key": "counts.indicators.system_critique.exchanges_both_passes",
+      "value": 70,
+      "note": "system-critique exchanges, both passes"
+    },
+    {
+      "text": "707",
+      "source": "reports/retrieval_results.json",
+      "keys": [
+        "human_confirmed.concepts.5_bodily_response.confirmed",
+        "human_confirmed.concepts.11_ambivalence.confirmed",
+        "human_confirmed.concepts.12_voicing_standardization.confirmed",
+        "human_confirmed.concepts.13_voicing_pseudo_individualization.confirmed",
+        "human_confirmed.concepts.14_voicing_commodity_critique.confirmed",
+        "human_confirmed.concepts.15_analysing_music.confirmed",
+        "human_confirmed.concepts.16_harmony_or_form_talk.confirmed"
+      ],
+      "combine": "sum",
+      "value": [
+        143,
+        145,
+        238,
+        9,
+        61,
+        83,
+        28
+      ],
+      "note": "search-and-verify comments confirmed by the author"
+    },
+    {
+      "text": "72",
+      "source": "reports/retrieval_results.json",
+      "key": "lower_bounds.14_voicing_commodity_critique.verified",
+      "value": 72,
+      "note": "concept 14 verified"
+    },
+    {
+      "text": "73.5%",
+      "source": "reports/census_results.json",
+      "key": "reply_stage.rule_4a.all_critical.estimates.dismiss_or_both.unresolved_as_true.estimate",
+      "scale": 100,
+      "decimals": 1,
+      "value": 0.735294,
+      "note": "condition (i), two passes"
+    },
+    {
+      "text": "746",
+      "source": "reports/retrieval_results.json",
+      "key": "lower_bounds.14_voicing_commodity_critique.ceiling.count_interval.upper",
+      "value": 745.95672,
+      "note": "concept 14 sample range"
+    },
+    {
+      "text": "75.0%",
+      "source": "reports/census_results.json",
+      "key": "reply_stage_with_third_pass.rule_4a.all_critical.estimates.dismiss_or_both.interval.upper",
+      "scale": 100,
+      "decimals": 1,
+      "value": 0.750023,
+      "note": "condition (i), third pass"
+    },
+    {
+      "text": "788",
+      "source": "reports/retrieval_results.json",
+      "key": "lower_bounds.12_voicing_standardization.ceiling.count_interval.upper",
+      "value": 788.195088,
+      "note": "concept 12 sample range"
+    },
+    {
+      "text": "8.2",
+      "source": "reports/results.json",
+      "key": "supplement.concept_yardsticks.concepts.8_part_over_whole.top_level_non_trivial.unresolved_as_false.ht_estimate",
+      "scale": 100,
+      "decimals": 1,
+      "value": 0.082152,
+      "note": "concept 8 TLNT"
+    },
+    {
+      "text": "8.5%",
+      "source": "reports/results.json",
+      "key": "supplement.concept_yardsticks.concepts.8_part_over_whole.top_level_non_trivial.unresolved_as_true.ht_estimate",
+      "scale": 100,
+      "decimals": 1,
+      "value": 0.084811,
+      "note": "concept 8 TLNT"
+    },
+    {
+      "text": "8.7%",
+      "source": "reports/dialogue_results.json",
+      "key": "headline.estimates.emergent.interval.upper",
+      "scale": 100,
+      "decimals": 1,
+      "value": 0.087059,
+      "note": "emergent, any kind"
+    },
+    {
+      "text": "80%",
+      "source": "docs/decision_rules.md",
+      "line": 35,
+      "value": "80%",
+      "note": "rule 5a bar"
+    },
+    {
+      "text": "80.1%",
+      "source": "reports/census_results.json",
+      "key": "reply_stage.rule_4a.all_critical.estimates.dismiss_or_both.interval.upper",
+      "scale": 100,
+      "decimals": 1,
+      "value": 0.800862,
+      "note": "condition (i), two passes"
     },
     {
       "text": "823",
@@ -32,125 +1264,11 @@
       "note": "verified instances awaiting confirmation"
     },
     {
-      "text": "132",
-      "source": "annotation/human/README.md",
-      "line": 57,
-      "value": "132",
-      "note": "circularity sheet size"
-    },
-    {
       "text": "84,816",
       "source": "reports/results.json",
       "key": "meta.corpus_rows",
       "value": 84816,
       "note": "comments in corpus"
-    },
-    {
-      "text": "15",
-      "source": "reports/generated/standardization.json",
-      "key": "dataset.songs",
-      "value": 15,
-      "note": "songs"
-    },
-    {
-      "text": "20",
-      "source": "reports/generated/standardization.json",
-      "key": "dataset.videos",
-      "value": 20,
-      "note": "videos"
-    },
-    {
-      "text": "1,999",
-      "source": "reports/results.json",
-      "key": "meta.sample_items",
-      "value": 1999,
-      "note": "sample size"
-    },
-    {
-      "text": "95%",
-      "source": "docs/decision_rules.md",
-      "line": 15,
-      "value": "95%",
-      "note": "interval level"
-    },
-    {
-      "text": "2,779",
-      "source": "reports/retrieval_results.json",
-      "key": "meta.counts.candidates",
-      "value": 2779,
-      "note": "retrieval candidates"
-    },
-    {
-      "text": "4.8",
-      "source": "reports/results.json",
-      "key": "supplement.concept_yardsticks.concepts.3_recognition_resemblance.top_level_non_trivial.unresolved_as_false.ht_estimate",
-      "scale": 100,
-      "decimals": 1,
-      "value": 0.048488,
-      "note": "concept 3 TLNT"
-    },
-    {
-      "text": "5.3%",
-      "source": "reports/results.json",
-      "key": "supplement.concept_yardsticks.concepts.3_recognition_resemblance.top_level_non_trivial.unresolved_as_true.ht_estimate",
-      "scale": 100,
-      "decimals": 1,
-      "value": 0.053243,
-      "note": "concept 3 TLNT"
-    },
-    {
-      "text": "3.4",
-      "source": "reports/results.json",
-      "key": "supplement.concept_yardsticks.concepts.3_recognition_resemblance.top_level_non_trivial.interval.lower",
-      "scale": 100,
-      "decimals": 1,
-      "value": 0.03355,
-      "note": "concept 3 TLNT"
-    },
-    {
-      "text": "7.3%",
-      "source": "reports/results.json",
-      "key": "supplement.concept_yardsticks.concepts.3_recognition_resemblance.top_level_non_trivial.interval.upper",
-      "scale": 100,
-      "decimals": 1,
-      "value": 0.073297,
-      "note": "concept 3 TLNT"
-    },
-    {
-      "text": "49.2%",
-      "source": "reports/results.json",
-      "key": "supplement.concept_yardsticks.concepts.1_enthusiasm_no_musical_item.top_level_non_trivial.unresolved_as_false.ht_estimate",
-      "scale": 100,
-      "decimals": 1,
-      "value": 0.491752,
-      "note": "concept 1 TLNT"
-    },
-    {
-      "text": "45.2",
-      "source": "reports/results.json",
-      "key": "supplement.concept_yardsticks.concepts.1_enthusiasm_no_musical_item.top_level_non_trivial.interval.lower",
-      "scale": 100,
-      "decimals": 1,
-      "value": 0.451877,
-      "note": "concept 1 TLNT"
-    },
-    {
-      "text": "53.2%",
-      "source": "reports/results.json",
-      "key": "supplement.concept_yardsticks.concepts.1_enthusiasm_no_musical_item.top_level_non_trivial.interval.upper",
-      "scale": 100,
-      "decimals": 1,
-      "value": 0.531581,
-      "note": "concept 1 TLNT"
-    },
-    {
-      "text": "88.6%",
-      "source": "reports/results.json",
-      "key": "rules.rule_5a.estimates.music_0_among_pos.unresolved_as_false.ht_estimate",
-      "scale": 100,
-      "decimals": 1,
-      "value": 0.885706,
-      "note": "rule 5a"
     },
     {
       "text": "85.3",
@@ -162,390 +1280,27 @@
       "note": "rule 5a"
     },
     {
-      "text": "91.1%",
+      "text": "865",
+      "source": "reports/detector_eval.json",
+      "key": "meta.main_sample_items_scored",
+      "value": 865,
+      "note": "held-out comments"
+    },
+    {
+      "text": "88.6%",
       "source": "reports/results.json",
-      "key": "rules.rule_5a.estimates.music_0_among_pos.interval.upper",
+      "key": "rules.rule_5a.estimates.music_0_among_pos.unresolved_as_false.ht_estimate",
       "scale": 100,
       "decimals": 1,
-      "value": 0.91117,
+      "value": 0.885706,
       "note": "rule 5a"
     },
     {
-      "text": "80%",
-      "source": "docs/decision_rules.md",
-      "line": 35,
-      "value": "80%",
-      "note": "rule 5a bar"
-    },
-    {
-      "text": "27.6",
-      "source": "reports/results.json",
-      "key": "supplement.concept_yardsticks.concepts.6_belonging_rollcalls.all_rows.unresolved_as_false.ht_estimate",
-      "scale": 100,
-      "decimals": 1,
-      "value": 0.276065,
-      "note": "concept 6 all comments"
-    },
-    {
-      "text": "27.7%",
-      "source": "reports/results.json",
-      "key": "supplement.concept_yardsticks.concepts.6_belonging_rollcalls.all_rows.unresolved_as_true.ht_estimate",
-      "scale": 100,
-      "decimals": 1,
-      "value": 0.276742,
-      "note": "concept 6 all comments"
-    },
-    {
-      "text": "25.0",
-      "source": "reports/results.json",
-      "key": "supplement.concept_yardsticks.concepts.6_belonging_rollcalls.all_rows.interval.lower",
-      "scale": 100,
-      "decimals": 1,
-      "value": 0.249772,
-      "note": "concept 6 all comments"
-    },
-    {
-      "text": "30.7%",
-      "source": "reports/results.json",
-      "key": "supplement.concept_yardsticks.concepts.6_belonging_rollcalls.all_rows.interval.upper",
-      "scale": 100,
-      "decimals": 1,
-      "value": 0.306572,
-      "note": "concept 6 all comments"
-    },
-    {
-      "text": "13.7",
-      "source": "reports/results.json",
-      "key": "supplement.concept_yardsticks.concepts.6_belonging_rollcalls.top_level_non_trivial.unresolved_as_false.ht_estimate",
-      "scale": 100,
-      "decimals": 1,
-      "value": 0.137394,
-      "note": "concept 6 TLNT"
-    },
-    {
-      "text": "14.1%",
-      "source": "reports/results.json",
-      "key": "supplement.concept_yardsticks.concepts.6_belonging_rollcalls.top_level_non_trivial.unresolved_as_true.ht_estimate",
-      "scale": 100,
-      "decimals": 1,
-      "value": 0.140897,
-      "note": "concept 6 TLNT"
-    },
-    {
-      "text": "11.1",
-      "source": "reports/results.json",
-      "key": "supplement.concept_yardsticks.concepts.6_belonging_rollcalls.top_level_non_trivial.interval.lower",
-      "scale": 100,
-      "decimals": 1,
-      "value": 0.111338,
-      "note": "concept 6 TLNT"
-    },
-    {
-      "text": "17.1%",
-      "source": "reports/results.json",
-      "key": "supplement.concept_yardsticks.concepts.6_belonging_rollcalls.top_level_non_trivial.interval.upper",
-      "scale": 100,
-      "decimals": 1,
-      "value": 0.170713,
-      "note": "concept 6 TLNT"
-    },
-    {
-      "text": "8.2",
-      "source": "reports/results.json",
-      "key": "supplement.concept_yardsticks.concepts.8_part_over_whole.top_level_non_trivial.unresolved_as_false.ht_estimate",
-      "scale": 100,
-      "decimals": 1,
-      "value": 0.082152,
-      "note": "concept 8 TLNT"
-    },
-    {
-      "text": "8.5%",
-      "source": "reports/results.json",
-      "key": "supplement.concept_yardsticks.concepts.8_part_over_whole.top_level_non_trivial.unresolved_as_true.ht_estimate",
-      "scale": 100,
-      "decimals": 1,
-      "value": 0.084811,
-      "note": "concept 8 TLNT"
-    },
-    {
-      "text": "6.4",
-      "source": "reports/results.json",
-      "key": "supplement.concept_yardsticks.concepts.8_part_over_whole.top_level_non_trivial.interval.lower",
-      "scale": 100,
-      "decimals": 1,
-      "value": 0.063523,
-      "note": "concept 8 TLNT"
-    },
-    {
-      "text": "10.9%",
-      "source": "reports/results.json",
-      "key": "supplement.concept_yardsticks.concepts.8_part_over_whole.top_level_non_trivial.interval.upper",
-      "scale": 100,
-      "decimals": 1,
-      "value": 0.109003,
-      "note": "concept 8 TLNT"
-    },
-    {
-      "text": "7.4",
-      "source": "reports/results.json",
-      "key": "supplement.concept_yardsticks.concepts.4_emotional_release.top_level_non_trivial.unresolved_as_false.ht_estimate",
-      "scale": 100,
-      "decimals": 1,
-      "value": 0.07413,
-      "note": "concept 4 TLNT"
-    },
-    {
-      "text": "7.8%",
-      "source": "reports/results.json",
-      "key": "supplement.concept_yardsticks.concepts.4_emotional_release.top_level_non_trivial.unresolved_as_true.ht_estimate",
-      "scale": 100,
-      "decimals": 1,
-      "value": 0.078195,
-      "note": "concept 4 TLNT"
-    },
-    {
-      "text": "5.7",
-      "source": "reports/results.json",
-      "key": "supplement.concept_yardsticks.concepts.4_emotional_release.top_level_non_trivial.interval.lower",
-      "scale": 100,
-      "decimals": 1,
-      "value": 0.056767,
-      "note": "concept 4 TLNT"
-    },
-    {
-      "text": "10.0%",
-      "source": "reports/results.json",
-      "key": "supplement.concept_yardsticks.concepts.4_emotional_release.top_level_non_trivial.interval.upper",
-      "scale": 100,
-      "decimals": 1,
-      "value": 0.100192,
-      "note": "concept 4 TLNT"
-    },
-    {
-      "text": "4.7%",
-      "source": "reports/results.json",
-      "key": "supplement.concept_yardsticks.concepts.7_fans_promoting.top_level_non_trivial.unresolved_as_false.ht_estimate",
-      "scale": 100,
-      "decimals": 1,
-      "value": 0.046745,
-      "note": "concept 7 TLNT"
-    },
-    {
-      "text": "3.2",
-      "source": "reports/results.json",
-      "key": "supplement.concept_yardsticks.concepts.7_fans_promoting.top_level_non_trivial.interval.lower",
-      "scale": 100,
-      "decimals": 1,
-      "value": 0.031824,
-      "note": "concept 7 TLNT"
-    },
-    {
-      "text": "6.7%",
-      "source": "reports/results.json",
-      "key": "supplement.concept_yardsticks.concepts.7_fans_promoting.top_level_non_trivial.interval.upper",
-      "scale": 100,
-      "decimals": 1,
-      "value": 0.066564,
-      "note": "concept 7 TLNT"
-    },
-    {
-      "text": "1.4%",
-      "source": "reports/results.json",
-      "key": "supplement.concept_yardsticks.concepts.11_ambivalence.top_level_non_trivial.unresolved_as_false.ht_estimate",
-      "scale": 100,
-      "decimals": 1,
-      "value": 0.013538,
-      "note": "concept 11 TLNT"
-    },
-    {
-      "text": "0.8",
-      "source": "reports/results.json",
-      "key": "supplement.concept_yardsticks.concepts.11_ambivalence.top_level_non_trivial.interval.lower",
-      "scale": 100,
-      "decimals": 1,
-      "value": 0.007664,
-      "note": "concept 11 TLNT"
-    },
-    {
-      "text": "2.5%",
-      "source": "reports/results.json",
-      "key": "supplement.concept_yardsticks.concepts.11_ambivalence.top_level_non_trivial.interval.upper",
-      "scale": 100,
-      "decimals": 1,
-      "value": 0.024582,
-      "note": "concept 11 TLNT"
-    },
-    {
-      "text": "1.3%",
-      "source": "reports/results.json",
-      "key": "supplement.concept_yardsticks.concepts.9_asserting_difference.top_level_non_trivial.unresolved_as_false.ht_estimate",
-      "scale": 100,
-      "decimals": 1,
-      "value": 0.013166,
-      "note": "concept 9 TLNT"
-    },
-    {
-      "text": "0.8",
-      "source": "reports/results.json",
-      "key": "supplement.concept_yardsticks.concepts.9_asserting_difference.top_level_non_trivial.interval.lower",
-      "scale": 100,
-      "decimals": 1,
-      "value": 0.00768,
-      "note": "concept 9 TLNT"
-    },
-    {
-      "text": "2.4%",
-      "source": "reports/results.json",
-      "key": "supplement.concept_yardsticks.concepts.9_asserting_difference.top_level_non_trivial.interval.upper",
-      "scale": 100,
-      "decimals": 1,
-      "value": 0.024066,
-      "note": "concept 9 TLNT"
-    },
-    {
-      "text": "0.69",
-      "source": "reports/results.json",
-      "key": "supplement.concept_yardsticks.concepts.5_bodily_response.top_level_non_trivial.unresolved_as_false.ht_estimate",
-      "scale": 100,
-      "decimals": 2,
-      "value": 0.006912,
-      "note": "concept 5 TLNT"
-    },
-    {
-      "text": "0.72%",
-      "source": "reports/results.json",
-      "key": "supplement.concept_yardsticks.concepts.5_bodily_response.top_level_non_trivial.unresolved_as_true.ht_estimate",
-      "scale": 100,
-      "decimals": 2,
-      "value": 0.007194,
-      "note": "concept 5 TLNT"
-    },
-    {
-      "text": "0.29",
-      "source": "reports/results.json",
-      "key": "supplement.concept_yardsticks.concepts.5_bodily_response.top_level_non_trivial.interval.lower",
-      "scale": 100,
-      "decimals": 2,
-      "value": 0.002931,
-      "note": "concept 5 TLNT"
-    },
-    {
-      "text": "1.66%",
-      "source": "reports/results.json",
-      "key": "supplement.concept_yardsticks.concepts.5_bodily_response.top_level_non_trivial.interval.upper",
-      "scale": 100,
-      "decimals": 2,
-      "value": 0.016563,
-      "note": "concept 5 TLNT"
-    },
-    {
-      "text": "2.8%",
-      "source": "reports/results.json",
-      "key": "supplement.concept_yardsticks.concepts.17_element_VOICE.top_level_non_trivial.unresolved_as_false.ht_estimate",
-      "scale": 100,
-      "decimals": 1,
-      "value": 0.02845,
-      "note": "voice TLNT"
-    },
-    {
-      "text": "2.7%",
-      "source": "reports/results.json",
-      "key": "supplement.concept_yardsticks.concepts.17_element_LYRICS.top_level_non_trivial.unresolved_as_false.ht_estimate",
-      "scale": 100,
-      "decimals": 1,
-      "value": 0.026914,
-      "note": "lyrics TLNT"
-    },
-    {
-      "text": "1.0%",
-      "source": "reports/results.json",
-      "key": "supplement.concept_yardsticks.concepts.17_element_RHYTHM.top_level_non_trivial.unresolved_as_false.ht_estimate",
-      "scale": 100,
-      "decimals": 1,
-      "value": 0.010375,
-      "note": "rhythm TLNT"
-    },
-    {
-      "text": "0.12%",
-      "source": "reports/results.json",
-      "key": "supplement.concept_yardsticks.concepts.17_element_MELODY.top_level_non_trivial.unresolved_as_false.ht_estimate",
-      "scale": 100,
-      "decimals": 2,
-      "value": 0.001186,
-      "note": "melody TLNT"
-    },
-    {
-      "text": "0.7",
-      "source": "reports/results.json",
-      "key": "supplement.concept_yardsticks.concepts.17_element_RHYTHM.top_level_non_trivial.interval.lower",
-      "scale": 100,
-      "decimals": 1,
-      "value": 0.007266,
-      "note": "rhythm TLNT"
-    },
-    {
-      "text": "1.8%",
-      "source": "reports/results.json",
-      "key": "supplement.concept_yardsticks.concepts.17_element_RHYTHM.top_level_non_trivial.interval.upper",
-      "scale": 100,
-      "decimals": 1,
-      "value": 0.017637,
-      "note": "rhythm TLNT"
-    },
-    {
-      "text": "0.52%",
-      "source": "reports/results.json",
-      "key": "supplement.concept_yardsticks.concepts.15_analysing_music.top_level_non_trivial.unresolved_as_false.ht_estimate",
-      "scale": 100,
-      "decimals": 2,
-      "value": 0.005158,
-      "note": "concept 15 TLNT"
-    },
-    {
-      "text": "0.22",
-      "source": "reports/results.json",
-      "key": "supplement.concept_yardsticks.concepts.15_analysing_music.top_level_non_trivial.interval.lower",
-      "scale": 100,
-      "decimals": 2,
-      "value": 0.002151,
-      "note": "concept 15 TLNT"
-    },
-    {
-      "text": "1.33%",
-      "source": "reports/results.json",
-      "key": "supplement.concept_yardsticks.concepts.15_analysing_music.top_level_non_trivial.interval.upper",
-      "scale": 100,
-      "decimals": 2,
-      "value": 0.013324,
-      "note": "concept 15 TLNT"
-    },
-    {
-      "text": "5%",
-      "source": "docs/decision_rules.md",
-      "line": 27,
-      "value": "5%",
-      "note": "rule 1 bar"
-    },
-    {
-      "text": "261",
-      "source": "reports/retrieval_results.json",
-      "key": "lower_bounds.12_voicing_standardization.verified",
-      "value": 261,
-      "note": "concept 12 verified"
-    },
-    {
-      "text": "175",
-      "source": "reports/retrieval_results.json",
-      "key": "lower_bounds.12_voicing_standardization.ceiling.count_interval.lower",
-      "value": 175.14504,
-      "note": "concept 12 sample range"
-    },
-    {
-      "text": "788",
-      "source": "reports/retrieval_results.json",
-      "key": "lower_bounds.12_voicing_standardization.ceiling.count_interval.upper",
-      "value": 788.195088,
-      "note": "concept 12 sample range"
+      "text": "89",
+      "source": "reports/census_results.json",
+      "key": "parent_stage.pass_b.agreement.form.confusion_matrix.BARE.BARE",
+      "value": 89,
+      "note": "critical parents coded bare dislike by both passes"
     },
     {
       "text": "9",
@@ -553,341 +1308,6 @@
       "key": "lower_bounds.13_voicing_pseudo_individualization.verified",
       "value": 9,
       "note": "concept 13 verified"
-    },
-    {
-      "text": "41",
-      "source": "reports/retrieval_results.json",
-      "key": "lower_bounds.13_voicing_pseudo_individualization.ceiling.count_interval.lower",
-      "value": 40.626864,
-      "note": "concept 13 sample range"
-    },
-    {
-      "text": "486",
-      "source": "reports/retrieval_results.json",
-      "key": "lower_bounds.13_voicing_pseudo_individualization.ceiling.count_interval.upper",
-      "value": 485.5716,
-      "note": "concept 13 sample range"
-    },
-    {
-      "text": "72",
-      "source": "reports/retrieval_results.json",
-      "key": "lower_bounds.14_voicing_commodity_critique.verified",
-      "value": 72,
-      "note": "concept 14 verified"
-    },
-    {
-      "text": "132",
-      "source": "reports/retrieval_results.json",
-      "key": "lower_bounds.14_voicing_commodity_critique.ceiling.count_interval.lower",
-      "value": 131.549616,
-      "note": "concept 14 sample range"
-    },
-    {
-      "text": "746",
-      "source": "reports/retrieval_results.json",
-      "key": "lower_bounds.14_voicing_commodity_critique.ceiling.count_interval.upper",
-      "value": 745.95672,
-      "note": "concept 14 sample range"
-    },
-    {
-      "text": "93",
-      "source": "reports/retrieval_results.json",
-      "key": "lower_bounds.15_analysing_music.verified",
-      "value": 93,
-      "note": "concept 15 verified"
-    },
-    {
-      "text": "113",
-      "source": "reports/retrieval_results.json",
-      "key": "lower_bounds.15_analysing_music.ceiling.count_interval.lower",
-      "value": 112.550832,
-      "note": "concept 15 sample range"
-    },
-    {
-      "text": "589",
-      "source": "reports/retrieval_results.json",
-      "key": "lower_bounds.15_analysing_music.ceiling.count_interval.upper",
-      "value": 589.4712,
-      "note": "concept 15 sample range"
-    },
-    {
-      "text": "33",
-      "source": "reports/retrieval_results.json",
-      "key": "lower_bounds.16_harmony_or_form_talk.verified",
-      "value": 33,
-      "note": "concept 16 verified"
-    },
-    {
-      "text": "42",
-      "source": "reports/retrieval_results.json",
-      "key": "lower_bounds.16_harmony_or_form_talk.ceiling.count_interval.lower",
-      "value": 42.492816,
-      "note": "concept 16 sample range"
-    },
-    {
-      "text": "487",
-      "source": "reports/retrieval_results.json",
-      "key": "lower_bounds.16_harmony_or_form_talk.ceiling.count_interval.upper",
-      "value": 486.674208,
-      "note": "concept 16 sample range"
-    },
-    {
-      "text": "0.06%",
-      "source": "reports/results.json",
-      "key": "supplement.concept_yardsticks.concepts.16_harmony_or_form_talk.top_level_non_trivial.unresolved_as_false.ht_estimate",
-      "scale": 100,
-      "decimals": 2,
-      "value": 0.000624,
-      "note": "concept 16 TLNT"
-    },
-    {
-      "text": "0.03",
-      "source": "reports/results.json",
-      "key": "supplement.concept_yardsticks.concepts.16_harmony_or_form_talk.top_level_non_trivial.interval.lower",
-      "scale": 100,
-      "decimals": 2,
-      "value": 0.000299,
-      "note": "concept 16 TLNT"
-    },
-    {
-      "text": "0.54%",
-      "source": "reports/results.json",
-      "key": "supplement.concept_yardsticks.concepts.16_harmony_or_form_talk.top_level_non_trivial.interval.upper",
-      "scale": 100,
-      "decimals": 2,
-      "value": 0.005388,
-      "note": "concept 16 TLNT"
-    },
-    {
-      "text": "3",
-      "source": "reports/results.json",
-      "key": "supplement.concept_yardsticks.concepts.16_harmony_or_form_talk.top_level_non_trivial.unresolved_as_false.numerator",
-      "value": 3,
-      "note": "concept 16 sampled TLNT"
-    },
-    {
-      "text": "933",
-      "source": "reports/results.json",
-      "key": "supplement.concept_yardsticks.concepts.13_voicing_pseudo_individualization.top_level_non_trivial.unresolved_as_false.denominator",
-      "value": 933,
-      "note": "sampled TLNT"
-    },
-    {
-      "text": "3,475",
-      "source": "reports/census_results.json",
-      "key": "parent_stage.pass_a.parents",
-      "value": 3475,
-      "note": "reply-bearing top-level comments"
-    },
-    {
-      "text": "160",
-      "source": "reports/census_results.json",
-      "key": "parent_stage.classification.critical",
-      "value": 160,
-      "note": "critical parents"
-    },
-    {
-      "text": "1,534",
-      "source": "reports/census_results.json",
-      "key": "reply_stage.reply_items",
-      "value": 1534,
-      "note": "replies coded"
-    },
-    {
-      "text": "50%",
-      "source": "docs/decision_rules.md",
-      "line": 31,
-      "value": "50%",
-      "note": "rule 4a bar"
-    },
-    {
-      "text": "55.5",
-      "source": "reports/census_results.json",
-      "key": "reply_stage.rule_4a.all_critical.estimates.dismiss_or_both.unresolved_as_false.estimate",
-      "scale": 100,
-      "decimals": 1,
-      "value": 0.554622,
-      "note": "condition (i), two passes"
-    },
-    {
-      "text": "73.5%",
-      "source": "reports/census_results.json",
-      "key": "reply_stage.rule_4a.all_critical.estimates.dismiss_or_both.unresolved_as_true.estimate",
-      "scale": 100,
-      "decimals": 1,
-      "value": 0.735294,
-      "note": "condition (i), two passes"
-    },
-    {
-      "text": "47.5",
-      "source": "reports/census_results.json",
-      "key": "reply_stage.rule_4a.all_critical.estimates.dismiss_or_both.interval.lower",
-      "scale": 100,
-      "decimals": 1,
-      "value": 0.475245,
-      "note": "condition (i), two passes"
-    },
-    {
-      "text": "80.1%",
-      "source": "reports/census_results.json",
-      "key": "reply_stage.rule_4a.all_critical.estimates.dismiss_or_both.interval.upper",
-      "scale": 100,
-      "decimals": 1,
-      "value": 0.800862,
-      "note": "condition (i), two passes"
-    },
-    {
-      "text": "66.8",
-      "source": "reports/census_results.json",
-      "key": "reply_stage_with_third_pass.rule_4a.all_critical.estimates.dismiss_or_both.unresolved_as_false.estimate",
-      "scale": 100,
-      "decimals": 1,
-      "value": 0.668224,
-      "note": "condition (i), third pass"
-    },
-    {
-      "text": "68.2%",
-      "source": "reports/census_results.json",
-      "key": "reply_stage_with_third_pass.rule_4a.all_critical.estimates.dismiss_or_both.unresolved_as_true.estimate",
-      "scale": 100,
-      "decimals": 1,
-      "value": 0.682243,
-      "note": "condition (i), third pass"
-    },
-    {
-      "text": "58.2",
-      "source": "reports/census_results.json",
-      "key": "reply_stage_with_third_pass.rule_4a.all_critical.estimates.dismiss_or_both.interval.lower",
-      "scale": 100,
-      "decimals": 1,
-      "value": 0.58192,
-      "note": "condition (i), third pass"
-    },
-    {
-      "text": "75.0%",
-      "source": "reports/census_results.json",
-      "key": "reply_stage_with_third_pass.rule_4a.all_critical.estimates.dismiss_or_both.interval.upper",
-      "scale": 100,
-      "decimals": 1,
-      "value": 0.750023,
-      "note": "condition (i), third pass"
-    },
-    {
-      "text": "28.9",
-      "source": "reports/census_results.json",
-      "key": "reply_stage.rule_4a.all_critical.estimates.attacks_critical_parents.unresolved_as_false.estimate",
-      "scale": 100,
-      "decimals": 1,
-      "value": 0.289062,
-      "note": "attacks under critics, two passes"
-    },
-    {
-      "text": "31.1%",
-      "source": "reports/census_results.json",
-      "key": "reply_stage.rule_4a.all_critical.estimates.attacks_critical_parents.unresolved_as_true.estimate",
-      "scale": 100,
-      "decimals": 1,
-      "value": 0.310547,
-      "note": "attacks under critics, two passes"
-    },
-    {
-      "text": "20.6",
-      "source": "reports/census_results.json",
-      "key": "reply_stage.rule_4a.all_critical.estimates.attacks_critical_parents.interval.lower",
-      "scale": 100,
-      "decimals": 1,
-      "value": 0.206373,
-      "note": "attacks under critics, two passes"
-    },
-    {
-      "text": "47.9%",
-      "source": "reports/census_results.json",
-      "key": "reply_stage.rule_4a.all_critical.estimates.attacks_critical_parents.interval.upper",
-      "scale": 100,
-      "decimals": 1,
-      "value": 0.478662,
-      "note": "attacks under critics, two passes"
-    },
-    {
-      "text": "29.5%",
-      "source": "reports/census_results.json",
-      "key": "reply_stage_with_third_pass.rule_4a.all_critical.estimates.attacks_critical_parents.unresolved_as_false.estimate",
-      "scale": 100,
-      "decimals": 1,
-      "value": 0.294922,
-      "note": "attacks under critics, third pass"
-    },
-    {
-      "text": "20.9",
-      "source": "reports/census_results.json",
-      "key": "reply_stage_with_third_pass.rule_4a.all_critical.estimates.attacks_critical_parents.interval.lower",
-      "scale": 100,
-      "decimals": 1,
-      "value": 0.20864,
-      "note": "attacks under critics, third pass"
-    },
-    {
-      "text": "46.9%",
-      "source": "reports/census_results.json",
-      "key": "reply_stage_with_third_pass.rule_4a.all_critical.estimates.attacks_critical_parents.interval.upper",
-      "scale": 100,
-      "decimals": 1,
-      "value": 0.468858,
-      "note": "attacks under critics, third pass"
-    },
-    {
-      "text": "4.9",
-      "source": "reports/census_results.json",
-      "key": "reply_stage.rule_4a.all_critical.estimates.attacks_control_parents.unresolved_as_false.estimate",
-      "scale": 100,
-      "decimals": 1,
-      "value": 0.048924,
-      "note": "attacks under controls, two passes"
-    },
-    {
-      "text": "6.4%",
-      "source": "reports/census_results.json",
-      "key": "reply_stage.rule_4a.all_critical.estimates.attacks_control_parents.unresolved_as_true.estimate",
-      "scale": 100,
-      "decimals": 1,
-      "value": 0.063601,
-      "note": "attacks under controls, two passes"
-    },
-    {
-      "text": "1.8",
-      "source": "reports/census_results.json",
-      "key": "reply_stage.rule_4a.all_critical.estimates.attacks_control_parents.interval.lower",
-      "scale": 100,
-      "decimals": 1,
-      "value": 0.018482,
-      "note": "attacks under controls, two passes"
-    },
-    {
-      "text": "11.0%",
-      "source": "reports/census_results.json",
-      "key": "reply_stage.rule_4a.all_critical.estimates.attacks_control_parents.interval.upper",
-      "scale": 100,
-      "decimals": 1,
-      "value": 0.110485,
-      "note": "attacks under controls, two passes"
-    },
-    {
-      "text": "5.5%",
-      "source": "reports/census_results.json",
-      "key": "reply_stage_with_third_pass.rule_4a.all_critical.estimates.attacks_control_parents.unresolved_as_false.estimate",
-      "scale": 100,
-      "decimals": 1,
-      "value": 0.054795,
-      "note": "attacks under controls, third pass"
-    },
-    {
-      "text": "2.0",
-      "source": "reports/census_results.json",
-      "key": "reply_stage_with_third_pass.rule_4a.all_critical.estimates.attacks_control_parents.interval.lower",
-      "scale": 100,
-      "decimals": 1,
-      "value": 0.020339,
-      "note": "attacks under controls, third pass"
     },
     {
       "text": "9.5%",
@@ -899,25 +1319,27 @@
       "note": "attacks under controls, third pass"
     },
     {
-      "text": "386",
-      "source": "reports/census_results.json",
-      "key": "reply_stage_with_third_pass.third_pass.disputed_items",
-      "value": 386,
-      "note": "replies given a third pass"
+      "text": "91.1%",
+      "source": "reports/results.json",
+      "key": "rules.rule_5a.estimates.music_0_among_pos.interval.upper",
+      "scale": 100,
+      "decimals": 1,
+      "value": 0.91117,
+      "note": "rule 5a"
     },
     {
-      "text": "15",
-      "source": "reports/census_results.json",
-      "key": "parent_stage.classification.strict_critical",
-      "value": 15,
-      "note": "critics pointing to dependence"
+      "text": "93",
+      "source": "reports/retrieval_results.json",
+      "key": "lower_bounds.15_analysing_music.verified",
+      "value": 93,
+      "note": "concept 15 verified"
     },
     {
-      "text": "89",
-      "source": "reports/census_results.json",
-      "key": "parent_stage.pass_b.agreement.form.confusion_matrix.BARE.BARE",
-      "value": 89,
-      "note": "critical parents coded bare dislike by both passes"
+      "text": "933",
+      "source": "reports/results.json",
+      "key": "supplement.concept_yardsticks.concepts.13_voicing_pseudo_individualization.top_level_non_trivial.unresolved_as_false.denominator",
+      "value": 933,
+      "note": "sampled TLNT"
     },
     {
       "text": "939",
@@ -927,261 +1349,11 @@
       "note": "conversation threads"
     },
     {
-      "text": "200",
-      "source": "reports/dialogue_results.json",
-      "key": "meta.sampled_threads",
-      "value": 200,
-      "note": "threads sampled"
-    },
-    {
-      "text": "25",
-      "source": "docs/dialogue_rules.md",
-      "line": 21,
-      "value": "25",
-      "note": "replies read per thread"
-    },
-    {
-      "text": "10%",
-      "source": "docs/dialogue_rules.md",
-      "line": 43,
-      "value": "10%",
-      "note": "dialogue consistent bar"
-    },
-    {
-      "text": "2%",
-      "source": "docs/dialogue_rules.md",
-      "line": 44,
-      "value": "2%",
-      "note": "dialogue against bar"
-    },
-    {
-      "text": "3.4",
-      "source": "reports/dialogue_results.json",
-      "key": "headline.estimates.emergent.unresolved_as_false.ht_estimate",
-      "scale": 100,
-      "decimals": 1,
-      "value": 0.033584,
-      "note": "emergent, any kind"
-    },
-    {
-      "text": "4.5%",
-      "source": "reports/dialogue_results.json",
-      "key": "headline.estimates.emergent.unresolved_as_true.ht_estimate",
-      "scale": 100,
-      "decimals": 1,
-      "value": 0.044758,
-      "note": "emergent, any kind"
-    },
-    {
-      "text": "1.8",
-      "source": "reports/dialogue_results.json",
-      "key": "headline.estimates.emergent.interval.lower",
-      "scale": 100,
-      "decimals": 1,
-      "value": 0.018072,
-      "note": "emergent, any kind"
-    },
-    {
-      "text": "8.7%",
-      "source": "reports/dialogue_results.json",
-      "key": "headline.estimates.emergent.interval.upper",
-      "scale": 100,
-      "decimals": 1,
-      "value": 0.087059,
-      "note": "emergent, any kind"
-    },
-    {
-      "text": "200",
-      "source": "reports/dialogue_results.json",
-      "key": "headline.estimates.emergent_critique.unresolved_as_false.denominator",
-      "value": 200,
-      "note": "zero emergent critiques in 200"
-    },
-    {
-      "text": "2.43%",
-      "source": "reports/dialogue_results.json",
-      "key": "headline.estimates.emergent_critique.interval.upper",
-      "scale": 100,
-      "decimals": 2,
-      "value": 0.024349,
-      "note": "emergent critique upper bound"
-    },
-    {
-      "text": "0.80",
-      "source": "docs/detector_rules.md",
-      "line": 43,
-      "value": "0.80",
-      "note": "Tier A precision bar"
-    },
-    {
-      "text": "0.60",
-      "source": "docs/detector_rules.md",
-      "line": 43,
-      "value": "0.60",
-      "note": "Tier A recall bar"
-    },
-    {
-      "text": "30",
-      "source": "docs/detector_rules.md",
-      "line": 43,
-      "value": "30",
-      "note": "Tier A positives"
-    },
-    {
-      "text": "0.82",
-      "source": "reports/detector_eval.json",
-      "key": "concepts.6_belonging_rollcalls.groups.all.precision.estimate",
-      "decimals": 2,
-      "value": 0.824412,
-      "note": "roll-call precision"
-    },
-    {
-      "text": "0.90",
-      "source": "reports/detector_eval.json",
-      "key": "concepts.6_belonging_rollcalls.groups.all.recall.estimate",
-      "decimals": 2,
-      "value": 0.901201,
-      "note": "roll-call recall"
-    },
-    {
-      "text": "24,164",
-      "source": "reports/detector_results.json",
-      "key": "concepts.6_belonging_rollcalls.raw_hits.all.hits",
-      "value": 24164,
-      "note": "roll-call raw hits"
-    },
-    {
-      "text": "28.5%",
-      "source": "reports/detector_results.json",
-      "key": "concepts.6_belonging_rollcalls.raw_hits.all.share",
-      "scale": 100,
-      "decimals": 1,
-      "value": 0.284899,
-      "note": "roll-call raw hit share"
-    },
-    {
-      "text": "0.77",
-      "source": "reports/detector_eval.json",
-      "key": "concepts.6_belonging_rollcalls.groups.excluding_duplicates_of_development.precision.estimate",
-      "decimals": 2,
-      "value": 0.766313,
-      "note": "roll-call precision without duplicates"
-    },
-    {
-      "text": "865",
-      "source": "reports/detector_eval.json",
-      "key": "meta.main_sample_items_scored",
-      "value": 865,
-      "note": "held-out comments"
-    },
-    {
-      "text": "0.92",
-      "source": "reports/generated/detector_eval_development.json",
-      "key": "concepts.7_fans_promoting.groups.all.precision.estimate",
-      "decimals": 2,
-      "value": 0.915501,
-      "note": "promotion precision, development half"
-    },
-    {
-      "text": "0.62",
-      "source": "reports/detector_eval.json",
-      "key": "concepts.7_fans_promoting.groups.all.precision.estimate",
-      "decimals": 2,
-      "value": 0.616992,
-      "note": "promotion precision, held-out"
-    },
-    {
-      "text": "269",
-      "source": "reports/generated/summary.json",
-      "key": "any_label",
-      "value": 269,
-      "note": "old label matches"
-    },
-    {
-      "text": "166",
-      "source": "reports/generated/summary.json",
-      "key": "per_label.FORMAL_RESISTANCE",
-      "value": 166,
-      "note": "old counter-evidence label matches"
-    },
-    {
-      "text": "138",
-      "source": "reports/pipeline_defects.md",
-      "line": 18,
-      "value": "138",
-      "note": "matches resting on five praise phrases"
-    },
-    {
-      "text": "55%",
-      "source": "reports/results.json",
-      "key": "regex_baseline.precision.critique_pooled.unresolved_as_false.ht_estimate",
-      "scale": 100,
-      "value": 0.548077,
-      "note": "old critique labels precision"
-    },
-    {
-      "text": "57",
-      "source": "reports/results.json",
-      "key": "regex_baseline.precision.critique_pooled.unresolved_as_false.numerator",
-      "value": 57,
-      "note": "old critique labels correct"
-    },
-    {
-      "text": "104",
-      "source": "reports/results.json",
-      "key": "regex_baseline.precision.critique_pooled.unresolved_as_false.denominator",
-      "value": 104,
-      "note": "old critique label matches coded"
-    },
-    {
-      "text": "3.6%",
-      "source": "reports/results.json",
-      "key": "rules.rule_4c.estimates.neg_or_mixed.unresolved_as_false.ht_estimate",
-      "scale": 100,
-      "decimals": 1,
-      "value": 0.036114,
-      "note": "negative or mixed TLNT"
-    },
-    {
-      "text": "2.5",
-      "source": "reports/results.json",
-      "key": "rules.rule_4c.estimates.neg_or_mixed.interval.lower",
-      "scale": 100,
-      "decimals": 1,
-      "value": 0.024758,
-      "note": "negative or mixed TLNT"
-    },
-    {
-      "text": "5.3%",
-      "source": "reports/results.json",
-      "key": "rules.rule_4c.estimates.neg_or_mixed.interval.upper",
-      "scale": 100,
-      "decimals": 1,
-      "value": 0.052703,
-      "note": "negative or mixed TLNT"
-    },
-    {
-      "text": "164",
-      "source": "reports/retrieval_results.json",
-      "key": "lower_bounds.11_ambivalence.verified",
-      "value": 164,
-      "note": "ambivalence verified"
-    },
-    {
-      "text": "0.88",
-      "source": "reports/results.json",
-      "key": "agreement.a_vs_b.mode.cohen_kappa.estimate",
-      "decimals": 2,
-      "value": 0.878822,
-      "note": "kappa, primary mode"
-    },
-    {
-      "text": "0.95",
-      "source": "reports/results.json",
-      "key": "agreement.a_vs_b.stance.cohen_kappa.estimate",
-      "decimals": 2,
-      "value": 0.951581,
-      "note": "kappa, stance"
+      "text": "95%",
+      "source": "docs/decision_rules.md",
+      "line": 15,
+      "value": "95%",
+      "note": "interval level"
     },
     {
       "text": "977",
@@ -1189,211 +1361,6 @@
       "line": 26,
       "value": "977",
       "note": "fewest top-level comments per main video"
-    },
-    {
-      "text": "1,258",
-      "source": "reports/claims_ledger.md",
-      "line": 26,
-      "value": "1,258",
-      "note": "most top-level comments per main video"
-    },
-    {
-      "text": "0.70",
-      "source": "docs/detector_rules.md",
-      "line": 43,
-      "value": "0.70",
-      "note": "Tier A precision lower-bound bar"
-    },
-    {
-      "text": "0.45",
-      "source": "docs/detector_rules.md",
-      "line": 43,
-      "value": "0.45",
-      "note": "Tier A recall lower-bound bar"
-    },
-    {
-      "text": "4.9%",
-      "source": "reports/results.json",
-      "key": "regex_baseline.recall.critique_pooled.unresolved_as_false.ht_estimate",
-      "scale": 100,
-      "decimals": 1,
-      "note": "old critique labels recall",
-      "value": 0.048919
-    },
-    {
-      "text": "359",
-      "source": "reports/exchange_results.json",
-      "key": "counts.exchanges",
-      "value": 359,
-      "note": "exchanges read"
-    },
-    {
-      "text": "288",
-      "source": "reports/exchange_results.json",
-      "key": "counts.threads",
-      "value": 288,
-      "note": "threads the exchanges come from"
-    },
-    {
-      "text": "211",
-      "source": "reports/exchange_results.json",
-      "key": "counts.indicators.critical_exchange.exchanges_both_passes",
-      "value": 211,
-      "note": "critical exchanges, both passes"
-    },
-    {
-      "text": "70",
-      "source": "reports/exchange_results.json",
-      "key": "counts.indicators.system_critique.exchanges_both_passes",
-      "value": 70,
-      "note": "system-critique exchanges, both passes"
-    },
-    {
-      "text": "64",
-      "source": "reports/exchange_results.json",
-      "key": "counts.indicators.system_critique.threads_both_passes",
-      "value": 64,
-      "note": "threads with a system critique, both passes"
-    },
-    {
-      "text": "24",
-      "source": "reports/exchange_results.json",
-      "key": "counts.indicators.critique_PROMOTION.exchanges_both_passes",
-      "value": 24,
-      "note": "promotion critique exchanges"
-    },
-    {
-      "text": "14",
-      "source": "reports/exchange_results.json",
-      "key": "counts.indicators.critique_DEPENDENCE.exchanges_both_passes",
-      "value": 14,
-      "note": "dependence critique exchanges"
-    },
-    {
-      "text": "6",
-      "source": "reports/exchange_results.json",
-      "key": "counts.indicators.critique_LABOUR.exchanges_both_passes",
-      "value": 6,
-      "note": "treatment-of-artists critique exchanges"
-    },
-    {
-      "text": "46",
-      "source": "reports/exchange_results.json",
-      "key": "counts.indicators.built_in_dialogue.exchanges_both_passes",
-      "value": 46,
-      "note": "built in dialogue, both passes"
-    },
-    {
-      "text": "55",
-      "source": "reports/exchange_results.json",
-      "key": "counts.indicators.built_in_dialogue.exchanges_either_pass",
-      "value": 55,
-      "note": "built in dialogue, either pass"
-    },
-    {
-      "text": "31.4%",
-      "source": "reports/exchange_results.json",
-      "key": "shares.critical_exchange.built_in_dialogue.unresolved_as_true.estimate",
-      "scale": 100,
-      "decimals": 1,
-      "value": 0.313901,
-      "note": "built in dialogue share, unresolved counted in"
-    },
-    {
-      "text": "15.3",
-      "source": "reports/exchange_results.json",
-      "key": "shares.critical_exchange.built_in_dialogue.interval.lower",
-      "scale": 100,
-      "decimals": 1,
-      "value": 0.152625,
-      "note": "built in dialogue share, lower bound"
-    },
-    {
-      "text": "37.6%",
-      "source": "reports/exchange_results.json",
-      "key": "shares.critical_exchange.built_in_dialogue.interval.upper",
-      "scale": 100,
-      "decimals": 1,
-      "value": 0.375544,
-      "note": "built in dialogue share, upper bound"
-    },
-    {
-      "text": "27.3",
-      "source": "reports/exchange_results.json",
-      "key": "shares.system_critique.built_in_dialogue.unresolved_as_false.estimate",
-      "scale": 100,
-      "decimals": 1,
-      "value": 0.272727,
-      "note": "system critique built in dialogue, unresolved out"
-    },
-    {
-      "text": "46.2%",
-      "source": "reports/exchange_results.json",
-      "key": "shares.system_critique.built_in_dialogue.unresolved_as_true.estimate",
-      "scale": 100,
-      "decimals": 1,
-      "value": 0.461538,
-      "note": "system critique built in dialogue, unresolved in"
-    },
-    {
-      "text": "16.9",
-      "source": "reports/exchange_results.json",
-      "key": "shares.system_critique.built_in_dialogue.interval.lower",
-      "scale": 100,
-      "decimals": 1,
-      "value": 0.169485,
-      "note": "system critique built in dialogue, lower bound"
-    },
-    {
-      "text": "56.8%",
-      "source": "reports/exchange_results.json",
-      "key": "shares.system_critique.built_in_dialogue.interval.upper",
-      "scale": 100,
-      "decimals": 1,
-      "value": 0.567576,
-      "note": "system critique built in dialogue, upper bound"
-    },
-    {
-      "text": "148",
-      "source": "reports/exchange_results.json",
-      "key": "counts.indicators.critics_1.exchanges_both_passes",
-      "value": 148,
-      "note": "critical exchanges with one critic, both passes"
-    },
-    {
-      "text": "16",
-      "source": "reports/exchange_results.json",
-      "key": "counts.indicators.response_REASONS.exchanges_both_passes",
-      "value": 16,
-      "note": "critique answered with reasons alone"
-    },
-    {
-      "text": "191",
-      "source": "reports/exchange_results.json",
-      "key": "by_candidate_group.contains_a_or_c.critical_exchange.exchanges_both_passes",
-      "value": 191,
-      "note": "critical exchanges found through an already-critical comment"
-    },
-    {
-      "text": "145",
-      "source": "reports/exchange_results.json",
-      "key": "by_candidate_group.only_b_or_d.exchanges",
-      "value": 145,
-      "note": "exchanges found only by the word search"
-    },
-    {
-      "text": "45",
-      "source": "reports/exchange_results.json",
-      "keys": [
-        "counts.indicators.response_PERSONAL.exchanges_both_passes",
-        "counts.indicators.response_BOTH.exchanges_both_passes"
-      ],
-      "combine": "sum",
-      "value": [
-        25,
-        20
-      ],
-      "note": "critic attacked (personal, or personal and reasons)"
     }
   ],
   "quotes": [

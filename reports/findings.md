@@ -1,6 +1,6 @@
 # Findings
 
-Status: **provisional**. Every figure here was coded by a language model and has not yet been checked by a person: the owner's blind codes on 150 comments are not in, so no result has passed the human agreement check the rules require. The other human checks are pending too (see "Status").
+Status: **checked by the owner where a check exists.** Every figure was coded by a language model. The owner has since coded 150 comments blind, and every first-round verdict passed the agreement check unchanged. The thread, conversation and exchange codings have no human check (see "Status").
 
 This file reports what the rebuilt study found and replaces the first-round findings. Every number is listed with its source file in `reports/findings_numbers.json` and checked by `check_article.py reports/findings.md reports/findings_numbers.json`.
 
@@ -14,19 +14,19 @@ This file reports what the rebuilt study found and replaces the first-round find
 6. **Conversations did not become critical.** The owner's hypothesis that criticism emerges in dialogue is "indeterminate" under its pre-set rule; no sampled thread produced a critique that no single comment made.
 7. **Regex mostly failed.** Of the pattern detectors scored once on held-out data, one per concept and one per musical element, only the roll-call detector met the bar for corpus-wide counts.
 
-## Status: what is provisional and what the owner still has to do
+## Status: what the owner has checked
 
-Until the blind sheet is in, every figure should be described as "coded by a model, not yet checked by a person".
+| Check | What it is | Result |
+|---|---|---|
+| Blind sheet | 150 sampled comments coded by the owner without seeing the model codes. Sets the agreement gate (Cohen's κ, a measure of agreement beyond chance) | Done. κ between the owner and the model: stance 0.84, MUSIC 0.87, object 0.82, mode 0.70, attacks on a person 0.92. The stance of the comment a reply answers is weak, 0.30. Every first-round verdict passes the gate unchanged |
+| MUSIC audit | The owner confirms, not blind, each sampled comment the model coded as specific about the music | Done: 14 confirmed |
+| Circularity check | Blind: every held-out item where the roll-call detector and the model codes disagree, plus as many where they agree | Done. Of 66 disagreements the owner sided with the detector in 17. Of 66 agreements the owner agreed in 62. Against the owner's answers the detector's precision is about 0.88 and its recall 0.83 (indicative, no interval) |
+| Retrieval confirmation | The owner confirms, not blind, each verified instance of the rare concepts | Done: 707 of 823 confirmed. Bodily response 143, ambivalence 145, voicing standardization 238, pseudo-individualization 9, commodity critique 61, analysing the music 83, harmony or form talk 28 |
+| Detector yardsticks | The agreement gate applied to the codes each detector was scored against (`reports/detector_yardstick_gate.json`) | Seven yardsticks are human-validated, harmony-or-form talk passes with a caveat, turning on critics fails (κ below 0.4), and the rest are too rare or read a code that is not on the blind sheet. Only the roll-call detector stays reportable |
+| Radio-essay quotations | The quotations from "A Social Critique of Radio Music" were recovered from a web page in fragments and must be checked against the 1945 print text | Pending |
+| Census, conversation and exchange codings | Coded by two model passes | No human check exists |
 
-| Check | What it is | File | Status |
-|---|---|---|---|
-| Blind sheet | 150 sampled comments coded by the owner without seeing the model codes. Sets the agreement gate (Cohen's κ, a measure of agreement beyond chance) for every rule and every detector yardstick | `annotation/human/blind_sheet.csv`, saved as `blind_labels.csv` | Pending |
-| MUSIC audit | The owner confirms, not blind, each sampled comment the model coded as specific about the music | `annotation/human/music_audit_sheet.csv`, saved as `music_audit.csv` | Pending; do after the blind sheet |
-| Circularity check | 132 comments, blind: every held-out item where the roll-call detector and the model codes disagree, plus as many where they agree. Shows whether the detector's "errors" are errors | `annotation/human/circularity_sheet.csv`, saved as `circularity_answers.csv` | Pending |
-| Retrieval confirmation | The owner confirms, not blind, each of the 823 verified instances of the rare concepts | `annotation/retrieval/to_confirm.csv`, saved as `human_confirmed.csv` | Pending |
-| Radio-essay quotations | The quotations from "A Social Critique of Radio Music" in the ledger, including those the article uses, were recovered from a web page in fragments and must be checked against the 1945 print text | `docs/adorno_claims.md`, "Sources and conventions" | Pending |
-
-After the files exist, `estimates.py` applies the agreement gates, `circularity_sheet.py analyze` scores the circularity check, and `retrieval_verify.py analyze` reads the confirmations. Verdicts can still change then: a rule whose governing code has κ below 0.4 becomes "not reportable".
+The counts under "Part 2 results" are those both model passes accepted. The owner-confirmed counts are the ones in the table above and in the article.
 
 ## How to read the numbers
 
@@ -94,7 +94,7 @@ These rules were committed before any comment was coded (`docs/decision_rules.md
 | Rule | Adorno's statement | Measure | Result | Pre-specified verdict |
 |---|---|---|---|---|
 | 1 | Most listeners do not follow the music (OPM p. 39) | Share specific about the music (MUSIC level 2 or 3) | 0.52–0.57% (0.21–1.40%) | Consistent (upper bound below 5%) |
-| 1b | Standardization is perceptible (OPM p. 45) | At least one human-verified comment calling the song a copy or noting a resemblance | No human codes yet | Not yet verified |
+| 1b | Standardization is perceptible (OPM p. 45) | At least one human-verified comment calling the song a copy or noting a resemblance | 9 human-verified comments | Consistent |
 | 2 | Music is "largely a social cement" (OPM p. 39) | Release + Belonging against Argument (primary mode) | 33.6–34.4% (29.9–38.3%) against 1.7–2.5% (1.1–3.8%) | Consistent |
 | 3 | Two types, "rhythmically obedient" and "emotional" (OPM pp. 40–42) | Emotional and bodily responses (primary mode) | Emotional 6.7–7.5% (5.0–9.7%); bodily 0.6–1.4% (0.2–2.7%) | Descriptive only |
 | 4a | Fans turn on critics (OPM p. 44) | In the sample: replies disagreeing with a critical parent | Only 11 such replies | Not informative (fewer than 50); tested properly by the census |
@@ -129,7 +129,7 @@ Part 2 is not a test by counter-example. Adorno says standardisation is "not so 
 
 ### Pre-specified verdicts
 
-Only two Part 2 counts had a pre-set rule. Concept 15 (analysing the music) is the measure of rule 1, "consistent" above. Rule 1b, that standardization is perceptible, needs one human-verified case and is "not yet verified". Concepts 12 to 16 have no thresholds: their counts are description.
+Only two Part 2 counts had a pre-set rule. Concept 15 (analysing the music) is the measure of rule 1, "consistent" above. Rule 1b, that standardization is perceptible, needs one human-verified case and is "consistent". Concepts 12 to 16 have no thresholds: their counts are description.
 
 ### Counts
 
@@ -376,8 +376,6 @@ Each is recorded in the doc named; results that depend on one are marked where t
 
 ## What remains to do
 
-1. The owner codes the blind sheet (150 comments), then the MUSIC audit, then runs `estimates.py`. Every verdict above is then re-read through the agreement gate.
-2. The owner answers the circularity sheet (132 comments) and runs `circularity_sheet.py analyze`. Only then may the roll-call figures be called validated.
-3. The owner confirms the verified retrieval instances in `annotation/retrieval/to_confirm.csv` and reruns `retrieval_verify.py analyze`.
-4. The radio-essay quotations are checked against the 1945 print text and given page numbers.
-5. The essay reports the census with the pre-specified "not informative" first and the post hoc third-pass "consistent" second, labelled as such.
+1. The radio-essay quotations are checked against the 1945 print text and given page numbers.
+2. No person has coded the critic-threads census, the conversations or the critical exchanges. A blind sheet for them would test the results that rest on replies.
+3. The branch is pushed, so that the article's link to the definitions, rules and results resolves.

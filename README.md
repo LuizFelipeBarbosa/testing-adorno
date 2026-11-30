@@ -4,13 +4,13 @@
 
 Theodor Adorno described popular-music listeners as hearing by recognition, using music as a "social cement" and saying almost nothing about the music itself ("On Popular Music", 1941; "A Social Critique of Radio Music", 1945). This project asks whether **84,816 stored YouTube comments on 15 songs first released in 2025** look like that, and whether they could have shown him wrong.
 
-**Short answer, provisional.** On a stratified sample of 1,999 coded comments, the comment sections are mostly praise that names nothing musical, and belonging: about half of top-level comments with words are positive and name no feature of the music, 49.2% (45.2–53.2%), and saying anything specific about how the music sounds is about one top-level comment in two hundred, 0.52% (0.22–1.33%). Adorno's account fits this, but the fit is cheap, because his essay explains enthusiasm, criticism and mockery alike; of the two statements comments could contradict, "rarely or never about harmony and form" fits (0.06% (0.03–0.54%), a post hoc test) and "mainly about melody" does not. Commenters do voice his critique, rarely (at least 261 comments say the music is samey or copied); fans do turn on critics, though the pre-set test did not reach a verdict; conversations did not become critical; and of the regex detectors scored on held-out data, only the roll-call detector met the bar for corpus-wide counts.
+**Short answer.** On a stratified sample of 1,999 coded comments, the comment sections are mostly praise that names nothing musical, and belonging: about half of top-level comments with words are positive and name no feature of the music, 49.2% (45.2–53.2%), and saying anything specific about how the music sounds is about one top-level comment in two hundred, 0.52% (0.22–1.33%). Adorno's account fits this, but the fit is cheap, because his essay explains enthusiasm, criticism and mockery alike; of the two statements comments could contradict, "rarely or never about harmony and form" fits (0.06% (0.03–0.54%), a post hoc test) and "mainly about melody" does not. Commenters do voice his critique, rarely (at least 261 comments say the music is samey or copied); fans do turn on critics, though the pre-set test did not reach a verdict; conversations did not become critical; and of the regex detectors scored on held-out data, only the roll-call detector met the bar for corpus-wide counts.
 
 Read [`reports/findings.md`](reports/findings.md) for the full statement of results, verdict by verdict, with intervals, departures from the pre-set rules and limits. A draft article for a general reader is in [`article/`](article/) (`adorno-culture-industry-youtube.md`, with its table of sourced numbers `numbers.json`); it is in progress. The [earlier published essay](https://github.com/LuizFelipeBarbosa/portfolio-website/blob/main/content/articles/adorno-culture-industry-youtube.md) rests on the retired regex baseline; section 1 of [`reports/claims_ledger.md`](reports/claims_ledger.md) audits it.
 
 ## Status
 
-**Model-coded, human checks pending, nothing validated yet.** Every figure was coded by a language model and has not been checked by a person. The owner's blind codes on 150 comments are not in, so no result has passed the human agreement check the rules require; the MUSIC audit, the circularity check of the roll-call detector, the confirmation of the 823 verified rare-concept instances and the check of the radio-essay quotations are pending too. Until the blind sheet is in, describe every figure as "coded by a model, not yet checked by a person". Verdicts can still change: a rule whose governing code has κ below 0.4 becomes "not reportable".
+**Model-coded, checked by the owner where a check exists.** Every figure was coded by a language model. The owner has coded 150 comments blind (every first-round verdict passed the agreement gate unchanged), audited the MUSIC codes, checked the roll-call detector on 132 comments and confirmed 707 of the 823 verified rare-concept instances. The radio-essay quotations are still unchecked against print, and the census, conversation and exchange codings have no human check. Results: `reports/findings.md`, "Status".
 
 ## Layout
 
@@ -218,16 +218,10 @@ The notebook never contacts YouTube and does not need the corpus file. Its outpu
 
 ## What the owner still has to do
 
-In this order (details and allowed values in [`annotation/human/README.md`](annotation/human/README.md)):
+1. **Radio-essay quotations.** The quotations from "A Social Critique of Radio Music" were recovered from a web page in fragments; check each against the 1945 print text and add page numbers (`docs/adorno_claims.md`).
+2. **Push the branch**, so the article's link to the definitions, rules and results resolves.
 
-1. **Blind sheet.** Copy `annotation/human/blind_sheet.csv` to `annotation/human/blind_labels.csv` and fill every code column, the v1 codes of `docs/codebook.md` and the supplement codes of `docs/codebook_v2_supplement.md`, for all 150 comments. Until it is done, do not open `blind_key.csv`, any `annotation/labels*` or `annotation/batches*` folder, or `reports/`.
-2. **MUSIC audit**, not blind. Copy `annotation/human/music_audit_sheet.csv` to `annotation/human/music_audit.csv` and fill `confirmed` with `yes` or `no`.
-3. Run `python estimates.py`, then `python evaluate_detectors.py --apply-yardstick-gate`, then the rest of the re-run sequence above. Every verdict is then re-read through the agreement gate; the second command applies the detector yardstick gate to the sealed held-out scores (`reports/detector_yardstick_gate.json`), and `detector_estimates.py` then marks a concept reportable only if its tier allows it and its yardstick did not fail the gate. `reports/findings.md` must be updated.
-4. **Circularity check**, blind. Copy `annotation/human/circularity_sheet.csv` (132 comments) to `annotation/human/circularity_answers.csv`, answer `yes` or `no` for each, then run `python circularity_sheet.py analyze`. Only then may the roll-call figures be called validated.
-5. **Retrieval confirmation**, not blind. Confirm the 823 verified instances in `annotation/retrieval/to_confirm.csv`, save them as `annotation/retrieval/human_confirmed.csv` (columns `item_id`, `concept`, `confirmed`), then run `python retrieval_verify.py analyze`.
-6. **Radio-essay quotations.** The six quotations from "A Social Critique of Radio Music" were recovered from a web page in fragments; check each against the 1945 print text and add page numbers (`docs/adorno_claims.md`, "Sources and conventions").
-
-The remaining items, about the article, are listed under "What remains to do" in `reports/findings.md`.
+The blind sheet, MUSIC audit, circularity check and retrieval confirmation are done (`annotation/human/`, `annotation/retrieval/human_confirmed.csv`). To re-run after changing any of them: `python estimates.py`, `python evaluate_detectors.py --apply-yardstick-gate`, `python detector_estimates.py`, `python circularity_sheet.py analyze`, `python retrieval_verify.py analyze`.
 
 ## Limits
 

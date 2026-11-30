@@ -5,7 +5,7 @@ summary: "I defined Adorno's claims about popular-music listeners from his own s
 author: "Luiz Felipe Barbosa"
 ---
 
-*Status (to update or delete when my checks are in).* Every figure below comes from comments coded by a language model. My own checks are still pending: a blind coding of 150 comments, which decides whether each verdict can be reported at all; a hand confirmation of the 823 comments counted as verified examples of the rare kinds; a blind check of 132 comments that tests the roll-call detector described below; and a comparison of the quotations from Adorno's 1945 radio essay with the print text. Any verdict below can still change.[^1]
+*Status.* Every figure below comes from comments coded by a language model. My own checks are now in: a blind coding of 150 comments, which every verdict passed; a hand confirmation of the 823 comments counted as verified examples of the rare kinds, of which I confirmed 707; and a blind check of 132 comments that tests the roll-call detector described below. The quotations from Adorno's 1945 radio essay have still to be compared with the print text. The shorter published article carries the confirmed counts.[^1]
 
 In 1941 Theodor Adorno described how people listen to hit songs. I wanted to know how much of that shows up in what people write under hits today, so I took 84,816 comments posted under the YouTube videos of 15 hit songs of 2025, defined each of his claims about listeners from his own sentences, and counted.
 
