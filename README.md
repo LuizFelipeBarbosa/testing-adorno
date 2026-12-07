@@ -240,7 +240,7 @@ Rare concepts, census, conversations & human validation
 
 tests/                           Unit & regression test suite (pytest tests/ -q)
 annotation/                      Sample frames, splits, rater batches/labels, human/ sheets & confirmations
-reports/                         findings.md, findings_numbers.json, all 9 results JSONs,
+reports/                         findings.md, findings_numbers.json, all 8 results JSONs,
                                  critical_conversations.{md,html,json},
                                  sealed detector_eval.json + _record.json, claims_ledger.md, pipeline_defects.md
 nlp_pipeline/, analysis.py, figures.py, collect_comments.py

@@ -11,7 +11,7 @@ This reading guide curates **14 standout verbatim conversations** drawn directly
 > **Methodological Caveat**
 > - **Dual-pass LLM coding, no human check:** Both the critical-exchange (`exchanges-v1`) and whole-conversation (`dialogue-v1`) labels were produced by two independent passes of one language-model family (`pass_a`, `pass_b`). Unlike the main sample, MUSIC audit, circularity check, and rare-concept floors, these conversation codings have **not** been audited by a human rater.
 > - **Search floor with unknown recall:** The 359 candidate exchanges come from a post hoc targeted search across 84,816 comments (groups a–d), not a probability sample; counts are lower-bound search floors.
-> - **Anonymized speakers & bounded windows:** Every commenter is anonymized to a speaker letter (`A`, `B`, `C`, …) in order of first appearance within the coded window. Every transcript below is printed **verbatim** from the coded batch files without altering spelling, punctuation, or emojis.
+> - **Anonymized speakers & bounded windows:** Every speaker is anonymized to a speaker letter (`A`, `B`, `C`, …) in order of first appearance within the coded window, with leading in-window mentions rewritten as `@A`, `@B`, etc. (handles of users who speak only outside the coded window remain untouched inside the quoted text). Every transcript below is printed **verbatim** from the coded batch files without altering spelling, punctuation, or emojis.
 
 ---
 

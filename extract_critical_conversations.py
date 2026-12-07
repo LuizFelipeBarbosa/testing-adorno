@@ -726,8 +726,10 @@ def render_markdown(payload: dict[str, Any]) -> str:
         "> - **Search floor with unknown recall:** The 359 candidate exchanges come from a post "
         "hoc targeted search across 84,816 comments (groups a–d), not a probability sample; "
         "counts are lower-bound search floors.",
-        "> - **Anonymized speakers & bounded windows:** Every commenter is anonymized to a "
-        "speaker letter (`A`, `B`, `C`, …) in order of first appearance within the coded window. "
+        "> - **Anonymized speakers & bounded windows:** Every speaker is anonymized to a "
+        "speaker letter (`A`, `B`, `C`, …) in order of first appearance within the coded window, "
+        "with leading in-window mentions rewritten as `@A`, `@B`, etc. (handles of users who speak "
+        "only outside the coded window remain untouched inside the quoted text). "
         "Every transcript below is printed **verbatim** from the coded batch files without "
         "altering spelling, punctuation, or emojis.",
         "",

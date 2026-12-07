@@ -1,7 +1,7 @@
 [project]
 name = "testing-adorno"
 version = "1.0.0"
-description = "Empirical evaluation of Adorno's 1941 'On Popular Music' against 163,623 YouTube comments on 10 Spotify top-streamed songs."
+description = "Empirical evaluation of Adorno's 1941 'On Popular Music' against 84,816 YouTube comments across 15 hit songs first released in 2025."
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [

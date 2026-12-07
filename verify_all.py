@@ -215,7 +215,7 @@ def check_pytest(root: Path, python: str = sys.executable) -> CheckResult:
     """Run the unit test suite via pytest."""
     t0 = time.monotonic()
     name = "pytest tests/"
-    cmd = [python, "-m", "pytest", "tests/", "-q"]
+    cmd = [python, "-m", "pytest", "tests/", "-p", "no:cacheprovider", "-q"]
     proc = subprocess.run(cmd, cwd=str(root), capture_output=True, text=True)
     combined = proc.stdout + "\n" + proc.stderr
     lines = [line.strip() for line in combined.splitlines() if line.strip()]
