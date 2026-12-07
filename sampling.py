@@ -147,7 +147,8 @@ def classify_population(
     """
     by_cid = {record["cid"]: record for record in records}
     unknown = set(regex_labels) - set(by_cid)
-    assert not unknown, f"regex matches not in corpus: {sorted(unknown)[:5]}"
+    if unknown:
+        raise ValueError(f"regex matches not in corpus: {sorted(unknown)[:5]}")
 
     rows = []
     for record in records:
@@ -222,11 +223,16 @@ def draw_sample(population: pd.DataFrame, seed: int) -> tuple[pd.DataFrame, list
         )
     sample = pd.concat(parts, ignore_index=True)
 
-    assert sum(s["N_h"] for s in strata) == len(population), "strata do not partition"
-    assert sample.cid.is_unique, "a comment was drawn twice"
+    if sum(s["N_h"] for s in strata) != len(population):
+        raise RuntimeError("strata do not partition")
+    if not sample.cid.is_unique:
+        raise RuntimeError("a comment was drawn twice")
     exact_total = sum(weights[stratum] for stratum in sample.stratum)
-    assert exact_total == len(population), "weights do not sum to N"
-    assert math.isclose(math.fsum(sample.weight), len(population), rel_tol=0, abs_tol=1e-6)
+    if exact_total != len(population):
+        raise RuntimeError("weights do not sum to N")
+    float_total = math.fsum(sample.weight)
+    if not math.isclose(float_total, len(population), rel_tol=0, abs_tol=1e-6):
+        raise RuntimeError(f"floating weights sum to {float_total}, expected {len(population)}")
     return sample, strata
 
 

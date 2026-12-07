@@ -1,3 +1,6 @@
+# Legacy sub-package requirements; superseded by the repository root
+# pyproject.toml and requirements.txt (kept for backwards compatibility).
+
 # Core data
 pandas>=2.0
 numpy>=1.24

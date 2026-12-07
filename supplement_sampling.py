@@ -178,7 +178,8 @@ def draw_supplement(
             members = frame[frame.level == level]
             parts.append(_systematic_sample(members, allocation[language][level], rng))
     drawn = pd.concat(parts, ignore_index=True)
-    assert drawn.cid.is_unique, "a comment was drawn twice"
+    if not drawn.cid.is_unique:
+        raise RuntimeError("a comment was drawn twice")
     return drawn, allocation
 
 
@@ -222,7 +223,8 @@ def rater_passes(records: list[dict], supplement: pd.DataFrame, seed: int) -> di
     for name in ("pass_a", "pass_b"):
         order = supplement.iloc[_rng(seed, name).permutation(len(supplement))]
         passes[name] = [_rater_record(by_cid, row.cid, row.item_id) for row in order.itertuples()]
-        assert all(tuple(record) == RATER_KEYS for record in passes[name])
+        if not all(tuple(record) == RATER_KEYS for record in passes[name]):
+            raise RuntimeError(f"rater records in {name} do not match expected keys {RATER_KEYS}")
     return passes
 
 

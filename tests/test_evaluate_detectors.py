@@ -21,7 +21,7 @@ import run_detectors
 from annotation_data import UNRESOLVED, consensus, consensus_candidates
 from yardstick import YARDSTICKS
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[1]
 CONCEPT = "4_emotional_release"
 DRAWS = 4_000
 SONG, ARTIST = "Zeta", "Qwerty"
@@ -450,9 +450,9 @@ def gated_template(tmp_path_factory) -> Path:
     a sealed held-out report, built once (estimates.py takes a few seconds)."""
     import blind_set
     import estimates
-    from nlp_pipeline.tests.test_estimates import _fill_human_files, _write_design
-    from nlp_pipeline.tests.test_estimates import _write_passes as _write_estimates_passes
-    from nlp_pipeline.tests.test_supplement_codes import (
+    from tests.test_estimates import _fill_human_files, _write_design
+    from tests.test_estimates import _write_passes as _write_estimates_passes
+    from tests.test_supplement_codes import (
         _fill_human_supplement,
         _write_supplement_passes,
     )
@@ -592,7 +592,7 @@ def test_yardstick_fields_match_what_each_yardstick_reads():
             self.read.add(name)
             return super().__getitem__(name)
 
-    from nlp_pipeline.tests.test_supplement_codes import _codes
+    from tests.test_supplement_codes import _codes
     from yardstick import PREDICATES
 
     for concept, predicate in PREDICATES.items():

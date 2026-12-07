@@ -13,7 +13,7 @@ import circularity_sheet
 from circularity_sheet import Candidate
 
 CONCEPT = "6_belonging_rollcalls"
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[1]
 
 
 def _candidates(concept=CONCEPT, fp=5, fn=3, tp=20, tn=40, unresolved=2, prefix="I"):

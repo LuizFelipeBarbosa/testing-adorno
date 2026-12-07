@@ -19,7 +19,7 @@ from scipy.stats import beta
 import detector_estimates
 import evaluate_detectors
 import run_detectors
-from nlp_pipeline.tests.test_evaluate_detectors import _write_jsonl, _write_passes
+from tests.test_evaluate_detectors import _write_jsonl, _write_passes
 
 SEED = 11
 

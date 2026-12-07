@@ -68,10 +68,20 @@ def _check(frame: pd.DataFrame, population_sizes: dict[str, int]) -> None:
     non_regex_population = sum(
         size for stratum, size in population_sizes.items() if stratum != REGEX_STRATUM
     )
-    assert not (held_out["stratum"] == REGEX_STRATUM).any()
-    assert abs(held_out["half_weight"].sum() - non_regex_population) < 1e-6
+    if (held_out["stratum"] == REGEX_STRATUM).any():
+        raise RuntimeError(f"held-out half contains {REGEX_STRATUM} items")
+    held_out_total = held_out["half_weight"].sum()
+    if abs(held_out_total - non_regex_population) >= 1e-6:
+        raise RuntimeError(
+            f"held-out half weights sum to {held_out_total}, expected {non_regex_population}"
+        )
     development = frame[frame["half"] == DEVELOPMENT]
-    assert abs(development["half_weight"].sum() - sum(population_sizes.values())) < 1e-6
+    development_total = development["half_weight"].sum()
+    total_population = sum(population_sizes.values())
+    if abs(development_total - total_population) >= 1e-6:
+        raise RuntimeError(
+            f"development half weights sum to {development_total}, expected {total_population}"
+        )
 
 
 if __name__ == "__main__":

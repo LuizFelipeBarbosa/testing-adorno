@@ -19,7 +19,7 @@ from annotation_data import (
     load_supplement_pass,
     supplement_consensus,
 )
-from nlp_pipeline.tests.test_estimates import (
+from tests.test_estimates import (
     _fill_human_files,
     _write_design,
     _write_jsonl,

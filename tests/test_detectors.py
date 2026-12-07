@@ -38,7 +38,7 @@ from detectors.context import (
 from detectors.cues import CueError, compile_pattern, find_hits, load_cues, opt_outs
 from detectors.normalize import listed_songs, mask_table, normalize
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[1]
 
 WEEPING = """\
 description: Test copy of the weeping cue.
