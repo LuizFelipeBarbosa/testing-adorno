@@ -227,7 +227,7 @@ Neither measure could read "against": their upper bounds, 8.7% and 3.57%, are ab
 
 ### Held-out scores
 
-All detectors are scored against the model codes; none is human-validated yet.
+All detectors were scored once against the model codes; applying the human agreement gate afterwards (`reports/detector_yardstick_gate.json`) validates seven yardsticks, passes harmony-or-form talk with a caveat, fails turning on critics, and leaves the rest unvalidated (too rare or reading a secondary-mode code not on the blind sheet).
 
 | Concept | Positives | Precision (interval), hits | Recall (interval), found | Tier | What failed |
 |---|---|---|---|---|---|
@@ -274,7 +274,7 @@ Tier A allows three figures side by side (`reports/detector_results.json`):
 | Raw detector hits (description only) | 24,164 comments (28.5%) |
 | Difference estimate: detector hits corrected by the held-out sample | 22,035–22,122 comments (19,905–24,243), 23.5–28.6% of all comments |
 
-The difference estimate's interval is 0.90 times as wide as the direct estimate's, so the detector adds a little precision. Two cautions. When held-out comments whose text also occurs in the development half are left out, precision falls to 0.77 (0.67–0.83), below the Tier A threshold of 0.80 (the tier itself is judged on the full held-out set): short roll-call answers such as "me" repeat across the corpus. And the circularity check, which asks whether the owner sides with the detector or with the model codes where they disagree, is not done. That check is also the roll-call yardstick's main human anchor: the yardstick reads the secondary-mode code, which is not on the blind sheet, so the blind sheet can fail it but cannot fully validate it (`evaluate_detectors.py --apply-yardstick-gate` reports this as "not human-validated", and the figures stay reportable with that label).
+The difference estimate's interval is 0.90 times as wide as the direct estimate's, so the detector adds a little precision. Two cautions. When held-out comments whose text also occurs in the development half are left out, precision falls to 0.77 (0.67–0.83), below the Tier A threshold of 0.80 (the tier itself is judged on the full held-out set): short roll-call answers such as "me" repeat across the corpus. And the yardstick reads the secondary-mode code, which is not on the blind sheet, so the blind sheet can fail it but cannot fully validate it (`evaluate_detectors.py --apply-yardstick-gate` reports this as "not human-validated", and the figures stay reportable with that label). Its main human anchor is instead the blind circularity check (`reports/circularity_results.json`, summarised in "Status" above): of 66 disagreements between detector and model codes, the owner sided with the detector in 17, and against the owner's answers the detector's indicative precision is about 0.88 and recall 0.83 (no interval).
 
 **By song and language.** These are raw hit shares, not corrected estimates. Language and artist are confounded: six of the fifteen songs are by one Spanish-language artist, so a difference between languages may be a difference between songs, and the reverse.
 
@@ -366,7 +366,7 @@ Each is recorded in the doc named; results that depend on one are marked where t
 ## Limits, in order of importance
 
 1. **Comments are not listening.** Commenters are a self-selected minority writing public text after the fact, the kind of first-hand report Adorno said to distrust. A low share of analytical comments fits inattentive listening and fits attentive listeners who do not write analysis under music videos.
-2. **The yardstick is a language model, and one model family.** Two passes of the same model agree closely (κ 0.88 on primary mode, 0.95 on stance, 0.70 on melody), which shows consistency, not correctness. Detectors were tuned to and scored on that same model's codes, which is why the circularity check matters. Human validation rests on one coder who knows the hypotheses, and it has not started.
+2. **The yardstick is a language model, and one model family.** Two passes of the same model agree closely (κ 0.88 on primary mode, 0.95 on stance, 0.70 on melody), which shows consistency, not correctness. Detectors were tuned to and scored on that same model's codes, which is why the circularity check matters. The human checks that exist rest on one coder who knows the hypotheses, and no person has coded the census, conversation or exchange sets.
 3. **The corpus is a truncated, popularity-sorted scrape.** Each of the 15 primary video URLs stops between 977 and 1,258 top-level comments; there are 15 songs on 20 videos, one snapshot. Not every stored reply was retrieved, and deleted comments are missing. Estimates describe these 84,816 rows and nothing wider.
 4. **No comparison corpus.** Nothing here can be attributed to popular music as opposed to YouTube comment sections in general: not the enthusiasm, not the hostility to critics, not the duplicates.
 5. **Concepts and thresholds were chosen after the first-round results had been seen.** The held-out scoring and the census, conversation and retrieval procedures were fixed before their data were coded; the choice of what to measure was not.
