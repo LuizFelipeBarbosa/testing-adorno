@@ -8,8 +8,10 @@ Checks performed (in order):
   2. Corpus provenance: SHA-256 of data/comments_merged.json matches reports/results.json.
   3. Sealed evaluation provenance: SHA-256 of reports/detector_eval.json matches its record.
   4. Document integrity: check_article.py passes on all three prose documents.
-  5. Unit test suite: pytest tests/ -q passes (skipped with --fast).
-  6. Notebook execution: testing-adorno.ipynb executes read-only via nbconvert (skipped --fast).
+  5. Critical conversations archive: reports/critical_conversations.{json,md,html} exist and
+     match reports/exchange_results.json and reports/dialogue_results.json counts.
+  6. Unit test suite: pytest tests/ -q passes (skipped with --fast).
+  7. Notebook execution: testing-adorno.ipynb executes read-only via nbconvert (skipped --fast).
 """
 
 from __future__ import annotations
@@ -137,6 +139,62 @@ def check_sealed_eval_provenance(root: Path) -> CheckResult:
     return CheckResult(name, "PASS", time.monotonic() - t0, f"sha256 {actual[:12]}...")
 
 
+def check_critical_conversations(root: Path) -> CheckResult:
+    """Verify reports/critical_conversations.{json,md,html} exist and match report counts."""
+    t0 = time.monotonic()
+    name = "critical conversations archive"
+    reports_dir = root / "reports"
+    required = (
+        reports_dir / "critical_conversations.json",
+        reports_dir / "critical_conversations.md",
+        reports_dir / "critical_conversations.html",
+        reports_dir / "exchange_results.json",
+        reports_dir / "dialogue_results.json",
+    )
+    for path in required:
+        if not path.is_file():
+            rel = path.relative_to(root)
+            return CheckResult(name, "FAIL", time.monotonic() - t0, f"missing {rel}")
+
+    conv = json.loads((reports_dir / "critical_conversations.json").read_text(encoding="utf-8"))
+    ex_res = json.loads((reports_dir / "exchange_results.json").read_text(encoding="utf-8"))
+    dlg_res = json.loads((reports_dir / "dialogue_results.json").read_text(encoding="utf-8"))
+
+    ind = ex_res["counts"]["indicators"]
+    exchanges = conv.get("critical_exchanges", [])
+    debates = conv.get("emergent_debates", [])
+    sys_n = sum(bool(x.get("is_system_critique")) for x in exchanges)
+    bid_n = sum(bool(x.get("built_in_dialogue")) for x in exchanges)
+    solo_n = sum(bool(x.get("solo_voice")) for x in exchanges)
+    expected_checks = (
+        ("critical_exchanges", len(exchanges), ind["critical_exchange"]["exchanges_both_passes"]),
+        ("system_critique", sys_n, ind["system_critique"]["exchanges_both_passes"]),
+        ("built_in_dialogue", bid_n, ind["built_in_dialogue"]["exchanges_both_passes"]),
+        ("solo_voice", solo_n, ind["critics_1"]["exchanges_both_passes"]),
+        (
+            "emergent_debates",
+            len(debates),
+            dlg_res["headline"]["estimates"]["emergent_argument"]["unresolved_as_false"][
+                "numerator"
+            ],
+        ),
+    )
+    for label, actual, expected in expected_checks:
+        if actual != expected:
+            return CheckResult(
+                name,
+                "FAIL",
+                time.monotonic() - t0,
+                f"{label} mismatch: {actual} != {expected}",
+            )
+    return CheckResult(
+        name,
+        "PASS",
+        time.monotonic() - t0,
+        f"{len(exchanges)} exchanges ({bid_n} dialogue, {sys_n} system, {solo_n} solo) + {len(debates)} debates",
+    )
+
+
 def check_document(
     root: Path, label: str, doc_rel: str, numbers_rel: str, python: str = sys.executable
 ) -> CheckResult:
@@ -207,6 +265,7 @@ def run_all(
     ]
     for label, doc_rel, numbers_rel in DOCS:
         results.append(check_document(root, label, doc_rel, numbers_rel, python=python))
+    results.append(check_critical_conversations(root))
     if fast:
         results.append(CheckResult("pytest tests/", "SKIP", 0.0, "skipped (--fast)"))
         results.append(CheckResult("notebook (read-only)", "SKIP", 0.0, "skipped (--fast)"))

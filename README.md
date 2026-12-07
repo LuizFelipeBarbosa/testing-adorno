@@ -6,6 +6,7 @@ The comment sections look remarkably like Adorno's portrait: roughly half of top
 
 > **Read the results:**
 > - **General-reader essay:** [`article/adorno-culture-industry-youtube.md`](article/adorno-culture-industry-youtube.md) (long form: [`article/full-version.md`](article/full-version.md))
+> - **Curated critical conversations & interactive browser:** [`reports/critical_conversations.md`](reports/critical_conversations.md) · [`reports/critical_conversations.html`](reports/critical_conversations.html) · [`reports/critical_conversations.json`](reports/critical_conversations.json)
 > - **Interactive walkthrough:** [`testing-adorno.ipynb`](testing-adorno.ipynb) (runs locally in seconds without the 52 MB corpus)
 > - **Full technical findings & verdicts:** [`reports/findings.md`](reports/findings.md)
 > - **Audit of the earlier essay (retired regex baseline):** [`reports/claims_ledger.md`](reports/claims_ledger.md) & [`reports/pipeline_defects.md`](reports/pipeline_defects.md)
@@ -84,7 +85,12 @@ Numbers show how rare critique is; reading real threads shows what it sounds lik
 > - **Speaker B:** *"You you think she makes the videos by herself? Major Label decides everything."*
 > - **Speaker G:** *"Her creative input on this music video was minimal to none. Her record label is crafting an image for her."*
 
-More bilingual and Korean exchanges (`X156`, `X184`, `X081`, `X257`) and owner-confirmed comments are rendered dynamically in Section 7 of [`testing-adorno.ipynb`](testing-adorno.ipynb).
+**Explore all 211 agreed critical exchanges and 7 agreed emergent debates** (speaker-anonymized verbatim transcripts across English, Spanish, and Korean; no 52 MB corpus required):
+- **Curated reading guide (14 thematic showcases + full 46-exchange built-in-dialogue index):** [`reports/critical_conversations.md`](reports/critical_conversations.md)
+- **Self-contained interactive browser (search, song, critique-code, and response filters):** [`reports/critical_conversations.html`](reports/critical_conversations.html)
+- **Structured machine-readable archive:** [`reports/critical_conversations.json`](reports/critical_conversations.json)
+
+Additional bilingual and Korean exchanges (`X156`, `X184`, `X081`, `X257`) and owner-confirmed comments are also rendered dynamically in Section 7 of [`testing-adorno.ipynb`](testing-adorno.ipynb).
 
 ---
 
@@ -142,6 +148,7 @@ python evaluate_detectors.py --apply-yardstick-gate                         # re
 python detector_estimates.py                                                # re-run -> reports/detector_results.json
 python circularity_sheet.py analyze                                         # re-run -> reports/circularity_results.json
 python article_figures.py                                                   # re-run -> article/figures/*.png
+python extract_critical_conversations.py                                    # re-run -> reports/critical_conversations.{json,md,html}
 python verify_all.py                                                        # safe: guards, hashes, 3 docs, pytest, notebook
 ```
 
@@ -229,11 +236,12 @@ Frozen four-language regex detectors (tag detectors-v1 — do not modify)
 
 Rare concepts, census, conversations & human validation
   retrieval_verify.py, critic_census.py, dialogue_threads.py, critical_exchanges.py
-  blind_set.py, circularity_sheet.py
+  extract_critical_conversations.py, blind_set.py, circularity_sheet.py
 
 tests/                           Unit & regression test suite (pytest tests/ -q)
 annotation/                      Sample frames, splits, rater batches/labels, human/ sheets & confirmations
 reports/                         findings.md, findings_numbers.json, all 9 results JSONs,
+                                 critical_conversations.{md,html,json},
                                  sealed detector_eval.json + _record.json, claims_ledger.md, pipeline_defects.md
 nlp_pipeline/, analysis.py, figures.py, collect_comments.py
                                  Archived regex baseline (measured in findings.md) & optional live scraper

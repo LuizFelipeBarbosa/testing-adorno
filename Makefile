@@ -1,6 +1,6 @@
 PYTHON := $(if $(wildcard .venv/bin/python),.venv/bin/python,python3)
 
-.PHONY: help verify verify-fast test check-docs figures notebook clean
+.PHONY: help verify verify-fast test check-docs figures conversations notebook clean
 
 help: ## Show available targets
 	@awk 'BEGIN {FS = ":.*## "} /^[a-zA-Z0-9_-]+:.*## / {printf "  %-14s %s\n", $$1, $$2}' $(MAKEFILE_LIST)
@@ -21,6 +21,9 @@ check-docs: ## Verify numbers and quotes across all three prose documents
 
 figures: ## Regenerate article figures from stored reports/*.json
 	$(PYTHON) article_figures.py
+
+conversations: ## Regenerate critical conversations JSON, Markdown guide, and HTML explorer
+	$(PYTHON) extract_critical_conversations.py
 
 notebook: ## Execute testing-adorno.ipynb read-only without modifying the file
 	$(PYTHON) -m jupyter nbconvert --to notebook --execute --stdout testing-adorno.ipynb >/dev/null

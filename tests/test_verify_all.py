@@ -133,6 +133,65 @@ def test_format_summary_table():
     assert "Total: 1 passed, 1 failed, 1 skipped in 1.62s" in out
 
 
+def test_check_critical_conversations_pass_and_fail(tmp_path: Path):
+    reports = tmp_path / "reports"
+    reports.mkdir()
+    (reports / "critical_conversations.md").write_text("# guide\n", encoding="utf-8")
+    (reports / "critical_conversations.html").write_text("<!DOCTYPE html>\n", encoding="utf-8")
+    (reports / "exchange_results.json").write_text(
+        json.dumps(
+            {
+                "counts": {
+                    "indicators": {
+                        "critical_exchange": {"exchanges_both_passes": 2},
+                        "system_critique": {"exchanges_both_passes": 1},
+                        "built_in_dialogue": {"exchanges_both_passes": 1},
+                        "critics_1": {"exchanges_both_passes": 1},
+                    }
+                }
+            }
+        ),
+        encoding="utf-8",
+    )
+    (reports / "dialogue_results.json").write_text(
+        json.dumps(
+            {
+                "headline": {
+                    "estimates": {"emergent_argument": {"unresolved_as_false": {"numerator": 1}}}
+                }
+            }
+        ),
+        encoding="utf-8",
+    )
+    conv_path = reports / "critical_conversations.json"
+    conv_path.write_text(
+        json.dumps(
+            {
+                "critical_exchanges": [
+                    {"is_system_critique": True, "built_in_dialogue": True, "solo_voice": False},
+                    {"is_system_critique": False, "built_in_dialogue": False, "solo_voice": True},
+                ],
+                "emergent_debates": [{"thread_id": "D094"}],
+            }
+        ),
+        encoding="utf-8",
+    )
+    assert verify_all.check_critical_conversations(tmp_path).status == "PASS"
+
+    # Count drift fails
+    conv_path.write_text(
+        json.dumps({"critical_exchanges": [], "emergent_debates": []}),
+        encoding="utf-8",
+    )
+    bad = verify_all.check_critical_conversations(tmp_path)
+    assert bad.status == "FAIL"
+    assert "mismatch" in bad.detail
+
+    # Missing HTML fails
+    (reports / "critical_conversations.html").unlink()
+    assert verify_all.check_critical_conversations(tmp_path).status == "FAIL"
+
+
 def test_run_all_fast_passes_on_repo():
     results = verify_all.run_all(root=verify_all.ROOT, fast=True)
     by_name = {r.name: r for r in results}
